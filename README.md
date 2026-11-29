@@ -135,7 +135,7 @@ Not code: the thinking around it. Each keeps its facts in a data file that a tes
 | Document | What it shows |
 |---|---|
 | [Backlog and acceptance criteria](docs/product-and-support/backlog/README.md) | User stories for qa-practice-api tied to tests and recorded gaps, in a checked priority order, with a sprint review |
-| [AI tool use on product tasks](docs/product-and-support/ai-use/README.md) | A draft specification, a feedback summary and a prototype from a free AI model, with the errors caught in each |
+| [AI tool use on product tasks](docs/product-and-support/ai-use/README.md) | A draft specification, a feedback summary and a prototype from free AI models, with the errors caught in each |
 
 ## How a change gets tested
 

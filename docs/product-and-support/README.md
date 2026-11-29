@@ -5,4 +5,4 @@ Documents about deciding what to build and checking what an AI tool hands back. 
 | Document | What it shows |
 |---|---|
 | [Backlog and acceptance criteria](backlog/README.md) | User stories for qa-practice-api, with done ones tied to tests, open ones tied to recorded gaps, and a [sprint review](backlog/sprint-review.md) |
-| [AI tool use on product tasks](ai-use/README.md) | Three fresh runs of a free model (a draft specification, a feedback summary, a clickable prototype), each with the errors the review caught |
+| [AI tool use on product tasks](ai-use/README.md) | Three fresh tasks for free models (a draft specification, a feedback summary, a clickable prototype), each with the errors the review caught |

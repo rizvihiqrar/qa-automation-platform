@@ -41,19 +41,42 @@ export function quoteProblem(source, readFile = read) {
   return text.includes(source.quote) ? null : `"${source.quote}" is no longer in ${source.file}`;
 }
 
+const indent = (line) => line.search(/\S/);
+
+// The lines inside the test that starts at `at`: up to the "});" at its own indent.
+function bodyOf(lines, at) {
+  if (/\}\s*\)\s*;?\s*$/.test(lines[at])) return [];
+  const end = lines.findIndex((l, i) => i > at && indent(l) === indent(lines[at]) && /^\s*\}\)\s*;?\s*$/.test(l));
+  return lines.slice(at + 1, end === -1 ? undefined : end);
+}
+
+// Whether a describe around line `at` is skipped: its lines are the ones above
+// with a smaller indent than anything between them and the test.
+function insideSkippedDescribe(lines, at) {
+  let depth = indent(lines[at]);
+  for (let i = at - 1; i >= 0 && depth > 0; i--) {
+    const own = indent(lines[i]);
+    if (own === -1 || own >= depth) continue;
+    depth = own;
+    if (/^\s*test\.describe(\.\w+)*\.(skip|fixme)\(/.test(lines[i])) return true;
+  }
+  return false;
+}
+
 // A problem, or null. `ref` is { file, title, expected_to_fail? }; the title must
-// be on a test( line, so a mention in a comment does not count.
+// be on the line that declares a test, so a comment or a describe does not count.
 export function testProblem(ref, readFile = read) {
   let lines;
   try { lines = readFile(ref.file).split('\n'); } catch { return `test file ${ref.file} does not exist`; }
-  const at = lines.findIndex((l) => /^\s*test(\.\w+)?\(/.test(l) && l.includes(ref.title));
+  const at = lines.findIndex((l) => /^\s*test(\.(only|skip|fail|fixme))?\(\s*['"`]/.test(l) && l.includes(ref.title));
   if (at === -1) return `no test titled "${ref.title}" in ${ref.file}`;
-  if (/^\s*test\.(skip|fixme)\(/.test(lines[at])) return `test "${ref.title}" is skipped`;
-  // test.fail() sits in the first lines of the body.
-  const next = lines.slice(at + 1, at + 4);
-  // The next test starts with a quoted title; test.fail(true, ...) does not.
-  const stop = next.findIndex((l) => /^\s*test(\.\w+)?\(\s*['"`]/.test(l));
-  const marked = /^\s*test\.fail\(/.test(lines[at]) || next.slice(0, stop === -1 ? undefined : stop).some((l) => /^\s*test\.fail\(/.test(l));
+  const body = bodyOf(lines, at);
+  // test.skip(condition) depends on where it runs; with no condition, or true, it never does.
+  const never = /^\s*test\.(skip|fixme)\(\s*(\)|true\b)/;
+  if (/^\s*test\.(skip|fixme)\(/.test(lines[at]) || body.some((l) => never.test(l)) || insideSkippedDescribe(lines, at)) {
+    return `test "${ref.title}" is skipped`;
+  }
+  const marked = /^\s*test\.fail\(/.test(lines[at]) || body.some((l) => /^\s*test\.fail\(/.test(l));
   if (marked !== Boolean(ref.expected_to_fail)) {
     return marked ? `test "${ref.title}" is expected to fail, so it proves a gap, not a behaviour` : `test "${ref.title}" is no longer expected to fail: the gap may be closed`;
   }

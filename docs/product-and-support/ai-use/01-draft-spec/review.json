@@ -25,7 +25,7 @@
     {
       "id": "SF-03", "kind": "missed", "found_by": "reading", "checklist": "SP-09",
       "absent": "per customer|one use|used the code once",
-      "note": "When the minimum is no longer met the discount is removed but the order still counts as a use, so the customer spends their one use for nothing. Neither a rule nor a question mentions it."
+      "note": "The draft says removing the discount neither restores nor takes a use (R15) and that a partly cancelled order still counts as one (R19, question 6), but never connects this to the one-use-per-customer rule: a customer whose discount is removed has spent their only use and received nothing. No rule or question raises that."
     },
     {
       "id": "SF-04", "kind": "wrong", "found_by": "reading",
@@ -60,7 +60,7 @@
     {
       "id": "SF-10", "kind": "wrong", "found_by": "reading",
       "quote": "Quantity `0`, negative, fractional or non-numeric → `422`",
-      "note": "The service answers 400 to a bad quantity today. The prompt did not give status codes, and the draft chose one without saying it was a choice.",
+      "note": "The service answers 400 to a bad quantity today. The prompt gave no status code for a bad quantity, and the draft chose one without saying it was a choice.",
       "code": { "file": "packages/qa-practice-api/src/routes/orders.ts", "quote": "return reply(400, { error: 'Each item needs product_id and a whole-number quantity >= 1' });" }
     }
   ]

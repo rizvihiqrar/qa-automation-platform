@@ -74,7 +74,9 @@ function exampleProblems({ name, review, output, prompt, checklist, key }) {
     if (f.quote && !output.includes(f.quote)) say(`${f.id}: the quote is not in the answer`);
     if (f.absent) {
       const where = f.absent_in ? JSON.stringify(JSON.parse(output)[f.absent_in]) : output;
-      if (new RegExp(f.absent, 'i').test(where)) say(`${f.id}: says something is missing, but the answer matches /${f.absent}/`);
+      // A mistyped part would otherwise be searched as nothing, and anything is missing from nothing.
+      if (where === undefined) say(`${f.id}: the answer has no part called ${f.absent_in}`);
+      else if (new RegExp(f.absent, 'i').test(where)) say(`${f.id}: says something is missing, but the answer matches /${f.absent}/`);
     }
     if (f.code) {
       const bad = quoteProblem(f.code);
@@ -117,13 +119,15 @@ const checkResult = ({ review, checklist }) => {
   const [good, part, bad] = RESULTS[review.kind];
   const results = checklist.items.map((i) => review.checklist[i.id]);
   const n = (r) => results.filter((x) => x === r).length;
-  const what = review.kind === 'spec' ? 'decisions covered' : 'checks met, judged by reading and never run';
+  const later = checklist.items.filter((i) => i.added_after).length;
+  const what = review.kind === 'spec' ? 'decisions covered'
+    : `checks met (${later} of the ${results.length} listed after the answer), judged by reading and never run`;
   const partly = part === 'partial' ? 'partly' : part;
   return `${n(good)} of ${results.length} ${what}, ${n(part)} ${partly}, ${n(bad)} ${bad}`;
 };
 
 export function pages(examples = load()) {
-  const summary = table(['Example', ...KINDS.map((k) => k[0].toUpperCase() + k.slice(1)), 'Errors found', 'Against the checks written first'],
+  const summary = table(['Example', ...KINDS.map((k) => k[0].toUpperCase() + k.slice(1)), 'Errors found', 'Against the checklist or key'],
     examples.map((e) => {
       const c = counts(e.review.findings);
       return [`[${e.review.task}](${e.name}/)`, ...KINDS.map((k) => c[k]), e.review.findings.length, checkResult(e)];

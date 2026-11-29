@@ -23,7 +23,7 @@ test('the hash ignores Windows line endings', () => {
 
 // The prototype is code from a model: it is judged by reading and never run.
 test('nothing here runs a saved answer', () => {
-  const source = read('scripts/ai-use.mjs');
+  const source = read('scripts/ai-use.mjs') + read('scripts/doc-blocks.mjs');
   assert.doesNotMatch(source, /node:vm|node:child_process|\beval\(|new Function|\bimport\(/);
 });
 
@@ -48,6 +48,7 @@ const CASES = [
   ['a result from the wrong list', '03-prototype-flow', (e) => { e.review.checklist['FL-02'] = 'covered'; }, /FL-02 has no result/],
   ['an unknown kind', '01-draft-spec', (e, f) => { f('SF-04').kind = 'bad'; }, /unknown kind bad/],
   ['a finding claimed from running the code', '03-prototype-flow', (e, f) => { f('PF-01').found_by = 'browser'; }, /PF-01: unknown found_by browser/],
+  ['a part of the answer that does not exist', '02-feedback-summary', (e, f) => { f('FF-04').absent_in = 'top_3'; }, /FF-04: the answer has no part called top_3/],
   ['a script score typed by hand', '02-feedback-summary', (e) => { e.review.script.outside_key = []; }, /script results differ/],
   ['a missing item in one part of the answer', '02-feedback-summary', (e, f) => { f('FF-04').absent = 'reliable'; }, /FF-04: says something is missing/],
 ];

@@ -2,7 +2,7 @@
 
 [Back to the backlog](README.md)
 
-A review of what changed in the service over thirteen days. "Sprint" here means a dated window of merged pull requests by one person; there was no team, planning meeting or demo.
+A review of what changed in the service over thirteen days. "Sprint" here means a dated window of merged pull requests by one person; there was no team, planning meeting or demo. Dates are the merge dates GitHub records, in UTC, so an evening merge shows the next day here and the local day in the roadmap.
 
 ## Delivered
 

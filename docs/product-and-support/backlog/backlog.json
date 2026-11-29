@@ -164,7 +164,7 @@
     {
       "id": "PA-13",
       "title": "Decide whether sign-up may reveal registered emails",
-      "story": "As an account holder, I want nobody to learn from the sign-up form that I have an account.",
+      "story": "As an account holder, I want the sign-up form to say nothing about whether I have an account, so that my use of the shop stays private.",
       "status": "blocked",
       "value": 2,
       "risk": 2,

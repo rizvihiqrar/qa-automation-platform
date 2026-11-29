@@ -1,5 +1,5 @@
 {
-  "written": "FL-01 to FL-17 were written as test scenarios before the answer was read, and committed then. FL-18 and FL-19 are AC7 and AC8 of the prompt. The scenarios were never run against the answer: each is judged by reading the code.",
+  "written": "FL-01 to FL-17 were written as test scenarios before the answer was read, and committed then. FL-18 and FL-19 were listed after the answer arrived, from AC7 and AC8 of the prompt, which the scenarios did not cover. The scenarios were never run against the answer: each is judged by reading the code.",
   "items": [
     { "id": "FL-01", "decision": "AC1: a delivered order starts on item selection" },
     { "id": "FL-02", "decision": "AC1: any other status is blocked and stays blocked" },
@@ -18,7 +18,7 @@
     { "id": "FL-15", "decision": "AC3: removing the note on the review step cannot be submitted" },
     { "id": "FL-16", "decision": "Structure: apply never changes the state it was given" },
     { "id": "FL-17", "decision": "Structure: errors are cleared by the next accepted action" },
-    { "id": "FL-18", "decision": "AC7: every input has a visible label and every control is a native one the keyboard can use" },
-    { "id": "FL-19", "decision": "AC8: item names are shown as plain text" }
+    { "id": "FL-18", "added_after": true, "decision": "AC7: every input has a visible label and every control is a native one the keyboard can use" },
+    { "id": "FL-19", "added_after": true, "decision": "AC8: item names are shown as plain text" }
   ]
 }

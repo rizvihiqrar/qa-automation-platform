@@ -182,7 +182,7 @@ Source: [review-log.md](../../../docs/ai-written-code/review-log.md)
 
 **Decide whether sign-up may reveal registered emails** (blocked)
 
-As an account holder, I want nobody to learn from the sign-up form that I have an account.
+As an account holder, I want the sign-up form to say nothing about whether I have an account, so that my use of the shop stays private.
 
 Waiting on: Product owner decision: hiding it changes the 409 that clients rely on and normally needs an email step, which the system does not have.
 

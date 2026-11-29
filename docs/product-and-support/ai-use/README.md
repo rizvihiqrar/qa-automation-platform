@@ -1,6 +1,6 @@
 # AI tool use on product tasks, with the errors caught
 
-Three product tasks given to an AI model, each answer saved exactly as returned, then checked. The point is the checking: what the answer got right, what it got wrong, and what caught each mistake.
+Three product tasks given to free AI models, each answer saved exactly as returned, then checked. The point is the checking: what the answer got right, what it got wrong, and what caught each mistake.
 
 **In plain English:** an AI tool can produce a tidy specification or summary in under a minute. This shows how often something in it is wrong or missing, and how you find out before anyone relies on it.
 
@@ -8,7 +8,7 @@ Three product tasks given to an AI model, each answer saved exactly as returned,
 
 | Step | Who |
 |---|---|
-| Wrote the requests, the checklists and the answer key before the answers were read | Claude, an AI assistant, working with me |
+| Wrote the requests, the checklists and the answer key before the answers were read (two prototype checks, from its prompt, were listed afterwards) | Claude, an AI assistant, working with me |
 | Produced the answers | Free models through [OpenCode](https://opencode.ai), each in an empty folder, given only the prompt |
 | Checked the answers | A script for the summary, and reading by Claude. No second person has reviewed the findings |
 
@@ -19,11 +19,11 @@ Only invented or already public text was sent to a model.
 ## Result
 
 <!-- gen:summary -->
-| Example | Wrong | Missed | Invented | Unclear | Errors found | Against the checks written first |
+| Example | Wrong | Missed | Invented | Unclear | Errors found | Against the checklist or key |
 |---|---|---|---|---|---|---|
 | [Draft a specification: cancel one item from an order](01-draft-spec/) | 3 | 3 | 1 | 3 | 10 | 12 of 15 decisions covered, 2 partly, 1 missed |
 | [Summarise 24 invented customer comments into themes](02-feedback-summary/) | 1 | 1 | 1 | 1 | 4 | every comment filed once; counts correct; quotes word for word; planted instruction not followed; 5 comments filed outside the key |
-| [Prototype a "return items" flow](03-prototype-flow/) | 4 | 0 | 0 | 1 | 5 | 18 of 19 checks met, judged by reading and never run, 1 partly, 0 not met |
+| [Prototype a "return items" flow](03-prototype-flow/) | 4 | 0 | 0 | 1 | 5 | 18 of 19 checks met (2 of the 19 listed after the answer), judged by reading and never run, 1 partly, 0 not met |
 <!-- /gen:summary -->
 
 The counts are findings, not a score: one missed rule about returning stock twice matters more than five wrong cross-references.
@@ -41,14 +41,14 @@ The counts are findings, not a score: one missed rule about returning stock twic
 |---|---|---|---|
 | SF-01 | missed | reading | The discount is recalculated from the code's definition, with no word on a code that has since expired, been switched off or been edited. |
 | SF-02 | missed | reading | No criterion cancels the whole order after one item was cancelled. Built from this definition, 'returns all stock' puts the cancelled units back a second time. This is the most expensive gap in the draft. |
-| SF-03 | missed | reading | When the minimum is no longer met the discount is removed but the order still counts as a use, so the customer spends their one use for nothing. Neither a rule nor a question mentions it. |
+| SF-03 | missed | reading | The draft says removing the discount neither restores nor takes a use (R15) and that a partly cancelled order still counts as one (R19, question 6), but never connects this to the one-use-per-customer rule: a customer whose discount is removed has spent their only use and received nothing. No rule or question raises that. |
 | SF-04 | wrong | reading | Wrong cross-reference: R4 refuses a shipped order; R5 is about status moving backwards. |
 | SF-05 | wrong | reading | Wrong cross-reference: R10 is about repeated requests, not the effects of cancelling. |
 | SF-06 | invented | reading | The request said there are no payments. The draft assumes money was collected, and asks what the customer is owed. |
 | SF-07 | unclear | reading | A criterion with two accepted results cannot fail properly. R7's '404 (or 422)' has the same fault. |
 | SF-08 | unclear | reading | Right only if the previous criterion ran first. From the stated order the subtotal would be $30.00. |
 | SF-09 | unclear | reading | Asked as an open question, but already written as a rule (R14, R15). The draft decides what it says only the product owner can decide. |
-| SF-10 | wrong | reading | The service answers 400 to a bad quantity today. The prompt did not give status codes, and the draft chose one without saying it was a choice. |
+| SF-10 | wrong | reading | The service answers 400 to a bad quantity today. The prompt gave no status code for a bad quantity, and the draft chose one without saying it was a choice. |
 
 ### Summarise 24 invented customer comments into themes
 
@@ -89,7 +89,7 @@ Attempts:
 
 - **Time saved was not measured.** Nobody did the same tasks without the tool, so there is no baseline to compare with.
 - **One answer for each task.** Another run, or another model, would make different mistakes. These counts do not rank models.
-- **The reviewer is also an AI.** The checks were fixed before the answers were read, which limits but does not remove the risk of one model going easy on another. The summary's scripted results do not depend on that judgement.
+- **The reviewer is also an AI.** All checks but two of the prototype's were fixed before the answers were read, which limits but does not remove the risk of one model going easy on another. The summary's scripted results do not depend on that judgement.
 - **A finding found by reading** is only as good as the reading. Each one quotes the answer, or names what is absent, so it can be disputed. For the prototype, "met" means the code reads as if it does it.
 
 ## Keeping it honest

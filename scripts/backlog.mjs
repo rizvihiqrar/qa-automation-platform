@@ -20,7 +20,7 @@ export function problems(data = load(), readFile = read) {
     const say = (msg) => out.push(`${s.id}: ${msg}`);
     if (ids.has(s.id)) say('id used twice');
     ids.add(s.id);
-    if (!/^As (a|an|the) .+, I want .+\.$/.test(s.story)) say('story is not written as "As a ..., I want ..."');
+    if (!/^As (a|an|the) .+, I want .+, so that .+\.$/.test(s.story)) say('story is not written as "As a ..., I want ..., so that ..."');
     if (!['done', 'open', 'blocked'].includes(s.status)) say(`unknown status ${s.status}`);
     if (s.rewrite && (!s.rewrite.first_draft || !s.rewrite.reason)) say('a rewrite needs the first draft and the reason');
     for (const c of s.criteria) {

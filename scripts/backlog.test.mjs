@@ -44,6 +44,7 @@ const CASES = [
   ['criteria on a blocked story', (d, s) => { s('PA-12').criteria = [{ text: 'Guessed.' }]; }, /PA-12: blocked/],
   ['a repeated id', (d, s) => { s('PA-02').id = 'PA-01'; }, /PA-01: id used twice/],
   ['a story that names no person', (d, s) => { s('PA-02').story = 'Support photos.'; }, /PA-02: story is not written as/],
+  ['a story with no benefit', (d, s) => { s('PA-13').story = 'As an account holder, I want privacy.'; }, /PA-13: story is not written as/],
   ['a rewrite without its reason', (d, s) => { delete s('PA-01').rewrite.reason; }, /PA-01: a rewrite needs/],
   ['a pull request outside the window', (d) => { d.review.merged[0].date = '2026-10-01'; }, /#148 is dated outside/],
   ['a carried item that shipped first', (d) => { d.review.carried[0].shipped_in = 148; }, /shipped no later than/],
@@ -67,4 +68,21 @@ test('a test title in a comment, skipped or newly passing is not accepted', () =
   const passing = "test('OW-1 refuses', async () => {\n});\ntest('next', async () => {\n  test.fail();\n});\n";
   assert.equal(testProblem(ref, file(passing)), null, 'the next test being marked does not mark this one');
   assert.match(testProblem({ ...ref, expected_to_fail: true }, file(passing)), /no longer expected to fail/);
+});
+
+test('a mark anywhere in the body, or on a describe around the test, is seen', () => {
+  const ref = { file: 'x.spec.ts', title: 'OW-1 refuses' };
+  const check = (lines) => testProblem(ref, () => `${lines.join('\n')}\n`);
+  const around = (opening) => [opening, "  test('OW-1 refuses', async () => {", '  });', '});'];
+  assert.match(check(around("test.describe.skip('group', () => {")), /is skipped/);
+  assert.match(check(around("test.describe.serial.fixme('group', () => {")), /is skipped/);
+  assert.equal(check(around("test.describe('group', () => {")), null);
+  // A skipped describe that closed before the test says nothing about it.
+  assert.equal(check(["test.describe.skip('old', () => {", '});', "test.describe('group', () => {", "  test('OW-1 refuses', async () => {", '  });', '});']), null);
+  const body = (line) => ["test('OW-1 refuses', async () => {", '  const a = 1;', '  const b = 2;', '  const c = 3;', line, '});'];
+  assert.match(check(body("  test.skip(true, 'later');")), /is skipped/);
+  assert.match(check(body('  test.fixme();')), /is skipped/);
+  assert.equal(check(body("  test.skip(!process.env.DATABASE_URL, 'needs Postgres');")), null);
+  assert.match(check(body("  test.fail(true, 'gap');")), /expected to fail, so it proves a gap/);
+  assert.match(check(["test.describe('OW-1 refuses', () => {", '});']), /no test titled/);
 });
