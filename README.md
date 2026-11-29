@@ -136,6 +136,8 @@ Not code: the thinking around it. Each keeps its facts in a data file that a tes
 |---|---|
 | [Backlog and acceptance criteria](docs/product-and-support/backlog/README.md) | User stories for qa-practice-api tied to tests and recorded gaps, in a checked priority order, with a sprint review |
 | [AI tool use on product tasks](docs/product-and-support/ai-use/README.md) | A draft specification, a feedback summary and a prototype from free AI models, with the errors caught in each |
+| [NIST CSF 2.0 self-assessment](docs/program-management/nist-csf/README.md) | The practice API scored on 22 categories, two gaps closed with a [security policy](SECURITY.md) and an incident plan, and the scores before and after |
+| [AI tool governance](docs/program-management/ai-governance/README.md) | A usage policy and assessment of the AI test generator: eight risks drafted from its README, three more found in its code |
 
 ## How a change gets tested
 
