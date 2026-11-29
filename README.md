@@ -101,7 +101,7 @@ Strongest first within each area. Counts are automated checks. The [full descrip
 
 | Package | What it does | Checks |
 |---|---|---:|
-| [ai-test-generator](packages/ai-test-generator) | Uses Claude to write browser tests from a feature description, reviews them for weak tests, and measures how many are usable as they are | 127 |
+| [ai-test-generator](packages/ai-test-generator) | Uses Claude to write browser tests from a feature description, reviews them for weak tests, and measures how many are usable as they are | 142 |
 | [llm-judge-check](packages/llm-judge-check) | Checks an AI grader against a person's answers before trusting it, and traces every AI test result | 81 |
 | [qa-for-ai-features](packages/qa-for-ai-features) | Tests an AI feature's response format, response time, and safety refusals | 12 |
 

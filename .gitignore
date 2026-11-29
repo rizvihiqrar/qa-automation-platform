@@ -20,6 +20,8 @@ packages/ci-dashboard/site/
 all-blob-reports/
 packages/ai-test-generator/list.json
 packages/ai-test-generator/merged.json
+# Throwaway runs made by test/evalEnv.test.ts, if one is interrupted.
+packages/ai-test-generator/eval/runs/env-check-*/
 .flaky-proof-*/
 
 # Python (packages/api-pytest)
