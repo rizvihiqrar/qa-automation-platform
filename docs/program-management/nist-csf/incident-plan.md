@@ -22,8 +22,8 @@ Do the reversible step first, then investigate.
 |---|---|
 | A real key or token was published | Revoke it at the service that issued it. Deleting the file or commit is not enough: assume it was copied |
 | The API's token signing secret is exposed | Set a new `JWT_SECRET` and restart. Every old token is then refused |
-| The admin password is exposed | Stop the server. On Postgres a restart with a new `ADMIN_PASSWORD` keeps the old one, so change or remove the account in the database |
-| A published report shows something it should not | Unpublish the dashboard page, then fix the redaction before publishing again |
+| The admin password is exposed | Stop the server. Change or remove the account in the database (on Postgres a restart with a new `ADMIN_PASSWORD` keeps the old one), and set a new `JWT_SECRET` before restarting: a token already issued is otherwise still accepted until it expires |
+| A published report shows something it should not | Disable the Dashboard workflow first, or its next run publishes the page again; then unpublish the page and delete the report artifacts of the run it came from. Enable the workflow once the redaction is fixed |
 | A way past access control | Stop the running copy until the fix is merged |
 | A dependency advisory | Follow the audit's triage: update, or record why it cannot be reached and a date to look again |
 

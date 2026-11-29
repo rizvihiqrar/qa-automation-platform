@@ -57,13 +57,15 @@
       "action": "Run generated code only on a throwaway runner or in a container."
     },
     {
-      "id": "AR-07", "found": "first draft", "likelihood": 1, "impact": 2, "status": "controlled",
+      "id": "AR-07", "found": "first draft", "likelihood": 1, "impact": 2, "status": "partly",
       "risk": "A refused or cut-off answer is saved as if it were a complete test.",
-      "control": "Both are errors, so nothing is written, and each has a test.",
+      "control": "A refusal and an answer cut off at the output limit are errors, so nothing is written, and each has a test. Other ways of stopping early are not checked, so such an answer would be saved.",
       "evidence": [
         { "file": "packages/ai-test-generator/src/generator.ts", "quote": "if (response.stop_reason === 'max_tokens') {" },
-        { "file": "packages/ai-test-generator/test/generator.test.ts", "quote": "test('generateTests throws when output is cut off at max_tokens'" }
-      ]
+        { "file": "packages/ai-test-generator/test/generator.test.ts", "title": "generateTests throws a clear error on a refusal" },
+        { "file": "packages/ai-test-generator/test/generator.test.ts", "title": "generateTests throws when output is cut off at max_tokens" }
+      ],
+      "action": "Accept only a complete stop reason, with a test for any other."
     },
     {
       "id": "AR-08", "found": "first draft", "likelihood": 2, "impact": 2, "status": "open",
@@ -79,7 +81,7 @@
         { "file": "packages/ai-test-generator/src/eval.ts", "quote": "env: { ...testRunEnv(process.env), EVAL_RUN_DIR: path.resolve(runDir)," },
         { "file": "packages/ai-test-generator/src/eval.ts", "quote": "if (held.length) throw new Error(" },
         { "file": ".github/workflows/ai-eval.yml", "quote": "needs: generate" },
-        { "file": "scripts/ai-eval-workflow.test.mjs", "quote": "test('the eval workflow keeps the API key away from the tests it runs'" }
+        { "file": "scripts/ai-eval-workflow.test.mjs", "title": "the eval workflow keeps the API key away from the tests it runs" }
       ]
     },
     {
@@ -105,7 +107,7 @@
     { "id": "AP-4", "rule": "Run generated code only where it can reach nothing worth taking.", "risks": ["AR-06", "AR-09", "AR-10"], "met": "no" },
     { "id": "AP-5", "rule": "A person starts every paid run, and a spending limit caps it.", "risks": ["AR-04"], "met": "partly" },
     { "id": "AP-6", "rule": "Every saved answer records which model wrote it.", "risks": ["AR-05", "AR-11"], "met": "no" },
-    { "id": "AP-7", "rule": "Never save an incomplete or refused answer.", "risks": ["AR-07"], "met": "yes" },
+    { "id": "AP-7", "rule": "Never save an incomplete or refused answer.", "risks": ["AR-07"], "met": "partly" },
     { "id": "AP-8", "rule": "Read and date the provider's data terms before sending a new kind of data.", "risks": ["AR-08"], "met": "no" }
   ]
 }

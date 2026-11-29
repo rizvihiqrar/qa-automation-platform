@@ -13,10 +13,10 @@ A one-person project assessing its own tool. The "team" is a demo team, and nobo
 |---|---|
 | Risks in the first draft, written from the README | 8 |
 | Risks the first draft missed, found by reading the code | 3 |
-| Controlled | 3 |
-| Partly controlled | 5 |
+| Controlled | 2 |
+| Partly controlled | 6 |
 | Open | 3 |
-| Policy rules met in full | 2 of 8 |
+| Policy rules met in full | 1 of 8 |
 <!-- /gen:summary -->
 
 The measure is the second row. The [first draft](first-draft.json) was written from the package README alone and committed before the code was read for this assessment. The largest miss: the tool ran the code the model wrote with the API key still in its environment (AR-09). It was fixed the same day, before this page was published ([pull request 223](https://github.com/rizvihiqrar/qa-automation-platform/pull/223)). The workflow had never been run on GitHub, so no run there had exposed the key.
@@ -46,7 +46,7 @@ Whether a rule is met follows from its risks: **yes** when all are controlled, *
 | AP-4 | Run generated code only where it can reach nothing worth taking. | AR-06, AR-09, AR-10 | no |
 | AP-5 | A person starts every paid run, and a spending limit caps it. | AR-04 | partly |
 | AP-6 | Every saved answer records which model wrote it. | AR-05, AR-11 | no |
-| AP-7 | Never save an incomplete or refused answer. | AR-07 | yes |
+| AP-7 | Never save an incomplete or refused answer. | AR-07 | partly |
 | AP-8 | Read and date the provider's data terms before sending a new kind of data. | AR-08 | no |
 <!-- /gen:policy -->
 
@@ -65,7 +65,7 @@ Likelihood and impact are each rated 1 to 3, by judgement.
 | AR-06 | Generated code is run during the eval and does something harmful on the machine that runs it. | first draft | 1 x 3 = 3 | partly | In the workflow it runs on a throwaway hosted runner, in a job that never has the key. Run by hand, it runs on the developer's own machine, where it can read files, including a saved sign-in. **Action:** Run generated code only on a throwaway runner or in a container. [ai-eval.yml](../../../.github/workflows/ai-eval.yml) |
 | AR-09 | Generated tests could read the API key: one command generated and ran them, and passed its whole environment on, so code the model wrote could take it. | code review | 1 x 3 = 3 | controlled | Fixed on 2026-11-29 in pull request 223, before this page was published. Generating and scoring are separate commands, scoring refuses to start while a key is set, the test run gets an allowed list of variables, and the workflow generates and scores on two different runners. Tests fail if any of this is undone. [eval.ts](../../../packages/ai-test-generator/src/eval.ts), [ai-eval.yml](../../../.github/workflows/ai-eval.yml), [ai-eval-workflow.test.mjs](../../../scripts/ai-eval-workflow.test.mjs) |
 | AR-05 | A different model, chosen by setting or by fallback, changes the quality without anyone noticing. | first draft | 2 x 1 = 2 | partly | A run records the model that answered and scores the output. AR-11 shows the record is incomplete. **Action:** Fix AR-11, then compare runs only between the same models. [eval.ts](../../../packages/ai-test-generator/src/eval.ts) |
-| AR-07 | A refused or cut-off answer is saved as if it were a complete test. | first draft | 1 x 2 = 2 | controlled | Both are errors, so nothing is written, and each has a test. [generator.ts](../../../packages/ai-test-generator/src/generator.ts), [generator.test.ts](../../../packages/ai-test-generator/test/generator.test.ts) |
+| AR-07 | A refused or cut-off answer is saved as if it were a complete test. | first draft | 1 x 2 = 2 | partly | A refusal and an answer cut off at the output limit are errors, so nothing is written, and each has a test. Other ways of stopping early are not checked, so such an answer would be saved. **Action:** Accept only a complete stop reason, with a test for any other. [generator.ts](../../../packages/ai-test-generator/src/generator.ts), [generator.test.ts](../../../packages/ai-test-generator/test/generator.test.ts) |
 | AR-11 | A run's record names only the model that answered the last file, so a fallback on any earlier file is invisible. | code review | 2 x 1 = 2 | open | **Action:** Record the model for each file. [eval.ts](../../../packages/ai-test-generator/src/eval.ts) |
 | AR-04 | Paid calls run more often than intended and cost money. | first draft | 1 x 1 = 1 | partly | The workflow is started by hand and each of its two jobs stops after 20 minutes. No spending limit is recorded. **Action:** Set a monthly spending limit with the provider and record the figure. [ai-eval.yml](../../../.github/workflows/ai-eval.yml) |
 <!-- /gen:risks -->
@@ -93,4 +93,4 @@ Then list the risks, rate them, link each control to the line that implements it
 
 ## Keeping it honest
 
-[`assessment.json`](assessment.json) is the source. [`scripts/ai-governance.mjs`](../../../scripts/ai-governance.mjs) writes the tables, and [`scripts/ai-governance.test.mjs`](../../../scripts/ai-governance.test.mjs) runs with the root tests and fails if a first-draft risk is dropped or reworded, a quoted line has changed (so a fixed risk cannot stay marked open), a policy rule claims more than its risks allow, a risk has no rule, or a table differs from the data.
+[`assessment.json`](assessment.json) is the source. [`scripts/ai-governance.mjs`](../../../scripts/ai-governance.mjs) writes the tables, and [`scripts/ai-governance.test.mjs`](../../../scripts/ai-governance.test.mjs) runs with the root tests and fails if a first-draft risk is dropped or reworded, a quoted line has changed, a cited test is gone or skipped, a policy rule claims more than its risks allow, a risk has no rule, or a table differs from the data. A changed line is how most fixes show up, not all: a fix made beside the quoted line would leave the risk marked open until someone reads it again.

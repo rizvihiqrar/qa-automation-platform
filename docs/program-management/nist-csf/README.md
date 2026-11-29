@@ -9,15 +9,15 @@ This is a self-assessment of a demo system by its only maintainer. It is not an 
 ## Result
 
 <!-- gen:summary -->
-| Function | Categories | Before | After two fixes |
+| Function | Categories | Before | Now |
 |---|---|---|---|
 | Govern (GV) | 6 | 0.67 | 1.00 |
 | Identify (ID) | 3 | 2.00 | 2.00 |
-| Protect (PR) | 5 | 2.20 | 2.20 |
+| Protect (PR) | 5 | 2.00 | 2.00 |
 | Detect (DE) | 2 | 1.00 | 1.00 |
 | Respond (RS) | 4 | 0.75 | 1.25 |
 | Recover (RC) | 2 | 0.50 | 1.00 |
-| **All categories** | 22 | **1.23** | **1.45** |
+| **All categories** | 22 | **1.18** | **1.41** |
 <!-- /gen:summary -->
 
 Two documents moved five categories from 0 to 1. Nothing moved past 1, because neither has been used. The strong scores come from automatic tests the project already had; the weak ones are governance, response and recovery.
@@ -37,7 +37,7 @@ A function's score is the plain average of its categories. Every score above 0 l
 
 ## Plan
 
-Lowest scores first, then the cheapest. Both finished items are files only. [The policy](../../../SECURITY.md) and [the incident plan](incident-plan.md) are what they produced.
+Lowest scores first, then the cheapest. Both finished items are files only. [The policy](../../../SECURITY.md) and [the incident plan](incident-plan.md) are what they produced. A finished item takes each category it names up one step, and never to 3, which needs an automatic check.
 
 <!-- gen:plan -->
 | Item | What | Categories | Status |
@@ -53,30 +53,30 @@ Lowest scores first, then the cheapest. Both finished items are files only. [The
 ## Scores by category
 
 <!-- gen:detail -->
-| Category | Before | After | Evidence | Gap when assessed |
+| Category | Before | Now | Evidence | Gap when assessed |
 |---|---|---|---|---|
 | GV.OC Organizational Context | 1 | 1 | [README.md](../../../packages/qa-practice-api/README.md) | The purpose is written; obligations and who depends on the service are not. |
 | GV.RM Risk Management Strategy | 1 | 1 | [README.md](../../../docs/test-strategy/README.md) | Risks are scored for testing. No statement of how much security risk is acceptable. |
-| GV.RR Roles, Responsibilities, and Authorities | 0 | 1 |  | Nobody is named as responsible for security; the gates list has an owner column and no more. |
-| GV.PO Policy | 0 | 1 |  | No security policy. |
+| GV.RR Roles, Responsibilities, and Authorities | 0 | 1 | [SECURITY.md](../../../SECURITY.md) | Nobody is named as responsible for security; the gates list has an owner column and no more. |
+| GV.PO Policy | 0 | 1 | [SECURITY.md](../../../SECURITY.md) | No security policy. |
 | GV.OV Oversight | 0 | 0 |  | Nothing reviews whether the security approach still fits. |
-| GV.SC Cybersecurity Supply Chain Risk Management | 2 | 2 | [audit-allowlist.json](../../../scripts/audit-allowlist.json), [dependabot.yml](../../../.github/dependabot.yml) | Dependencies are audited and updated; suppliers such as the hosted services are not listed or ranked. |
+| GV.SC Cybersecurity Supply Chain Risk Management | 2 | 2 | [audit.mjs](../../../scripts/audit.mjs), [dependabot.yml](../../../.github/dependabot.yml) | Dependencies are audited and updated; suppliers such as the hosted services are not listed or ranked. |
 | ID.AM Asset Management | 1 | 1 | [audit.mjs](../../../scripts/audit.mjs) | Software is listed in lockfiles. No list of services, secrets or data. |
 | ID.RA Risk Assessment | 2 | 2 | [README.md](../../../docs/test-strategy/README.md), [ci.yml](../../../.github/workflows/ci.yml) | Vulnerabilities in dependencies are found automatically, but there was no way for anyone to report one in this code. |
 | ID.IM Improvement | 3 | 3 | [README.md](../../../docs/rca/README.md), [rca.test.mjs](../../../scripts/rca.test.mjs) |  |
 | PR.AA Identity Management, Authentication, and Access Control | 3 | 3 | [test-plan.md](../../../docs/test-strategy/test-plan.md), [access-control.spec.ts](../../../packages/qa-practice-api/tests/design/access-control.spec.ts) |  |
 | PR.AT Awareness and Training | 0 | 0 |  | No security training is recorded for the maintainer. |
 | PR.DS Data Security | 2 | 2 | [a02-cryptography.spec.ts](../../../packages/qa-practice-api/tests/owasp/a02-cryptography.spec.ts), [tls.spec.ts](../../../packages/qa-practice-api/tests/tls.spec.ts) | Passwords and data in transit are tested. There are no backups, so none are tested. |
-| PR.PS Platform Security | 3 | 3 | [Dockerfile](../../../packages/qa-practice-api/Dockerfile), [ci.yml](../../../.github/workflows/ci.yml) |  |
+| PR.PS Platform Security | 2 | 2 | [Dockerfile](../../../packages/qa-practice-api/Dockerfile), [ci.yml](../../../.github/workflows/ci.yml) | A scan checks the responses and the image runs without root, but nothing fails if the image goes back to root. |
 | PR.IR Technology Infrastructure Resilience | 3 | 3 | [README.md](../../../packages/qa-practice-api/README.md), [resilience.spec.ts](../../../packages/qa-practice-api/tests/postgres/resilience.spec.ts) |  |
 | DE.CM Continuous Monitoring | 1 | 1 | [README.md](../../../packages/qa-practice-api/README.md) | The API reports traces, metrics and logs, but nothing watches a running copy. |
 | DE.AE Adverse Event Analysis | 1 | 1 | [game-day.spec.ts](../../../packages/qa-practice-api/tests/game-day.spec.ts) | One availability signal pages someone. No security event is looked for. |
 | RS.MA Incident Management | 1 | 1 | [06-game-day-database-link-cut.md](../../../docs/rca/06-game-day-database-link-cut.md) | One drill and one runbook, both for availability. No security incident has been practised. |
 | RS.AN Incident Analysis | 2 | 2 | [TEMPLATE.md](../../../docs/rca/TEMPLATE.md), [06-game-day-database-link-cut.md](../../../docs/rca/06-game-day-database-link-cut.md) | Root causes are written up; no rule says how to keep evidence during a security incident. |
-| RS.CO Incident Response Reporting and Communication | 0 | 1 |  | No way to report a security problem and no rule on who is told. |
-| RS.MI Incident Mitigation | 0 | 1 |  | No containment steps for a security incident. |
+| RS.CO Incident Response Reporting and Communication | 0 | 1 | [incident-plan.md](../../../docs/program-management/nist-csf/incident-plan.md) | No way to report a security problem and no rule on who is told. |
+| RS.MI Incident Mitigation | 0 | 1 | [incident-plan.md](../../../docs/program-management/nist-csf/incident-plan.md) | No containment steps for a security incident. |
 | RC.RP Incident Recovery Plan Execution | 1 | 1 | [06-game-day-database-link-cut.md](../../../docs/rca/06-game-day-database-link-cut.md) | Recovery steps exist for one availability fault only. |
-| RC.CO Incident Recovery Communication | 0 | 1 |  | Nothing says what is announced once service is restored. |
+| RC.CO Incident Recovery Communication | 0 | 1 | [incident-plan.md](../../../docs/program-management/nist-csf/incident-plan.md) | Nothing says what is announced once service is restored. |
 <!-- /gen:detail -->
 
 ## What this does not cover
@@ -88,4 +88,4 @@ Lowest scores first, then the cheapest. Both finished items are files only. [The
 
 ## Keeping it honest
 
-[`assessment.json`](assessment.json) is the source. [`scripts/nist-csf.mjs`](../../../scripts/nist-csf.mjs) writes the tables, and [`scripts/nist-csf.test.mjs`](../../../scripts/nist-csf.test.mjs) runs with the root tests and fails if a category is missing or scored twice, a score lacks its evidence, a quoted line has left its file, a finished plan item raises a category that was not at 0, a test the incident plan relies on is gone, or a table differs from the data.
+[`assessment.json`](assessment.json) is the source. [`scripts/nist-csf.mjs`](../../../scripts/nist-csf.mjs) writes the tables, and [`scripts/nist-csf.test.mjs`](../../../scripts/nist-csf.test.mjs) runs with the root tests and fails if a category is missing or scored twice, a score lacks its evidence, a quoted line has left its file, a cited test is gone or skipped, one of the two items built first raises a category that was not at 0, or a table differs from the data.

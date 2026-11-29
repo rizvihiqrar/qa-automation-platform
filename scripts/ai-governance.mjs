@@ -1,7 +1,7 @@
 // The AI tool assessment (docs/program-management/ai-governance): checks the risks
 // against the first draft and the code, and writes the tables.
 //   node scripts/ai-governance.mjs [--write]
-import { read, readJson, table, quoteProblem, runCli } from './doc-blocks.mjs';
+import { read, readJson, table, quoteProblem, sourceProblem, runCli } from './doc-blocks.mjs';
 
 const DIR = 'docs/program-management/ai-governance';
 export const load = () => ({ ...readJson(`${DIR}/assessment.json`), draft: readJson(`${DIR}/first-draft.json`) });
@@ -32,12 +32,14 @@ export function problems(data = load(), readFile = read) {
     // A risk found in the code must show the line: that line leaving is how a fix is noticed.
     if (r.found === 'code review' && !r.evidence?.length) say('found in the code, so it needs the line');
     for (const source of r.evidence ?? []) {
-      const bad = quoteProblem(source, readFile);
+      const bad = sourceProblem(source, readFile);
       if (bad) say(bad);
     }
     if (!data.policy.some((p) => p.risks.includes(r.id))) say('no policy rule covers it');
   }
   for (const p of data.policy) {
+    // With no risks, "every risk is controlled" would be true of nothing.
+    if (!p.risks.length) { out.push(`${p.id}: names no risk`); continue; }
     const mine = p.risks.map((id) => byId.get(id));
     if (mine.some((r) => !r)) { out.push(`${p.id}: names a risk that does not exist`); continue; }
     // "yes" only when every risk is controlled; "no" only when something is open.

@@ -83,6 +83,10 @@ export function testProblem(ref, readFile = read) {
   return null;
 }
 
+// A cited line is { file, quote }; a cited test is { file, title }, so that skipping
+// it or commenting it out is noticed, which a quote of its title would miss.
+export const sourceProblem = (source, readFile = read) => (source?.title ? testProblem(source, readFile) : quoteProblem(source, readFile));
+
 // `node scripts/<doc>.mjs` checks; with --write it rewrites the generated blocks.
 export function runCli(moduleUrl, { problems, pages }) {
   if (process.argv[1] !== fileURLToPath(moduleUrl)) return;

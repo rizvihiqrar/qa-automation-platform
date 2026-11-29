@@ -1,7 +1,7 @@
 // The NIST CSF 2.0 self-assessment (docs/program-management/nist-csf): checks the
 // scores' evidence against the repo and writes the tables.
 //   node scripts/nist-csf.mjs [--write]
-import { read, readJson, table, quoteProblem, testProblem, runCli } from './doc-blocks.mjs';
+import { read, readJson, table, quoteProblem, testProblem, sourceProblem, runCli } from './doc-blocks.mjs';
 
 const DIR = 'docs/program-management/nist-csf';
 export const load = () => ({ ...readJson(`${DIR}/assessment.json`), claims: readJson(`${DIR}/claims.json`) });
@@ -14,11 +14,15 @@ export const CATEGORIES = [
   'RS.MA', 'RS.AN', 'RS.CO', 'RS.MI', 'RC.RP', 'RC.CO',
 ];
 
-// A plan item is written work: it can take a category from nothing to "started" and no
-// further, because nothing in it has been used yet.
+// A finished plan item takes each category it names up one step: from nothing to
+// "started", or from "started" to "in place". It never reaches 3, which needs an
+// automatic check and is scored in the category itself.
 export function after(data) {
-  const raised = new Set(data.plan.filter((p) => p.status === 'done').flatMap((p) => p.raises));
-  return Object.fromEntries(data.categories.map((c) => [c.id, raised.has(c.id) ? Math.max(c.before, 1) : c.before]));
+  const now = Object.fromEntries(data.categories.map((c) => [c.id, c.before]));
+  for (const p of data.plan.filter((x) => x.status === 'done')) {
+    for (const id of p.raises) if (id in now && now[id] < 2) now[id] += 1;
+  }
+  return now;
 }
 
 const mean = (list) => list.reduce((a, b) => a + b, 0) / list.length;
@@ -45,21 +49,21 @@ export function problems(data = load(), readFile = read) {
     if (c.before === 3 && !c.check) say('scored 3, so it needs the automatic check');
     if (c.before < 3 && !c.gap) say('below 3, so it needs its gap written down');
     for (const source of [...evidence, ...(c.check ? [c.check] : [])]) {
-      const bad = quoteProblem(source, readFile);
+      const bad = sourceProblem(source, readFile);
       if (bad) say(bad);
     }
   }
   const done = data.plan.filter((p) => p.status === 'done');
   const open = data.plan.filter((p) => p.status === 'open');
   if (done.length + open.length !== data.plan.length) out.push('plan: every item is done or open');
-  // Lowest first: what was built must have scored 0, the lowest there is.
   for (const p of done) {
     if (!p.files?.length) out.push(`${p.id}: done, so it needs the files that show it`);
     for (const f of p.files ?? []) {
       const bad = quoteProblem(f, readFile);
       if (bad) out.push(`${p.id}: ${bad}`);
     }
-    for (const id of p.raises) {
+    // Lowest first: what was built first must have scored 0, the lowest there is.
+    for (const id of p.built_first ? p.raises : []) {
       const c = data.categories.find((x) => x.id === id);
       if (c?.before !== 0) out.push(`${p.id}: raises ${id}, which was not among the lowest scores`);
     }
@@ -79,14 +83,16 @@ export function pages(data = load()) {
   const now = after(data);
   const functions = byFunction(data);
   const all = (pick) => mean(data.categories.map(pick)).toFixed(2);
-  const summary = table(['Function', 'Categories', 'Before', 'After two fixes'], [
+  const summary = table(['Function', 'Categories', 'Before', 'Now'], [
     ...functions.map((f) => [`${f.name} (${f.id})`, f.count, f.before.toFixed(2), f.after.toFixed(2)]),
     ['**All categories**', data.categories.length, `**${all((c) => c.before)}**`, `**${all((c) => now[c.id])}**`],
   ]);
   const scale = table(['Score', 'Meaning'], data.scale.map((s) => [s.score, s.meaning]));
-  const detail = table(['Category', 'Before', 'After', 'Evidence', 'Gap when assessed'], data.categories.map((c) => [
+  // A score a plan item raised links to the files that item produced.
+  const built = (id) => data.plan.filter((p) => p.status === 'done' && p.raises.includes(id)).flatMap((p) => p.files ?? []);
+  const detail = table(['Category', 'Before', 'Now', 'Evidence', 'Gap when assessed'], data.categories.map((c) => [
     `${c.id} ${c.name}`, c.before, now[c.id],
-    [...(c.evidence ?? []), ...(c.check ? [c.check] : [])].map((s) => `[${name(s.file)}](${repoLink(s.file)})`)
+    [...(c.evidence ?? []), ...(c.check ? [c.check] : []), ...built(c.id)].map((s) => `[${name(s.file)}](${repoLink(s.file)})`)
       .filter((v, i, list) => list.indexOf(v) === i).join(', '),
     c.gap ?? '',
   ]));

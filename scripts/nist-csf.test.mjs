@@ -21,6 +21,7 @@ test('the sentence under the result counts the categories that moved', () => {
   const now = after(data);
   const moved = data.categories.filter((c) => now[c.id] !== c.before);
   assert.ok(moved.every((c) => c.before === 0 && now[c.id] === 1));
+  assert.equal(data.plan.filter((p) => p.status === 'done').length, 2, 'the sentence says two documents');
   const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
   assert.ok(read('docs/program-management/nist-csf/README.md').includes(`moved ${words[moved.length]} categories from 0 to 1`));
 });
@@ -32,11 +33,32 @@ test('function scores are plain averages, worked by hand for Govern and Recover'
   assert.equal(CATEGORIES.length, 22);
 });
 
-test('an open plan item changes no score, and a done one never passes 1', () => {
+test('an open plan item changes no score; a done one goes up one step and never past 2', () => {
   const data = load();
-  data.plan = [{ id: 'X', status: 'open', raises: ['GV.PO'] }, { id: 'Y', status: 'done', raises: ['ID.IM', 'GV.OV'] }];
+  data.plan = [
+    { id: 'X', status: 'open', raises: ['GV.PO'] },
+    { id: 'Y', status: 'done', raises: ['ID.IM', 'GV.OV', 'RS.MA', 'RS.AN'] },
+    { id: 'Z', status: 'done', raises: ['GV.OV', 'RS.MA'] },
+  ];
   const now = after(data);
-  assert.deepEqual([now['GV.PO'], now['ID.IM'], now['GV.OV']], [0, 3, 1]);
+  assert.deepEqual([now['GV.PO'], now['ID.IM'], now['GV.OV'], now['RS.MA'], now['RS.AN']], [0, 3, 2, 2, 2]);
+});
+
+test('every open plan item can be marked done once it has its files', () => {
+  const open = load().plan.filter((p) => p.status === 'open');
+  assert.ok(open.length > 0);
+  for (const { id } of open) {
+    const data = load();
+    Object.assign(data.plan.find((p) => p.id === id), { status: 'done', files: [{ file: 'SECURITY.md', quote: '## Who is responsible' }] });
+    assert.deepEqual(problems(data), [], id);
+  }
+});
+
+test('every score above 0 links to something on the page', () => {
+  const [readme] = Object.values(pages());
+  const rows = readme.detail.split('\n').slice(2).map((line) => line.split(' | '));
+  assert.equal(rows.length, 22);
+  for (const [name, , now, evidence] of rows) if (Number(now) > 0) assert.match(evidence, /\]\(/, name);
 });
 
 const broken = (change) => {
@@ -59,6 +81,7 @@ const CASES = [
   ['a finished item with no files', (d, c, p) => { p('CSF-2').files = []; }, /CSF-2: done, so it needs the files/],
   ['a policy that lost its reporting section', (d, c, p) => { p('CSF-1').files[0].quote = '## Reporting by post'; }, /CSF-1: "## Reporting by post" is no longer in SECURITY\.md/],
   ['a plan item with another status', (d, c, p) => { p('CSF-3').status = 'started'; }, /every item is done or open/],
+  ['a cited test that is gone', (d, c) => { c('PR.IR').check.title = 'RS-99 nothing'; }, /PR\.IR: no test titled/],
   ['a claim whose test is gone', (d) => { d.claims[0].test.title = 'OW-A07-99'; }, /claim "A token signed.*no test titled/],
 ];
 
