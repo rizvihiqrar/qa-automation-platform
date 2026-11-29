@@ -1,0 +1,6 @@
+[
+  { "claim": "A token signed with any other secret is refused", "test": { "file": "packages/qa-practice-api/tests/owasp/a07-authentication.spec.ts", "title": "OW-A07-05 a token signed with any other secret is refused" } },
+  { "claim": "Two servers with no JWT_SECRET do not accept each other's tokens, so a restart signs everyone out", "test": { "file": "packages/qa-practice-api/tests/owasp/a02-cryptography.spec.ts", "title": "OW-A02-08 two servers started without JWT_SECRET sign with different secrets" } },
+  { "claim": "One customer reading another customer's order gets 404", "test": { "file": "packages/qa-practice-api/tests/design/access-control.spec.ts", "title": "TC-AC-05 a customer reading another customer" } },
+  { "claim": "A line to the database that goes silent is answered with 503, and the API recovers when it returns", "test": { "file": "packages/qa-practice-api/tests/postgres/resilience.spec.ts", "title": "RS-07 a line that goes silent gives 503s within the timeouts" } }
+]

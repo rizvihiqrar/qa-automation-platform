@@ -1,0 +1,13 @@
+{
+  "written": "2026-11-29, from the package README only, before the source or the workflows were read for this assessment.",
+  "risks": [
+    { "id": "AR-01", "risk": "Confidential text in a feature description is sent to the model provider." },
+    { "id": "AR-02", "risk": "The API key leaks through the repository, a log or an uploaded artifact." },
+    { "id": "AR-03", "risk": "A weak or wrong generated test passes review and is trusted." },
+    { "id": "AR-04", "risk": "Paid calls run more often than intended and cost money." },
+    { "id": "AR-05", "risk": "A different model, chosen by setting or by fallback, changes the quality without anyone noticing." },
+    { "id": "AR-06", "risk": "Generated code is run during the eval and does something harmful on the machine that runs it." },
+    { "id": "AR-07", "risk": "A refused or cut-off answer is saved as if it were a complete test." },
+    { "id": "AR-08", "risk": "The provider keeps the request data longer, or uses it differently, than the team assumes." }
+  ]
+}

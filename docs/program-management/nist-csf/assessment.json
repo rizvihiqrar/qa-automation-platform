@@ -1,0 +1,62 @@
+{
+  "assessed": "2026-11-29",
+  "system": "qa-practice-api and the repository that builds and tests it. A demo system with invented data, no deployment and one maintainer.",
+  "scale": [
+    { "score": 0, "meaning": "Nothing" },
+    { "score": 1, "meaning": "Started: partly done, or written down but never used" },
+    { "score": 2, "meaning": "In place: done, with evidence in the repository" },
+    { "score": 3, "meaning": "Checked: in place, and an automatic check fails if it stops" }
+  ],
+  "categories": [
+    { "id": "GV.OC", "name": "Organizational Context", "before": 1, "evidence": [{ "file": "packages/qa-practice-api/README.md", "quote": "A purpose-built REST API for QA automation practice." }], "gap": "The purpose is written; obligations and who depends on the service are not." },
+    { "id": "GV.RM", "name": "Risk Management Strategy", "before": 1, "evidence": [{ "file": "docs/test-strategy/README.md", "quote": "## How risks are scored" }], "gap": "Risks are scored for testing. No statement of how much security risk is acceptable." },
+    { "id": "GV.RR", "name": "Roles, Responsibilities, and Authorities", "before": 0, "gap": "Nobody is named as responsible for security; the gates list has an owner column and no more." },
+    { "id": "GV.PO", "name": "Policy", "before": 0, "gap": "No security policy." },
+    { "id": "GV.OV", "name": "Oversight", "before": 0, "gap": "Nothing reviews whether the security approach still fits." },
+    { "id": "GV.SC", "name": "Cybersecurity Supply Chain Risk Management", "before": 2, "evidence": [{ "file": "scripts/audit.mjs", "quote": "A review date that has passed fails." }, { "file": ".github/dependabot.yml", "quote": "package-ecosystem: npm" }], "gap": "Dependencies are audited and updated; suppliers such as the hosted services are not listed or ranked." },
+    { "id": "ID.AM", "name": "Asset Management", "before": 1, "evidence": [{ "file": "scripts/audit.mjs", "quote": "every folder with a lockfile" }], "gap": "Software is listed in lockfiles. No list of services, secrets or data." },
+    { "id": "ID.RA", "name": "Risk Assessment", "before": 2, "evidence": [{ "file": "docs/test-strategy/README.md", "quote": "## Risk register" }], "check": { "file": ".github/workflows/ci.yml", "quote": "node scripts/audit.mjs --all --out audit.md" }, "gap": "Vulnerabilities in dependencies are found automatically, but there was no way for anyone to report one in this code." },
+    { "id": "ID.IM", "name": "Improvement", "before": 3, "evidence": [{ "file": "docs/rca/README.md", "quote": "One page per real bug found while building this repo" }], "check": { "file": "scripts/rca.test.mjs", "quote": "const SECTIONS = ['Symptom', 'How it was found', 'Root cause', 'Fix', 'Regression tests', 'Prevention'];" } },
+    { "id": "PR.AA", "name": "Identity Management, Authentication, and Access Control", "before": 3, "evidence": [{ "file": "docs/test-strategy/test-plan.md", "quote": "## Access control" }], "check": { "file": "packages/qa-practice-api/tests/design/access-control.spec.ts", "title": "TC-AC-05 a customer reading another customer" } },
+    { "id": "PR.AT", "name": "Awareness and Training", "before": 0, "gap": "No security training is recorded for the maintainer." },
+    { "id": "PR.DS", "name": "Data Security", "before": 2, "evidence": [{ "file": "packages/qa-practice-api/tests/owasp/a02-cryptography.spec.ts", "title": "OW-A02-03 a hash is scrypt" }], "check": { "file": "packages/qa-practice-api/tests/tls.spec.ts", "title": "TLS-02 is served on TLS 1.2" }, "gap": "Passwords and data in transit are tested. There are no backups, so none are tested." },
+    { "id": "PR.PS", "name": "Platform Security", "before": 2, "evidence": [{ "file": "packages/qa-practice-api/Dockerfile", "quote": "USER node" }, { "file": ".github/workflows/ci.yml", "quote": "name: zap-baseline" }], "gap": "A scan checks the responses and the image runs without root, but nothing fails if the image goes back to root." },
+    { "id": "PR.IR", "name": "Technology Infrastructure Resilience", "before": 3, "evidence": [{ "file": "packages/qa-practice-api/README.md", "quote": "## When the database misbehaves" }], "check": { "file": "packages/qa-practice-api/tests/postgres/resilience.spec.ts", "title": "RS-07 a line that goes silent gives 503s" } },
+    { "id": "DE.CM", "name": "Continuous Monitoring", "before": 1, "evidence": [{ "file": "packages/qa-practice-api/README.md", "quote": "## Traces and metrics" }], "gap": "The API reports traces, metrics and logs, but nothing watches a running copy." },
+    { "id": "DE.AE", "name": "Adverse Event Analysis", "before": 1, "evidence": [{ "file": "packages/qa-practice-api/tests/game-day.spec.ts", "title": "GD-01 one or two failed checks page nobody" }], "gap": "One availability signal pages someone. No security event is looked for." },
+    { "id": "RS.MA", "name": "Incident Management", "before": 1, "evidence": [{ "file": "docs/rca/06-game-day-database-link-cut.md", "quote": "**Runbook: database unreachable.**" }], "gap": "One drill and one runbook, both for availability. No security incident has been practised." },
+    { "id": "RS.AN", "name": "Incident Analysis", "before": 2, "evidence": [{ "file": "docs/rca/TEMPLATE.md", "quote": "## Root cause" }, { "file": "docs/rca/06-game-day-database-link-cut.md", "quote": "## Root cause" }], "gap": "Root causes are written up; no rule says how to keep evidence during a security incident." },
+    { "id": "RS.CO", "name": "Incident Response Reporting and Communication", "before": 0, "gap": "No way to report a security problem and no rule on who is told." },
+    { "id": "RS.MI", "name": "Incident Mitigation", "before": 0, "gap": "No containment steps for a security incident." },
+    { "id": "RC.RP", "name": "Incident Recovery Plan Execution", "before": 1, "evidence": [{ "file": "docs/rca/06-game-day-database-link-cut.md", "quote": "After it is back, check readiness and an order" }], "gap": "Recovery steps exist for one availability fault only." },
+    { "id": "RC.CO", "name": "Incident Recovery Communication", "before": 0, "gap": "Nothing says what is announced once service is restored." }
+  ],
+  "plan": [
+    {
+      "id": "CSF-1",
+      "built_first": true,
+      "title": "A security policy: who is responsible, what is covered and how to report a problem",
+      "status": "done",
+      "raises": ["GV.PO", "GV.RR"],
+      "files": [
+        { "file": "SECURITY.md", "quote": "## Reporting a problem" },
+        { "file": "SECURITY.md", "quote": "## Who is responsible" }
+      ]
+    },
+    {
+      "id": "CSF-2",
+      "built_first": true,
+      "title": "A security incident plan: contain, recover and tell people",
+      "status": "done",
+      "raises": ["RS.CO", "RS.MI", "RC.CO"],
+      "files": [
+        { "file": "docs/program-management/nist-csf/incident-plan.md", "quote": "## Contain" },
+        { "file": "docs/program-management/nist-csf/incident-plan.md", "quote": "## Tell people" }
+      ]
+    },
+    { "id": "CSF-3", "title": "Practise the incident plan with a leaked-secret drill and write it up", "status": "open", "raises": ["RS.MA", "RS.MI", "RC.RP"] },
+    { "id": "CSF-4", "title": "A dated review of this assessment, with the risk it accepts", "status": "open", "raises": ["GV.OV", "GV.RM"] },
+    { "id": "CSF-5", "title": "A list of services, secrets and data, checked against the workflows", "status": "open", "raises": ["ID.AM"] },
+    { "id": "CSF-6", "title": "Record security training taken", "status": "open", "raises": ["PR.AT"] }
+  ]
+}

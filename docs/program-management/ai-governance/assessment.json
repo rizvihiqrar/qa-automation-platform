@@ -1,0 +1,113 @@
+{
+  "assessed": "2026-11-29",
+  "tool": "The Claude API call in ai-test-generator: it turns a feature description into a Playwright test file",
+  "facts": [
+    { "question": "What is sent", "answer": "A fixed instruction text and the whole feature file", "source": { "file": "packages/ai-test-generator/src/generator.ts", "quote": "messages: [{ role: 'user', content: buildPrompt(featureText) }]," } },
+    { "question": "Where it goes", "answer": "The model provider's API. If it declines, a fallback model chosen by the provider may answer", "source": { "file": "packages/ai-test-generator/src/generator.ts", "quote": "fallbacks: 'default'," } },
+    { "question": "What comes back", "answer": "Code, saved to a file and then run", "source": { "file": "packages/ai-test-generator/src/eval.ts", "quote": "fs.writeFileSync(path.join(runDir, `${name}.spec.js`), result.code, 'utf8');" } },
+    { "question": "Who can start it", "answer": "A person: by hand on their own machine, or by starting the workflow", "source": { "file": ".github/workflows/ai-eval.yml", "quote": "workflow_dispatch:" } },
+    { "question": "How it is funded", "answer": "A paid API key; ten calls for each run of the eval", "source": { "file": ".github/workflows/ai-eval.yml", "quote": "# Manual only: each run makes 10 paid Claude API calls." } }
+  ],
+  "risks": [
+    {
+      "id": "AR-01", "found": "first draft", "likelihood": 2, "impact": 2, "status": "partly",
+      "risk": "Confidential text in a feature description is sent to the model provider.",
+      "control": "The eval reads the public example descriptions unless told otherwise. Nothing checks the content, and any folder can be named.",
+      "evidence": [{ "file": "packages/ai-test-generator/src/eval.ts", "quote": "inputs: get('--inputs') ?? 'examples/input'," }],
+      "action": "Say in the README that only public or invented descriptions may be sent."
+    },
+    {
+      "id": "AR-02", "found": "first draft", "likelihood": 1, "impact": 3, "status": "controlled",
+      "risk": "The API key leaks through the repository, a log or an uploaded artifact.",
+      "control": "The key is a repository secret in the workflow and .env files are never committed.",
+      "evidence": [
+        { "file": ".github/workflows/ai-eval.yml", "quote": "ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}" },
+        { "file": ".gitignore", "quote": ".env" }
+      ]
+    },
+    {
+      "id": "AR-03", "found": "first draft", "likelihood": 2, "impact": 2, "status": "partly",
+      "risk": "A weak or wrong generated test passes review and is trusted.",
+      "control": "A script fails a test with no assertion and warns on fixed waits and brittle selectors. A later requirement review still found five generated tests that check less than their criterion says.",
+      "evidence": [
+        { "file": "packages/ai-test-generator/src/review.ts", "quote": "add('error', 'no-assertion', t.line," },
+        { "file": "docs/requirement-review/README.md", "quote": "| test gap | 5 | The AI-written test passes but checks less than the criterion says |" }
+      ],
+      "action": "Keep a person's review before a generated test joins the regression suite."
+    },
+    {
+      "id": "AR-04", "found": "first draft", "likelihood": 1, "impact": 1, "status": "partly",
+      "risk": "Paid calls run more often than intended and cost money.",
+      "control": "The workflow is started by hand and each of its two jobs stops after 20 minutes. No spending limit is recorded.",
+      "evidence": [{ "file": ".github/workflows/ai-eval.yml", "quote": "timeout-minutes: 20" }],
+      "action": "Set a monthly spending limit with the provider and record the figure."
+    },
+    {
+      "id": "AR-05", "found": "first draft", "likelihood": 2, "impact": 1, "status": "partly",
+      "risk": "A different model, chosen by setting or by fallback, changes the quality without anyone noticing.",
+      "control": "A run records the model that answered and scores the output. AR-11 shows the record is incomplete.",
+      "evidence": [{ "file": "packages/ai-test-generator/src/eval.ts", "quote": "JSON.stringify({ model, generatedAt: new Date().toISOString() }, null, 2)" }],
+      "action": "Fix AR-11, then compare runs only between the same models."
+    },
+    {
+      "id": "AR-06", "found": "first draft", "likelihood": 1, "impact": 3, "status": "partly",
+      "risk": "Generated code is run during the eval and does something harmful on the machine that runs it.",
+      "control": "In the workflow it runs on a throwaway hosted runner, in a job that never has the key. Run by hand, it runs on the developer's own machine, where it can read files, including a saved sign-in.",
+      "evidence": [{ "file": ".github/workflows/ai-eval.yml", "quote": "runs-on: ubuntu-latest" }],
+      "action": "Run generated code only on a throwaway runner or in a container."
+    },
+    {
+      "id": "AR-07", "found": "first draft", "likelihood": 1, "impact": 2, "status": "partly",
+      "risk": "A refused or cut-off answer is saved as if it were a complete test.",
+      "control": "A refusal and an answer cut off at the output limit are errors, so nothing is written, and each has a test. Other ways of stopping early are not checked, so such an answer would be saved.",
+      "evidence": [
+        { "file": "packages/ai-test-generator/src/generator.ts", "quote": "if (response.stop_reason === 'max_tokens') {" },
+        { "file": "packages/ai-test-generator/test/generator.test.ts", "title": "generateTests throws a clear error on a refusal" },
+        { "file": "packages/ai-test-generator/test/generator.test.ts", "title": "generateTests throws when output is cut off at max_tokens" }
+      ],
+      "action": "Accept only a complete stop reason, with a test for any other."
+    },
+    {
+      "id": "AR-08", "found": "first draft", "likelihood": 2, "impact": 2, "status": "open",
+      "risk": "The provider keeps the request data longer, or uses it differently, than the team assumes.",
+      "evidence": [],
+      "action": "Read the provider's data terms for the account, and record what they say with the date."
+    },
+    {
+      "id": "AR-09", "found": "code review", "likelihood": 1, "impact": 3, "status": "controlled",
+      "risk": "Generated tests could read the API key: one command generated and ran them, and passed its whole environment on, so code the model wrote could take it.",
+      "control": "Fixed on 2026-11-29 in pull request 223, before this page was published. Generating and scoring are separate commands, scoring refuses to start while a key is set, the test run gets an allowed list of variables, and the workflow generates and scores on two different runners. Tests fail if any of this is undone.",
+      "evidence": [
+        { "file": "packages/ai-test-generator/src/eval.ts", "quote": "env: { ...testRunEnv(process.env), EVAL_RUN_DIR: path.resolve(runDir)," },
+        { "file": "packages/ai-test-generator/src/eval.ts", "quote": "if (held.length) throw new Error(" },
+        { "file": ".github/workflows/ai-eval.yml", "quote": "needs: generate" },
+        { "file": "scripts/ai-eval-workflow.test.mjs", "title": "the eval workflow keeps the API key away from the tests it runs" }
+      ]
+    },
+    {
+      "id": "AR-10", "found": "code review", "likelihood": 2, "impact": 2, "status": "open",
+      "risk": "The review does not gate the run: every saved test is executed, including one the review rejects, and the review looks only at test quality, not at what the code can reach.",
+      "evidence": [
+        { "file": "packages/ai-test-generator/src/eval.ts", "quote": "const results = collectRunResults(runPlaywright(runDir));" },
+        { "file": "packages/ai-test-generator/src/review.ts", "quote": "Reviews a generated Playwright spec for the problems AI output most often has:" }
+      ],
+      "action": "Refuse to run a generated file that reads the environment or the file system, or opens another site."
+    },
+    {
+      "id": "AR-11", "found": "code review", "likelihood": 2, "impact": 1, "status": "open",
+      "risk": "A run's record names only the model that answered the last file, so a fallback on any earlier file is invisible.",
+      "evidence": [{ "file": "packages/ai-test-generator/src/eval.ts", "quote": "model = result.model;" }],
+      "action": "Record the model for each file."
+    }
+  ],
+  "policy": [
+    { "id": "AP-1", "rule": "Send the model only public or invented text.", "risks": ["AR-01"], "met": "partly" },
+    { "id": "AP-2", "rule": "Keep the key in a repository secret or the developer's environment, never in a file or a report.", "risks": ["AR-02"], "met": "yes" },
+    { "id": "AP-3", "rule": "A generated test is a draft: a script and then a person review it before it is committed.", "risks": ["AR-03"], "met": "partly" },
+    { "id": "AP-4", "rule": "Run generated code only where it can reach nothing worth taking.", "risks": ["AR-06", "AR-09", "AR-10"], "met": "no" },
+    { "id": "AP-5", "rule": "A person starts every paid run, and a spending limit caps it.", "risks": ["AR-04"], "met": "partly" },
+    { "id": "AP-6", "rule": "Every saved answer records which model wrote it.", "risks": ["AR-05", "AR-11"], "met": "no" },
+    { "id": "AP-7", "rule": "Never save an incomplete or refused answer.", "risks": ["AR-07"], "met": "partly" },
+    { "id": "AP-8", "rule": "Read and date the provider's data terms before sending a new kind of data.", "risks": ["AR-08"], "met": "no" }
+  ]
+}
