@@ -344,7 +344,7 @@ npm run ui                 # the banking UI, light and dark, from a real server
 
 ### Documents with a data file
 
-The pages under [docs/product-and-support](docs/product-and-support/README.md) hold their facts in JSON. A script writes the tables (`node scripts/backlog.mjs --write`, `node scripts/ai-use.mjs --write`) and its test, run by `npm test`, fails when a page differs from the data, a cited test is gone or skipped, or a quoted sentence has left its source file. [`scripts/doc-blocks.mjs`](scripts/doc-blocks.mjs) holds the shared checks. A saved AI answer is pinned by a hash: the prototype among them is code from a model, run in an empty `node:vm` context only while the hash matches the version that was read.
+The pages under [docs/product-and-support](docs/product-and-support/README.md) hold their facts in JSON. A script writes the tables (`node scripts/backlog.mjs --write`, `node scripts/ai-use.mjs --write`) and its test, run by `npm test`, fails when a page differs from the data, a cited test is gone or skipped, or a quoted sentence has left its source file. [`scripts/doc-blocks.mjs`](scripts/doc-blocks.mjs) holds the shared checks. A saved AI answer is pinned by a hash and only ever read as text: the prototype among them is code from a model, and nothing in the repository runs it.
 
 ## Roadmap
 

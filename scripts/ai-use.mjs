@@ -1,15 +1,19 @@
 // The three AI-use examples (docs/product-and-support/ai-use): checks each review
 // against the saved model answer and writes the tables.
 //   node scripts/ai-use.mjs [--write]
+//
+// A saved answer is only ever read as text here. The prototype among them is code
+// from a model, and nothing in this repository runs it.
 import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import { read, readJson, table, quoteProblem, runCli } from './doc-blocks.mjs';
-import { driveFlow, SCENARIOS } from './ai-use-flow.mjs';
 
 const DIR = 'docs/product-and-support/ai-use';
 export const EXAMPLES = ['01-draft-spec', '02-feedback-summary', '03-prototype-flow'];
 export const KINDS = ['wrong', 'missed', 'invented', 'unclear'];
-const FOUND_BY = ['script', 'reading', 'browser'];
+const FOUND_BY = ['script', 'reading'];
+// For the examples judged against a checklist; the first word of each is "no problem".
+const RESULTS = { spec: ['covered', 'partial', 'missed'], prototype: ['met', 'partly', 'not met'] };
 
 export const hash = (text) => createHash('sha256').update(text.replace(/\r\n/g, '\n')).digest('hex');
 
@@ -21,7 +25,7 @@ export function load() {
       review,
       output: read(`${DIR}/${name}/${review.output}`),
       prompt: read(`${DIR}/${name}/prompt.md`),
-      checklist: review.kind === 'spec' ? readJson(`${DIR}/${name}/checklist.json`) : null,
+      checklist: RESULTS[review.kind] ? readJson(`${DIR}/${name}/checklist.json`) : null,
       key: review.kind === 'feedback' ? readJson(`${DIR}/${name}/answer-key.json`) : null,
     };
   });
@@ -55,7 +59,7 @@ export function scoreFeedback(output, prompt, key) {
 function exampleProblems({ name, review, output, prompt, checklist, key }) {
   const out = [];
   const say = (msg) => out.push(`${name}: ${msg}`);
-  // Everything below reads the answer, and the prototype runs it, so an edited answer stops here.
+  // The findings quote this exact answer, so an edited one stops here.
   if (hash(output) !== review.output_sha256) return [`${name}: the saved answer is not the one that was reviewed (hash differs)`];
   for (const k of ['tool', 'model', 'date']) if (!review.run?.[k]) say(`run.${k} is missing`);
   if (!review.worked) say('say what the answer did well');
@@ -66,7 +70,7 @@ function exampleProblems({ name, review, output, prompt, checklist, key }) {
     if (!KINDS.includes(f.kind)) say(`${f.id}: unknown kind ${f.kind}`);
     if (!FOUND_BY.includes(f.found_by)) say(`${f.id}: unknown found_by ${f.found_by}`);
     if (!f.note) say(`${f.id}: needs a note`);
-    if (!f.quote && !f.absent && !f.scenario) say(`${f.id}: needs a quote, an absent pattern or a scenario`);
+    if (!f.quote && !f.absent) say(`${f.id}: needs a quote or an absent pattern`);
     if (f.quote && !output.includes(f.quote)) say(`${f.id}: the quote is not in the answer`);
     if (f.absent) {
       const where = f.absent_in ? JSON.stringify(JSON.parse(output)[f.absent_in]) : output;
@@ -77,26 +81,19 @@ function exampleProblems({ name, review, output, prompt, checklist, key }) {
       if (bad) say(`${f.id}: ${bad}`);
     }
   }
-  if (review.kind === 'spec') {
+  const words = RESULTS[review.kind];
+  if (words) {
     for (const { id } of checklist.items) {
       const result = review.checklist[id];
-      if (!['covered', 'partial', 'missed'].includes(result)) say(`${id} has no result`);
-      else if (result !== 'covered' && !review.findings.some((f) => f.checklist === id)) say(`${id} is ${result} with no finding`);
-      else if (result === 'covered' && review.findings.some((f) => f.checklist === id)) say(`${id} is marked covered but has a finding`);
+      const cited = review.findings.some((f) => f.checklist === id);
+      if (!words.includes(result)) say(`${id} has no result`);
+      else if (result !== words[0] && !cited) say(`${id} is ${result} with no finding`);
+      else if (result === words[0] && cited) say(`${id} is marked ${words[0]} but has a finding`);
     }
   }
   if (review.kind === 'feedback') {
     const now = scoreFeedback(output, prompt, key);
     if (!isDeepStrictEqual(now, review.script)) say(`script results differ: now ${JSON.stringify(now)}`);
-  }
-  if (review.kind === 'prototype') {
-    const now = driveFlow(output);
-    if (!isDeepStrictEqual(now, review.scenarios)) say(`scenario results differ: now ${JSON.stringify(now)}`);
-    for (const [, id] of SCENARIOS) {
-      const referenced = review.findings.some((f) => f.scenario?.includes(id));
-      if (!now[id] && !referenced) say(`${id} fails with no finding`);
-      if (now[id] && referenced) say(`${id} passes but a finding cites it`);
-    }
   }
   return out;
 }
@@ -106,11 +103,6 @@ export const problems = (examples = load()) => examples.flatMap(exampleProblems)
 export const counts = (findings) => Object.fromEntries(KINDS.map((k) => [k, findings.filter((f) => f.kind === k).length]));
 
 const checkResult = ({ review, checklist }) => {
-  if (review.kind === 'spec') {
-    const results = checklist.items.map((i) => review.checklist[i.id]);
-    const n = (r) => results.filter((x) => x === r).length;
-    return `${n('covered')} of ${results.length} decisions covered, ${n('partial')} partly, ${n('missed')} missed`;
-  }
   if (review.kind === 'feedback') {
     const s = review.script;
     const none = (list, good, bad) => (list.length ? `${list.length} ${bad}` : good);
@@ -122,8 +114,12 @@ const checkResult = ({ review, checklist }) => {
       none(s.outside_key, 'all filed as the key allows', 'comments filed outside the key'),
     ].join('; ');
   }
-  const results = Object.values(review.scenarios);
-  return `${results.filter(Boolean).length} of ${results.length} scenarios passed`;
+  const [good, part, bad] = RESULTS[review.kind];
+  const results = checklist.items.map((i) => review.checklist[i.id]);
+  const n = (r) => results.filter((x) => x === r).length;
+  const what = review.kind === 'spec' ? 'decisions covered' : 'checks met, judged by reading and never run';
+  const partly = part === 'partial' ? 'partly' : part;
+  return `${n(good)} of ${results.length} ${what}, ${n(part)} ${partly}, ${n(bad)} ${bad}`;
 };
 
 export function pages(examples = load()) {
@@ -135,6 +131,7 @@ export function pages(examples = load()) {
   const details = examples.map((e) => [
     `### ${e.review.task}`, '',
     `[Prompt](${e.name}/prompt.md), [answer as returned](${e.name}/${e.review.output}), [review](${e.name}/review.json). Model: \`${e.review.run.model}\`.`, '',
+    ...(e.review.run.attempts.length > 1 ? ['Attempts:', '', ...e.review.run.attempts.map((a) => `1. ${a}`), ''] : []),
     `**What it did well:** ${e.review.worked}`, '',
     table(['Finding', 'Kind', 'Caught by', 'What was wrong'], e.review.findings.map((f) => [f.id, f.kind, f.found_by, f.note])),
   ].join('\n')).join('\n\n');

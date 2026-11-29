@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Return items</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #f4f6f9;
+    color: #14181f;
+    line-height: 1.5;
+  }
+  main { max-width: 44rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 .25rem; }
+  h2 { font-size: 1.2rem; margin: 0 0 .75rem; }
+  .sub { margin: 0 0 1rem; color: #5a6270; }
+  .steps { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: 0 0 1rem; }
+  .steps li { font-size: .85rem; padding: .25rem .7rem; border: 1px solid #d7dce3; border-radius: 999px; background: #fff; color: #5a6270; }
+  .steps li.current { background: #1c4fd8; border-color: #1c4fd8; color: #fff; font-weight: 600; }
+  .steps li.done { background: #e7edfb; border-color: #c3d1f5; color: #23346b; }
+  .errors:empty { display: none; }
+  .errors { background: #fff3f3; border: 1px solid #f1b7b7; color: #7a1d1d; border-radius: 10px; padding: .75rem 1rem; margin: 0 0 1rem; }
+  .errors p { margin: 0 0 .25rem; font-weight: 600; }
+  .errors ul { margin: 0; padding-left: 1.1rem; }
+  .card { background: #fff; border: 1px solid #dde2e9; border-radius: 12px; padding: 1.25rem; }
+  fieldset { border: 1px solid #dde2e9; border-radius: 10px; margin: 0 0 .5rem; padding: .6rem 1rem 1rem; }
+  legend { font-weight: 600; padding: 0 .35rem; }
+  .item { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: flex-end; justify-content: space-between; padding: .75rem 0; border-bottom: 1px solid #eef1f5; }
+  .item:last-child { border-bottom: 0; }
+  .name { font-weight: 600; display: block; }
+  .hint { color: #5a6270; font-size: .875rem; display: block; font-weight: 400; }
+  .qty { display: flex; flex-direction: column; gap: .3rem; }
+  label { font-weight: 600; font-size: .95rem; }
+  input[type="number"] { width: 6.5rem; font: inherit; padding: .45rem .55rem; border: 1px solid #aeb6c2; border-radius: 8px; }
+  textarea { width: 100%; min-height: 6rem; font: inherit; padding: .5rem .6rem; border: 1px solid #aeb6c2; border-radius: 8px; resize: vertical; }
+  input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid #1c4fd8; outline-offset: 2px; }
+  .radio { display: flex; align-items: center; gap: .55rem; padding: .3rem 0; }
+  .radio label { font-weight: 500; }
+  .radio input { width: 1.1rem; height: 1.1rem; }
+  .field { display: flex; flex-direction: column; gap: .35rem; margin-top: .75rem; }
+  .btns { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.25rem; }
+  button { font: inherit; font-weight: 600; padding: .6rem 1.15rem; border-radius: 8px; border: 1px solid #aeb6c2; background: #fff; color: #14181f; cursor: pointer; }
+  button:hover { background: #f2f4f8; }
+  button.primary { background: #1c4fd8; border-color: #1c4fd8; color: #fff; }
+  button.primary:hover { background: #1743bb; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: .75rem; }
+  th, td { text-align: left; padding: .5rem .4rem; border-bottom: 1px solid #eef1f5; }
+  th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: #5a6270; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.total td { font-weight: 700; border-bottom: 0; font-size: 1.05rem; }
+  .reason-box { background: #f6f8fb; border: 1px solid #e4e9f0; border-radius: 8px; padding: .7rem 1rem; margin-bottom: .75rem; }
+  .reason-box p { margin: .2rem 0; }
+  .done-note { color: #5a6270; }
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<script id="flow-logic">
+(function () {
+  "use strict";
+
+  var REASONS = ["damaged", "wrong_item", "not_needed", "other"];
+
+  function itemFor(order, product_id) {
+    for (var i = 0; i < order.items.length; i++) {
+      if (String(order.items[i].product_id) === String(product_id)) return order.items[i];
+    }
+    return null;
+  }
+
+  function blockedMessage(order) {
+    return "Order " + order.id + " is not delivered (status: " + String(order.status) +
+      "), so it cannot be returned.";
+  }
+
+  function copyOrder(order) {
+    return {
+      id: order.id,
+      status: order.status,
+      items: order.items.map(function (item) {
+        return { product_id: item.product_id, name: item.name, price: item.price, quantity: item.quantity };
+      })
+    };
+  }
+
+  function copyState(state) {
+    var quantities = {};
+    Object.keys(state.quantities).forEach(function (key) {
+      quantities[key] = state.quantities[key];
+    });
+    return {
+      step: state.step,
+      order: copyState_order(state),
+      quantities: quantities,
+      reason: state.reason,
+      note: state.note,
+      errors: state.errors.slice(),
+      refundCents: state.refundCents,
+      submissions: state.submissions
+    };
+  }
+
+  function copyState_order(state) {
+    return copyOrder(state.order);
+  }
+
+  function refundCentsOf(state) {
+    var total = 0;
+    state.order.items.forEach(function (item) {
+      var qty = Number(state.quantities[String(item.product_id)]);
+      if (!isFinite(qty)) qty = 0;
+      total += Math.round(Number(item.price) * 100) * qty;
+    });
+    return total;
+  }
+
+  function hasAnyItem(state) {
+    return state.order.items.some(function (item) {
+      return Number(state.quantities[String(item.product_id)]) > 0;
+    });
+  }
+
+  function noteIsLongEnough(note) {
+    return String(note === null || note === undefined ? "" : note).trim().length >= 10;
+  }
+
+  function init(order) {
+    var safeOrder = order && order.items ? order : { id: "", status: "", items: [] };
+    var quantities = {};
+    safeOrder.items.forEach(function (item) {
+      quantities[String(item.product_id)] = 0;
+    });
+    var delivered = String(safeOrder.status) === "delivered";
+    return {
+      step: delivered ? "select" : "blocked",
+      order: copyOrder(safeOrder),
+      quantities: quantities,
+      reason: "",
+      note: "",
+      errors: delivered ? [] : [blockedMessage(safeOrder)],
+      refundCents: 0,
+      submissions: 0
+    };
+  }
+
+  function apply(state, action) {
+    if (!state || typeof state !== "object" || !state.order) return state;
+
+    var next = copyState(state);
+    next.refundCents = refundCentsOf(next);
+
+    if (next.step === "blocked") {
+      next.errors = [blockedMessage(next.order)];
+      return next;
+    }
+
+    var type = action ? action.type : undefined;
+
+    if (type === "setQuantity") {
+      var item = itemFor(next.order, action.product_id);
+      if (!item) {
+        next.errors = ["That item is not part of this order."];
+      } else {
+        var quantity = Number(action.quantity);
+        var invalid = action.quantity === null || action.quantity === undefined ||
+          action.quantity === "" || typeof action.quantity === "boolean" ||
+          !isFinite(quantity) || Math.floor(quantity) !== quantity ||
+          quantity < 0 || quantity > Number(item.quantity);
+        if (invalid) {
+          next.errors = ["Quantity for " + item.name + " must be a whole number from 0 to " + item.quantity + "."];
+        } else {
+          next.quantities[String(item.product_id)] = quantity;
+          next.errors = [];
+        }
+      }
+    } else if (type === "setReason") {
+      if (REASONS.indexOf(action.reason) === -1) {
+        next.errors = ["Choose a reason for the return."];
+      } else {
+        next.reason = action.reason;
+        next.errors = [];
+      }
+    } else if (type === "setNote") {
+      next.note = action.note === null || action.note === undefined ? "" : String(action.note);
+      next.errors = [];
+    } else if (type === "next") {
+      if (next.step === "select") {
+        if (!hasAnyItem(next)) {
+          next.errors = ["Choose at least one item before continuing."];
+        } else {
+          next.step = "reason";
+          next.errors = [];
+        }
+      } else if (next.step === "reason") {
+        if (REASONS.indexOf(next.reason) === -1) {
+          next.errors = ["Choose a reason for the return."];
+        } else if (next.reason === "other" && !noteIsLongEnough(next.note)) {
+          next.errors = ["Write a note of at least 10 characters. Spaces at the start and end do not count."];
+        } else {
+          next.step = "review";
+          next.errors = [];
+        }
+      } else {
+        next.errors = [];
+      }
+    } else if (type === "back") {
+      if (next.step === "reason") {
+        next.step = "select";
+        next.errors = [];
+      } else if (next.step === "review") {
+        next.step = "reason";
+        next.errors = [];
+      } else {
+        next.errors = [];
+      }
+    } else if (type === "submit") {
+      if (next.step === "done" || Number(next.submissions) > 0) {
+        next.errors = [];
+      } else if (next.step !== "review") {
+        next.errors = ["Review the return before submitting it."];
+      } else {
+        var problems = [];
+        if (!hasAnyItem(next)) problems.push("Choose at least one item to return.");
+        if (REASONS.indexOf(next.reason) === -1) {
+          problems.push("Choose a reason for the return.");
+        } else if (next.reason === "other" && !noteIsLongEnough(next.note)) {
+          problems.push("Write a note of at least 10 characters. Spaces at the start and end do not count.");
+        }
+        if (problems.length > 0) {
+          next.errors = problems;
+        } else {
+          next.submissions = Number(next.submissions) + 1;
+          next.step = "done";
+          next.errors = [];
+        }
+      }
+    }
+
+    return next;
+  }
+
+  globalThis.flow = { init: init, apply: apply };
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var ORDER = {
+    id: 7,
+    status: "delivered",
+    items: [
+      { product_id: 1, name: "Blue mug", price: 12.10, quantity: 3 },
+      { product_id: 2, name: "Tea towel", price: 0.20, quantity: 2 }
+    ]
+  };
+
+  var REASON_OPTIONS = [
+    { value: "damaged", label: "Damaged" },
+    { value: "wrong_item", label: "Wrong item" },
+    { value: "not_needed", label: "Not needed" },
+    { value: "other", label: "Other" }
+  ];
+
+  var STEP_LABELS = [
+    { value: "select", label: "Select items" },
+    { value: "reason", label: "Reason" },
+    { value: "review", label: "Review" },
+    { value: "done", label: "Done" }
+  ];
+
+  var state = globalThis.flow.init(ORDER);
+  var errorsEl = null;
+  var noteWrap = null;
+
+  function add(node, children) {
+    if (children === null || children === undefined || children === false) return;
+    if (Array.isArray(children)) {
+      children.forEach(function (child) { add(node, child); });
+      return;
+    }
+    if (typeof children === "object") {
+      node.appendChild(children);
+      return;
+    }
+    node.appendChild(document.createTextNode(String(children)));
+  }
+
+  function h(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (key) {
+        var value = attrs[key];
+        if (value === null || value === undefined || value === false) return;
+        if (key === "text") { node.textContent = String(value); return; }
+        if (key === "value") { node.value = String(value); return; }
+        if (key === "class") { node.className = String(value); return; }
+        if (key.slice(0, 2) === "on" && typeof value === "function") {
+          node.addEventListener(key.slice(2).toLowerCase(), value);
+          return;
+        }
+        node.setAttribute(key, String(value));
+      });
+    }
+    add(node, children);
+    return node;
+  }
+
+  function priceCents(price) {
+    return Math.round(Number(price) * 100);
+  }
+
+  function money(cents) {
+    return "$" + (Number(cents) / 100).toFixed(2);
+  }
+
+  function statusLabel(status) {
+    var text = String(status === null || status === undefined ? "" : status);
+    return text.charAt(0).toUpperCase() + text.slice(1).replace(/_/g, " ");
+  }
+
+  function quantityOf(item) {
+    var value = state.quantities[String(item.product_id)];
+    return typeof value === "number" ? value : 0;
+  }
+
+  function reasonLabel() {
+    var found = REASON_OPTIONS.filter(function (option) {
+      return option.value === state.reason;
+    })[0];
+    return found ? found.label : "Not chosen yet";
+  }
+
+  function dispatch(action) {
+    var before = state.step;
+    state = globalThis.flow.apply(state, action);
+    if (state.step !== before) {
+      render();
+    } else {
+      updateErrors();
+    }
+  }
+
+  function updateErrors() {
+    if (!errorsEl) return;
+    errorsEl.textContent = "";
+    if (!state.errors || state.errors.length === 0) return;
+    errorsEl.appendChild(h("p", { text: state.errors.length === 1 ? "Check this step" : "Check these items" }));
+    errorsEl.appendChild(h("ul", {}, state.errors.map(function (message) {
+      return h("li", { text: message });
+    })));
+  }
+
+  function onQuantityInput(item) {
+    return function (event) {
+      var raw = event.target.value.trim();
+      if (raw === "") return;
+      var parsed = Number(raw);
+      if (!isFinite(parsed)) return;
+      var clamped = Math.max(0, Math.min(Number(item.quantity), Math.round(parsed)));
+      if (event.target.value !== String(clamped)) event.target.value = String(clamped);
+      dispatch({ type: "setQuantity", product_id: item.product_id, quantity: clamped });
+    };
+  }
+
+  function onQuantityChange(item) {
+    return function (event) {
+      var raw = event.target.value.trim();
+      var parsed = raw === "" ? 0 : Number(raw);
+      if (!isFinite(parsed)) parsed = 0;
+      var clamped = Math.max(0, Math.min(Number(item.quantity), Math.round(parsed)));
+      event.target.value = String(clamped);
+      dispatch({ type: "setQuantity", product_id: item.product_id, quantity: clamped });
+    };
+  }
+
+  function onNoteInput(event) {
+    dispatch({ type: "setNote", note: event.target.value });
+  }
+
+  function onReason(value) {
+    return function () {
+      dispatch({ type: "setReason", reason: value });
+      if (noteWrap) noteWrap.hidden = state.reason !== "other";
+    };
+  }
+
+  function stepsBar() {
+    var current = -1;
+    STEP_LABELS.forEach(function (step, index) {
+      if (step.value === state.step) current = index;
+    });
+    var list = h("ol", { class: "steps", "aria-label": "Return progress" });
+    STEP_LABELS.forEach(function (step, index) {
+      var attrs = { text: (index + 1) + ". " + step.label };
+      if (index === current) {
+        attrs.class = "current";
+        attrs["aria-current"] = "step";
+      } else if (index < current) {
+        attrs.class = "done";
+      }
+      list.appendChild(h("li", attrs));
+    });
+    return list;
+  }
+
+  function viewBlocked() {
+    return h("section", { class: "card" }, [
+      h("h2", { tabindex: "-1", "data-heading": "1", text: "This order cannot be returned" }),
+      h("p", {
+        text: "Only a delivered order can be returned. Order #" + state.order.id +
+          " has status " + statusLabel(state.order.status) + "."
+      }),
+      h("p", { class: "hint", text: "There is nothing further to continue with on this page." })
+    ]);
+  }
+
+  function viewSelect() {
+    var group = h("fieldset", {}, [h("legend", { text: "Items to return" })]);
+
+    state.order.items.forEach(function (item) {
+      var inputId = "qty-" + item.product_id;
+      var hintId = inputId + "-hint";
+      var input = h("input", {
+        id: inputId,
+        type: "number",
+        min: "0",
+        max: String(item.quantity),
+        step: "1",
+        inputmode: "numeric",
+        value: String(quantityOf(item)),
+        "aria-describedby": hintId,
+        oninput: onQuantityInput(item),
+        onchange: onQuantityChange(item)
+      });
+      group.appendChild(h("div", { class: "item" }, [
+        h("div", { class: "info" }, [
+          h("span", { class: "name", text: item.name }),
+          h("span", {
+            class: "hint",
+            id: hintId,
+            text: "You bought " + item.quantity + " \u00b7 " + money(priceCents(item.price)) + " each"
+          })
+        ]),
+        h("div", { class: "qty" }, [
+          h("label", { for: inputId, text: "Quantity of " + item.name + " to return" }),
+          input
+        ])
+      ]));
+    });
+
+    return h("section", { class: "card" }, [
+      h("h2", { tabindex: "-1", "data-heading": "1", text: "Select items to return" }),
+      h("p", { class: "hint", text: "Use 0 for anything you are keeping." }),
+      group,
+      h("div", { class: "btns" }, [
+        h("button", {
+          type: "button",
+          class: "primary",
+          onclick: function () { dispatch({ type: "next" }); }
+        }, "Continue to reason")
+      ])
+    ]);
+  }
+
+  function viewReason() {
+    var group = h("fieldset", {}, [h("legend", { text: "Reason for the return" })]);
+
+    REASON_OPTIONS.forEach(function (option) {
+      var id = "reason-" + option.value;
+      group.appendChild(h("div", { class: "radio" }, [
+        h("input", {
+          id: id,
+          type: "radio",
+          name: "reason",
+          value: option.value,
+          checked: state.reason === option.value,
+          onchange: onReason(option.value)
+        }),
+        h("label", { for: id, text: option.label })
+      ]));
+    });
+
+    noteWrap = h("div", { class: "field", hidden: state.reason !== "other" }, [
+      h("label", { for: "note", text: "Note" }),
+      h("span", {
+        class: "hint",
+        id: "note-hint",
+        text: "Required when the reason is Other. At least 10 characters, not counting spaces at the start or end."
+      }),
+      h("textarea", {
+        id: "note",
+        value: state.note,
+        "aria-describedby": "note-hint",
+        oninput: onNoteInput,
+        onchange: onNoteInput
+      })
+    ]);
+    group.appendChild(noteWrap);
+
+    return h("section", { class: "card" }, [
+      h("h2", { tabindex: "-1", "data-heading": "1", text: "Give a reason" }),
+      group,
+      h("div", { class: "btns" }, [
+        h("button", {
+          type: "button",
+          onclick: function () { dispatch({ type: "back" }); }
+        }, "Back"),
+        h("button", {
+          type: "button",
+          class: "primary",
+          onclick: function () { dispatch({ type: "next" }); }
+        }, "Continue to review")
+      ])
+    ]);
+  }
+
+  function viewReview() {
+    var body = [];
+    state.order.items.forEach(function (item) {
+      var qty = quantityOf(item);
+      if (qty <= 0) return;
+      body.push(h("tr", {}, [
+        h("td", { text: item.name }),
+        h("td", { class: "num", text: String(qty) }),
+        h("td", { class: "num", text: money(priceCents(item.price)) }),
+        h("td", { class: "num", text: money(priceCents(item.price) * qty) })
+      ]));
+    });
+
+    var table = h("table", {}, [
+      h("thead", {}, [
+        h("tr", {}, [
+          h("th", { text: "Item" }),
+          h("th", { class: "num", text: "Qty" }),
+          h("th", { class: "num", text: "Unit price" }),
+          h("th", { class: "num", text: "Line total" })
+        ])
+      ]),
+      h("tbody", {}, body),
+      h("tfoot", {}, [
+        h("tr", { class: "total" }, [
+          h("td", { colspan: "3", text: "Refund total" }),
+          h("td", { class: "num", text: money(state.refundCents) })
+        ])
+      ])
+    ]);
+
+    var reasonLines = [h("p", {}, [h("b", { text: "Reason: " }), reasonLabel()])];
+    if (state.reason === "other") {
+      reasonLines.push(h("p", {}, [h("b", { text: "Note: " }), String(state.note).trim()]));
+    }
+
+    return h("section", { class: "card" }, [
+      h("h2", { tabindex: "-1", "data-heading": "1", text: "Review your return" }),
+      table,
+      h("div", { class: "reason-box" }, reasonLines),
+      h("div", { class: "btns" }, [
+        h("button", {
+          type: "button",
+          onclick: function () { dispatch({ type: "back" }); }
+        }, "Back"),
+        h("button", {
+          type: "button",
+          class: "primary",
+          onclick: function () { dispatch({ type: "submit" }); }
+        }, "Submit return")
+      ])
+    ]);
+  }
+
+  function viewDone() {
+    return h("section", { class: "card" }, [
+      h("h2", { tabindex: "-1", "data-heading": "1", text: "Return recorded" }),
+      h("p", { text: "Your return for order #" + state.order.id + " has been recorded." }),
+      h("p", {}, [h("b", { text: "Refund total: " }), money(state.refundCents)]),
+      h("p", { class: "done-note", text: "Returns recorded for this order: " + state.submissions })
+    ]);
+  }
+
+  function stepCard() {
+    if (state.step === "blocked") return viewBlocked();
+    if (state.step === "select") return viewSelect();
+    if (state.step === "reason") return viewReason();
+    if (state.step === "review") return viewReview();
+    return viewDone();
+  }
+
+  function render() {
+    var app = document.getElementById("app");
+    app.textContent = "";
+    errorsEl = null;
+    noteWrap = null;
+
+    app.appendChild(h("h1", { text: "Return items" }));
+    app.appendChild(h("p", {
+      class: "sub",
+      text: "Order #" + state.order.id + " \u00b7 " + statusLabel(state.order.status)
+    }));
+
+    if (state.step !== "blocked") app.appendChild(stepsBar());
+
+    errorsEl = h("div", { class: "errors", role: "alert" });
+    app.appendChild(errorsEl);
+    app.appendChild(stepCard());
+
+    updateErrors();
+
+    var heading = app.querySelector("[data-heading]");
+    if (heading) heading.focus();
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
+```
