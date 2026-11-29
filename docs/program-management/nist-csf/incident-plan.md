@@ -2,7 +2,7 @@
 
 [Back to the assessment](README.md)
 
-For qa-practice-api and this repository. **It has not been practised:** until it has, the assessment scores what it covers as 1, written but never used. The one runbook that has been used is for [an unreachable database](../../rca/06-game-day-database-link-cut.md#prevention).
+For qa-practice-api and this repository. Claude, an AI assistant, wrote this plan, and no person has reviewed it yet. **It has not been practised:** until it has, the assessment scores what it covers as 1, written but never used. The one runbook that has been used is for [an unreachable database](../../rca/06-game-day-database-link-cut.md#prevention).
 
 ## When this starts
 
