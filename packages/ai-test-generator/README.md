@@ -61,9 +61,17 @@ The eval generates tests for the 10 feature descriptions in `examples/input/` an
 Each run also writes `FIXES.md`: one entry per spec that needed work, for a person to record the cause and the change. That file is the answer to "what did a human have to fix?"
 
 ```bash
-npm run eval -- --generate --label run-1   # 10 paid API calls, then scoring
-npm run eval -- --score eval/runs/run-1    # re-score saved specs, no API calls
+npm run eval -- --generate --label run-1   # 10 paid API calls; saves the specs, runs none
+npm run eval -- --score eval/runs/run-1    # runs and scores them; unset the API key first
 ```
+
+**The eval keeps the API key away from the tests it runs.** Those tests are code a model wrote, so:
+
+- generating and scoring are separate commands, and scoring refuses to start while `ANTHROPIC_API_KEY` or `ANTHROPIC_AUTH_TOKEN` is set;
+- the test run is given only the variables Node and Playwright need (`testRunEnv` in `src/eval.ts`; proxy settings are not passed, as they can carry passwords);
+- in the workflow, generating and scoring are two jobs on two runners: the second has never had the key, and neither checkout leaves a repository token behind.
+
+Until 2026-11-29 one command did both and passed the whole environment to the tests. The workflow had never been run, so no run on GitHub had exposed a key. What this does not cover: a test run on your own machine can still read files there, including a saved `ant auth login` profile, so run generated code somewhere disposable. The same applies to specs from `npm run generate`, which `npm run test:e2e` runs with your whole environment: unset the key first.
 
 Runs are saved in `eval/runs/<label>/`: the raw generated specs, `REPORT.md`, `results.json`, `FIXES.md`, and the Playwright JSON report.
 
@@ -95,7 +103,7 @@ The feature descriptions only state behaviour verified on the live site (sort or
 
 | Command | What runs | Count |
 |---|---|---:|
-| `npm test` | Unit tests for the prompt, the API call (with a fake client, no network), output cleanup, argument parsing, every review rule, the eval scoring, and the shard check | 38 |
+| `npm test` | Unit tests for the prompt, the API call (with a fake client, no network), output cleanup, argument parsing, every review rule, the eval scoring, the shard check, and a real eval run showing the tests get no API key | 53 |
 | `npm run test:e2e` | The reviewed example spec, `examples/output/login.spec.js`, against the live Sauce Demo site | 4 |
 | `npm run test:regression` | The Sauce Demo regression suite, `tests/regression/` (see below) | 43 |
 | `npm run test:review` | Tests written during the [requirement review](../../docs/requirement-review/README.md) of the feature files, `tests/review/` (see below) | 42 (8 are expected to fail) |
