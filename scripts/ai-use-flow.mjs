@@ -78,9 +78,12 @@ export const SCENARIOS = [
     const s = run(atReview(), submit, submit);
     return s.step === 'done' && s.submissions === 1;`],
   ['AC5', 'FL-11', 'going back after submitting cannot record a second one', `
-    return run(atReview(), submit, back, next, submit).submissions === 1;`],
+    return [[back, submit], [back, next, submit], [back, next, next, submit]]
+      .every((again) => run(atReview(), submit, ...again).submissions === 1);`],
+  // The last case has every answer filled in, so only the step can stop it.
   ['AC5', 'FL-12', 'submit before the review step records nothing', `
-    return run(init(order()), submit).submissions === 0 && run(atReason(), submit).submissions === 0;`],
+    return [init(order()), atReason(), run(atReview(), back)]
+      .every((s) => run(s, submit).submissions === 0);`],
   ['AC6', 'FL-13', 'going back keeps quantities, reason and note', `
     const s = run(atReason(), reason('other'), note('it arrived cracked'), next, back, back, next, next);
     return s.step === 'review' && chosen(s, 1) === 1 && s.reason === 'other' && s.note === 'it arrived cracked';`],
