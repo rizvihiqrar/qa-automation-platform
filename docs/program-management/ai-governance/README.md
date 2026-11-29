@@ -4,7 +4,7 @@ A short usage policy and an assessment template, applied to one AI tool this rep
 
 **In plain English:** before a team relies on an AI tool, someone should write down what is sent to it, what comes back, what could go wrong and what stops it. This does that for a tool that writes test code, and counts what a first attempt missed.
 
-A one-person project assessing its own tool. The "team" is a demo team, and nobody else has reviewed the ratings.
+A one-person project assessing its own tool. The "team" is a demo team. Claude, an AI assistant, wrote the first draft, read the code and chose the ratings, and no person has reviewed them yet.
 
 ## Result
 

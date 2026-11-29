@@ -4,7 +4,7 @@ A small product backlog for [qa-practice-api](../../../packages/qa-practice-api)
 
 **In plain English:** a backlog is the list of what to build next and how anyone will know it is finished. This one holds work already shipped, where each condition points to the test that proves it, and work not yet done, taken from gaps the project had already written down.
 
-This is a one-person project. There was no product owner or team: I wrote the stories, reviewed them and set the scores. The stories for shipped work were written after the code, so they show how a criterion is tied to evidence, not how the work was planned.
+This is a one-person project with no product owner or team. Claude, an AI assistant, wrote the stories, reviewed them and set the scores, and no person has reviewed them yet. The stories for shipped work were written after the code, so they show how a criterion is tied to evidence, not how the work was planned.
 
 ## Result
 
@@ -21,7 +21,7 @@ This is a one-person project. There was no product owner or team: I wrote the st
 
 ## Priority order
 
-Score = (value + risk) / effort, each rated 1 to 3. A tie goes to the older story. The ratings are my judgement; the arithmetic and the order are checked.
+Score = (value + risk) / effort, each rated 1 to 3. A tie goes to the older story. The ratings are judgement calls; the arithmetic and the order are checked.
 
 <!-- gen:order -->
 | Order | Story | Value | Risk | Effort | Score |
@@ -191,7 +191,7 @@ Source: [TECHNICAL.md](../../../packages/qa-practice-api/TECHNICAL.md)
 
 ## What this does not cover
 
-- No user research: the "so that" in each story is my reasoning, not something a user said.
+- No user research: the "so that" in each story is assumed reasoning, not something a user said.
 - No estimates in hours or points, and no velocity. One person over two weeks gives no useful rate.
 - A cited test proves that the test exists under that name. Whether it passes is CI's job.
 

@@ -8,9 +8,9 @@ Three product tasks given to free AI models, each answer saved exactly as return
 
 | Step | Who |
 |---|---|
-| Wrote the requests, the checklists and the answer key before the answers were read (two prototype checks, from its prompt, were listed afterwards) | Claude, an AI assistant, working with me |
+| Wrote the requests, the checklists and the answer key before the answers were read (two prototype checks, from its prompt, were listed afterwards) | Claude, an AI assistant |
 | Produced the answers | Free models through [OpenCode](https://opencode.ai), each in an empty folder, given only the prompt |
-| Checked the answers | A script for the summary, and reading by Claude. No second person has reviewed the findings |
+| Checked the answers | A script for the summary, and reading by Claude. No person has reviewed the findings yet |
 
 Only invented or already public text was sent to a model.
 

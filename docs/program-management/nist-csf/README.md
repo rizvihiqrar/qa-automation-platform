@@ -4,7 +4,7 @@ The practice API and the repository around it, scored against the 22 categories 
 
 **In plain English:** the framework is a checklist of what an organisation should be able to do about security, in six groups. This scores a small demo system against it, says what is missing, and shows how little two documents change the picture until someone uses them.
 
-This is a self-assessment of a demo system by its only maintainer. It is not an audit or a certification, the 0 to 3 scale is my own (not the framework's Tiers), and NIST has not reviewed it.
+This is a one-person project assessing its own demo system. Claude, an AI assistant, chose the scores, and no person has reviewed them yet. It is not an audit or a certification, the 0 to 3 scale was made for this page (not the framework's Tiers), and NIST has not reviewed it.
 
 ## Result
 
