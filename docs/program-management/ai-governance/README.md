@@ -13,13 +13,13 @@ A one-person project assessing its own tool. The "team" is a demo team, and nobo
 |---|---|
 | Risks in the first draft, written from the README | 8 |
 | Risks the first draft missed, found by reading the code | 3 |
-| Controlled | 2 |
+| Controlled | 3 |
 | Partly controlled | 5 |
-| Open | 4 |
+| Open | 3 |
 | Policy rules met in full | 2 of 8 |
 <!-- /gen:summary -->
 
-The measure is the second row. The [first draft](first-draft.json) was written from the package README alone and committed before the code was read for this assessment. The largest miss: the tool runs the code the model wrote with the API key still in its environment (AR-09). The workflow has never been run on GitHub, so no run there has exposed the key.
+The measure is the second row. The [first draft](first-draft.json) was written from the package README alone and committed before the code was read for this assessment. The largest miss: the tool ran the code the model wrote with the API key still in its environment (AR-09). It was fixed the same day, before this page was published ([pull request 223](https://github.com/rizvihiqrar/qa-automation-platform/pull/223)). The workflow had never been run on GitHub, so no run there had exposed the key.
 
 ## The tool
 
@@ -62,12 +62,12 @@ Likelihood and impact are each rated 1 to 3, by judgement.
 | AR-08 | The provider keeps the request data longer, or uses it differently, than the team assumes. | first draft | 2 x 2 = 4 | open | **Action:** Read the provider's data terms for the account, and record what they say with the date. |
 | AR-10 | The review does not gate the run: every saved test is executed, including one the review rejects, and the review looks only at test quality, not at what the code can reach. | code review | 2 x 2 = 4 | open | **Action:** Refuse to run a generated file that reads the environment or the file system, or opens another site. [eval.ts](../../../packages/ai-test-generator/src/eval.ts), [review.ts](../../../packages/ai-test-generator/src/review.ts) |
 | AR-02 | The API key leaks through the repository, a log or an uploaded artifact. | first draft | 1 x 3 = 3 | controlled | The key is a repository secret in the workflow and .env files are never committed. [ai-eval.yml](../../../.github/workflows/ai-eval.yml), [.gitignore](../../../.gitignore) |
-| AR-06 | Generated code is run during the eval and does something harmful on the machine that runs it. | first draft | 1 x 3 = 3 | partly | In the workflow it runs on a throwaway hosted runner. Run by hand, it runs on the developer's own machine. **Action:** Run generated code only on a throwaway runner or in a container. [ai-eval.yml](../../../.github/workflows/ai-eval.yml) |
-| AR-09 | Generated tests run with the API key in their environment, so code the model wrote could read it. The workflow gives the key to the one step that both generates and runs, and the run passes its whole environment on. | code review | 1 x 3 = 3 | open | **Action:** Remove the key from the environment of the test run, with a test that fails if it comes back. [eval.ts](../../../packages/ai-test-generator/src/eval.ts), [ai-eval.yml](../../../.github/workflows/ai-eval.yml) |
+| AR-06 | Generated code is run during the eval and does something harmful on the machine that runs it. | first draft | 1 x 3 = 3 | partly | In the workflow it runs on a throwaway hosted runner, in a job that never has the key. Run by hand, it runs on the developer's own machine, where it can read files, including a saved sign-in. **Action:** Run generated code only on a throwaway runner or in a container. [ai-eval.yml](../../../.github/workflows/ai-eval.yml) |
+| AR-09 | Generated tests could read the API key: one command generated and ran them, and passed its whole environment on, so code the model wrote could take it. | code review | 1 x 3 = 3 | controlled | Fixed on 2026-11-29 in pull request 223, before this page was published. Generating and scoring are separate commands, scoring refuses to start while a key is set, the test run gets an allowed list of variables, and the workflow generates and scores on two different runners. Tests fail if any of this is undone. [eval.ts](../../../packages/ai-test-generator/src/eval.ts), [ai-eval.yml](../../../.github/workflows/ai-eval.yml), [ai-eval-workflow.test.mjs](../../../scripts/ai-eval-workflow.test.mjs) |
 | AR-05 | A different model, chosen by setting or by fallback, changes the quality without anyone noticing. | first draft | 2 x 1 = 2 | partly | A run records the model that answered and scores the output. AR-11 shows the record is incomplete. **Action:** Fix AR-11, then compare runs only between the same models. [eval.ts](../../../packages/ai-test-generator/src/eval.ts) |
 | AR-07 | A refused or cut-off answer is saved as if it were a complete test. | first draft | 1 x 2 = 2 | controlled | Both are errors, so nothing is written, and each has a test. [generator.ts](../../../packages/ai-test-generator/src/generator.ts), [generator.test.ts](../../../packages/ai-test-generator/test/generator.test.ts) |
 | AR-11 | A run's record names only the model that answered the last file, so a fallback on any earlier file is invisible. | code review | 2 x 1 = 2 | open | **Action:** Record the model for each file. [eval.ts](../../../packages/ai-test-generator/src/eval.ts) |
-| AR-04 | Paid calls run more often than intended and cost money. | first draft | 1 x 1 = 1 | partly | The workflow is started by hand and stops after 30 minutes. No spending limit is recorded. **Action:** Set a monthly spending limit with the provider and record the figure. [ai-eval.yml](../../../.github/workflows/ai-eval.yml) |
+| AR-04 | Paid calls run more often than intended and cost money. | first draft | 1 x 1 = 1 | partly | The workflow is started by hand and each of its two jobs stops after 20 minutes. No spending limit is recorded. **Action:** Set a monthly spending limit with the provider and record the figure. [ai-eval.yml](../../../.github/workflows/ai-eval.yml) |
 <!-- /gen:risks -->
 
 ## Assessment template
@@ -89,7 +89,7 @@ Then list the risks, rate them, link each control to the line that implements it
 
 - The provider's own security and data handling, beyond the open action to read its terms (AR-08).
 - Other AI tools used to build this repository.
-- No fix is made here: the open actions are recorded, not done.
+- Only AR-09 has been fixed. The actions on the other risks are recorded, not done.
 
 ## Keeping it honest
 

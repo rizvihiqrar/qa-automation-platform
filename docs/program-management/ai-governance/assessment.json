@@ -38,8 +38,8 @@
     {
       "id": "AR-04", "found": "first draft", "likelihood": 1, "impact": 1, "status": "partly",
       "risk": "Paid calls run more often than intended and cost money.",
-      "control": "The workflow is started by hand and stops after 30 minutes. No spending limit is recorded.",
-      "evidence": [{ "file": ".github/workflows/ai-eval.yml", "quote": "timeout-minutes: 30" }],
+      "control": "The workflow is started by hand and each of its two jobs stops after 20 minutes. No spending limit is recorded.",
+      "evidence": [{ "file": ".github/workflows/ai-eval.yml", "quote": "timeout-minutes: 20" }],
       "action": "Set a monthly spending limit with the provider and record the figure."
     },
     {
@@ -52,7 +52,7 @@
     {
       "id": "AR-06", "found": "first draft", "likelihood": 1, "impact": 3, "status": "partly",
       "risk": "Generated code is run during the eval and does something harmful on the machine that runs it.",
-      "control": "In the workflow it runs on a throwaway hosted runner. Run by hand, it runs on the developer's own machine.",
+      "control": "In the workflow it runs on a throwaway hosted runner, in a job that never has the key. Run by hand, it runs on the developer's own machine, where it can read files, including a saved sign-in.",
       "evidence": [{ "file": ".github/workflows/ai-eval.yml", "quote": "runs-on: ubuntu-latest" }],
       "action": "Run generated code only on a throwaway runner or in a container."
     },
@@ -72,13 +72,15 @@
       "action": "Read the provider's data terms for the account, and record what they say with the date."
     },
     {
-      "id": "AR-09", "found": "code review", "likelihood": 1, "impact": 3, "status": "open",
-      "risk": "Generated tests run with the API key in their environment, so code the model wrote could read it. The workflow gives the key to the one step that both generates and runs, and the run passes its whole environment on.",
+      "id": "AR-09", "found": "code review", "likelihood": 1, "impact": 3, "status": "controlled",
+      "risk": "Generated tests could read the API key: one command generated and ran them, and passed its whole environment on, so code the model wrote could take it.",
+      "control": "Fixed on 2026-11-29 in pull request 223, before this page was published. Generating and scoring are separate commands, scoring refuses to start while a key is set, the test run gets an allowed list of variables, and the workflow generates and scores on two different runners. Tests fail if any of this is undone.",
       "evidence": [
-        { "file": "packages/ai-test-generator/src/eval.ts", "quote": "env: { ...process.env, EVAL_RUN_DIR: path.resolve(runDir)," },
-        { "file": ".github/workflows/ai-eval.yml", "quote": "run: npm run eval -- --generate --label \"${{ inputs.label }}\"" }
-      ],
-      "action": "Remove the key from the environment of the test run, with a test that fails if it comes back."
+        { "file": "packages/ai-test-generator/src/eval.ts", "quote": "env: { ...testRunEnv(process.env), EVAL_RUN_DIR: path.resolve(runDir)," },
+        { "file": "packages/ai-test-generator/src/eval.ts", "quote": "if (held.length) throw new Error(" },
+        { "file": ".github/workflows/ai-eval.yml", "quote": "needs: generate" },
+        { "file": "scripts/ai-eval-workflow.test.mjs", "quote": "test('the eval workflow keeps the API key away from the tests it runs'" }
+      ]
     },
     {
       "id": "AR-10", "found": "code review", "likelihood": 2, "impact": 2, "status": "open",
