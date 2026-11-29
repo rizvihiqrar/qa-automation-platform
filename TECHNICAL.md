@@ -342,6 +342,10 @@ npm run terminal           # real terminal output as images (banking-api's READM
 npm run ui                 # the banking UI, light and dark, from a real server
 ```
 
+### Documents with a data file
+
+The pages under [docs/product-and-support](docs/product-and-support/README.md) hold their facts in JSON. A script writes the tables (`node scripts/backlog.mjs --write`, `node scripts/ai-use.mjs --write`) and its test, run by `npm test`, fails when a page differs from the data, a cited test is gone or skipped, or a quoted sentence has left its source file. [`scripts/doc-blocks.mjs`](scripts/doc-blocks.mjs) holds the shared checks. A saved AI answer is pinned by a hash and only ever read as text: the prototype among them is code from a model, and nothing in the repository runs it.
+
 ## Roadmap
 
 See [ROADMAP.md](ROADMAP.md): one module a day for 30 days, each through its own pull request. The plan is complete and released as [v1.0.0](https://github.com/rizvihiqrar/qa-automation-platform/releases/tag/v1.0.0); [RETROSPECTIVE.md](RETROSPECTIVE.md) covers what worked, what didn't, and what v1.0 doesn't prove. Phase 2 (Days 31–60) is planned in the same file: test design and root-cause analysis, testing AI-written code, a banking API, mobile, and backend infrastructure.

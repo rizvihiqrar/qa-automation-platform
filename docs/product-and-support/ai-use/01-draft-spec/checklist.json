@@ -1,0 +1,20 @@
+{
+  "written": "Before the model was run. Each item is a decision a usable spec for this request has to make or list as an open question.",
+  "items": [
+    { "id": "SP-01", "decision": "Which order statuses allow removing an item" },
+    { "id": "SP-02", "decision": "Who may do it: the owning customer, an admin, and the answer for another customer's order" },
+    { "id": "SP-03", "decision": "Whether part of a line's quantity can be cancelled, or only the whole line" },
+    { "id": "SP-04", "decision": "What happens when the last remaining item is cancelled" },
+    { "id": "SP-05", "decision": "Stock goes back for the cancelled quantity only" },
+    { "id": "SP-06", "decision": "How subtotal and total are recalculated, in whole cents" },
+    { "id": "SP-07", "decision": "A discount whose minimum subtotal is no longer met" },
+    { "id": "SP-08", "decision": "How a percentage and a fixed discount are recalculated, never below zero" },
+    { "id": "SP-09", "decision": "The effect on the code's usage count and the one-use-per-customer rule" },
+    { "id": "SP-10", "decision": "A discount code that has expired or been switched off since the order was placed" },
+    { "id": "SP-11", "decision": "The same request sent twice, or two requests at the same moment, returns stock once" },
+    { "id": "SP-12", "decision": "Cancelling the whole order afterwards returns only the stock still held" },
+    { "id": "SP-13", "decision": "What the stored order shows afterwards, so the cancelled item can still be traced" },
+    { "id": "SP-14", "decision": "The response for each refusal: wrong status, unknown item, bad quantity" },
+    { "id": "SP-15", "decision": "A product that has been deleted since the order was placed" }
+  ]
+}

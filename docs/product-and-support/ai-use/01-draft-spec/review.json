@@ -1,0 +1,67 @@
+{
+  "task": "Draft a specification: cancel one item from an order",
+  "kind": "spec",
+  "output": "output.md",
+  "output_sha256": "22f2e1d89598b3d99ece5a42dda1eac22faa89153784204ee620b8e1ebbe4cfb",
+  "run": { "tool": "OpenCode 1.19.0", "model": "opencode/deepseek-v4.1-flash-free", "date": "2026-11-29", "attempts": ["answered"] },
+  "worked": "A first draft in under a minute covering 12 of the 15 decisions, with numbered rules, a correct worked example and useful open questions (retries, a deleted product, undo).",
+  "checklist": {
+    "SP-01": "covered", "SP-02": "covered", "SP-03": "covered", "SP-04": "covered", "SP-05": "covered",
+    "SP-06": "covered", "SP-07": "covered", "SP-08": "covered", "SP-09": "partial", "SP-10": "missed",
+    "SP-11": "covered", "SP-12": "partial", "SP-13": "covered", "SP-14": "covered", "SP-15": "covered"
+  },
+  "findings": [
+    {
+      "id": "SF-01", "kind": "missed", "found_by": "reading", "checklist": "SP-10",
+      "absent": "expir|switched off|deactivat|inactive",
+      "note": "The discount is recalculated from the code's definition, with no word on a code that has since expired, been switched off or been edited."
+    },
+    {
+      "id": "SF-02", "kind": "missed", "found_by": "reading", "checklist": "SP-12",
+      "quote": "the existing behaviour that cancels the order and returns all stock",
+      "note": "No criterion cancels the whole order after one item was cancelled. Built from this definition, 'returns all stock' puts the cancelled units back a second time. This is the most expensive gap in the draft.",
+      "code": { "file": "packages/qa-practice-api/src/routes/orders.ts", "quote": "for (const { product_id, quantity } of order.items) {" }
+    },
+    {
+      "id": "SF-03", "kind": "missed", "found_by": "reading", "checklist": "SP-09",
+      "absent": "per customer|one use|used the code once",
+      "note": "The draft says removing the discount neither restores nor takes a use (R15) and that a partly cancelled order still counts as one (R19, question 6), but never connects this to the one-use-per-customer rule: a customer whose discount is removed has spent their only use and received nothing. No rule or question raises that."
+    },
+    {
+      "id": "SF-04", "kind": "wrong", "found_by": "reading",
+      "quote": "rejected per R5, nothing changed",
+      "note": "Wrong cross-reference: R4 refuses a shipped order; R5 is about status moving backwards."
+    },
+    {
+      "id": "SF-05", "kind": "wrong", "found_by": "reading",
+      "quote": "the existing whole-order cancellation effects apply once (R10, R19)",
+      "note": "Wrong cross-reference: R10 is about repeated requests, not the effects of cancelling."
+    },
+    {
+      "id": "SF-06", "kind": "invented", "found_by": "reading",
+      "quote": "Money already collected is handled outside this system",
+      "note": "The request said there are no payments. The draft assumes money was collected, and asks what the customer is owed."
+    },
+    {
+      "id": "SF-07", "kind": "unclear", "found_by": "reading",
+      "quote": "A fourth request → `409` (order now `cancelled`) or `422`",
+      "note": "A criterion with two accepted results cannot fail properly. R7's '404 (or 422)' has the same fault."
+    },
+    {
+      "id": "SF-08", "kind": "unclear", "found_by": "reading",
+      "quote": "Cancel the whole second line → subtotal $10.00.",
+      "note": "Right only if the previous criterion ran first. From the stated order the subtotal would be $30.00."
+    },
+    {
+      "id": "SF-09", "kind": "unclear", "found_by": "reading",
+      "quote": "Recalculate the discount on the new subtotal, or keep the original discount amount?",
+      "note": "Asked as an open question, but already written as a rule (R14, R15). The draft decides what it says only the product owner can decide."
+    },
+    {
+      "id": "SF-10", "kind": "wrong", "found_by": "reading",
+      "quote": "Quantity `0`, negative, fractional or non-numeric → `422`",
+      "note": "The service answers 400 to a bad quantity today. The prompt gave no status code for a bad quantity, and the draft chose one without saying it was a choice.",
+      "code": { "file": "packages/qa-practice-api/src/routes/orders.ts", "quote": "return reply(400, { error: 'Each item needs product_id and a whole-number quantity >= 1' });" }
+    }
+  ]
+}

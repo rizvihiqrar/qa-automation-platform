@@ -1,0 +1,208 @@
+{
+  "reviewed": "2026-11-29",
+  "stories": [
+    {
+      "id": "PA-01",
+      "title": "Upload a product photo or a document",
+      "story": "As a signed-in user, I want to upload a file and be told exactly why it was refused, so that I can fix it and try again.",
+      "status": "done",
+      "pr": 148,
+      "criteria": [
+        { "text": "A file sent with no type of its own is judged by its bytes.", "test": { "file": "packages/qa-practice-api/tests/uploads.spec.ts", "title": "UP-02 a file sent with no type of its own is judged by its bytes" } },
+        { "text": "A PNG sent as a JPEG is refused with 400 and a message that names both types.", "test": { "file": "packages/qa-practice-api/tests/uploads.spec.ts", "title": "UP-21 a PNG sent as a JPEG is a 400 that names both types" } },
+        { "text": "A file of one byte over the limit is refused with 413.", "test": { "file": "packages/qa-practice-api/tests/uploads.spec.ts", "title": "UP-31 one byte over is a 413" } }
+      ],
+      "rewrite": { "first_draft": "Uploads should reject bad files.", "reason": "Nobody can test 'bad'. Split into the cases a person meets (wrong type, no type, too large), each with its status and message." }
+    },
+    {
+      "id": "PA-02",
+      "title": "Explain a phone photo that will not work",
+      "story": "As a customer uploading from a phone, I want a message about my kind of photo, so that I know what to change.",
+      "status": "done",
+      "pr": 176,
+      "criteria": [
+        { "text": "A HEIC photo is refused with 415 and the message says to export JPEG or PNG.", "test": { "file": "packages/qa-practice-api/tests/uploads.spec.ts", "title": "is a 415 that says to export JPEG or PNG" } },
+        { "text": "A PNG cut short is refused with 400, not stored.", "test": { "file": "packages/qa-practice-api/tests/uploads.spec.ts", "title": "UP-52 a PNG cut short (no end block) is a 400, not a created upload" } },
+        { "text": "A photo with a rotation tag is accepted and the reply says so.", "test": { "file": "packages/qa-practice-api/tests/uploads.spec.ts", "title": "a phone photo with rotation tag ${tag} is created and says so" } }
+      ],
+      "rewrite": { "first_draft": "Support iPhone photos.", "reason": "It reads as 'accept HEIC', which the service does not do. The need is a clear refusal for HEIC and correct handling of the JPEG a phone can export." }
+    },
+    {
+      "id": "PA-03",
+      "title": "Filter counts a shopper can trust",
+      "story": "As a shopper, I want each category chip's count to match what the filter shows, so that I do not hunt for missing products.",
+      "status": "done",
+      "pr": 169,
+      "criteria": [
+        { "text": "The category counts add up to the All count.", "test": { "file": "packages/qa-practice-api/tests/products-facets.spec.ts", "title": "the category counts add up to All" } },
+        { "text": "Each count equals the total the category filter returns.", "test": { "file": "packages/qa-practice-api/tests/products-facets.spec.ts", "title": "each chip count equals the total the category filter returns" } },
+        { "text": "A product with no category is still counted.", "test": { "file": "packages/qa-practice-api/tests/products-facets.spec.ts", "title": "a product with no category is counted under" } }
+      ],
+      "rewrite": { "first_draft": "Show a count on each category filter.", "reason": "A count that is shown but wrong would pass. The rule is that the counts agree with each other and with the filtered list, including products with no category." }
+    },
+    {
+      "id": "PA-04",
+      "title": "Follow one order from a log line to its trace",
+      "story": "As the person on call, I want each log line to carry the id of its trace, so that I can open the request that wrote it without leaking anyone's details.",
+      "status": "done",
+      "pr": 154,
+      "criteria": [
+        { "text": "A refused order's log line carries the trace id and the order span id.", "test": { "file": "packages/qa-practice-api/tests/telemetry.spec.ts", "title": "LG-01 a log line carries the trace id and span id of the order span that wrote it" } },
+        { "text": "A log line holds no password, token, email or product detail.", "test": { "file": "packages/qa-practice-api/tests/telemetry.spec.ts", "title": "LG-02 a log line holds no password, token, email or product detail" } },
+        { "text": "The Collector removes secrets from spans and logs before they are stored.", "test": { "file": "packages/qa-practice-api/tests/collector/pipeline.spec.ts", "title": "CL-04 the Collector removes secrets from spans and logs before they are stored" } }
+      ]
+    },
+    {
+      "id": "PA-05",
+      "title": "Keep every failed order's trace at a lower cost",
+      "story": "As the person paying for trace storage, I want every failing trace kept and only a share of the rest, so that costs fall without losing the evidence.",
+      "status": "done",
+      "pr": 204,
+      "criteria": [
+        { "text": "Tail sampling keeps every failing trace and about 10% of the others.", "test": { "file": "packages/qa-practice-api/tests/sampling/sampling.spec.ts", "title": "SM-03 tail sampling keeps every failing trace, and about 10% of the others" } },
+        { "text": "A kept trace is whole under both policies.", "test": { "file": "packages/qa-practice-api/tests/sampling/sampling.spec.ts", "title": "SM-04 a kept trace is a whole trace" } }
+      ],
+      "rewrite": { "first_draft": "Add sampling to reduce trace volume.", "reason": "Dropping 90% at random meets that sentence and loses 88 of 100 failures. What must survive is now part of the criterion." }
+    },
+    {
+      "id": "PA-06",
+      "title": "Refuse a one-character password",
+      "story": "As an account holder, I want weak passwords refused at sign-up, so that my account is not trivial to guess.",
+      "status": "open",
+      "value": 2,
+      "risk": 3,
+      "effort": 1,
+      "criteria": [
+        { "text": "A one-character password is refused at sign-up.", "test": { "file": "packages/qa-practice-api/tests/owasp/a07-authentication.spec.ts", "title": "OW-A07-15 a one-character password is refused at sign-up", "expected_to_fail": true } },
+        { "text": "The rule is written in the API document, so clients can show it before sending." }
+      ],
+      "source": { "file": "packages/qa-practice-api/TECHNICAL.md", "quote": "There is no password rule at sign-up (OW-A07-15, expected to fail)." },
+      "rewrite": { "first_draft": "Make passwords more secure.", "reason": "Storage is already covered (salted scrypt). The recorded gap is the missing rule at sign-up, and it changes the API contract, so the document is part of done." }
+    },
+    {
+      "id": "PA-07",
+      "title": "Retry a sign-up or order safely after a lost connection",
+      "story": "As a client whose connection dropped, I want to retry and get the first result, so that I never wonder whether it was saved.",
+      "status": "open",
+      "value": 3,
+      "risk": 3,
+      "effort": 3,
+      "criteria": [
+        { "text": "Sending the same order twice with one idempotency key creates one order and returns it both times." },
+        { "text": "The same key with a different body is refused and nothing changes." },
+        { "text": "A retry after a cut connection takes stock once." }
+      ],
+      "source": { "file": "packages/qa-practice-api/TECHNICAL.md", "quote": "An idempotency key (as in banking-api) would let a retry return the first result instead." }
+    },
+    {
+      "id": "PA-08",
+      "title": "Stop a slow anonymous upload holding a connection",
+      "story": "As the service operator, I want an upload with no token to be cut off after a set time, so that slow senders cannot tie up the server.",
+      "status": "open",
+      "value": 1,
+      "risk": 2,
+      "effort": 2,
+      "criteria": [
+        { "text": "A body without a token that is still arriving after the time limit is closed." },
+        { "text": "A normal-speed upload without a token still receives its 401." }
+      ],
+      "source": { "file": "packages/qa-practice-api/TECHNICAL.md", "quote": "The read is capped, which bounds the memory, but not the time" }
+    },
+    {
+      "id": "PA-09",
+      "title": "Put uploads in the API document",
+      "story": "As a client developer, I want the upload route in the OpenAPI document, so that the drift check and the security scan cover it.",
+      "status": "open",
+      "value": 2,
+      "risk": 2,
+      "effort": 2,
+      "criteria": [
+        { "text": "The OpenAPI document describes the multipart request and every refusal." },
+        { "text": "The drift check passes on it, and each new scan finding has a recorded decision." }
+      ],
+      "source": { "file": "packages/qa-practice-api/TECHNICAL.md", "quote": "`/uploads` is not in [the OpenAPI spec]" }
+    },
+    {
+      "id": "PA-10",
+      "title": "Show what happens to a trace that outlasts the sampling wait",
+      "story": "As the person on call, I want to know whether a slow failing request is still kept, so that I can trust the sampling for the worst cases.",
+      "status": "open",
+      "value": 2,
+      "risk": 2,
+      "effort": 2,
+      "criteria": [
+        { "text": "A test sends a failing span after the decision wait and states whether the trace is kept." },
+        { "text": "The result and the setting that controls it are written in the package's technical notes." }
+      ],
+      "source": { "file": "packages/qa-practice-api/TECHNICAL.md", "quote": "The tests do not show a trace that outlasts `decision_wait`" }
+    },
+    {
+      "id": "PA-11",
+      "title": "Answer 404 to an id with trailing letters",
+      "story": "As a client developer, I want /products/5abc to be refused, so that a broken link is not silently read as product 5.",
+      "status": "open",
+      "value": 1,
+      "risk": 1,
+      "effort": 1,
+      "criteria": [
+        { "text": "An id with anything after the number answers 404 on every route that takes an id." }
+      ],
+      "source": { "file": "packages/qa-practice-api/TECHNICAL.md", "quote": "a stricter parser would answer 404." }
+    },
+    {
+      "id": "PA-12",
+      "title": "Check a discount code before ordering",
+      "story": "As a customer, I want to see what a code takes off before I order, so that I am not surprised by the total.",
+      "status": "blocked",
+      "value": 3,
+      "risk": 2,
+      "effort": 2,
+      "blocked_by": "Product owner decision: a check route is an easy way to probe for codes, so it needs its own answer on messages and a rate limit.",
+      "criteria": [],
+      "source": { "file": "docs/ai-written-code/review-log.md", "quote": "### DC-23 Checking a code before ordering" }
+    },
+    {
+      "id": "PA-13",
+      "title": "Decide whether sign-up may reveal registered emails",
+      "story": "As an account holder, I want the sign-up form to say nothing about whether I have an account, so that my use of the shop stays private.",
+      "status": "blocked",
+      "value": 2,
+      "risk": 2,
+      "effort": 2,
+      "blocked_by": "Product owner decision: hiding it changes the 409 that clients rely on and normally needs an email step, which the system does not have.",
+      "criteria": [],
+      "source": { "file": "packages/qa-practice-api/TECHNICAL.md", "quote": "sign-up shows which emails have accounts" }
+    }
+  ],
+  "review": {
+    "from": "2026-11-08",
+    "to": "2026-11-20",
+    "merged": [
+      { "pr": 148, "date": "2026-11-08", "what": "Form-data upload and HTTPS certificate tests", "planned": true },
+      { "pr": 152, "date": "2026-11-09", "what": "Incident game day with a postmortem", "planned": true },
+      { "pr": 154, "date": "2026-11-10", "what": "OpenTelemetry Collector in Docker and logs joined to traces", "planned": true },
+      { "pr": 169, "date": "2026-11-14", "what": "Filter counts that add up", "planned": false },
+      { "pr": 176, "date": "2026-11-14", "what": "Image-upload edge cases", "planned": false },
+      { "pr": 181, "date": "2026-11-16", "what": "Exploratory charters on the product list", "planned": false },
+      { "pr": 204, "date": "2026-11-20", "what": "Head and tail sampling measured", "planned": true }
+    ],
+    "carried": [
+      { "item": "Incident game day", "planned_with": 148, "shipped_in": 152 },
+      { "item": "Sampling and cost", "planned_with": 154, "shipped_in": 204 }
+    ],
+    "learned": [
+      {
+        "what": "Refusing an upload before reading its body cut some clients off, so they saw a network error and not the 401. The route now reads first, which opened story PA-08.",
+        "source": { "file": "packages/qa-practice-api/TECHNICAL.md", "quote": "A 401 sent before the body was read cut the client's connection." }
+      },
+      {
+        "what": "Reading the sampling output while it was still being written failed about 2 runs in 30. It became a test of its own.",
+        "source": { "file": "packages/qa-practice-api/README.md", "quote": "The half-written line was a real flake" }
+      },
+      {
+        "what": "One deliberate break in sampling was not caught: a very short wait changed nothing in these tests. It is story PA-10, not a footnote.",
+        "source": { "file": "packages/qa-practice-api/README.md", "quote": "One break was **not** caught" }
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "written": "FL-01 to FL-17 were written as test scenarios before the answer was read, and committed then. FL-18 and FL-19 were listed after the answer arrived, from AC7 and AC8 of the prompt, which the scenarios did not cover. The scenarios were never run against the answer: each is judged by reading the code.",
+  "items": [
+    { "id": "FL-01", "decision": "AC1: a delivered order starts on item selection" },
+    { "id": "FL-02", "decision": "AC1: any other status is blocked and stays blocked" },
+    { "id": "FL-03", "decision": "AC2: cannot continue with nothing chosen" },
+    { "id": "FL-04", "decision": "AC2: a quantity that is not a whole number from 0 to the amount bought is not accepted, including text" },
+    { "id": "FL-05", "decision": "AC2: a product that is not on the order is not accepted" },
+    { "id": "FL-06", "decision": "AC3: cannot continue without a listed reason" },
+    { "id": "FL-07", "decision": "AC3: other needs 10 characters, not counting outer spaces" },
+    { "id": "FL-08", "decision": "AC4: the refund is exact to the cent" },
+    { "id": "FL-09", "decision": "AC4: the review step shows the refund after a change made by going back" },
+    { "id": "FL-10", "decision": "AC5: submitting twice records one return" },
+    { "id": "FL-11", "decision": "AC5: going back after submitting cannot record a second one" },
+    { "id": "FL-12", "decision": "AC5: submit before the review step records nothing" },
+    { "id": "FL-13", "decision": "AC6: going back keeps quantities, reason and note" },
+    { "id": "FL-14", "decision": "AC2: emptying the quantities on the review step cannot be submitted" },
+    { "id": "FL-15", "decision": "AC3: removing the note on the review step cannot be submitted" },
+    { "id": "FL-16", "decision": "Structure: apply never changes the state it was given" },
+    { "id": "FL-17", "decision": "Structure: errors are cleared by the next accepted action" },
+    { "id": "FL-18", "added_after": true, "decision": "AC7: every input has a visible label and every control is a native one the keyboard can use" },
+    { "id": "FL-19", "added_after": true, "decision": "AC8: item names are shown as plain text" }
+  ]
+}

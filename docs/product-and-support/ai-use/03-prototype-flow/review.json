@@ -1,0 +1,50 @@
+{
+  "task": "Prototype a \"return items\" flow",
+  "kind": "prototype",
+  "output": "output.txt",
+  "output_sha256": "f6b95bc5389a693f83d9c1c660a4224baca72b3cfdc9a93bc350c18b0f435576",
+  "run": {
+    "tool": "OpenCode 1.19.0",
+    "model": "opencode/mimo-v2.6-flash-free",
+    "date": "2026-11-29",
+    "attempts": [
+      "opencode/deepseek-v4.1-flash-free: no answer within a 3 minute limit",
+      "opencode/deepseek-v4.1-flash-free: no answer, the whole output limit was spent on reasoning",
+      "opencode/deepseek-v4.1-flash-free, low effort: the same",
+      "opencode/mimo-v2.6-flash-free: answered after about 7 minutes"
+    ]
+  },
+  "worked": "A complete four-step page with the logic kept apart as asked. By reading: refunds are worked out in whole cents, submit checks every rule again, going back keeps the answers, item names are set as text and every input has a label.",
+  "checklist": {
+    "FL-01": "met", "FL-02": "met", "FL-03": "met", "FL-04": "partly", "FL-05": "met", "FL-06": "met", "FL-07": "met",
+    "FL-08": "met", "FL-09": "met", "FL-10": "met", "FL-11": "met", "FL-12": "met", "FL-13": "met", "FL-14": "met",
+    "FL-15": "met", "FL-16": "met", "FL-17": "met", "FL-18": "met", "FL-19": "met"
+  },
+  "findings": [
+    {
+      "id": "PF-01", "kind": "wrong", "found_by": "reading",
+      "quote": "next.refundCents = refundCentsOf(next);",
+      "note": "The refund is worked out before the action is applied, and nowhere after, so it is one action behind. Change a quantity on the review step and the old total stays. The checks written first would not have caught it in the normal path, where another action follows."
+    },
+    {
+      "id": "PF-02", "kind": "wrong", "found_by": "reading",
+      "quote": "var clamped = Math.max(0, Math.min(Number(item.quantity), Math.round(parsed)));",
+      "note": "The page changes what was typed without saying so: 99 becomes the amount bought and 1.5 becomes 2. The logic's own message about a bad quantity can never be seen."
+    },
+    {
+      "id": "PF-03", "kind": "wrong", "found_by": "reading",
+      "quote": "if (next.step === \"blocked\") {",
+      "note": "Only a blocked order refuses actions. After submitting, new quantities, a new reason and a new note are still accepted, so the finished return can be altered."
+    },
+    {
+      "id": "PF-04", "kind": "unclear", "found_by": "reading", "checklist": "FL-04",
+      "quote": "var quantity = Number(action.quantity);",
+      "note": "Text such as \"2\", and an empty list, are turned into numbers and accepted, though a quantity was asked for."
+    },
+    {
+      "id": "PF-05", "kind": "wrong", "found_by": "reading",
+      "quote": "</html>\n```",
+      "note": "The answer ends with a code fence that was never opened, though one complete code block was asked for."
+    }
+  ]
+}
