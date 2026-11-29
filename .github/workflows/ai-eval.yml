@@ -2,6 +2,12 @@ name: AI generator eval
 
 # Manual only: each run makes 10 paid Claude API calls.
 # Needs the repository secret ANTHROPIC_API_KEY.
+#
+# Two jobs on two runners. The tests being scored were written by a model, and a
+# later step on the same runner could dig the key out of the runner's memory (steps
+# have sudo), so the job that holds the key runs nothing that comes back, and the
+# job that runs it has never had the key. scripts/ai-eval-workflow.test.mjs keeps
+# it that way.
 on:
   workflow_dispatch:
     inputs:
@@ -10,15 +16,57 @@ on:
         required: true
         default: run-1
 
+permissions:
+  contents: read
+
+env:
+  # Read as "$LABEL" in the scripts: an input pasted into a script line could add commands.
+  LABEL: ${{ inputs.label }}
+
 jobs:
-  eval:
+  generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: packages/ai-test-generator
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: packages/ai-test-generator/package-lock.json
+
+      - run: npm ci
+
+      - name: Generate
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: npm run eval -- --generate --label "$LABEL"
+
+      - name: Upload the specs
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-specs-${{ inputs.label }}
+          path: packages/ai-test-generator/eval/runs/${{ inputs.label }}/
+          retention-days: 30
+
+  score:
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: packages/ai-test-generator
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # No repository token left in .git for the model's code to find.
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
@@ -29,14 +77,18 @@ jobs:
       - run: npm ci
       - run: bash "$GITHUB_WORKSPACE/scripts/install-playwright-browser.sh"
 
-      - name: Generate and score
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: npm run eval -- --generate --label "${{ inputs.label }}"
+      - name: Download the specs
+        uses: actions/download-artifact@v4
+        with:
+          name: eval-specs-${{ inputs.label }}
+          path: packages/ai-test-generator/eval/runs/${{ inputs.label }}/
+
+      - name: Score
+        run: npm run eval -- --score "eval/runs/$LABEL" --label "$LABEL"
 
       - name: Add report to the job summary
         if: always()
-        run: cat "eval/runs/${{ inputs.label }}/REPORT.md" >> "$GITHUB_STEP_SUMMARY" || true
+        run: cat "eval/runs/$LABEL/REPORT.md" >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Upload run
         if: always()

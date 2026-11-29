@@ -3,11 +3,13 @@
  * Eval: how good are the generated tests?
  *
  *   node src/eval.ts --generate [--label 2026-10-17] [--inputs examples/input]
- *       Calls the Claude API once per feature file (costs money), saves the raw
- *       specs to eval/runs/<label>/, then scores them.
+ *       Calls the Claude API once per feature file (costs money) and saves the raw
+ *       specs to eval/runs/<label>/. It runs none of them.
  *
- *   node src/eval.ts --score eval/runs/<label>
- *       Re-scores saved specs. No API calls.
+ *   node src/eval.ts --score eval/runs/<label> [--label <label>]
+ *       Runs and scores saved specs. No API calls, and it refuses to start while an
+ *       API key is set: the specs were written by a model, and a test can read the
+ *       environment of the process that started it.
  *
  * Scoring = the review rules + one Playwright run with no retries. Results go to
  * results.json and REPORT.md, plus FIXES.md for a person to fill in.
@@ -24,6 +26,29 @@ import { collectRunResults, summarize, toMarkdown, fixesTemplate, stripLocalPath
 
 const PACKAGE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
+// What the test run may see. The specs it runs were written by a model, so they get
+// the variables Node and Playwright need and nothing else: a list of what is allowed,
+// because a list of secrets to remove misses the next one. SAUCEDEMO_PASSWORD is
+// there because the generated tests are told to read it.
+const TEST_RUN_VARIABLES = new Set([
+  'PATH', 'PATHEXT', 'HOME', 'USERPROFILE', 'HOMEDRIVE', 'HOMEPATH', 'APPDATA', 'LOCALAPPDATA',
+  'SYSTEMROOT', 'SYSTEMDRIVE', 'WINDIR', 'COMSPEC', 'PROGRAMFILES', 'PROGRAMFILES(X86)', 'PROGRAMDATA',
+  'OS', 'NUMBER_OF_PROCESSORS', 'PROCESSOR_ARCHITECTURE', 'TEMP', 'TMP', 'TMPDIR', 'LANG', 'LC_ALL',
+  'XDG_CACHE_HOME', 'DISPLAY', 'CI', 'PLAYWRIGHT_BROWSERS_PATH', 'SAUCEDEMO_PASSWORD',
+  'NODE_EXTRA_CA_CERTS', 'LD_LIBRARY_PATH',
+]);
+
+export function testRunEnv(source: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  // Upper-cased: Windows spells PATH as Path.
+  return Object.fromEntries(Object.entries(source).filter(([name]) => TEST_RUN_VARIABLES.has(name.toUpperCase())));
+}
+
+// Filtering the child is not enough on its own: on Linux it can read its parent's
+// environment, so scoring may not start in a process that holds a credential.
+export function credentialsHeld(source: NodeJS.ProcessEnv): string[] {
+  return ['ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN'].filter((name) => source[name]);
+}
+
 export interface EvalArgs {
   generate: boolean;
   label: string;
@@ -36,7 +61,8 @@ export function parseEvalArgs(argv: string[], today = new Date().toISOString().s
   const generate = argv.includes('--generate');
   const score = get('--score');
   if (generate === Boolean(score)) throw new Error('Use exactly one of --generate or --score <run-dir>');
-  const label = get('--label') ?? today;
+  // Scoring takes the run folder's name, so a report is not titled with the day it was re-scored.
+  const label = get('--label') ?? (score ? path.basename(score) : today);
   return {
     generate,
     label,
@@ -69,7 +95,8 @@ function runPlaywright(runDir: string): PlaywrightReport {
     cwd: PACKAGE_DIR,
     shell: true,
     encoding: 'utf8',
-    env: { ...process.env, EVAL_RUN_DIR: path.resolve(runDir), PLAYWRIGHT_JSON_OUTPUT_NAME: path.resolve(reportFile) },
+    // Never process.env as it is: it can hold the API key (test/evalEnv.test.ts).
+    env: { ...testRunEnv(process.env), EVAL_RUN_DIR: path.resolve(runDir), PLAYWRIGHT_JSON_OUTPUT_NAME: path.resolve(reportFile) },
   });
   if (!fs.existsSync(reportFile)) throw new Error(`Playwright produced no report:\n${res.stderr || res.stdout}`);
   const report = JSON.parse(fs.readFileSync(reportFile, 'utf8')) as PlaywrightReport;
@@ -101,7 +128,13 @@ export function scoreRun(runDir: string, label: string): Summary {
 
 async function main(): Promise<void> {
   const args = parseEvalArgs(process.argv.slice(2));
-  if (args.generate) await generateAll(args.inputs, args.runDir);
+  if (args.generate) {
+    await generateAll(args.inputs, args.runDir);
+    console.log(`Specs saved. Unset the API key, then score them: npm run eval -- --score ${args.runDir} --label ${args.label}`);
+    return;
+  }
+  const held = credentialsHeld(process.env);
+  if (held.length) throw new Error(`Unset ${held.join(' and ')} before scoring: the tests being run were written by a model.`);
   const { totals } = scoreRun(args.runDir, args.label);
   console.log(`\nReview passed: ${totals.reviewPassed}/${totals.features}. ` +
     `Tests passed: ${totals.testsPassed}/${totals.testsRun}. Usable as-is: ${totals.clean}/${totals.features}.`);
