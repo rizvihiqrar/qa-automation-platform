@@ -128,6 +128,15 @@ Strongest first within each area. Counts are automated checks. The [full descrip
 |---|---|---:|
 | [money-course](packages/money-course) | A short course, Testing money in software, built on the banking API: six objectives, a quiz for each, and an ungraded practical with six planted bugs and a model answer. Being run as a pilot | 30 |
 
+## Process documents
+
+Not code: the thinking around it. Each keeps its facts in a data file that a test compares with the repository.
+
+| Document | What it shows |
+|---|---|
+| [Backlog and acceptance criteria](docs/product-and-support/backlog/README.md) | User stories for qa-practice-api tied to tests and recorded gaps, in a checked priority order, with a sprint review |
+| [AI tool use on product tasks](docs/product-and-support/ai-use/README.md) | A draft specification, a feedback summary and a prototype from a free AI model, with the errors caught in each |
+
 ## How a change gets tested
 
 ```mermaid
