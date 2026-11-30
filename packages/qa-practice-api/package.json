@@ -45,9 +45,9 @@
     "@testcontainers/toxiproxy": "^12.2.2",
     "@types/express": "^4.17.25",
     "@types/jsonwebtoken": "^9.0.10",
-    "@types/node": "^24.19.2",
+    "@types/node": "^24.19.4",
     "@types/pg": "^8.23.1",
-    "fast-check": "^4.10.3",
+    "fast-check": "^4.11.0",
     "testcontainers": "^12.2.1"
   }
 }
