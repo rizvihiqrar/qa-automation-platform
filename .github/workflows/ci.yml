@@ -482,12 +482,32 @@ jobs:
       - run: pip install -r requirements.txt
       # A suite that never got to upload leaves its file missing, and trace exits 2 naming it
       - name: JUnit results of the main suite
+        id: main_results
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: report-hcm-conversion-validation
           path: packages/hcm-conversion-validation/junit/main
       - name: JUnit results of the fault suite
+        id: fault_results
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: report-hcm-conversion-validation-faults
+          path: packages/hcm-conversion-validation/junit/faults
+      # GitHub's artifact service can fail one download with both suites green: try it once more
+      - name: Wait before trying a failed download again
+        if: ${{ steps.main_results.outcome == 'failure' || steps.fault_results.outcome == 'failure' }}
+        run: sleep 30
+      - name: JUnit results of the main suite (second try)
+        if: ${{ steps.main_results.outcome == 'failure' }}
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: report-hcm-conversion-validation
+          path: packages/hcm-conversion-validation/junit/main
+      - name: JUnit results of the fault suite (second try)
+        if: ${{ steps.fault_results.outcome == 'failure' }}
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
@@ -721,7 +741,8 @@ jobs:
       - run: npm ci   # no browser needed: listing and merging don't launch one
       # GitHub's artifact service sometimes fails ("Artifact download failed after 5
       # retries", run 39175286860). That is not a test failure, and a re-run would hide
-      # it as a flaky job, so wait and try once more before failing the job.
+      # it as a flaky job, so try three times, waiting longer before the last: two tries
+      # 30 seconds apart both failed in run 46451758675.
       - name: Download shard reports
         id: download
         continue-on-error: true
@@ -737,7 +758,22 @@ jobs:
           rm -rf all-blob-reports
           sleep 30
       - name: Download shard reports (second try)
+        id: second
         if: ${{ steps.download.outcome == 'failure' }}
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: blob-report-*
+          path: packages/ai-test-generator/all-blob-reports
+          merge-multiple: true
+      - name: Wait before the third download
+        if: ${{ steps.second.outcome == 'failure' }}
+        run: |
+          echo "::warning::Artifact download failed twice (GitHub side); trying a last time in 120 s"
+          rm -rf all-blob-reports
+          sleep 120
+      - name: Download shard reports (third try)
+        if: ${{ steps.second.outcome == 'failure' }}
         uses: actions/download-artifact@v4
         with:
           pattern: blob-report-*
