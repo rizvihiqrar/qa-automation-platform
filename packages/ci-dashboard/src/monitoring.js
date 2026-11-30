@@ -5,7 +5,7 @@ import path from 'node:path';
 import { esc } from './render.js';
 
 // The monitor runs every 30 minutes; three missed runs (90 minutes) mean it has stopped. The page
-// is rebuilt every 3 hours and this is checked when it is built, so the limit is shorter than that.
+// is rebuilt on a 3-hourly schedule and this is checked when it is built, so the limit is shorter than that.
 export const STALE_AFTER_MS = 90 * 60_000;
 
 const STATUS = {
