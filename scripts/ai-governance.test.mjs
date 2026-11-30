@@ -40,7 +40,7 @@ const CASES = [
   ['a first-draft risk dropped', (d) => { d.risks = d.risks.filter((r) => r.id !== 'AR-04'); }, /AR-04: in the first draft, missing/],
   ['a first-draft risk reworded', (d, r) => { r('AR-06').risk = 'Generated code leaks the key.'; }, /AR-06: reworded/],
   ['a missed risk passed off as drafted', (d, r) => { r('AR-09').found = 'first draft'; }, /AR-09: found is "first draft"/],
-  ['a risk that has been fixed', (d, r) => { r('AR-11').evidence[0].quote = 'models[file] = result.model;'; }, /AR-11: "models\[file\] = result\.model;" is no longer in/],
+  ['a risk that has been fixed', (d, r) => { r('AR-11').evidence[0].quote = 'model = result.model;'; }, /AR-11: "model = result\.model;" is no longer in/],
   ['a control with no evidence', (d, r) => { r('AR-02').evidence = []; }, /AR-02: controlled, so it needs a control and evidence/],
   ['a controlled risk with an action', (d, r) => { r('AR-02').action = 'More.'; }, /AR-02: controlled, so it has no open action/],
   ['an open risk with no action', (d, r) => { delete r('AR-08').action; }, /AR-08: open, so it needs an action/],

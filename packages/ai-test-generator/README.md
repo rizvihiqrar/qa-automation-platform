@@ -44,7 +44,7 @@ npm run review
 node src/reviewCli.ts path/to/spec.js
 ```
 
-`AI_MODEL` overrides the model (default `claude-opus-5-5`). The request asks for `high` effort and enables server-side refusal fallbacks. A refusal or a response cut off at `max_tokens` is reported as an error, not written to disk.
+`AI_MODEL` overrides the model (default `claude-opus-5-5`). The request asks for `high` effort and enables server-side refusal fallbacks. Only an answer that ended on its own is saved: a refusal, a response cut off at `max_tokens` or any other stop reason is reported as an error, not written to disk. An eval run records which model answered each file as it is saved, and refuses a folder that already holds a run. `npm run generate` only prints the model.
 
 ---
 
@@ -103,7 +103,7 @@ The feature descriptions only state behaviour verified on the live site (sort or
 
 | Command | What runs | Count |
 |---|---|---:|
-| `npm test` | Unit tests for the prompt, the API call (with a fake client, no network), output cleanup, argument parsing, every review rule, the eval scoring, the shard check, and a real eval run showing the tests get no API key | 53 |
+| `npm test` | Unit tests for the prompt, the API call (with a fake client, no network), output cleanup, argument parsing, every review rule, the eval scoring, the shard check, and a real eval run showing the tests get no API key | 57 |
 | `npm run test:e2e` | The reviewed example spec, `examples/output/login.spec.js`, against the live Sauce Demo site | 4 |
 | `npm run test:regression` | The Sauce Demo regression suite, `tests/regression/` (see below) | 43 |
 | `npm run test:review` | Tests written during the [requirement review](../../docs/requirement-review/README.md) of the feature files, `tests/review/` (see below) | 42 (8 are expected to fail) |

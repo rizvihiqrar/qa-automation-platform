@@ -86,6 +86,13 @@ test('generateTests throws when output is cut off at max_tokens', async () => {
   await assert.rejects(generateTests(client, 'x'), /max_tokens/);
 });
 
+test('generateTests saves nothing for any stop reason but end_turn', async () => {
+  for (const stop of ['stop_sequence', 'tool_use', 'pause_turn', 'model_context_window_exceeded', 'something_new', null]) {
+    const client = fakeClient(okResponse('test("half", async () => {', { stop_reason: stop }));
+    await assert.rejects(generateTests(client, 'x'), new RegExp(`not complete \\(stop reason: ${stop ?? 'none'}\\)`), String(stop));
+  }
+});
+
 test('generateTests throws when there is no text', async () => {
   const client = fakeClient(okResponse('   '));
   await assert.rejects(generateTests(client, 'x'), /no text/);

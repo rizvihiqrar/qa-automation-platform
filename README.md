@@ -35,7 +35,7 @@ Each folder under `packages/` is a small project that either tests something (a 
 
 ## At a glance
 
-- 37 packages, about 3,230 automated tests and checks, all run by one CI workflow
+- 37 packages, about 3,250 automated tests and checks, all run by one CI workflow
 - One CI job per package, so one failure never hides another
 - A live [CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/) of pass rate, run time and flaky jobs, rebuilt after every run on main
 - [Published test reports](https://rizvihiqrar.github.io/qa-automation-platform/reports/) for every suite, with tokens redacted before publishing
@@ -101,7 +101,7 @@ Strongest first within each area. Counts are automated checks. The [full descrip
 
 | Package | What it does | Checks |
 |---|---|---:|
-| [ai-test-generator](packages/ai-test-generator) | Uses Claude to write browser tests from a feature description, reviews them for weak tests, and measures how many are usable as they are | 142 |
+| [ai-test-generator](packages/ai-test-generator) | Uses Claude to write browser tests from a feature description, reviews them for weak tests, and measures how many are usable as they are | 146 |
 | [llm-judge-check](packages/llm-judge-check) | Checks an AI grader against a person's answers before trusting it, and traces every AI test result | 81 |
 | [qa-for-ai-features](packages/qa-for-ai-features) | Tests an AI feature's response format, response time, and safety refusals | 12 |
 
