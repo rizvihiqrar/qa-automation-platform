@@ -19,7 +19,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { pathToFileURL, fileURLToPath } from 'node:url';
-import { generateTests, DEFAULT_MODEL } from './generator.ts';
+import { generateTests, type MessagesClient } from './generator.ts';
 import { sdkClient } from './sdkClient.ts';
 import { reviewSpec } from './review.ts';
 import { collectRunResults, summarize, toMarkdown, fixesTemplate, stripLocalPaths, type PlaywrightReport, type Summary } from './evalReport.ts';
@@ -71,21 +71,40 @@ export function parseEvalArgs(argv: string[], today = new Date().toISOString().s
   };
 }
 
-async function generateAll(inputs: string, runDir: string): Promise<void> {
+// Every model that answered, once each. A fallback may answer any one file.
+export function modelsSummary(models: Record<string, string>): string {
+  return [...new Set(Object.values(models))].sort().join(', ') || 'none';
+}
+
+async function apiClient(): Promise<MessagesClient> {
   const { default: Anthropic } = await import('@anthropic-ai/sdk');
-  const client = sdkClient(new Anthropic());
+  return sdkClient(new Anthropic());
+}
+
+// The client is a parameter so a test can answer in place of the API.
+export async function generateAll(inputs: string, runDir: string, client?: MessagesClient): Promise<void> {
+  // An old run's specs or record left beside new ones would name the wrong model.
+  if (fs.existsSync(runDir) && fs.readdirSync(runDir).some((f) => f.endsWith('.spec.js') || f === 'meta.json')) {
+    throw new Error(`${runDir} already holds a run: choose another --label`);
+  }
+  const api = client ?? (await apiClient());
   fs.mkdirSync(runDir, { recursive: true });
   const files = fs.readdirSync(inputs).filter((f) => f.endsWith('.txt')).sort();
-  let model = DEFAULT_MODEL;
+  const models: Record<string, string> = {};
+  // Written after every saved spec, so a run that fails partway still says who answered.
+  const record = (): void => {
+    fs.writeFileSync(path.join(runDir, 'meta.json'), JSON.stringify({ model: modelsSummary(models), models, generatedAt: new Date().toISOString() }, null, 2));
+  };
   for (const file of files) {
     const name = path.basename(file, '.txt');
     process.stdout.write(`Generating ${name} ... `);
-    const result = await generateTests(client, fs.readFileSync(path.join(inputs, file), 'utf8').trim());
-    model = result.model;
+    const result = await generateTests(api, fs.readFileSync(path.join(inputs, file), 'utf8').trim());
+    models[name] = result.model;
     fs.writeFileSync(path.join(runDir, `${name}.spec.js`), result.code, 'utf8');
+    record();
     console.log(`done (${result.usage.output_tokens} output tokens)`);
   }
-  fs.writeFileSync(path.join(runDir, 'meta.json'), JSON.stringify({ model, generatedAt: new Date().toISOString() }, null, 2));
+  record();
 }
 
 function runPlaywright(runDir: string): PlaywrightReport {

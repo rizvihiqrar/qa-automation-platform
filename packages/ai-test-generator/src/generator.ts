@@ -70,6 +70,11 @@ export async function generateTests(
   if (response.stop_reason === 'max_tokens') {
     throw new Error('Output hit max_tokens before the test file was complete');
   }
+  // Only an answer that ended on its own is saved. This request sends no tools and no
+  // stop sequences, so any other reason, one added to the API later too, may be half a test.
+  if (response.stop_reason !== 'end_turn') {
+    throw new Error(`The answer is not complete (stop reason: ${response.stop_reason ?? 'none'})`);
+  }
 
   const text = response.content
     .filter((block) => block.type === 'text')

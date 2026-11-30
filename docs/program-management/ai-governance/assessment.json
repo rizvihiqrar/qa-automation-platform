@@ -45,9 +45,11 @@
     {
       "id": "AR-05", "found": "first draft", "likelihood": 2, "impact": 1, "status": "partly",
       "risk": "A different model, chosen by setting or by fallback, changes the quality without anyone noticing.",
-      "control": "A run records the model that answered and scores the output. AR-11 shows the record is incomplete.",
-      "evidence": [{ "file": "packages/ai-test-generator/src/eval.ts", "quote": "JSON.stringify({ model, generatedAt: new Date().toISOString() }, null, 2)" }],
-      "action": "Fix AR-11, then compare runs only between the same models."
+      "control": "An eval run records the model that answered each file and scores the output. Nothing stops two runs answered by different models being compared, and a single file made with npm run generate has its model printed, not saved.",
+      "evidence": [
+        { "file": "packages/ai-test-generator/src/eval.ts", "quote": "JSON.stringify({ model: modelsSummary(models), models, generatedAt: new Date().toISOString() }, null, 2)" }
+      ],
+      "action": "Compare runs only between the same models, and save the model beside each file npm run generate makes."
     },
     {
       "id": "AR-06", "found": "first draft", "likelihood": 1, "impact": 3, "status": "partly",
@@ -57,15 +59,16 @@
       "action": "Run generated code only on a throwaway runner or in a container."
     },
     {
-      "id": "AR-07", "found": "first draft", "likelihood": 1, "impact": 2, "status": "partly",
+      "id": "AR-07", "found": "first draft", "likelihood": 1, "impact": 2, "status": "controlled",
       "risk": "A refused or cut-off answer is saved as if it were a complete test.",
-      "control": "A refusal and an answer cut off at the output limit are errors, so nothing is written, and each has a test. Other ways of stopping early are not checked, so such an answer would be saved.",
+      "control": "Only an answer that ended on its own is saved. A refusal, an answer cut off at the output limit and any other way of stopping are errors, so nothing is written, and each has a test.",
       "evidence": [
         { "file": "packages/ai-test-generator/src/generator.ts", "quote": "if (response.stop_reason === 'max_tokens') {" },
         { "file": "packages/ai-test-generator/test/generator.test.ts", "title": "generateTests throws a clear error on a refusal" },
-        { "file": "packages/ai-test-generator/test/generator.test.ts", "title": "generateTests throws when output is cut off at max_tokens" }
-      ],
-      "action": "Accept only a complete stop reason, with a test for any other."
+        { "file": "packages/ai-test-generator/test/generator.test.ts", "title": "generateTests throws when output is cut off at max_tokens" },
+        { "file": "packages/ai-test-generator/src/generator.ts", "quote": "if (response.stop_reason !== 'end_turn') {" },
+        { "file": "packages/ai-test-generator/test/generator.test.ts", "title": "generateTests saves nothing for any stop reason but end_turn" }
+      ]
     },
     {
       "id": "AR-08", "found": "first draft", "likelihood": 2, "impact": 2, "status": "open",
@@ -94,10 +97,14 @@
       "action": "Refuse to run a generated file that reads the environment or the file system, or opens another site."
     },
     {
-      "id": "AR-11", "found": "code review", "likelihood": 2, "impact": 1, "status": "open",
+      "id": "AR-11", "found": "code review", "likelihood": 2, "impact": 1, "status": "controlled",
       "risk": "A run's record names only the model that answered the last file, so a fallback on any earlier file is invisible.",
-      "evidence": [{ "file": "packages/ai-test-generator/src/eval.ts", "quote": "model = result.model;" }],
-      "action": "Record the model for each file."
+      "control": "An eval run records the model that answered each file as the file is saved, its model line names every one of them, and a folder that already holds a run is refused.",
+      "evidence": [
+        { "file": "packages/ai-test-generator/src/eval.ts", "quote": "models[name] = result.model;" },
+        { "file": "packages/ai-test-generator/test/evalEnv.test.ts", "title": "a run records the model that answered each file, so a fallback on an early one shows" },
+        { "file": "packages/ai-test-generator/test/evalEnv.test.ts", "title": "a run that fails partway records the specs it saved, and its folder is not used again" }
+      ]
     }
   ],
   "policy": [
@@ -106,8 +113,8 @@
     { "id": "AP-3", "rule": "A generated test is a draft: a script and then a person review it before it is committed.", "risks": ["AR-03"], "met": "partly" },
     { "id": "AP-4", "rule": "Run generated code only where it can reach nothing worth taking.", "risks": ["AR-06", "AR-09", "AR-10"], "met": "no" },
     { "id": "AP-5", "rule": "A person starts every paid run, and a spending limit caps it.", "risks": ["AR-04"], "met": "partly" },
-    { "id": "AP-6", "rule": "Every saved answer records which model wrote it.", "risks": ["AR-05", "AR-11"], "met": "no" },
-    { "id": "AP-7", "rule": "Never save an incomplete or refused answer.", "risks": ["AR-07"], "met": "partly" },
+    { "id": "AP-6", "rule": "Every saved answer records which model wrote it.", "risks": ["AR-05", "AR-11"], "met": "partly" },
+    { "id": "AP-7", "rule": "Never save an incomplete or refused answer.", "risks": ["AR-07"], "met": "yes" },
     { "id": "AP-8", "rule": "Read and date the provider's data terms before sending a new kind of data.", "risks": ["AR-08"], "met": "no" }
   ]
 }
