@@ -1,0 +1,50 @@
+{
+  "reviewed": "2026-11-30",
+  "types": ["scope", "dependency", "date", "release", "waiver", "priority", "budget"],
+  "forums": [
+    { "id": "F1", "name": "Team planning", "every": "Two weeks", "chair": "Team lead", "decides": ["scope"], "record": "Sprint plan" },
+    { "id": "F2", "name": "Cross-team sync", "every": "Week", "chair": "Program lead", "decides": ["dependency", "date"], "record": "Decision log entry" },
+    { "id": "F3", "name": "Release review", "every": "Before each release", "chair": "Quality lead", "decides": ["release", "waiver"], "record": "Go or no-go note" },
+    { "id": "F4", "name": "Monthly steering", "every": "Month", "chair": "Program lead", "decides": ["priority", "budget"], "record": "Steering minutes" }
+  ],
+  "ownership": [
+    { "team": "Shop", "owns": "The shop pages and their browser tests", "not": "Sign-in rules, build pipeline" },
+    { "team": "Accounts", "owns": "Sign-in, access rules and their API tests", "not": "Shop pages, build pipeline" },
+    { "team": "Platform", "owns": "The build pipeline, test environments and load tests", "not": "Product behaviour" }
+  ],
+  "decisions": [
+    { "id": "D-01", "date": "2026-10-05", "forum": "F1", "type": "scope", "decision": "Leave the gift card page out of sprint 1", "owner": "Shop team lead", "record": "Sprint plan 2026-10-05" },
+    { "id": "D-02", "date": "2026-10-07", "forum": "F2", "type": "dependency", "decision": "Accounts delivers the new sign-in reply before Shop starts its page", "owner": "Program lead", "record": "Decision log 2026-10-07" },
+    { "id": "D-03", "date": "2026-10-12", "forum": "F4", "type": "priority", "decision": "Fix sign-in lockout before adding saved carts", "owner": "Program lead", "record": "Steering minutes 2026-10-12" },
+    { "id": "D-04", "date": "2026-10-14", "forum": "F2", "type": "date", "decision": "Move the first release from 16 to 23 October", "owner": "Program lead", "record": "Decision log 2026-10-14" },
+    { "id": "D-05", "date": "2026-10-16", "forum": "F2", "type": "dependency", "decision": "Platform builds the shared test data before Accounts needs it", "owner": "Platform team lead", "record": "" },
+    { "id": "D-06", "date": "2026-10-19", "forum": "F1", "type": "scope", "decision": "Add the refused-upload message to sprint 2", "owner": "Shop team lead", "record": "Sprint plan 2026-10-19" },
+    { "id": "D-07", "date": "2026-10-22", "forum": "F3", "type": "release", "decision": "Release 1.0 goes ahead", "owner": "Quality lead", "record": "Go note 2026-10-22" },
+    { "id": "D-08", "date": "2026-10-22", "forum": "F3", "type": "waiver", "decision": "Ship with one low-severity layout defect open until 1.1", "owner": "Quality lead", "record": "Go note 2026-10-22" },
+    { "id": "D-09", "date": "2026-10-28", "forum": "F3", "type": "waiver", "decision": "Skip the load test for the 1.0.1 text fix", "owner": "Quality lead", "record": "" },
+    { "id": "D-10", "date": "2026-11-02", "forum": "F1", "type": "scope", "decision": "Take saved carts into sprint 3", "owner": "Shop team lead", "record": "Sprint plan 2026-11-02" },
+    { "id": "D-11", "date": "2026-11-04", "forum": "F1", "type": "date", "decision": "Move release 1.1 by one week", "owner": "Shop team lead", "record": "Sprint plan 2026-11-04" },
+    { "id": "D-12", "date": "2026-11-09", "forum": "F4", "type": "budget", "decision": "No second test environment this quarter", "owner": "Program lead", "record": "Steering minutes 2026-11-09" },
+    { "id": "D-13", "date": "2026-11-11", "forum": "F2", "type": "dependency", "decision": "Someone updates the contract test when the sign-in reply changes", "owner": "", "record": "Decision log 2026-11-11" },
+    { "id": "D-14", "date": "2026-11-18", "forum": "F3", "type": "release", "decision": "Release 1.1 is held for one failing access test", "owner": "Quality lead", "record": "No-go note 2026-11-18" }
+  ],
+  "gates": [
+    { "id": "G1", "name": "API tests", "entry": "A change is proposed", "exit": "Every API and design test passes", "owner": "Accounts team lead", "evidence": { "file": ".github/workflows/ci.yml", "row": "{ package: qa-practice-api, browsers: false, command: npm test && npm run test:properties }" } },
+    { "id": "G2", "name": "Contracts", "entry": "A change is proposed", "exit": "Each consumer's expectations hold", "owner": "Accounts team lead", "evidence": { "file": ".github/workflows/ci.yml", "row": "{ package: contract-testing-demo, browsers: false, command: npm test }" } },
+    { "id": "G3", "name": "Dependencies", "entry": "A change is proposed", "exit": "No high or critical advisory without a recorded reason", "owner": "Platform team lead", "evidence": { "file": ".github/workflows/ci.yml", "job": "dependency-audit" } },
+    { "id": "G4", "name": "Security scan", "entry": "A change is proposed", "exit": "No scan finding without a recorded decision", "owner": "Platform team lead", "evidence": { "file": ".github/workflows/ci.yml", "job": "zap-baseline" } },
+    { "id": "G5", "name": "Load", "entry": "A release is planned", "exit": "Response times stay inside the limits", "owner": "Platform team lead", "evidence": { "file": ".github/workflows/ci.yml", "row": "{ package: k6-performance, browsers: false, k6: true, command: npm ci --prefix ../qa-practice-api && npm test && npm run perf:ci }" } },
+    { "id": "G6", "name": "Accessibility", "entry": "A page changes", "exit": "The audit finds nothing new", "owner": "Shop team lead", "evidence": { "file": ".github/workflows/ci.yml", "row": "{ package: a11y-aoda-audit, browsers: true, command: npm test && npm run audit }" } },
+    { "id": "G7", "name": "Release decision", "entry": "A release candidate exists", "exit": "A go, or a no-go with its reasons", "owner": "Quality lead", "evidence": { "file": ".github/workflows/ci.yml", "row": "{ package: release-gate, browsers: false, command: npm test }" } },
+    { "id": "G8", "name": "Exploratory session", "entry": "A new page is ready", "exit": "A session report with its follow-ups", "owner": "Shop team lead" },
+    { "id": "G9", "name": "Rollback rehearsal", "entry": "A release changes stored data", "exit": "The old version runs on the new data", "owner": "Platform team lead" }
+  ],
+  "seeded": [
+    { "item": "D-05", "rule": "R5" },
+    { "item": "D-09", "rule": "R5" },
+    { "item": "D-11", "rule": "R4" },
+    { "item": "D-13", "rule": "R3" },
+    { "item": "G8", "rule": "R7" },
+    { "item": "G9", "rule": "R7" }
+  ]
+}
