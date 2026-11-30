@@ -138,6 +138,9 @@ Not code: the thinking around it. Each keeps its facts in a data file that a tes
 | [AI tool use on product tasks](docs/product-and-support/ai-use/README.md) | A draft specification, a feedback summary and a prototype from free AI models, with the errors caught in each |
 | [NIST CSF 2.0 self-assessment](docs/program-management/nist-csf/README.md) | The practice API scored on 22 categories, two gaps closed with a [security policy](SECURITY.md) and an incident plan, and the scores before and after |
 | [AI tool governance](docs/program-management/ai-governance/README.md) | A usage policy and assessment of the AI test generator: eight risks drafted from its README, three more found in its code |
+| [Operating cadence](docs/program-management/operating-cadence/README.md) | Forums, decision rights and quality gates for an invented three-team program, with a checklist that finds the missing records and evidence |
+| [Strategic account review](docs/program-management/account-review/README.md) | A review template and three warning rules over invented customer histories: 3 of 5 escalations seen coming, and why the other 2 were not |
+| [Sprint metrics](docs/program-management/scrum-metrics/README.md) | Velocity, predictability and cycle time for two invented sprints, and what they cannot forecast |
 
 ## How a change gets tested
 
