@@ -141,6 +141,9 @@ Not code: the thinking around it. Each keeps its facts in a data file that a tes
 | [Operating cadence](docs/program-management/operating-cadence/README.md) | Forums, decision rights and quality gates for an invented three-team program, with a checklist that finds the missing records and evidence |
 | [Strategic account review](docs/program-management/account-review/README.md) | A review template and three warning rules over invented customer histories: 3 of 5 escalations seen coming, and why the other 2 were not |
 | [Sprint metrics](docs/program-management/scrum-metrics/README.md) | Velocity, predictability and cycle time for two invented sprints, and what they cannot forecast |
+| [Process redesign](docs/program-management/process-redesign/README.md) | A refund process: four suspected causes tested against invented tickets, one rejected, and the redesign modelled on the same tickets |
+| [Change readiness](docs/program-management/change-readiness/README.md) | A survey scored by team (small teams not shown), a plan for the lowest team shown, a change plan and a thirty-day adoption check |
+| [Business case](docs/program-management/business-case/README.md) | Three options for password resets with payback, and the two assumptions out of ten that change the decision |
 
 ## How a change gets tested
 

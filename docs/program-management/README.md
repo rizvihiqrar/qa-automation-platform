@@ -9,3 +9,6 @@ Documents about running a program: where the risks are, who decides, and what is
 | [Operating cadence](operating-cadence/README.md) | An invented program's forums, decisions and gates, run through a seven-rule checklist |
 | [Strategic account review](account-review/README.md) | A monthly review template, one filled in, and how many escalations the reviews would have seen coming |
 | [Sprint metrics](scrum-metrics/README.md) | Two invented sprints worked through, with the limits of the numbers |
+| [Process redesign](process-redesign/README.md) | Root causes tested against data before a refund process is changed, with an owner, a measure and when to retire it |
+| [Change readiness](change-readiness/README.md) | Readiness by team before a rollout, the change plan around it and who was using the new way thirty days later |
+| [Business case](business-case/README.md) | Cost, benefit, payback and a sensitivity table for one feature against two alternatives |

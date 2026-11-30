@@ -1,0 +1,84 @@
+{
+  "reviewed": "2026-11-30",
+  "survey_date": "2026-08-17",
+  "go_live": "2026-09-07",
+  "check_date": "2026-10-05",
+  "smallest_group": 5,
+  "adoption_flag_below_percent": 70,
+  "areas": [
+    { "id": "why", "name": "Reason", "questions": ["Is the reason for the new ticket workflow clear?", "Does it solve a problem met in daily work?"] },
+    { "id": "how", "name": "Know-how", "questions": ["Is it clear how to handle a ticket in the new workflow?", "Has there been enough practice?"] },
+    { "id": "time", "name": "Time and tools", "questions": ["Is time set aside to learn it?", "Do the tools it needs work today?"] },
+    { "id": "support", "name": "Support", "questions": ["Is it clear who to ask when stuck?", "Does the team lead back the change?"] }
+  ],
+  "teams": [
+    {
+      "id": "billing", "name": "Billing",
+      "responses": [[4,4,4,4,4,4,5,4], [5,4,4,3,4,4,4,4], [4,4,4,4,3,4,5,5], [4,3,5,4,4,5,4,4], [4,4,4,4,4,4,4,4], [5,5,4,4,3,4,4,5], [4,4,3,4,4,4,5,4], [3,4,4,4,4,4,4,4], [4,4,4,3,4,4,4,4]],
+      "weeks": [[10, 80], [22, 85], [38, 82], [47, 81]], "reopened_percent": { "before": 8, "after": 9 }
+    },
+    {
+      "id": "technical", "name": "Technical",
+      "responses": [[4,4,3,3,3,3,4,4], [4,3,3,4,3,3,4,4], [3,4,3,3,2,4,4,3], [5,4,4,3,3,3,4,4], [4,4,3,3,3,3,3,4], [3,3,4,3,3,4,4,4], [4,4,3,3,3,2,4,4], [4,4,3,4,3,3,4,3], [4,3,3,3,4,3,4,4], [3,4,4,3,3,3,4,4], [4,4,3,3,3,3,3,4]],
+      "weeks": [[31, 104], [66, 98], [79, 101], [86, 105]], "reopened_percent": { "before": 11, "after": 8 }
+    },
+    {
+      "id": "onboarding", "name": "Onboarding",
+      "responses": [[3,4,2,2,2,2,3,3], [4,3,3,2,1,2,3,3], [3,3,2,2,2,2,3,4], [4,4,2,3,2,1,3,3], [3,3,3,2,2,2,2,3], [4,3,2,2,2,2,3,3], [3,4,2,3,1,3,4,3]],
+      "weeks": [[8, 44], [19, 41], [29, 46], [35, 45]], "reopened_percent": { "before": 12, "after": 15 }
+    },
+    {
+      "id": "escalations", "name": "Escalations",
+      "responses": [[3,2,2,3,2,2,2,3], [2,3,3,2,2,3,2,2], [3,3,2,2,3,2,3,2], [2,2,3,3,2,2,2,3]],
+      "weeks": [[3, 20], [8, 18], [11, 21], [12, 19]], "reopened_percent": { "before": 15, "after": 14 }
+    }
+  ],
+  "interview": [
+    "Walk through the last ticket that was hard to close. Where would the new workflow change it?",
+    "What is the first thing that will be slower?",
+    "What would have to be true before go-live for it to feel safe?",
+    "Who does the team ask when a process is unclear today?",
+    "Which earlier change went badly, and why?",
+    "What should stay exactly as it is?"
+  ],
+  "plan": [
+    { "area": "time", "action": "Take two hours a week off the Onboarding queue until go-live and move that work to Technical", "owner": "Support manager", "by": "2026-08-24", "done_when": "The hours are on both rotas" },
+    { "area": "how", "action": "Practise on 20 copied tickets in pairs, then go through the ones each pair got wrong", "owner": "Onboarding lead", "by": "2026-09-02", "done_when": "Each person has closed 5 practice tickets without help" }
+  ],
+  "stakeholders": [
+    { "id": "agents", "who": "Support agents", "cares_about": "Speed of daily work" },
+    { "id": "leads", "who": "Team leads", "cares_about": "Queue size and coverage" },
+    { "id": "finance", "who": "Finance", "cares_about": "Refund and credit records" },
+    { "id": "account", "who": "Account owners", "cares_about": "What customers will notice" }
+  ],
+  "messages": [
+    { "date": "2026-08-18", "to": ["leads", "finance"], "message": "Why the workflow is changing and what is asked of each team", "owner": "Support manager" },
+    { "date": "2026-08-24", "to": ["agents"], "message": "What changes in a ticket, with the practice dates", "owner": "Team leads" },
+    { "date": "2026-09-01", "to": ["account"], "message": "What customers may notice in the first two weeks", "owner": "Support manager" },
+    { "date": "2026-09-04", "to": ["agents", "leads"], "message": "Go-live day: where to ask for help and how to go back", "owner": "Support manager" },
+    { "date": "2026-09-21", "to": ["agents", "leads", "finance", "account"], "message": "Two weeks in: what was fixed and what is still open", "owner": "Support manager" }
+  ],
+  "training": [
+    { "team": "billing", "date": "2026-08-26", "owner": "Billing lead" },
+    { "team": "technical", "date": "2026-08-27", "owner": "Technical lead" },
+    { "team": "onboarding", "date": "2026-09-02", "owner": "Onboarding lead" },
+    { "team": "escalations", "date": "2026-09-03", "owner": "Escalations lead" }
+  ],
+  "risks": [
+    { "risk": "Both workflows run side by side and tickets are lost between them", "owner": "Support manager", "action": "One cut-off date; open tickets are moved by a named person per team" },
+    { "risk": "Finance reports break on the new ticket fields", "owner": "Finance", "action": "Run last month's report on copied tickets before go-live" },
+    { "risk": "A team goes back to the old workflow without saying so", "owner": "Team leads", "action": "Weekly adoption figures by team for four weeks" }
+  ],
+  "monitor": [
+    { "what": "Share of tickets in the new workflow, by team", "when": "2026-09-14", "owner": "Support manager" },
+    { "what": "Reopened tickets, by team", "when": "2026-09-21", "owner": "Team leads" },
+    { "what": "Thirty-day check: adoption, reopened tickets and open concerns", "when": "2026-10-05", "owner": "Support manager" }
+  ],
+  "concerns": [
+    { "id": "CN-1", "from": "finance", "raised": "2026-08-19", "concern": "Refund tickets lose their cost code", "owner": "Support manager", "closed": "2026-08-31", "answer": "Cost code made a required field and tested on copied tickets" },
+    { "id": "CN-2", "from": "agents", "raised": "2026-08-25", "concern": "No time to practise during the day", "owner": "Support manager", "closed": "2026-08-28", "answer": "Queue hours moved for the practice weeks" },
+    { "id": "CN-3", "from": "account", "raised": "2026-09-02", "concern": "Customers get two reply addresses", "owner": "Technical lead", "closed": "2026-09-04", "answer": "Old address forwards to the new one" },
+    { "id": "CN-4", "from": "agents", "raised": "2026-09-09", "concern": "Billing tickets need three more clicks than before", "owner": "Billing lead", "closed": null, "next": "2026-10-09" },
+    { "id": "CN-5", "from": "leads", "raised": "2026-09-16", "concern": "Weekly queue report counts moved tickets twice", "owner": "Technical lead", "closed": "2026-09-30", "answer": "Report counts each ticket once by its first ID" }
+  ]
+}

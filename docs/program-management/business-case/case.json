@@ -1,0 +1,22 @@
+{
+  "reviewed": "2026-11-30",
+  "currency": "CAD",
+  "assumptions": [
+    { "id": "resets", "name": "Password resets handled by an agent each month", "base": 120, "low": 60, "high": 200 },
+    { "id": "minutes", "name": "Agent minutes for one reset", "base": 12, "low": 6, "high": 18 },
+    { "id": "rate", "name": "Cost of an agent hour", "base": 40, "low": 30, "high": 55 },
+    { "id": "months", "name": "Months the change stays useful", "base": 36, "low": 9, "high": 48 },
+    { "id": "article_build", "name": "Help article: cost to write", "base": 600, "low": 300, "high": 1500 },
+    { "id": "article_running", "name": "Help article: monthly upkeep", "base": 10, "low": 0, "high": 30 },
+    { "id": "article_share", "name": "Help article: share of resets it removes", "base": 0.25, "low": 0.1, "high": 0.4 },
+    { "id": "reset_build", "name": "Self-serve reset: cost to build and test", "base": 6000, "low": 4000, "high": 12000 },
+    { "id": "reset_running", "name": "Self-serve reset: monthly running cost", "base": 50, "low": 20, "high": 150 },
+    { "id": "reset_share", "name": "Self-serve reset: share of resets it removes", "base": 0.8, "low": 0.4, "high": 0.9 }
+  ],
+  "options": [
+    { "id": "A", "name": "Leave it as it is", "build": null, "running": null, "share": null, "risk": "Agent time grows with the number of users" },
+    { "id": "B", "name": "A better help article", "build": "article_build", "running": "article_running", "share": "article_share", "risk": "People may not find or read it" },
+    { "id": "C", "name": "Self-serve password reset", "build": "reset_build", "running": "reset_running", "share": "reset_share", "risk": "A reset flow is a way into accounts, so it needs security testing before release" }
+  ],
+  "expected_flips": ["months low", "reset_share low"]
+}
