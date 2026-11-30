@@ -462,10 +462,11 @@ jobs:
   # The traceability matrix from the JUnit files of both HCM jobs: every test plan requirement
   # must have tests, all passed. A job of its own, run after both whatever they ended with, so
   # neither suite waits for the other and a red one still gets a matrix that shows why.
+  # Not in a cancelled run: there are no results there, and failing reads as a flaky job.
   hcm-conversion-validation-traceability:
     name: hcm-conversion-validation-traceability
     needs: [hcm-conversion-validation, hcm-conversion-validation-faults]
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -499,7 +500,7 @@ jobs:
       # same JUnit files; fails on NO-GO. Also writes the defect log. Runs even if the matrix failed,
       # so a red run still says which criteria block go.
       - name: Go or no-go readiness report and defect log
-        if: always()
+        if: ${{ !cancelled() }}
         run: HCM_MASK_KEY="ci-run-${{ github.run_id }}" python -m hcm_conv readiness --junit junit/main/junit.xml --junit junit/faults/junit-faults.xml --out reports
       - name: Upload the matrix, the readiness report and the defect log
         if: always()
