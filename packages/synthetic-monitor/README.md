@@ -10,7 +10,7 @@ Scheduled browser checks on public sites, with a history. Every 30 minutes a rea
 
 [![The dashboard's uptime section: four sites with status, 30-day uptime, median and latest load time, and a sparkline of the last 24 hours](docs/uptime-section.png)](docs/uptime-section.png)
 
-*The uptime section of the [CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/#monitoring), rebuilt every 3 hours from the data this package writes. Taken after the first live run, so medians and sparklines are still empty; they fill in as runs add up. The mock-ups of a slow and a down site are in the dashboard tests.*
+*The uptime section of the [CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/#monitoring), rebuilt on a 3-hourly schedule from the data this package writes. Taken after the first live run, so medians and sparklines are still empty; they fill in as runs add up. The mock-ups of a slow and a down site are in the dashboard tests.*
 
 ## Installation
 

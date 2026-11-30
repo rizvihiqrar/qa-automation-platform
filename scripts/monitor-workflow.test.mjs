@@ -91,7 +91,7 @@ test('has a time limit, so a stalled run cannot hold the next ones', () => {
 const dashboard = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'dashboard.yml'), 'utf8')
   .split(/\r?\n/).filter((l) => !l.trim().startsWith('#')).join('\n');
 
-test('the dashboard is rebuilt on a schedule too, so the uptime section is never old', () => {
+test('the dashboard is rebuilt on a schedule too, so the uptime section is refreshed without a CI run', () => {
   assert.ok(triggers(dashboard).includes('schedule'));
   const hours = Number(dashboard.match(/cron:\s*'\d+ \*\/(\d+) \* \* \*'/)?.[1]);
   assert.ok(hours >= 1 && hours <= 3, `rebuilt every ${hours} hours`);

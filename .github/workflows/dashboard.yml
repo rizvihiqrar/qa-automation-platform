@@ -1,10 +1,11 @@
 name: Dashboard
 
 # Rebuilds the CI dashboard after every CI run on main (including the nightly
-# one) and publishes it to GitHub Pages. Also every 3 hours, so the uptime section
-# (the Monitor workflow writes new data every 30 minutes) is never more than 3 hours old.
-# A scheduled run reports on the latest CI run on main, like a manual one; CI health only
-# counts a missing Dashboard run after 26 hours, so the extra runs change nothing there.
+# one) and publishes it to GitHub Pages. Also on a 3-hourly schedule, for the uptime
+# section (the Monitor workflow writes new data every 30 minutes). GitHub often delays
+# scheduled runs by hours, so the section can be older than that.
+# A scheduled run reports on the latest CI run on main, like a manual one; CI health
+# counts a missing Dashboard run after 18 hours (scripts/ci-health.mjs).
 on:
   workflow_run:
     workflows: [CI]

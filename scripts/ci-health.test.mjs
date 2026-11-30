@@ -85,7 +85,28 @@ test('the longest overnight delays seen (2026-11-17) are not overdue', () => {
   const { overdueAfterHours } = WATCH.find((w) => w.repo === 'rizvihiqrar/qa-automation-platform');
   assert.equal(assess('Monitor', [run('success', 8.6)], overdueAfterHours, NOW).state, 'ok');
   assert.equal(assess('Dashboard', [run('success', 9)], overdueAfterHours, NOW).state, 'ok');
-  assert.equal(assess('Dashboard', [run('success', 13)], overdueAfterHours, NOW).state, 'overdue');
+});
+
+// 2026-11-30: GitHub left 13.5 hours between two Dashboard runs and the 12 hour limit raised an
+// alert with nothing broken. 13.5 and 11.5 are the two longest gaps between runs since 10-30.
+test('the longest Dashboard delays seen are not overdue, and a stopped Dashboard is', () => {
+  const { overdueAfterHours } = WATCH.find((w) => w.repo === 'rizvihiqrar/qa-automation-platform');
+  const state = (hours, conclusion = 'success') => assess('Dashboard', [run(conclusion, hours)], overdueAfterHours, NOW).state;
+  assert.equal(overdueAfterHours.Dashboard, 18);
+  for (const hours of [11.5, 13.5]) assert.equal(state(hours), 'ok', `${hours} hours`);
+  assert.equal(state(17.9), 'ok');
+  assert.equal(state(18.1), 'overdue');
+  assert.equal(state(0.5, 'failure'), 'failing', 'a failed Dashboard is a problem at once');
+});
+
+// Three places that state a limit must state the one in WATCH. On 2026-11-30 dashboard.yml and
+// the dashboard's guide still said 26 hours, and the monitor's guide 3.
+test('dashboard.yml and the two package guides state the overdue limits in WATCH', () => {
+  const { overdueAfterHours } = WATCH.find((w) => w.repo === 'rizvihiqrar/qa-automation-platform');
+  const read = (file) => fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8').replace(/\r?\n# ?/g, ' ');
+  assert.match(read('.github/workflows/dashboard.yml'), new RegExp(`counts a missing Dashboard run after ${overdueAfterHours.Dashboard} hours`));
+  assert.match(read('packages/ci-dashboard/README.md'), new RegExp(`opens an issue if it hasn't been rebuilt for ${overdueAfterHours.Dashboard} hours`));
+  assert.match(read('packages/synthetic-monitor/TECHNICAL.md'), new RegExp(`watches Monitor: failing, or no run for ${overdueAfterHours.Monitor} hours,`));
 });
 
 test('a watched scheduled workflow that no longer exists is reported', () => {

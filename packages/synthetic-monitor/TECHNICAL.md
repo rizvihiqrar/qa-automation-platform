@@ -129,9 +129,9 @@ on:
 
 Each run installs the browser through the shared install script, checks out the data branch as a second working tree (or starts it empty the first time), runs the check, saves the history to `monitoring-data`, and then opens or closes issues. Saving comes before alerting, and alerting still runs if saving failed. One run at a time, 10-minute limit, and a fork does not run its own copy.
 
-The [Dashboard workflow](../../.github/workflows/dashboard.yml) fetches `summary.json` from that branch and rebuilds every 3 hours as well as after CI, so the section is never more than 3 hours old. Its rule for "the monitor has stopped" is 90 minutes without a report, checked when the page is built.
+The [Dashboard workflow](../../.github/workflows/dashboard.yml) fetches `summary.json` from that branch and rebuilds on a 3-hourly schedule as well as after CI. GitHub often delays scheduled runs by hours, so the section can be older than that. Its rule for "the monitor has stopped" is 90 minutes without a report, checked when the page is built.
 
-[CI health](../../scripts/ci-health.mjs) watches Monitor: failing, or no run for 3 hours, is a problem. (The dashboard says "stopped" sooner, at 90 minutes, because it only asks whether the numbers on the page are fresh; CI health allows for GitHub delaying scheduled runs before it raises an issue.) [CI recheck](../../.github/workflows/ci-recheck.yml) re-runs a failed Monitor once. A down site is neither: it is a result and an issue.
+[CI health](../../scripts/ci-health.mjs) watches Monitor: failing, or no run for 12 hours, is a problem. (The dashboard says "stopped" sooner, at 90 minutes, because it only asks whether the numbers on the page are fresh; CI health allows for GitHub delaying scheduled runs before it raises an issue.) [CI recheck](../../.github/workflows/ci-recheck.yml) re-runs a failed Monitor once. A down site is neither: it is a result and an issue.
 
 The checks that keep this true are in [`scripts/monitor-workflow.test.mjs`](../../scripts/monitor-workflow.test.mjs) (15 of them: schedule and cron, no hidden failures, the only push goes to `monitoring-data`, save before alert, one commit, only a missing branch starts a history, the dashboard step) and in [`scripts/ci-health.test.mjs`](../../scripts/ci-health.test.mjs) (every scheduled workflow must be watched).
 
@@ -189,7 +189,7 @@ Not as written: each check is one page load with no credentials, on purpose, so 
 |---|---|---|
 | The Monitor workflow is red | The monitor is broken: no browser, every site failed in one run, or `history.json` cannot be read | Open the run; the error line says which. A broken history file on `monitoring-data` has to be repaired or deleted by hand |
 | No `monitoring-data` branch | The Monitor workflow has not run yet | Run it once from the Actions tab (it creates the branch) |
-| No uptime section on the dashboard | The branch is missing, or the Dashboard has not rebuilt since | Wait for the next 3-hour rebuild or run the Dashboard workflow |
+| No uptime section on the dashboard | The branch is missing, or the Dashboard has not rebuilt since | Run the Dashboard workflow by hand; the next scheduled rebuild can be hours late |
 | The section says the monitor has not reported for 90 minutes | Monitor runs stopped (GitHub switches schedules off after 60 days without repository activity) | Run the Monitor workflow by hand and check [CI health](../../scripts/ci-health.mjs)'s issue |
 | A site is down on the dashboard but opens fine in a browser | The site blocks the runner's address, or the title or element changed | Compare the error in the issue with `src/sites.ts` |
 
