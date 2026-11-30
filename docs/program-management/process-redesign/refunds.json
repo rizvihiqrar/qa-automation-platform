@@ -1,0 +1,44 @@
+{
+  "reviewed": "2026-11-30",
+  "confirm_at_percent": 10,
+  "small_refund_below": 100,
+  "daily_payment_wait_hours": 24,
+  "tickets": [
+    { "id": "RF-01", "amount": 24, "wait_details": 0, "agent": 0.5, "wait_approval": 18, "wait_payment": 96 },
+    { "id": "RF-02", "amount": 60, "wait_details": 30, "agent": 0.6, "wait_approval": 22, "wait_payment": 120 },
+    { "id": "RF-03", "amount": 310, "wait_details": 0, "agent": 0.8, "wait_approval": 27, "wait_payment": 48 },
+    { "id": "RF-04", "amount": 45, "wait_details": 52, "agent": 0.4, "wait_approval": 15, "wait_payment": 144 },
+    { "id": "RF-05", "amount": 18, "wait_details": 0, "agent": 0.3, "wait_approval": 31, "wait_payment": 72 },
+    { "id": "RF-06", "amount": 150, "wait_details": 41, "agent": 0.9, "wait_approval": 20, "wait_payment": 24 },
+    { "id": "RF-07", "amount": 75, "wait_details": 0, "agent": 0.5, "wait_approval": 44, "wait_payment": 168 },
+    { "id": "RF-08", "amount": 99, "wait_details": 28, "agent": 0.7, "wait_approval": 19, "wait_payment": 96 },
+    { "id": "RF-09", "amount": 100, "wait_details": 0, "agent": 0.4, "wait_approval": 23, "wait_payment": 120 },
+    { "id": "RF-10", "amount": 33, "wait_details": 0, "agent": 0.5, "wait_approval": 17, "wait_payment": 48 },
+    { "id": "RF-11", "amount": 420, "wait_details": 63, "agent": 1.2, "wait_approval": 35, "wait_payment": 72 },
+    { "id": "RF-12", "amount": 52, "wait_details": 0, "agent": 0.4, "wait_approval": 26, "wait_payment": 144 },
+    { "id": "RF-13", "amount": 12, "wait_details": 36, "agent": 0.3, "wait_approval": 21, "wait_payment": 96 },
+    { "id": "RF-14", "amount": 88, "wait_details": 0, "agent": 0.6, "wait_approval": 29, "wait_payment": 24 },
+    { "id": "RF-15", "amount": 230, "wait_details": 0, "agent": 0.7, "wait_approval": 16, "wait_payment": 168 },
+    { "id": "RF-16", "amount": 41, "wait_details": 47, "agent": 0.5, "wait_approval": 24, "wait_payment": 72 },
+    { "id": "RF-17", "amount": 67, "wait_details": 0, "agent": 0.4, "wait_approval": 38, "wait_payment": 120 },
+    { "id": "RF-18", "amount": 29, "wait_details": 0, "agent": 0.5, "wait_approval": 14, "wait_payment": 96 },
+    { "id": "RF-19", "amount": 180, "wait_details": 55, "agent": 1.0, "wait_approval": 28, "wait_payment": 48 },
+    { "id": "RF-20", "amount": 54, "wait_details": 0, "agent": 0.6, "wait_approval": 20, "wait_payment": 144 }
+  ],
+  "causes": [
+    { "id": "C1", "claim": "Requests arrive without an order number, so the agent writes back and waits", "field": "wait_details", "expected": "confirmed" },
+    { "id": "C2", "claim": "Every refund waits for a supervisor, whatever its size", "field": "wait_approval", "expected": "confirmed" },
+    { "id": "C3", "claim": "Finance pays once a week", "field": "wait_payment", "expected": "confirmed" },
+    { "id": "C4", "claim": "Agents take too long to work a request", "field": "agent", "expected": "rejected" }
+  ],
+  "changes": [
+    { "id": "N1", "cause": "C1", "change": "A request form that cannot be sent without an order number", "owner": "Support lead", "watch": "Requests sent back for details" },
+    { "id": "N2", "cause": "C2", "change": "The agent approves a refund under the small refund limit", "owner": "Support lead", "watch": "A weekly sample of agent approvals, checked by a supervisor; monthly once two reviews in a row find no wrong approval" },
+    { "id": "N3", "cause": "C3", "change": "Finance pays approved refunds every working day", "owner": "Finance lead", "watch": "Approved refunds unpaid after one day" }
+  ],
+  "outcome": { "metric": "Median hours from request to payment", "owner": "Support lead", "target_hours": 72, "review": "2027-01-29" },
+  "retire": [
+    "The order system offers a refund button to the customer, so the form is no longer used.",
+    "Fewer than five refunds a month for three months: fold refunds back into the general queue."
+  ]
+}
