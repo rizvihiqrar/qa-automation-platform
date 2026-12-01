@@ -20,13 +20,17 @@ const HOUR = 3600_000;
 
 // Scheduled workflows, and how long after their last run they count as overdue. Monitor runs
 // every 30 minutes and the Dashboard every 3 hours (and after every CI run on main). GitHub
-// delays scheduled runs for hours (2026-11-17: 8.6 hours between Monitor runs). Monitor gets
-// 12 hours: it still has to miss 24 runs in a row. The Dashboard gets 18: on 2026-11-30 two of
-// its runs were 13.5 hours apart and 12 raised a false alarm (next longest since 10-30: 11.5).
+// delays scheduled runs for hours (2026-11-17: 8.6 hours between Monitor runs). Monitor and the
+// Dashboard both get 18 hours. Monitor had 12 until 2026-12-01, when the longest gap between its
+// runs since 10-29 turned out to be 14.8 hours (11-30 into 12-01; next longest 11.9): the daily
+// check missed it by luck. At 18 it still has to miss 36 runs in a row. The cost: CI health runs
+// once a day, so a Monitor that really stops is reported within about 42 hours (about 36 at 12),
+// and the dashboard page says "stopped" after 90 minutes anyway. The Dashboard went to 18
+// on 2026-11-30: two of its runs were 13.5 hours apart and 12 raised a false alarm.
 // A workflow that stopped (or one GitHub switched off after 60 quiet days) must not look fine.
 // scripts/ci-health.test.mjs fails when a scheduled workflow is missing from this list.
 export const WATCH = [
-  { repo: 'rizvihiqrar/qa-automation-platform', overdueAfterHours: { CI: 26, Dashboard: 18, Mutation: 8 * 24, Monitor: 12, 'Refresh README screenshots': 8 * 24 } },
+  { repo: 'rizvihiqrar/qa-automation-platform', overdueAfterHours: { CI: 26, Dashboard: 18, Mutation: 8 * 24, Monitor: 18, 'Refresh README screenshots': 8 * 24 } },
   { repo: 'rizvihiqrar/cicd-pipeline-demo', overdueAfterHours: {} },
   { repo: 'rizvihiqrar/rizvihiqrar', overdueAfterHours: { 'Refresh screenshots': 8 * 24 } },
 ];
@@ -87,7 +91,7 @@ export function assess(name, runs, overdueAfterHours, now, { manual = false, bot
     return { ...base, state: 'failing', detail: `${inARow} runs failed in a row` };
   }
   if (FAILED.includes(last.conclusion)) return { ...base, state: 'failing' };
-  if (limit && ageHours > limit) return { ...base, state: 'overdue', detail: `last run ${Math.round(ageHours)} hours ago, expected within ${limit}` };
+  if (limit && ageHours > limit) return { ...base, state: 'overdue', detail: `last run ${ageHours.toFixed(1)} hours ago, expected within ${limit}` };
   return { ...base, state: 'ok' };
 }
 
