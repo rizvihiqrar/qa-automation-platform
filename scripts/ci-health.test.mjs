@@ -71,11 +71,17 @@ test('every scheduled workflow in this repo is watched for being overdue', () =>
   assert.deepEqual(scheduled.filter((n) => !watched.includes(n)), [], 'add it to WATCH in scripts/ci-health.mjs');
 });
 
-test('Monitor, run every 30 minutes, is overdue after 12 hours without a run', () => {
+// 2026-12-01: GitHub left 14.8 hours between two Monitor runs (11-30 into 12-01), past the old
+// 12 hour limit; the daily check ran before the gap reached 12, so no false alarm, by luck.
+// 14.8 and 11.9 are the two longest gaps between Monitor runs since 10-29.
+test('Monitor, run every 30 minutes, is overdue after 18 hours without a run, not at the longest gaps seen', () => {
   const { overdueAfterHours } = WATCH.find((w) => w.repo === 'rizvihiqrar/qa-automation-platform');
-  assert.equal(overdueAfterHours.Monitor, 12);
-  assert.equal(assess('Monitor', [run('success', 11.9)], overdueAfterHours, NOW).state, 'ok');
-  assert.equal(assess('Monitor', [run('success', 12.1)], overdueAfterHours, NOW).state, 'overdue');
+  assert.equal(overdueAfterHours.Monitor, 18);
+  for (const hours of [11.9, 14.8]) assert.equal(assess('Monitor', [run('success', hours)], overdueAfterHours, NOW).state, 'ok', `${hours} hours`);
+  assert.equal(assess('Monitor', [run('success', 17.9)], overdueAfterHours, NOW).state, 'ok');
+  assert.equal(assess('Monitor', [run('success', 18.1)], overdueAfterHours, NOW).state, 'overdue');
+  // Rounding to a whole hour printed 'last run 18 hours ago, expected within 18' for an overdue run.
+  assert.match(assess('Monitor', [run('success', 18.2)], overdueAfterHours, NOW).detail, /^last run 18\.2 hours ago, expected within 18$/);
   assert.equal(assess('Monitor', [run('failure', 0.5)], overdueAfterHours, NOW).state, 'failing', 'a broken monitor is a problem');
 });
 
