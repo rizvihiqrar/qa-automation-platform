@@ -1,0 +1,203 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796136406425,48,Reset to seed data,200,OK,Start from the seed data 1-1,text,true,,184,179,1,1,http://127.0.0.1:61815/reset,41,0,25
+1796136406555,4,8 Order the last unit,409,Conflict,Buyers for the last unit 2-4,text,true,,286,213,20,21,http://127.0.0.1:61815/sales-orders,4,0,0
+1796136406555,4,8 Order the last unit,409,Conflict,Buyers for the last unit 2-15,text,true,,286,213,20,21,http://127.0.0.1:61815/sales-orders,4,0,1
+1796136406556,5,8 Order the last unit,409,Conflict,Buyers for the last unit 2-9,text,true,,286,213,20,21,http://127.0.0.1:61815/sales-orders,5,0,0
+1796136406557,6,8 Order the last unit,409,Conflict,Buyers for the last unit 2-8,text,true,,286,213,17,18,http://127.0.0.1:61815/sales-orders,6,0,1
+1796136406558,5,8 Order the last unit,409,Conflict,Buyers for the last unit 2-19,text,true,,286,213,17,18,http://127.0.0.1:61815/sales-orders,5,0,1
+1796136406558,6,8 Order the last unit,409,Conflict,Buyers for the last unit 2-5,text,true,,286,213,15,16,http://127.0.0.1:61815/sales-orders,6,0,1
+1796136406559,7,8 Order the last unit,409,Conflict,Buyers for the last unit 2-12,text,true,,286,213,14,15,http://127.0.0.1:61815/sales-orders,7,0,2
+1796136406561,6,8 Order the last unit,409,Conflict,Buyers for the last unit 2-18,text,true,,286,213,13,14,http://127.0.0.1:61815/sales-orders,6,0,1
+1796136406564,5,8 Order the last unit,409,Conflict,Buyers for the last unit 2-14,text,true,,286,213,12,13,http://127.0.0.1:61815/sales-orders,5,0,1
+1796136406565,5,8 Order the last unit,409,Conflict,Buyers for the last unit 2-2,text,true,,286,213,12,13,http://127.0.0.1:61815/sales-orders,5,0,0
+1796136406567,4,8 Order the last unit,409,Conflict,Buyers for the last unit 2-11,text,true,,286,213,10,11,http://127.0.0.1:61815/sales-orders,4,0,1
+1796136406564,7,8 Order the last unit,409,Conflict,Buyers for the last unit 2-1,text,true,,286,213,10,11,http://127.0.0.1:61815/sales-orders,7,0,4
+1796136406569,3,8 Order the last unit,409,Conflict,Buyers for the last unit 2-6,text,true,,286,213,8,9,http://127.0.0.1:61815/sales-orders,3,0,1
+1796136406567,7,8 Order the last unit,409,Conflict,Buyers for the last unit 2-7,text,true,,286,213,7,8,http://127.0.0.1:61815/sales-orders,7,0,4
+1796136406571,5,8 Order the last unit,409,Conflict,Buyers for the last unit 2-3,text,true,,286,213,6,7,http://127.0.0.1:61815/sales-orders,5,0,1
+1796136406572,4,8 Order the last unit,409,Conflict,Buyers for the last unit 2-10,text,true,,286,213,6,7,http://127.0.0.1:61815/sales-orders,4,0,1
+1796136406572,4,8 Order the last unit,409,Conflict,Buyers for the last unit 2-16,text,true,,286,213,6,7,http://127.0.0.1:61815/sales-orders,4,0,1
+1796136406574,3,8 Order the last unit,409,Conflict,Buyers for the last unit 2-17,text,true,,286,213,3,4,http://127.0.0.1:61815/sales-orders,3,0,1
+1796136406554,23,8 Order the last unit,201,Created,Buyers for the last unit 2-20,text,true,,265,213,3,4,http://127.0.0.1:61815/sales-orders,23,0,1
+1796136406576,3,8 Order the last unit,409,Conflict,Buyers for the last unit 2-13,text,true,,286,213,1,2,http://127.0.0.1:61815/sales-orders,3,0,1
+1796136406569,4,1 Create purchase order,201,Created,"Buy, receive and ship 1-1",text,true,,304,271,1,8,http://127.0.0.1:61815/purchase-orders,4,0,1
+1796136406608,2,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-1",text,true,,444,266,1,1,http://127.0.0.1:61815/purchase-orders/PO-1001/receipts,2,0,0
+1796136406613,1,3 Same notice again (duplicate),409,Conflict,"Buy, receive and ship 1-1",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[409]]]
+
+****** comparison: [[[200]]]
+
+/",331,266,1,1,http://127.0.0.1:61815/purchase-orders/PO-1001/receipts,1,0,0
+1796136406616,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-1",text,true,,306,273,1,1,http://127.0.0.1:61815/purchase-orders,1,0,0
+1796136406617,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-1",text,true,,448,268,1,1,http://127.0.0.1:61815/purchase-orders/PO-1004/receipts,1,0,0
+1796136406619,1,3 Same notice again (duplicate),409,Conflict,"Buy, receive and ship 1-1",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[409]]]
+
+****** comparison: [[[200]]]
+
+/",335,268,1,1,http://127.0.0.1:61815/purchase-orders/PO-1004/receipts,1,0,0
+1796136406620,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-1",text,true,,304,271,1,1,http://127.0.0.1:61815/purchase-orders,1,0,0
+1796136406622,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-1",text,true,,444,266,1,1,http://127.0.0.1:61815/purchase-orders/PO-1006/receipts,1,0,0
+1796136406623,1,3 Same notice again (duplicate),409,Conflict,"Buy, receive and ship 1-1",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[409]]]
+
+****** comparison: [[[200]]]
+
+/",331,266,1,1,http://127.0.0.1:61815/purchase-orders/PO-1006/receipts,1,0,0
+1796136406625,0,1 Create purchase order,201,Created,"Buy, receive and ship 1-1",text,true,,304,271,1,1,http://127.0.0.1:61815/purchase-orders,0,0,0
+1796136406626,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-1",text,true,,444,266,1,1,http://127.0.0.1:61815/purchase-orders/PO-1008/receipts,1,0,0
+1796136406628,0,3 Same notice again (duplicate),409,Conflict,"Buy, receive and ship 1-1",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[409]]]
+
+****** comparison: [[[200]]]
+
+/",331,266,1,1,http://127.0.0.1:61815/purchase-orders/PO-1008/receipts,0,0,0
+1796136406745,4,1 Create purchase order,201,Created,"Buy, receive and ship 1-2",text,true,,304,271,1,1,http://127.0.0.1:61815/purchase-orders,3,0,2
+1796136406750,3,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-2",text,true,,444,266,1,1,http://127.0.0.1:61815/purchase-orders/PO-1010/receipts,3,0,0
+1796136406754,2,3 Same notice again (duplicate),409,Conflict,"Buy, receive and ship 1-2",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[409]]]
+
+****** comparison: [[[200]]]
+
+/",331,266,1,1,http://127.0.0.1:61815/purchase-orders/PO-1010/receipts,2,0,0
+1796136406757,3,1 Create purchase order,201,Created,"Buy, receive and ship 1-2",text,true,,306,273,1,1,http://127.0.0.1:61815/purchase-orders,3,0,0
+1796136406761,2,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-2",text,true,,448,268,1,1,http://127.0.0.1:61815/purchase-orders/PO-1012/receipts,2,0,0
+1796136406764,2,3 Same notice again (duplicate),409,Conflict,"Buy, receive and ship 1-2",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[409]]]
+
+****** comparison: [[[200]]]
+
+/",335,268,1,1,http://127.0.0.1:61815/purchase-orders/PO-1012/receipts,2,0,0
+1796136406768,2,1 Create purchase order,201,Created,"Buy, receive and ship 1-2",text,true,,304,271,1,1,http://127.0.0.1:61815/purchase-orders,2,0,0
+1796136406772,2,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-2",text,true,,444,266,1,1,http://127.0.0.1:61815/purchase-orders/PO-1014/receipts,2,0,0
+1796136406775,2,3 Same notice again (duplicate),409,Conflict,"Buy, receive and ship 1-2",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[409]]]
+
+****** comparison: [[[200]]]
+
+/",331,266,1,1,http://127.0.0.1:61815/purchase-orders/PO-1014/receipts,2,0,0
+1796136406778,2,1 Create purchase order,201,Created,"Buy, receive and ship 1-2",text,true,,304,271,1,1,http://127.0.0.1:61815/purchase-orders,2,0,0
+1796136406781,2,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-2",text,true,,444,266,1,1,http://127.0.0.1:61815/purchase-orders/PO-1016/receipts,2,0,0
+1796136406784,2,3 Same notice again (duplicate),409,Conflict,"Buy, receive and ship 1-2",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[409]]]
+
+****** comparison: [[[200]]]
+
+/",331,266,1,1,http://127.0.0.1:61815/purchase-orders/PO-1016/receipts,2,0,0
+1796136406945,6,1 Create purchase order,201,Created,"Buy, receive and ship 1-3",text,true,,304,271,1,1,http://127.0.0.1:61815/purchase-orders,5,0,3
+1796136406953,3,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-3",text,true,,444,266,1,1,http://127.0.0.1:61815/purchase-orders/PO-1018/receipts,3,0,0
+1796136406960,5,3 Same notice again (duplicate),409,Conflict,"Buy, receive and ship 1-3",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[409]]]
+
+****** comparison: [[[200]]]
+
+/",331,266,1,1,http://127.0.0.1:61815/purchase-orders/PO-1018/receipts,5,0,0
+1796136406967,4,1 Create purchase order,201,Created,"Buy, receive and ship 1-3",text,true,,306,273,1,1,http://127.0.0.1:61815/purchase-orders,4,0,0
+1796136406974,5,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-3",text,true,,449,269,1,1,http://127.0.0.1:61815/purchase-orders/PO-1020/receipts,5,0,0
+1796136406981,4,3 Same notice again (duplicate),409,Conflict,"Buy, receive and ship 1-3",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[409]]]
+
+****** comparison: [[[200]]]
+
+/",335,269,1,1,http://127.0.0.1:61815/purchase-orders/PO-1020/receipts,4,0,0
+1796136406987,3,1 Create purchase order,201,Created,"Buy, receive and ship 1-3",text,true,,304,271,1,1,http://127.0.0.1:61815/purchase-orders,3,0,0
+1796136406992,3,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-3",text,true,,445,267,1,1,http://127.0.0.1:61815/purchase-orders/PO-1022/receipts,3,0,0
+1796136406996,2,3 Same notice again (duplicate),409,Conflict,"Buy, receive and ship 1-3",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[409]]]
+
+****** comparison: [[[200]]]
+
+/",331,267,1,1,http://127.0.0.1:61815/purchase-orders/PO-1022/receipts,2,0,0
+1796136407000,2,1 Create purchase order,201,Created,"Buy, receive and ship 1-3",text,true,,304,271,1,1,http://127.0.0.1:61815/purchase-orders,2,0,0
+1796136407003,2,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-3",text,true,,445,267,1,1,http://127.0.0.1:61815/purchase-orders/PO-1024/receipts,2,0,0
+1796136407006,2,3 Same notice again (duplicate),409,Conflict,"Buy, receive and ship 1-3",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[409]]]
+
+****** comparison: [[[200]]]
+
+/",331,267,1,1,http://127.0.0.1:61815/purchase-orders/PO-1024/receipts,2,0,0
+1796136407142,5,1 Create purchase order,201,Created,"Buy, receive and ship 1-4",text,true,,304,271,1,1,http://127.0.0.1:61815/purchase-orders,5,0,3
+1796136407149,3,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-4",text,true,,445,267,1,1,http://127.0.0.1:61815/purchase-orders/PO-1026/receipts,3,0,0
+1796136407154,3,3 Same notice again (duplicate),409,Conflict,"Buy, receive and ship 1-4",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[409]]]
+
+****** comparison: [[[200]]]
+
+/",331,267,1,1,http://127.0.0.1:61815/purchase-orders/PO-1026/receipts,3,0,0
+1796136407160,3,1 Create purchase order,201,Created,"Buy, receive and ship 1-4",text,true,,306,273,1,1,http://127.0.0.1:61815/purchase-orders,3,0,0
+1796136407166,3,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-4",text,true,,449,269,1,1,http://127.0.0.1:61815/purchase-orders/PO-1028/receipts,3,0,0
+1796136407171,4,3 Same notice again (duplicate),409,Conflict,"Buy, receive and ship 1-4",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[409]]]
+
+****** comparison: [[[200]]]
+
+/",335,269,1,1,http://127.0.0.1:61815/purchase-orders/PO-1028/receipts,4,0,0
+1796136407178,3,1 Create purchase order,201,Created,"Buy, receive and ship 1-4",text,true,,304,271,1,1,http://127.0.0.1:61815/purchase-orders,3,0,0
+1796136407183,2,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-4",text,true,,445,267,1,1,http://127.0.0.1:61815/purchase-orders/PO-1030/receipts,2,0,0
+1796136407186,2,3 Same notice again (duplicate),409,Conflict,"Buy, receive and ship 1-4",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[409]]]
+
+****** comparison: [[[200]]]
+
+/",331,267,1,1,http://127.0.0.1:61815/purchase-orders/PO-1030/receipts,2,0,0
+1796136407190,2,1 Create purchase order,201,Created,"Buy, receive and ship 1-4",text,true,,304,271,1,1,http://127.0.0.1:61815/purchase-orders,2,0,0
+1796136407193,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-4",text,true,,445,267,1,1,http://127.0.0.1:61815/purchase-orders/PO-1032/receipts,1,0,0
+1796136407195,1,3 Same notice again (duplicate),409,Conflict,"Buy, receive and ship 1-4",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[409]]]
+
+****** comparison: [[[200]]]
+
+/",331,267,1,1,http://127.0.0.1:61815/purchase-orders/PO-1032/receipts,1,0,0
+1796136407349,6,1 Create purchase order,201,Created,"Buy, receive and ship 1-5",text,true,,304,271,1,1,http://127.0.0.1:61815/purchase-orders,5,0,3
+1796136407357,3,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-5",text,true,,445,267,1,1,http://127.0.0.1:61815/purchase-orders/PO-1034/receipts,3,0,0
+1796136407361,4,3 Same notice again (duplicate),409,Conflict,"Buy, receive and ship 1-5",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[409]]]
+
+****** comparison: [[[200]]]
+
+/",331,267,1,1,http://127.0.0.1:61815/purchase-orders/PO-1034/receipts,4,0,0
+1796136407367,3,1 Create purchase order,201,Created,"Buy, receive and ship 1-5",text,true,,306,273,1,1,http://127.0.0.1:61815/purchase-orders,3,0,0
+1796136407372,4,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-5",text,true,,449,269,1,1,http://127.0.0.1:61815/purchase-orders/PO-1036/receipts,4,0,0
+1796136407379,4,3 Same notice again (duplicate),409,Conflict,"Buy, receive and ship 1-5",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[409]]]
+
+****** comparison: [[[200]]]
+
+/",335,269,1,1,http://127.0.0.1:61815/purchase-orders/PO-1036/receipts,4,0,0
+1796136407385,3,1 Create purchase order,201,Created,"Buy, receive and ship 1-5",text,true,,304,271,1,1,http://127.0.0.1:61815/purchase-orders,3,0,0
+1796136407390,4,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-5",text,true,,445,267,1,1,http://127.0.0.1:61815/purchase-orders/PO-1038/receipts,3,0,0
+1796136407395,3,3 Same notice again (duplicate),409,Conflict,"Buy, receive and ship 1-5",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[409]]]
+
+****** comparison: [[[200]]]
+
+/",331,267,1,1,http://127.0.0.1:61815/purchase-orders/PO-1038/receipts,3,0,0
+1796136407400,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-5",text,true,,304,271,1,1,http://127.0.0.1:61815/purchase-orders,1,0,0
+1796136407402,2,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-5",text,true,,445,267,1,1,http://127.0.0.1:61815/purchase-orders/PO-1040/receipts,2,0,0
+1796136407405,2,3 Same notice again (duplicate),409,Conflict,"Buy, receive and ship 1-5",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[409]]]
+
+****** comparison: [[[200]]]
+
+/",331,267,1,1,http://127.0.0.1:61815/purchase-orders/PO-1040/receipts,1,0,0
+1796136407412,3,9 Read the last unit's stock,200,OK,Check the last unit was sold once 1-1,text,true,,265,165,1,1,http://127.0.0.1:61815/items/STAND-1,3,0,2

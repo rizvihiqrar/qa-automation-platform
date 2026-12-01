@@ -1,0 +1,5 @@
+{
+  "maxErrorPct": 0,
+  "p95Ms": 1000,
+  "minSamples": 100
+}

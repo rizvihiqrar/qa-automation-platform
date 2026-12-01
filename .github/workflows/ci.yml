@@ -146,6 +146,9 @@ jobs:
           - { package: api-drift-checker,        browsers: false, command: npm ci --prefix ../qa-practice-api && npm test && npm run check:live }
           - { package: exploratory-session-tracker, browsers: false, command: npm test && npm run debrief }
           - { package: k6-performance,           browsers: false, k6: true, command: npm ci --prefix ../qa-practice-api && npm test && npm run perf:ci }
+          # Purchasing, inventory and shipping: the four worked examples and their planted bugs, then the
+          # JMeter plan over the same flow with pass or fail limits (jmeter/limits.json)
+          - { package: supply-chain-api,         browsers: false, jmeter: true, command: npm test && npm run examples && npm run perf:jmeter }
           - { package: release-gate,             browsers: false, command: npm test }
           # Build promotion gated on smoke (R120): a registry in Docker, the real qa-practice-api image and the
           # real smoke tests; a green run moves the release tag to the tested image, a red one leaves it alone
@@ -248,6 +251,18 @@ jobs:
       - name: Install k6
         if: matrix.k6
         uses: grafana/setup-k6-action@v1
+
+      # JMeter needs Java; the version and its checksum are pinned in the script.
+      - name: Install Java for JMeter
+        if: matrix.jmeter
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install JMeter
+        if: matrix.jmeter
+        run: bash "$GITHUB_WORKSPACE/packages/supply-chain-api/scripts/install-jmeter.sh"
 
       # Pulled here through retry.sh (Docker Hub answers 502 now and then), so
       # Testcontainers finds the images already on the runner. The tags must match

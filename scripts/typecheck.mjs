@@ -19,6 +19,7 @@ export const PACKAGES = [
   'defect-report-linter',
   'log-signature-grouper',
   'webhook-harness',
+  'supply-chain-api',
   'release-gate',
   'exploratory-session-tracker',
   'api-drift-checker',
