@@ -1,0 +1,163 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796134532469,40,Reset to seed data,200,OK,Start from the seed data 1-1,text,true,,184,179,1,1,http://127.0.0.1:60379/reset,36,0,22
+1796134532580,26,8 Order the last unit,201,Created,Buyers for the last unit 2-1,text,true,,265,213,20,21,http://127.0.0.1:60379/sales-orders,26,0,2
+1796134532581,25,8 Order the last unit,201,Created,Buyers for the last unit 2-20,text,true,,265,213,20,21,http://127.0.0.1:60379/sales-orders,25,0,0
+1796134532580,26,8 Order the last unit,201,Created,Buyers for the last unit 2-2,text,true,,265,213,20,21,http://127.0.0.1:60379/sales-orders,26,0,1
+1796134532582,29,8 Order the last unit,201,Created,Buyers for the last unit 2-10,text,true,,265,213,17,18,http://127.0.0.1:60379/sales-orders,29,0,1
+1796134532582,29,8 Order the last unit,201,Created,Buyers for the last unit 2-8,text,true,,265,213,17,18,http://127.0.0.1:60379/sales-orders,29,0,1
+1796134532584,27,8 Order the last unit,201,Created,Buyers for the last unit 2-6,text,true,,265,213,17,18,http://127.0.0.1:60379/sales-orders,27,0,1
+1796134532584,28,8 Order the last unit,201,Created,Buyers for the last unit 2-12,text,true,,265,213,15,16,http://127.0.0.1:60379/sales-orders,28,0,1
+1796134532585,27,8 Order the last unit,201,Created,Buyers for the last unit 2-7,text,true,,265,213,14,15,http://127.0.0.1:60379/sales-orders,27,0,1
+1796134532585,27,8 Order the last unit,201,Created,Buyers for the last unit 2-9,text,true,,265,213,13,14,http://127.0.0.1:60379/sales-orders,27,0,1
+1796134532585,27,8 Order the last unit,201,Created,Buyers for the last unit 2-11,text,true,,265,213,13,14,http://127.0.0.1:60379/sales-orders,27,0,1
+1796134532586,27,8 Order the last unit,201,Created,Buyers for the last unit 2-3,text,true,,265,213,13,14,http://127.0.0.1:60379/sales-orders,27,0,1
+1796134532587,26,8 Order the last unit,201,Created,Buyers for the last unit 2-13,text,true,,265,213,13,14,http://127.0.0.1:60379/sales-orders,26,0,1
+1796134532588,25,8 Order the last unit,201,Created,Buyers for the last unit 2-4,text,true,,265,213,11,12,http://127.0.0.1:60379/sales-orders,25,0,1
+1796134532588,25,8 Order the last unit,201,Created,Buyers for the last unit 2-14,text,true,,265,213,11,12,http://127.0.0.1:60379/sales-orders,25,0,0
+1796134532589,24,8 Order the last unit,201,Created,Buyers for the last unit 2-5,text,true,,265,213,11,12,http://127.0.0.1:60379/sales-orders,24,0,1
+1796134532590,24,8 Order the last unit,201,Created,Buyers for the last unit 2-15,text,true,,265,213,5,6,http://127.0.0.1:60379/sales-orders,24,0,1
+1796134532591,24,8 Order the last unit,201,Created,Buyers for the last unit 2-18,text,true,,265,213,4,5,http://127.0.0.1:60379/sales-orders,24,0,1
+1796134532591,24,8 Order the last unit,201,Created,Buyers for the last unit 2-17,text,true,,265,213,4,5,http://127.0.0.1:60379/sales-orders,24,0,1
+1796134532591,24,8 Order the last unit,201,Created,Buyers for the last unit 2-16,text,true,,265,213,4,5,http://127.0.0.1:60379/sales-orders,24,0,1
+1796134532591,24,8 Order the last unit,201,Created,Buyers for the last unit 2-19,text,true,,265,213,2,3,http://127.0.0.1:60379/sales-orders,24,0,1
+1796134532597,2,1 Create purchase order,201,Created,"Buy, receive and ship 1-1",text,true,,304,271,1,21,http://127.0.0.1:60379/purchase-orders,2,0,1
+1796134532635,2,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-1",text,true,,444,266,1,1,http://127.0.0.1:60379/purchase-orders/PO-1001/receipts,2,0,0
+1796134532640,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-1",text,true,,438,266,1,1,http://127.0.0.1:60379/purchase-orders/PO-1001/receipts,1,0,0
+1796134532641,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-1",text,true,,331,272,1,1,http://127.0.0.1:60379/purchase-orders/PO-1001/receipts,1,0,0
+1796134532643,24,5 Place sales order,201,Created,"Buy, receive and ship 1-1",text,true,,267,214,1,1,http://127.0.0.1:60379/sales-orders,24,0,0
+1796134532668,1,6 Ship part of the order,201,Created,"Buy, receive and ship 1-1",text,true,,363,214,1,1,http://127.0.0.1:60379/sales-orders/SO-1023/shipments,1,0,0
+1796134532670,0,7 Ship the rest,201,Created,"Buy, receive and ship 1-1",text,true,,352,213,1,1,http://127.0.0.1:60379/sales-orders/SO-1023/shipments,0,0,0
+1796134532671,0,1 Create purchase order,201,Created,"Buy, receive and ship 1-1",text,true,,306,273,1,1,http://127.0.0.1:60379/purchase-orders,0,0,0
+1796134532672,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-1",text,true,,448,268,1,1,http://127.0.0.1:60379/purchase-orders/PO-1026/receipts,1,0,0
+1796134532673,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-1",text,true,,442,268,1,1,http://127.0.0.1:60379/purchase-orders/PO-1026/receipts,1,0,0
+1796134532674,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-1",text,true,,335,274,1,1,http://127.0.0.1:60379/purchase-orders/PO-1026/receipts,0,0,0
+1796134532675,23,5 Place sales order,201,Created,"Buy, receive and ship 1-1",text,true,,269,216,1,1,http://127.0.0.1:60379/sales-orders,23,0,0
+1796134532699,1,6 Ship part of the order,201,Created,"Buy, receive and ship 1-1",text,true,,365,213,1,1,http://127.0.0.1:60379/sales-orders/SO-1028/shipments,1,0,0
+1796134532700,1,7 Ship the rest,201,Created,"Buy, receive and ship 1-1",text,true,,356,213,1,1,http://127.0.0.1:60379/sales-orders/SO-1028/shipments,1,0,0
+1796134532701,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-1",text,true,,304,271,1,1,http://127.0.0.1:60379/purchase-orders,1,0,0
+1796134532702,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-1",text,true,,444,266,1,1,http://127.0.0.1:60379/purchase-orders/PO-1031/receipts,1,0,0
+1796134532703,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-1",text,true,,438,266,1,1,http://127.0.0.1:60379/purchase-orders/PO-1031/receipts,1,0,0
+1796134532704,0,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-1",text,true,,331,272,1,1,http://127.0.0.1:60379/purchase-orders/PO-1031/receipts,0,0,0
+1796134532705,25,5 Place sales order,201,Created,"Buy, receive and ship 1-1",text,true,,267,214,1,1,http://127.0.0.1:60379/sales-orders,25,0,0
+1796134532730,1,6 Ship part of the order,201,Created,"Buy, receive and ship 1-1",text,true,,364,214,1,1,http://127.0.0.1:60379/sales-orders/SO-1033/shipments,1,0,0
+1796134532732,0,7 Ship the rest,201,Created,"Buy, receive and ship 1-1",text,true,,353,214,1,1,http://127.0.0.1:60379/sales-orders/SO-1033/shipments,0,0,0
+1796134532733,0,1 Create purchase order,201,Created,"Buy, receive and ship 1-1",text,true,,304,271,1,1,http://127.0.0.1:60379/purchase-orders,0,0,0
+1796134532734,0,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-1",text,true,,444,266,1,1,http://127.0.0.1:60379/purchase-orders/PO-1036/receipts,0,0,0
+1796134532735,0,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-1",text,true,,438,266,1,1,http://127.0.0.1:60379/purchase-orders/PO-1036/receipts,0,0,0
+1796134532736,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-1",text,true,,331,272,1,1,http://127.0.0.1:60379/purchase-orders/PO-1036/receipts,1,0,0
+1796134532737,24,5 Place sales order,201,Created,"Buy, receive and ship 1-1",text,true,,267,214,1,1,http://127.0.0.1:60379/sales-orders,24,0,0
+1796134532762,0,6 Ship part of the order,201,Created,"Buy, receive and ship 1-1",text,true,,361,213,1,1,http://127.0.0.1:60379/sales-orders/SO-1038/shipments,0,0,0
+1796134532763,1,7 Ship the rest,201,Created,"Buy, receive and ship 1-1",text,true,,352,213,1,1,http://127.0.0.1:60379/sales-orders/SO-1038/shipments,1,0,0
+1796134532772,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-2",text,true,,304,271,1,1,http://127.0.0.1:60379/purchase-orders,1,0,0
+1796134532774,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-2",text,true,,444,266,1,1,http://127.0.0.1:60379/purchase-orders/PO-1041/receipts,1,0,0
+1796134532776,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-2",text,true,,438,266,1,1,http://127.0.0.1:60379/purchase-orders/PO-1041/receipts,1,0,0
+1796134532778,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-2",text,true,,331,272,1,1,http://127.0.0.1:60379/purchase-orders/PO-1041/receipts,1,0,0
+1796134532780,28,5 Place sales order,201,Created,"Buy, receive and ship 1-2",text,true,,267,214,1,1,http://127.0.0.1:60379/sales-orders,28,0,0
+1796134532808,1,6 Ship part of the order,201,Created,"Buy, receive and ship 1-2",text,true,,363,214,1,1,http://127.0.0.1:60379/sales-orders/SO-1043/shipments,1,0,0
+1796134532810,1,7 Ship the rest,201,Created,"Buy, receive and ship 1-2",text,true,,352,213,1,1,http://127.0.0.1:60379/sales-orders/SO-1043/shipments,1,0,0
+1796134532811,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-2",text,true,,306,273,1,1,http://127.0.0.1:60379/purchase-orders,1,0,0
+1796134532813,0,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-2",text,true,,448,268,1,1,http://127.0.0.1:60379/purchase-orders/PO-1046/receipts,0,0,0
+1796134532814,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-2",text,true,,442,268,1,1,http://127.0.0.1:60379/purchase-orders/PO-1046/receipts,1,0,0
+1796134532815,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-2",text,true,,335,274,1,1,http://127.0.0.1:60379/purchase-orders/PO-1046/receipts,1,0,0
+1796134532816,24,5 Place sales order,201,Created,"Buy, receive and ship 1-2",text,true,,269,216,1,1,http://127.0.0.1:60379/sales-orders,24,0,0
+1796134532840,1,6 Ship part of the order,201,Created,"Buy, receive and ship 1-2",text,true,,365,213,1,1,http://127.0.0.1:60379/sales-orders/SO-1048/shipments,1,0,0
+1796134532842,1,7 Ship the rest,201,Created,"Buy, receive and ship 1-2",text,true,,356,213,1,1,http://127.0.0.1:60379/sales-orders/SO-1048/shipments,1,0,0
+1796134532844,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-2",text,true,,304,271,1,1,http://127.0.0.1:60379/purchase-orders,1,0,0
+1796134532846,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-2",text,true,,444,266,1,1,http://127.0.0.1:60379/purchase-orders/PO-1051/receipts,1,0,0
+1796134532847,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-2",text,true,,438,266,1,1,http://127.0.0.1:60379/purchase-orders/PO-1051/receipts,1,0,0
+1796134532849,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-2",text,true,,331,272,1,1,http://127.0.0.1:60379/purchase-orders/PO-1051/receipts,1,0,0
+1796134532851,21,5 Place sales order,201,Created,"Buy, receive and ship 1-2",text,true,,267,214,1,1,http://127.0.0.1:60379/sales-orders,21,0,0
+1796134532873,1,6 Ship part of the order,201,Created,"Buy, receive and ship 1-2",text,true,,364,214,1,1,http://127.0.0.1:60379/sales-orders/SO-1053/shipments,1,0,0
+1796134532875,1,7 Ship the rest,201,Created,"Buy, receive and ship 1-2",text,true,,353,214,1,1,http://127.0.0.1:60379/sales-orders/SO-1053/shipments,1,0,0
+1796134532877,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-2",text,true,,304,271,1,1,http://127.0.0.1:60379/purchase-orders,1,0,0
+1796134532879,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-2",text,true,,444,266,1,1,http://127.0.0.1:60379/purchase-orders/PO-1056/receipts,1,0,0
+1796134532881,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-2",text,true,,438,266,1,1,http://127.0.0.1:60379/purchase-orders/PO-1056/receipts,1,0,0
+1796134532883,2,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-2",text,true,,331,272,1,1,http://127.0.0.1:60379/purchase-orders/PO-1056/receipts,2,0,0
+1796134532885,33,5 Place sales order,201,Created,"Buy, receive and ship 1-2",text,true,,267,214,1,1,http://127.0.0.1:60379/sales-orders,33,0,0
+1796134532919,1,6 Ship part of the order,201,Created,"Buy, receive and ship 1-2",text,true,,361,213,1,1,http://127.0.0.1:60379/sales-orders/SO-1058/shipments,1,0,0
+1796134532920,2,7 Ship the rest,201,Created,"Buy, receive and ship 1-2",text,true,,352,213,1,1,http://127.0.0.1:60379/sales-orders/SO-1058/shipments,1,0,0
+1796134532969,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-3",text,true,,304,271,1,1,http://127.0.0.1:60379/purchase-orders,1,0,0
+1796134532971,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-3",text,true,,444,266,1,1,http://127.0.0.1:60379/purchase-orders/PO-1061/receipts,1,0,0
+1796134532972,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-3",text,true,,438,266,1,1,http://127.0.0.1:60379/purchase-orders/PO-1061/receipts,1,0,0
+1796134532973,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-3",text,true,,331,272,1,1,http://127.0.0.1:60379/purchase-orders/PO-1061/receipts,1,0,0
+1796134532975,36,5 Place sales order,201,Created,"Buy, receive and ship 1-3",text,true,,267,214,1,1,http://127.0.0.1:60379/sales-orders,36,0,0
+1796134533011,1,6 Ship part of the order,201,Created,"Buy, receive and ship 1-3",text,true,,363,214,1,1,http://127.0.0.1:60379/sales-orders/SO-1063/shipments,1,0,0
+1796134533013,1,7 Ship the rest,201,Created,"Buy, receive and ship 1-3",text,true,,352,213,1,1,http://127.0.0.1:60379/sales-orders/SO-1063/shipments,1,0,0
+1796134533015,0,1 Create purchase order,201,Created,"Buy, receive and ship 1-3",text,true,,306,273,1,1,http://127.0.0.1:60379/purchase-orders,0,0,0
+1796134533016,0,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-3",text,true,,449,269,1,1,http://127.0.0.1:60379/purchase-orders/PO-1066/receipts,0,0,0
+1796134533017,0,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-3",text,true,,443,269,1,1,http://127.0.0.1:60379/purchase-orders/PO-1066/receipts,0,0,0
+1796134533018,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-3",text,true,,335,275,1,1,http://127.0.0.1:60379/purchase-orders/PO-1066/receipts,1,0,0
+1796134533019,22,5 Place sales order,201,Created,"Buy, receive and ship 1-3",text,true,,269,216,1,1,http://127.0.0.1:60379/sales-orders,22,0,0
+1796134533042,0,6 Ship part of the order,201,Created,"Buy, receive and ship 1-3",text,true,,365,213,1,1,http://127.0.0.1:60379/sales-orders/SO-1068/shipments,0,0,0
+1796134533043,1,7 Ship the rest,201,Created,"Buy, receive and ship 1-3",text,true,,356,213,1,1,http://127.0.0.1:60379/sales-orders/SO-1068/shipments,0,0,0
+1796134533044,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-3",text,true,,304,271,1,1,http://127.0.0.1:60379/purchase-orders,1,0,0
+1796134533045,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-3",text,true,,445,267,1,1,http://127.0.0.1:60379/purchase-orders/PO-1071/receipts,1,0,0
+1796134533046,0,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-3",text,true,,439,267,1,1,http://127.0.0.1:60379/purchase-orders/PO-1071/receipts,0,0,0
+1796134533047,0,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-3",text,true,,331,273,1,1,http://127.0.0.1:60379/purchase-orders/PO-1071/receipts,0,0,0
+1796134533048,25,5 Place sales order,201,Created,"Buy, receive and ship 1-3",text,true,,267,214,1,1,http://127.0.0.1:60379/sales-orders,25,0,0
+1796134533074,0,6 Ship part of the order,201,Created,"Buy, receive and ship 1-3",text,true,,364,214,1,1,http://127.0.0.1:60379/sales-orders/SO-1073/shipments,0,0,0
+1796134533075,1,7 Ship the rest,201,Created,"Buy, receive and ship 1-3",text,true,,353,214,1,1,http://127.0.0.1:60379/sales-orders/SO-1073/shipments,1,0,0
+1796134533076,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-3",text,true,,304,271,1,1,http://127.0.0.1:60379/purchase-orders,1,0,0
+1796134533078,0,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-3",text,true,,445,267,1,1,http://127.0.0.1:60379/purchase-orders/PO-1076/receipts,0,0,0
+1796134533079,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-3",text,true,,439,267,1,1,http://127.0.0.1:60379/purchase-orders/PO-1076/receipts,1,0,0
+1796134533080,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-3",text,true,,331,273,1,1,http://127.0.0.1:60379/purchase-orders/PO-1076/receipts,1,0,0
+1796134533082,24,5 Place sales order,201,Created,"Buy, receive and ship 1-3",text,true,,267,214,1,1,http://127.0.0.1:60379/sales-orders,24,0,0
+1796134533107,2,6 Ship part of the order,201,Created,"Buy, receive and ship 1-3",text,true,,361,213,1,1,http://127.0.0.1:60379/sales-orders/SO-1078/shipments,2,0,0
+1796134533110,2,7 Ship the rest,201,Created,"Buy, receive and ship 1-3",text,true,,352,213,1,1,http://127.0.0.1:60379/sales-orders/SO-1078/shipments,2,0,0
+1796134533170,4,1 Create purchase order,201,Created,"Buy, receive and ship 1-4",text,true,,304,271,1,1,http://127.0.0.1:60379/purchase-orders,3,0,2
+1796134533175,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-4",text,true,,445,267,1,1,http://127.0.0.1:60379/purchase-orders/PO-1081/receipts,1,0,0
+1796134533177,2,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-4",text,true,,439,267,1,1,http://127.0.0.1:60379/purchase-orders/PO-1081/receipts,2,0,0
+1796134533179,2,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-4",text,true,,331,273,1,1,http://127.0.0.1:60379/purchase-orders/PO-1081/receipts,2,0,0
+1796134533182,33,5 Place sales order,201,Created,"Buy, receive and ship 1-4",text,true,,267,214,1,1,http://127.0.0.1:60379/sales-orders,32,0,0
+1796134533216,2,6 Ship part of the order,201,Created,"Buy, receive and ship 1-4",text,true,,363,214,1,1,http://127.0.0.1:60379/sales-orders/SO-1083/shipments,2,0,0
+1796134533219,2,7 Ship the rest,201,Created,"Buy, receive and ship 1-4",text,true,,352,213,1,1,http://127.0.0.1:60379/sales-orders/SO-1083/shipments,2,0,0
+1796134533222,2,1 Create purchase order,201,Created,"Buy, receive and ship 1-4",text,true,,306,273,1,1,http://127.0.0.1:60379/purchase-orders,2,0,0
+1796134533225,2,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-4",text,true,,449,269,1,1,http://127.0.0.1:60379/purchase-orders/PO-1086/receipts,2,0,0
+1796134533228,2,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-4",text,true,,443,269,1,1,http://127.0.0.1:60379/purchase-orders/PO-1086/receipts,2,0,0
+1796134533231,2,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-4",text,true,,335,275,1,1,http://127.0.0.1:60379/purchase-orders/PO-1086/receipts,2,0,0
+1796134533234,28,5 Place sales order,201,Created,"Buy, receive and ship 1-4",text,true,,269,216,1,1,http://127.0.0.1:60379/sales-orders,28,0,0
+1796134533263,1,6 Ship part of the order,201,Created,"Buy, receive and ship 1-4",text,true,,365,213,1,1,http://127.0.0.1:60379/sales-orders/SO-1088/shipments,1,0,0
+1796134533265,2,7 Ship the rest,201,Created,"Buy, receive and ship 1-4",text,true,,356,213,1,1,http://127.0.0.1:60379/sales-orders/SO-1088/shipments,2,0,0
+1796134533268,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-4",text,true,,304,271,1,1,http://127.0.0.1:60379/purchase-orders,1,0,0
+1796134533270,2,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-4",text,true,,445,267,1,1,http://127.0.0.1:60379/purchase-orders/PO-1091/receipts,2,0,0
+1796134533273,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-4",text,true,,439,267,1,1,http://127.0.0.1:60379/purchase-orders/PO-1091/receipts,1,0,0
+1796134533275,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-4",text,true,,331,273,1,1,http://127.0.0.1:60379/purchase-orders/PO-1091/receipts,1,0,0
+1796134533278,32,5 Place sales order,201,Created,"Buy, receive and ship 1-4",text,true,,267,214,1,1,http://127.0.0.1:60379/sales-orders,32,0,0
+1796134533311,1,6 Ship part of the order,201,Created,"Buy, receive and ship 1-4",text,true,,364,214,1,1,http://127.0.0.1:60379/sales-orders/SO-1093/shipments,1,0,0
+1796134533313,2,7 Ship the rest,201,Created,"Buy, receive and ship 1-4",text,true,,353,214,1,1,http://127.0.0.1:60379/sales-orders/SO-1093/shipments,2,0,0
+1796134533316,2,1 Create purchase order,201,Created,"Buy, receive and ship 1-4",text,true,,304,271,1,1,http://127.0.0.1:60379/purchase-orders,2,0,0
+1796134533319,3,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-4",text,true,,445,267,1,1,http://127.0.0.1:60379/purchase-orders/PO-1096/receipts,2,0,0
+1796134533323,2,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-4",text,true,,439,267,1,1,http://127.0.0.1:60379/purchase-orders/PO-1096/receipts,2,0,0
+1796134533326,2,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-4",text,true,,331,273,1,1,http://127.0.0.1:60379/purchase-orders/PO-1096/receipts,2,0,0
+1796134533329,28,5 Place sales order,201,Created,"Buy, receive and ship 1-4",text,true,,267,214,1,1,http://127.0.0.1:60379/sales-orders,28,0,0
+1796134533359,1,6 Ship part of the order,201,Created,"Buy, receive and ship 1-4",text,true,,361,213,1,1,http://127.0.0.1:60379/sales-orders/SO-1098/shipments,1,0,0
+1796134533361,2,7 Ship the rest,201,Created,"Buy, receive and ship 1-4",text,true,,352,213,1,1,http://127.0.0.1:60379/sales-orders/SO-1098/shipments,2,0,0
+1796134533367,3,1 Create purchase order,201,Created,"Buy, receive and ship 1-5",text,true,,304,271,1,1,http://127.0.0.1:60379/purchase-orders,3,0,2
+1796134533372,2,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-5",text,true,,445,267,1,1,http://127.0.0.1:60379/purchase-orders/PO-1101/receipts,2,0,0
+1796134533375,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-5",text,true,,439,267,1,1,http://127.0.0.1:60379/purchase-orders/PO-1101/receipts,1,0,0
+1796134533377,2,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-5",text,true,,331,273,1,1,http://127.0.0.1:60379/purchase-orders/PO-1101/receipts,2,0,0
+1796134533379,25,5 Place sales order,201,Created,"Buy, receive and ship 1-5",text,true,,267,214,1,1,http://127.0.0.1:60379/sales-orders,25,0,0
+1796134533405,3,6 Ship part of the order,201,Created,"Buy, receive and ship 1-5",text,true,,363,214,1,1,http://127.0.0.1:60379/sales-orders/SO-1103/shipments,3,0,0
+1796134533409,1,7 Ship the rest,201,Created,"Buy, receive and ship 1-5",text,true,,352,213,1,1,http://127.0.0.1:60379/sales-orders/SO-1103/shipments,1,0,0
+1796134533411,2,1 Create purchase order,201,Created,"Buy, receive and ship 1-5",text,true,,306,273,1,1,http://127.0.0.1:60379/purchase-orders,2,0,0
+1796134533415,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-5",text,true,,449,269,1,1,http://127.0.0.1:60379/purchase-orders/PO-1106/receipts,1,0,0
+1796134533417,3,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-5",text,true,,443,269,1,1,http://127.0.0.1:60379/purchase-orders/PO-1106/receipts,3,0,0
+1796134533421,2,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-5",text,true,,335,275,1,1,http://127.0.0.1:60379/purchase-orders/PO-1106/receipts,2,0,0
+1796134533425,25,5 Place sales order,201,Created,"Buy, receive and ship 1-5",text,true,,269,216,1,1,http://127.0.0.1:60379/sales-orders,25,0,0
+1796134533451,0,6 Ship part of the order,201,Created,"Buy, receive and ship 1-5",text,true,,365,213,1,1,http://127.0.0.1:60379/sales-orders/SO-1108/shipments,0,0,0
+1796134533452,1,7 Ship the rest,201,Created,"Buy, receive and ship 1-5",text,true,,356,213,1,1,http://127.0.0.1:60379/sales-orders/SO-1108/shipments,1,0,0
+1796134533453,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-5",text,true,,304,271,1,1,http://127.0.0.1:60379/purchase-orders,1,0,0
+1796134533454,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-5",text,true,,445,267,1,1,http://127.0.0.1:60379/purchase-orders/PO-1111/receipts,1,0,0
+1796134533455,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-5",text,true,,439,267,1,1,http://127.0.0.1:60379/purchase-orders/PO-1111/receipts,1,0,0
+1796134533456,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-5",text,true,,331,273,1,1,http://127.0.0.1:60379/purchase-orders/PO-1111/receipts,1,0,0
+1796134533457,23,5 Place sales order,201,Created,"Buy, receive and ship 1-5",text,true,,267,214,1,1,http://127.0.0.1:60379/sales-orders,23,0,0
+1796134533481,0,6 Ship part of the order,201,Created,"Buy, receive and ship 1-5",text,true,,364,214,1,1,http://127.0.0.1:60379/sales-orders/SO-1113/shipments,0,0,0
+1796134533482,0,7 Ship the rest,201,Created,"Buy, receive and ship 1-5",text,true,,353,214,1,1,http://127.0.0.1:60379/sales-orders/SO-1113/shipments,0,0,0
+1796134533483,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-5",text,true,,304,271,1,1,http://127.0.0.1:60379/purchase-orders,1,0,0
+1796134533484,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-5",text,true,,445,267,1,1,http://127.0.0.1:60379/purchase-orders/PO-1116/receipts,1,0,0
+1796134533485,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-5",text,true,,439,267,1,1,http://127.0.0.1:60379/purchase-orders/PO-1116/receipts,1,0,0
+1796134533486,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-5",text,true,,331,273,1,1,http://127.0.0.1:60379/purchase-orders/PO-1116/receipts,1,0,0
+1796134533487,24,5 Place sales order,201,Created,"Buy, receive and ship 1-5",text,true,,267,214,1,1,http://127.0.0.1:60379/sales-orders,24,0,0
+1796134533511,1,6 Ship part of the order,201,Created,"Buy, receive and ship 1-5",text,true,,361,213,1,1,http://127.0.0.1:60379/sales-orders/SO-1118/shipments,1,0,0
+1796134533512,1,7 Ship the rest,201,Created,"Buy, receive and ship 1-5",text,true,,352,213,1,1,http://127.0.0.1:60379/sales-orders/SO-1118/shipments,1,0,0
+1796134533515,1,9 Read the last unit's stock,200,OK,Check the last unit was sold once 1-1,text,false,"Value in json path '$.reserved' expected to be '1', but found '20'",268,165,1,1,http://127.0.0.1:60379/items/STAND-1,1,0,0

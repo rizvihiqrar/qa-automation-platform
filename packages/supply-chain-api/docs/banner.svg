@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240" role="img" aria-labelledby="t d">
+  <title id="t">supply-chain-api</title>
+  <desc id="d">Purchasing, inventory and shipping: four worked examples, each with a planted bug, and a JMeter plan over the same flow</desc>
+  <rect width="1200" height="240" rx="16" fill="#1f2a37"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="#f3f4f6">
+    <text x="60" y="100" font-size="52" font-weight="700">supply-chain-api</text>
+    <text x="60" y="150" font-size="24" fill="#cbd5e1">Buy, receive, reserve, ship: four ways stock goes wrong, each caught by a test</text>
+  </g>
+  <g font-family="Consolas, Menlo, monospace" font-size="18" fill="#93c5fd">
+    <text x="60" y="200">purchase order → receipt → stock → sales order → shipment</text>
+  </g>
+  <g fill="none" stroke="#60a5fa" stroke-width="3">
+    <rect x="980" y="60" width="70" height="50" rx="4"/>
+    <rect x="1060" y="60" width="70" height="50" rx="4"/>
+    <rect x="1020" y="120" width="70" height="50" rx="4"/>
+  </g>
+</svg>

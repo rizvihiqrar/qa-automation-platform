@@ -1,0 +1,223 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796136400421,184,Reset to seed data,200,OK,Start from the seed data 1-1,text,true,,184,179,1,1,http://127.0.0.1:61787/reset,179,0,30
+1796136400676,6,8 Order the last unit,409,Conflict,Buyers for the last unit 2-8,text,true,,286,213,20,21,http://127.0.0.1:61787/sales-orders,6,0,1
+1796136400676,5,8 Order the last unit,409,Conflict,Buyers for the last unit 2-6,text,true,,286,213,20,21,http://127.0.0.1:61787/sales-orders,5,0,1
+1796136400676,7,8 Order the last unit,409,Conflict,Buyers for the last unit 2-1,text,true,,286,213,20,21,http://127.0.0.1:61787/sales-orders,7,0,2
+1796136400676,6,8 Order the last unit,409,Conflict,Buyers for the last unit 2-9,text,true,,286,213,20,21,http://127.0.0.1:61787/sales-orders,6,0,1
+1796136400677,6,8 Order the last unit,409,Conflict,Buyers for the last unit 2-10,text,true,,286,213,20,21,http://127.0.0.1:61787/sales-orders,6,0,1
+1796136400678,10,8 Order the last unit,409,Conflict,Buyers for the last unit 2-7,text,true,,286,213,15,16,http://127.0.0.1:61787/sales-orders,10,0,0
+1796136400676,13,8 Order the last unit,409,Conflict,Buyers for the last unit 2-4,text,true,,286,213,14,15,http://127.0.0.1:61787/sales-orders,13,0,3
+1796136400678,12,8 Order the last unit,409,Conflict,Buyers for the last unit 2-20,text,true,,286,213,14,15,http://127.0.0.1:61787/sales-orders,11,0,1
+1796136400679,11,8 Order the last unit,409,Conflict,Buyers for the last unit 2-3,text,true,,286,213,13,14,http://127.0.0.1:61787/sales-orders,11,0,1
+1796136400679,11,8 Order the last unit,409,Conflict,Buyers for the last unit 2-5,text,true,,286,213,12,13,http://127.0.0.1:61787/sales-orders,11,0,1
+1796136400680,11,8 Order the last unit,409,Conflict,Buyers for the last unit 2-11,text,true,,286,213,11,12,http://127.0.0.1:61787/sales-orders,11,0,1
+1796136400680,11,8 Order the last unit,409,Conflict,Buyers for the last unit 2-13,text,true,,286,213,11,12,http://127.0.0.1:61787/sales-orders,11,0,1
+1796136400682,9,8 Order the last unit,409,Conflict,Buyers for the last unit 2-12,text,true,,286,213,8,9,http://127.0.0.1:61787/sales-orders,9,0,1
+1796136400682,10,8 Order the last unit,409,Conflict,Buyers for the last unit 2-14,text,true,,286,213,8,9,http://127.0.0.1:61787/sales-orders,10,0,1
+1796136400684,10,8 Order the last unit,409,Conflict,Buyers for the last unit 2-18,text,true,,286,213,6,7,http://127.0.0.1:61787/sales-orders,10,0,1
+1796136400684,10,8 Order the last unit,409,Conflict,Buyers for the last unit 2-15,text,true,,286,213,6,7,http://127.0.0.1:61787/sales-orders,10,0,1
+1796136400685,10,8 Order the last unit,409,Conflict,Buyers for the last unit 2-19,text,true,,286,213,6,7,http://127.0.0.1:61787/sales-orders,9,0,1
+1796136400686,9,8 Order the last unit,409,Conflict,Buyers for the last unit 2-16,text,true,,286,213,6,7,http://127.0.0.1:61787/sales-orders,9,0,1
+1796136400686,9,8 Order the last unit,409,Conflict,Buyers for the last unit 2-17,text,true,,286,213,4,5,http://127.0.0.1:61787/sales-orders,9,0,1
+1796136400676,24,8 Order the last unit,201,Created,Buyers for the last unit 2-2,text,true,,265,213,1,2,http://127.0.0.1:61787/sales-orders,24,0,1
+1796136400698,2,1 Create purchase order,201,Created,"Buy, receive and ship 1-1",text,true,,304,271,1,2,http://127.0.0.1:61787/purchase-orders,2,0,1
+1796136400736,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-1",text,true,,444,266,1,1,http://127.0.0.1:61787/purchase-orders/PO-1001/receipts,1,0,0
+1796136400740,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-1",text,true,,438,266,1,1,http://127.0.0.1:61787/purchase-orders/PO-1001/receipts,1,0,0
+1796136400742,0,4 Over-receipt is refused,201,Created,"Buy, receive and ship 1-1",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[201]]]
+
+****** comparison: [[[409]]]
+
+/",450,272,1,1,http://127.0.0.1:61787/purchase-orders/PO-1001/receipts,0,0,0
+1796136400744,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-1",text,true,,306,273,1,1,http://127.0.0.1:61787/purchase-orders,1,0,0
+1796136400746,0,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-1",text,true,,448,268,1,1,http://127.0.0.1:61787/purchase-orders/PO-1005/receipts,0,0,0
+1796136400747,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-1",text,true,,442,268,1,1,http://127.0.0.1:61787/purchase-orders/PO-1005/receipts,1,0,0
+1796136400748,1,4 Over-receipt is refused,201,Created,"Buy, receive and ship 1-1",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[201]]]
+
+****** comparison: [[[409]]]
+
+/",454,274,1,1,http://127.0.0.1:61787/purchase-orders/PO-1005/receipts,1,0,0
+1796136400749,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-1",text,true,,304,271,1,1,http://127.0.0.1:61787/purchase-orders,1,0,0
+1796136400750,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-1",text,true,,444,266,1,1,http://127.0.0.1:61787/purchase-orders/PO-1008/receipts,1,0,0
+1796136400752,0,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-1",text,true,,438,266,1,1,http://127.0.0.1:61787/purchase-orders/PO-1008/receipts,0,0,0
+1796136400753,1,4 Over-receipt is refused,201,Created,"Buy, receive and ship 1-1",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[201]]]
+
+****** comparison: [[[409]]]
+
+/",450,272,1,1,http://127.0.0.1:61787/purchase-orders/PO-1008/receipts,1,0,0
+1796136400754,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-1",text,true,,304,271,1,1,http://127.0.0.1:61787/purchase-orders,1,0,0
+1796136400755,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-1",text,true,,444,266,1,1,http://127.0.0.1:61787/purchase-orders/PO-1011/receipts,1,0,0
+1796136400756,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-1",text,true,,438,266,1,1,http://127.0.0.1:61787/purchase-orders/PO-1011/receipts,1,0,0
+1796136400757,1,4 Over-receipt is refused,201,Created,"Buy, receive and ship 1-1",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[201]]]
+
+****** comparison: [[[409]]]
+
+/",450,272,1,1,http://127.0.0.1:61787/purchase-orders/PO-1011/receipts,1,0,0
+1796136400889,2,1 Create purchase order,201,Created,"Buy, receive and ship 1-2",text,true,,304,271,1,1,http://127.0.0.1:61787/purchase-orders,2,0,1
+1796136400891,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-2",text,true,,444,266,1,1,http://127.0.0.1:61787/purchase-orders/PO-1014/receipts,1,0,0
+1796136400893,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-2",text,true,,438,266,1,1,http://127.0.0.1:61787/purchase-orders/PO-1014/receipts,1,0,0
+1796136400894,2,4 Over-receipt is refused,201,Created,"Buy, receive and ship 1-2",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[201]]]
+
+****** comparison: [[[409]]]
+
+/",450,272,1,1,http://127.0.0.1:61787/purchase-orders/PO-1014/receipts,2,0,0
+1796136400897,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-2",text,true,,306,273,1,1,http://127.0.0.1:61787/purchase-orders,1,0,0
+1796136400898,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-2",text,true,,448,268,1,1,http://127.0.0.1:61787/purchase-orders/PO-1017/receipts,1,0,0
+1796136400900,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-2",text,true,,442,268,1,1,http://127.0.0.1:61787/purchase-orders/PO-1017/receipts,1,0,0
+1796136400902,1,4 Over-receipt is refused,201,Created,"Buy, receive and ship 1-2",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[201]]]
+
+****** comparison: [[[409]]]
+
+/",454,274,1,1,http://127.0.0.1:61787/purchase-orders/PO-1017/receipts,1,0,0
+1796136400904,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-2",text,true,,304,271,1,1,http://127.0.0.1:61787/purchase-orders,1,0,0
+1796136400906,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-2",text,true,,444,266,1,1,http://127.0.0.1:61787/purchase-orders/PO-1020/receipts,1,0,0
+1796136400908,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-2",text,true,,438,266,1,1,http://127.0.0.1:61787/purchase-orders/PO-1020/receipts,1,0,0
+1796136400909,1,4 Over-receipt is refused,201,Created,"Buy, receive and ship 1-2",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[201]]]
+
+****** comparison: [[[409]]]
+
+/",450,272,1,1,http://127.0.0.1:61787/purchase-orders/PO-1020/receipts,1,0,0
+1796136400910,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-2",text,true,,304,271,1,1,http://127.0.0.1:61787/purchase-orders,1,0,0
+1796136400912,0,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-2",text,true,,444,266,1,1,http://127.0.0.1:61787/purchase-orders/PO-1023/receipts,0,0,0
+1796136400913,0,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-2",text,true,,438,266,1,1,http://127.0.0.1:61787/purchase-orders/PO-1023/receipts,0,0,0
+1796136400914,1,4 Over-receipt is refused,201,Created,"Buy, receive and ship 1-2",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[201]]]
+
+****** comparison: [[[409]]]
+
+/",450,272,1,1,http://127.0.0.1:61787/purchase-orders/PO-1023/receipts,1,0,0
+1796136401067,3,1 Create purchase order,201,Created,"Buy, receive and ship 1-3",text,true,,304,271,1,1,http://127.0.0.1:61787/purchase-orders,3,0,2
+1796136401071,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-3",text,true,,444,266,1,1,http://127.0.0.1:61787/purchase-orders/PO-1026/receipts,1,0,0
+1796136401073,2,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-3",text,true,,438,266,1,1,http://127.0.0.1:61787/purchase-orders/PO-1026/receipts,2,0,0
+1796136401076,2,4 Over-receipt is refused,201,Created,"Buy, receive and ship 1-3",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[201]]]
+
+****** comparison: [[[409]]]
+
+/",450,272,1,1,http://127.0.0.1:61787/purchase-orders/PO-1026/receipts,1,0,0
+1796136401078,2,1 Create purchase order,201,Created,"Buy, receive and ship 1-3",text,true,,306,273,1,1,http://127.0.0.1:61787/purchase-orders,2,0,0
+1796136401080,2,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-3",text,true,,449,269,1,1,http://127.0.0.1:61787/purchase-orders/PO-1029/receipts,2,0,0
+1796136401083,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-3",text,true,,443,269,1,1,http://127.0.0.1:61787/purchase-orders/PO-1029/receipts,1,0,0
+1796136401085,2,4 Over-receipt is refused,201,Created,"Buy, receive and ship 1-3",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[201]]]
+
+****** comparison: [[[409]]]
+
+/",455,275,1,1,http://127.0.0.1:61787/purchase-orders/PO-1029/receipts,2,0,0
+1796136401088,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-3",text,true,,304,271,1,1,http://127.0.0.1:61787/purchase-orders,1,0,0
+1796136401090,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-3",text,true,,445,267,1,1,http://127.0.0.1:61787/purchase-orders/PO-1032/receipts,1,0,0
+1796136401092,2,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-3",text,true,,439,267,1,1,http://127.0.0.1:61787/purchase-orders/PO-1032/receipts,2,0,0
+1796136401095,1,4 Over-receipt is refused,201,Created,"Buy, receive and ship 1-3",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[201]]]
+
+****** comparison: [[[409]]]
+
+/",451,273,1,1,http://127.0.0.1:61787/purchase-orders/PO-1032/receipts,1,0,0
+1796136401097,2,1 Create purchase order,201,Created,"Buy, receive and ship 1-3",text,true,,304,271,1,1,http://127.0.0.1:61787/purchase-orders,2,0,0
+1796136401100,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-3",text,true,,445,267,1,1,http://127.0.0.1:61787/purchase-orders/PO-1035/receipts,1,0,0
+1796136401102,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-3",text,true,,439,267,1,1,http://127.0.0.1:61787/purchase-orders/PO-1035/receipts,1,0,0
+1796136401104,1,4 Over-receipt is refused,201,Created,"Buy, receive and ship 1-3",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[201]]]
+
+****** comparison: [[[409]]]
+
+/",451,273,1,1,http://127.0.0.1:61787/purchase-orders/PO-1035/receipts,1,0,0
+1796136401269,5,1 Create purchase order,201,Created,"Buy, receive and ship 1-4",text,true,,304,271,1,1,http://127.0.0.1:61787/purchase-orders,5,0,2
+1796136401276,3,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-4",text,true,,445,267,1,1,http://127.0.0.1:61787/purchase-orders/PO-1038/receipts,3,0,0
+1796136401280,3,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-4",text,true,,439,267,1,1,http://127.0.0.1:61787/purchase-orders/PO-1038/receipts,3,0,0
+1796136401285,3,4 Over-receipt is refused,201,Created,"Buy, receive and ship 1-4",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[201]]]
+
+****** comparison: [[[409]]]
+
+/",451,273,1,1,http://127.0.0.1:61787/purchase-orders/PO-1038/receipts,3,0,0
+1796136401290,4,1 Create purchase order,201,Created,"Buy, receive and ship 1-4",text,true,,306,273,1,1,http://127.0.0.1:61787/purchase-orders,4,0,0
+1796136401296,3,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-4",text,true,,449,269,1,1,http://127.0.0.1:61787/purchase-orders/PO-1041/receipts,2,0,0
+1796136401300,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-4",text,true,,443,269,1,1,http://127.0.0.1:61787/purchase-orders/PO-1041/receipts,1,0,0
+1796136401302,2,4 Over-receipt is refused,201,Created,"Buy, receive and ship 1-4",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[201]]]
+
+****** comparison: [[[409]]]
+
+/",455,275,1,1,http://127.0.0.1:61787/purchase-orders/PO-1041/receipts,2,0,0
+1796136401305,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-4",text,true,,304,271,1,1,http://127.0.0.1:61787/purchase-orders,1,0,0
+1796136401307,2,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-4",text,true,,445,267,1,1,http://127.0.0.1:61787/purchase-orders/PO-1044/receipts,1,0,0
+1796136401309,2,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-4",text,true,,439,267,1,1,http://127.0.0.1:61787/purchase-orders/PO-1044/receipts,2,0,0
+1796136401312,1,4 Over-receipt is refused,201,Created,"Buy, receive and ship 1-4",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[201]]]
+
+****** comparison: [[[409]]]
+
+/",451,273,1,1,http://127.0.0.1:61787/purchase-orders/PO-1044/receipts,1,0,0
+1796136401314,2,1 Create purchase order,201,Created,"Buy, receive and ship 1-4",text,true,,304,271,1,1,http://127.0.0.1:61787/purchase-orders,1,0,0
+1796136401316,2,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-4",text,true,,445,267,1,1,http://127.0.0.1:61787/purchase-orders/PO-1047/receipts,2,0,0
+1796136401319,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-4",text,true,,439,267,1,1,http://127.0.0.1:61787/purchase-orders/PO-1047/receipts,1,0,0
+1796136401320,1,4 Over-receipt is refused,201,Created,"Buy, receive and ship 1-4",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[201]]]
+
+****** comparison: [[[409]]]
+
+/",451,273,1,1,http://127.0.0.1:61787/purchase-orders/PO-1047/receipts,1,0,0
+1796136401463,2,1 Create purchase order,201,Created,"Buy, receive and ship 1-5",text,true,,304,271,1,1,http://127.0.0.1:61787/purchase-orders,2,0,1
+1796136401466,0,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-5",text,true,,445,267,1,1,http://127.0.0.1:61787/purchase-orders/PO-1050/receipts,0,0,0
+1796136401467,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-5",text,true,,439,267,1,1,http://127.0.0.1:61787/purchase-orders/PO-1050/receipts,1,0,0
+1796136401468,1,4 Over-receipt is refused,201,Created,"Buy, receive and ship 1-5",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[201]]]
+
+****** comparison: [[[409]]]
+
+/",451,273,1,1,http://127.0.0.1:61787/purchase-orders/PO-1050/receipts,1,0,0
+1796136401469,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-5",text,true,,306,273,1,1,http://127.0.0.1:61787/purchase-orders,1,0,0
+1796136401470,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-5",text,true,,449,269,1,1,http://127.0.0.1:61787/purchase-orders/PO-1053/receipts,1,0,0
+1796136401471,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-5",text,true,,443,269,1,1,http://127.0.0.1:61787/purchase-orders/PO-1053/receipts,1,0,0
+1796136401472,1,4 Over-receipt is refused,201,Created,"Buy, receive and ship 1-5",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[201]]]
+
+****** comparison: [[[409]]]
+
+/",455,275,1,1,http://127.0.0.1:61787/purchase-orders/PO-1053/receipts,1,0,0
+1796136401473,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-5",text,true,,304,271,1,1,http://127.0.0.1:61787/purchase-orders,1,0,0
+1796136401474,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-5",text,true,,445,267,1,1,http://127.0.0.1:61787/purchase-orders/PO-1056/receipts,1,0,0
+1796136401475,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-5",text,true,,439,267,1,1,http://127.0.0.1:61787/purchase-orders/PO-1056/receipts,1,0,0
+1796136401476,1,4 Over-receipt is refused,201,Created,"Buy, receive and ship 1-5",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[201]]]
+
+****** comparison: [[[409]]]
+
+/",451,273,1,1,http://127.0.0.1:61787/purchase-orders/PO-1056/receipts,1,0,0
+1796136401477,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-5",text,true,,304,271,1,1,http://127.0.0.1:61787/purchase-orders,1,0,0
+1796136401478,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-5",text,true,,445,267,1,1,http://127.0.0.1:61787/purchase-orders/PO-1059/receipts,1,0,0
+1796136401480,0,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-5",text,true,,439,267,1,1,http://127.0.0.1:61787/purchase-orders/PO-1059/receipts,0,0,0
+1796136401481,0,4 Over-receipt is refused,201,Created,"Buy, receive and ship 1-5",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[201]]]
+
+****** comparison: [[[409]]]
+
+/",451,273,1,1,http://127.0.0.1:61787/purchase-orders/PO-1059/receipts,0,0,0
+1796136401484,2,9 Read the last unit's stock,200,OK,Check the last unit was sold once 1-1,text,true,,265,165,1,1,http://127.0.0.1:61787/items/STAND-1,2,0,1

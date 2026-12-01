@@ -1,0 +1,143 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796134538342,42,Reset to seed data,200,OK,Start from the seed data 1-1,text,true,,184,179,1,1,http://127.0.0.1:60409/reset,38,0,24
+1796134538462,6,8 Order the last unit,409,Conflict,Buyers for the last unit 2-2,text,true,,286,213,20,21,http://127.0.0.1:60409/sales-orders,6,0,1
+1796134538462,5,8 Order the last unit,409,Conflict,Buyers for the last unit 2-3,text,true,,286,213,20,21,http://127.0.0.1:60409/sales-orders,5,0,0
+1796134538462,6,8 Order the last unit,409,Conflict,Buyers for the last unit 2-4,text,true,,286,213,20,21,http://127.0.0.1:60409/sales-orders,6,0,1
+1796134538464,6,8 Order the last unit,409,Conflict,Buyers for the last unit 2-10,text,true,,286,213,17,18,http://127.0.0.1:60409/sales-orders,6,0,0
+1796134538466,4,8 Order the last unit,409,Conflict,Buyers for the last unit 2-12,text,true,,286,213,17,18,http://127.0.0.1:60409/sales-orders,4,0,1
+1796134538466,5,8 Order the last unit,409,Conflict,Buyers for the last unit 2-8,text,true,,286,213,16,17,http://127.0.0.1:60409/sales-orders,5,0,1
+1796134538461,11,8 Order the last unit,409,Conflict,Buyers for the last unit 2-1,text,true,,286,213,14,15,http://127.0.0.1:60409/sales-orders,11,0,7
+1796134538468,6,8 Order the last unit,409,Conflict,Buyers for the last unit 2-20,text,true,,286,213,13,14,http://127.0.0.1:60409/sales-orders,6,0,0
+1796134538469,6,8 Order the last unit,409,Conflict,Buyers for the last unit 2-5,text,true,,286,213,12,13,http://127.0.0.1:60409/sales-orders,6,0,1
+1796134538470,5,8 Order the last unit,409,Conflict,Buyers for the last unit 2-9,text,true,,286,213,12,13,http://127.0.0.1:60409/sales-orders,5,0,2
+1796134538471,6,8 Order the last unit,409,Conflict,Buyers for the last unit 2-6,text,true,,286,213,10,11,http://127.0.0.1:60409/sales-orders,6,0,1
+1796134538472,5,8 Order the last unit,409,Conflict,Buyers for the last unit 2-11,text,true,,286,213,10,11,http://127.0.0.1:60409/sales-orders,5,0,0
+1796134538473,5,8 Order the last unit,409,Conflict,Buyers for the last unit 2-14,text,true,,286,213,9,10,http://127.0.0.1:60409/sales-orders,5,0,1
+1796134538472,6,8 Order the last unit,409,Conflict,Buyers for the last unit 2-13,text,true,,286,213,8,9,http://127.0.0.1:60409/sales-orders,6,0,4
+1796134538474,4,8 Order the last unit,409,Conflict,Buyers for the last unit 2-15,text,true,,286,213,8,9,http://127.0.0.1:60409/sales-orders,4,0,1
+1796134538477,4,8 Order the last unit,409,Conflict,Buyers for the last unit 2-16,text,true,,286,213,5,6,http://127.0.0.1:60409/sales-orders,4,0,3
+1796134538480,3,8 Order the last unit,409,Conflict,Buyers for the last unit 2-18,text,true,,286,213,4,5,http://127.0.0.1:60409/sales-orders,3,0,1
+1796134538481,3,8 Order the last unit,409,Conflict,Buyers for the last unit 2-19,text,true,,286,213,4,5,http://127.0.0.1:60409/sales-orders,3,0,1
+1796134538477,7,8 Order the last unit,409,Conflict,Buyers for the last unit 2-17,text,true,,286,213,3,4,http://127.0.0.1:60409/sales-orders,7,0,6
+1796134538462,22,8 Order the last unit,201,Created,Buyers for the last unit 2-7,text,true,,265,213,2,3,http://127.0.0.1:60409/sales-orders,22,0,1
+1796134538483,3,1 Create purchase order,201,Created,"Buy, receive and ship 1-1",text,true,,304,271,1,1,http://127.0.0.1:60409/purchase-orders,3,0,1
+1796134538520,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-1",text,true,,444,266,1,1,http://127.0.0.1:60409/purchase-orders/PO-1002/receipts,1,0,0
+1796134538525,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-1",text,true,,438,266,1,1,http://127.0.0.1:60409/purchase-orders/PO-1002/receipts,1,0,0
+1796134538527,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-1",text,true,,331,272,1,1,http://127.0.0.1:60409/purchase-orders/PO-1002/receipts,1,0,0
+1796134538529,29,5 Place sales order,201,Created,"Buy, receive and ship 1-1",text,true,,267,214,1,1,http://127.0.0.1:60409/sales-orders,29,0,0
+1796134538559,1,6 Ship part of the order,201,Created,"Buy, receive and ship 1-1",text,false,"Value in json path '$.order.status' expected to be 'partially_shipped', but found 'shipped'",353,214,1,1,http://127.0.0.1:60409/sales-orders/SO-1004/shipments,1,0,0
+1796134538562,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-1",text,true,,306,273,1,1,http://127.0.0.1:60409/purchase-orders,1,0,0
+1796134538564,0,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-1",text,true,,448,268,1,1,http://127.0.0.1:60409/purchase-orders/PO-1006/receipts,0,0,0
+1796134538565,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-1",text,true,,442,268,1,1,http://127.0.0.1:60409/purchase-orders/PO-1006/receipts,1,0,0
+1796134538566,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-1",text,true,,335,274,1,1,http://127.0.0.1:60409/purchase-orders/PO-1006/receipts,1,0,0
+1796134538567,23,5 Place sales order,201,Created,"Buy, receive and ship 1-1",text,true,,269,216,1,1,http://127.0.0.1:60409/sales-orders,23,0,0
+1796134538591,1,6 Ship part of the order,201,Created,"Buy, receive and ship 1-1",text,false,"Value in json path '$.order.status' expected to be 'partially_shipped', but found 'shipped'",355,213,1,1,http://127.0.0.1:60409/sales-orders/SO-1008/shipments,0,0,0
+1796134538592,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-1",text,true,,304,271,1,1,http://127.0.0.1:60409/purchase-orders,1,0,0
+1796134538593,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-1",text,true,,444,266,1,1,http://127.0.0.1:60409/purchase-orders/PO-1010/receipts,1,0,0
+1796134538594,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-1",text,true,,438,266,1,1,http://127.0.0.1:60409/purchase-orders/PO-1010/receipts,1,0,0
+1796134538595,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-1",text,true,,331,272,1,1,http://127.0.0.1:60409/purchase-orders/PO-1010/receipts,1,0,0
+1796134538596,26,5 Place sales order,201,Created,"Buy, receive and ship 1-1",text,true,,267,214,1,1,http://127.0.0.1:60409/sales-orders,26,0,0
+1796134538623,0,6 Ship part of the order,201,Created,"Buy, receive and ship 1-1",text,false,"Value in json path '$.order.status' expected to be 'partially_shipped', but found 'shipped'",353,214,1,1,http://127.0.0.1:60409/sales-orders/SO-1012/shipments,0,0,0
+1796134538624,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-1",text,true,,304,271,1,1,http://127.0.0.1:60409/purchase-orders,1,0,0
+1796134538625,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-1",text,true,,444,266,1,1,http://127.0.0.1:60409/purchase-orders/PO-1014/receipts,1,0,0
+1796134538626,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-1",text,true,,438,266,1,1,http://127.0.0.1:60409/purchase-orders/PO-1014/receipts,1,0,0
+1796134538627,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-1",text,true,,331,272,1,1,http://127.0.0.1:60409/purchase-orders/PO-1014/receipts,1,0,0
+1796134538629,24,5 Place sales order,201,Created,"Buy, receive and ship 1-1",text,true,,267,214,2,2,http://127.0.0.1:60409/sales-orders,24,0,0
+1796134538653,1,6 Ship part of the order,201,Created,"Buy, receive and ship 1-1",text,false,"Value in json path '$.order.status' expected to be 'partially_shipped', but found 'shipped'",351,213,2,2,http://127.0.0.1:60409/sales-orders/SO-1016/shipments,1,0,0
+1796134538653,2,1 Create purchase order,201,Created,"Buy, receive and ship 1-2",text,true,,304,271,2,2,http://127.0.0.1:60409/purchase-orders,2,0,1
+1796134538655,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-2",text,true,,444,266,1,1,http://127.0.0.1:60409/purchase-orders/PO-1018/receipts,1,0,0
+1796134538656,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-2",text,true,,438,266,1,1,http://127.0.0.1:60409/purchase-orders/PO-1018/receipts,1,0,0
+1796134538658,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-2",text,true,,331,272,1,1,http://127.0.0.1:60409/purchase-orders/PO-1018/receipts,1,0,0
+1796134538659,25,5 Place sales order,201,Created,"Buy, receive and ship 1-2",text,true,,267,214,1,1,http://127.0.0.1:60409/sales-orders,25,0,0
+1796134538685,0,6 Ship part of the order,201,Created,"Buy, receive and ship 1-2",text,false,"Value in json path '$.order.status' expected to be 'partially_shipped', but found 'shipped'",353,214,1,1,http://127.0.0.1:60409/sales-orders/SO-1020/shipments,0,0,0
+1796134538686,0,1 Create purchase order,201,Created,"Buy, receive and ship 1-2",text,true,,306,273,1,1,http://127.0.0.1:60409/purchase-orders,0,0,0
+1796134538687,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-2",text,true,,448,268,1,1,http://127.0.0.1:60409/purchase-orders/PO-1022/receipts,1,0,0
+1796134538688,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-2",text,true,,442,268,1,1,http://127.0.0.1:60409/purchase-orders/PO-1022/receipts,1,0,0
+1796134538689,0,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-2",text,true,,335,274,1,1,http://127.0.0.1:60409/purchase-orders/PO-1022/receipts,0,0,0
+1796134538690,24,5 Place sales order,201,Created,"Buy, receive and ship 1-2",text,true,,269,216,1,1,http://127.0.0.1:60409/sales-orders,24,0,0
+1796134538715,0,6 Ship part of the order,201,Created,"Buy, receive and ship 1-2",text,false,"Value in json path '$.order.status' expected to be 'partially_shipped', but found 'shipped'",355,213,1,1,http://127.0.0.1:60409/sales-orders/SO-1024/shipments,0,0,0
+1796134538716,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-2",text,true,,304,271,1,1,http://127.0.0.1:60409/purchase-orders,1,0,0
+1796134538717,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-2",text,true,,444,266,1,1,http://127.0.0.1:60409/purchase-orders/PO-1026/receipts,1,0,0
+1796134538718,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-2",text,true,,438,266,1,1,http://127.0.0.1:60409/purchase-orders/PO-1026/receipts,1,0,0
+1796134538719,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-2",text,true,,331,272,1,1,http://127.0.0.1:60409/purchase-orders/PO-1026/receipts,1,0,0
+1796134538720,26,5 Place sales order,201,Created,"Buy, receive and ship 1-2",text,true,,267,214,1,1,http://127.0.0.1:60409/sales-orders,26,0,0
+1796134538746,1,6 Ship part of the order,201,Created,"Buy, receive and ship 1-2",text,false,"Value in json path '$.order.status' expected to be 'partially_shipped', but found 'shipped'",353,214,1,1,http://127.0.0.1:60409/sales-orders/SO-1028/shipments,1,0,0
+1796134538747,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-2",text,true,,304,271,1,1,http://127.0.0.1:60409/purchase-orders,1,0,0
+1796134538749,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-2",text,true,,444,266,1,1,http://127.0.0.1:60409/purchase-orders/PO-1030/receipts,1,0,0
+1796134538750,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-2",text,true,,438,266,1,1,http://127.0.0.1:60409/purchase-orders/PO-1030/receipts,1,0,0
+1796134538751,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-2",text,true,,331,272,1,1,http://127.0.0.1:60409/purchase-orders/PO-1030/receipts,1,0,0
+1796134538753,25,5 Place sales order,201,Created,"Buy, receive and ship 1-2",text,true,,267,214,1,1,http://127.0.0.1:60409/sales-orders,25,0,0
+1796134538778,1,6 Ship part of the order,201,Created,"Buy, receive and ship 1-2",text,false,"Value in json path '$.order.status' expected to be 'partially_shipped', but found 'shipped'",351,213,1,1,http://127.0.0.1:60409/sales-orders/SO-1032/shipments,1,0,0
+1796134538855,6,1 Create purchase order,201,Created,"Buy, receive and ship 1-3",text,true,,304,271,1,1,http://127.0.0.1:60409/purchase-orders,6,0,3
+1796134538862,3,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-3",text,true,,444,266,1,1,http://127.0.0.1:60409/purchase-orders/PO-1034/receipts,3,0,0
+1796134538867,3,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-3",text,true,,438,266,1,1,http://127.0.0.1:60409/purchase-orders/PO-1034/receipts,3,0,0
+1796134538872,3,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-3",text,true,,331,272,1,1,http://127.0.0.1:60409/purchase-orders/PO-1034/receipts,3,0,0
+1796134538877,28,5 Place sales order,201,Created,"Buy, receive and ship 1-3",text,true,,267,214,1,1,http://127.0.0.1:60409/sales-orders,28,0,0
+1796134538906,2,6 Ship part of the order,201,Created,"Buy, receive and ship 1-3",text,false,"Value in json path '$.order.status' expected to be 'partially_shipped', but found 'shipped'",353,214,1,1,http://127.0.0.1:60409/sales-orders/SO-1036/shipments,2,0,0
+1796134538911,2,1 Create purchase order,201,Created,"Buy, receive and ship 1-3",text,true,,306,273,1,1,http://127.0.0.1:60409/purchase-orders,2,0,0
+1796134538913,2,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-3",text,true,,449,269,1,1,http://127.0.0.1:60409/purchase-orders/PO-1038/receipts,2,0,0
+1796134538916,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-3",text,true,,443,269,1,1,http://127.0.0.1:60409/purchase-orders/PO-1038/receipts,1,0,0
+1796134538918,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-3",text,true,,335,275,1,1,http://127.0.0.1:60409/purchase-orders/PO-1038/receipts,1,0,0
+1796134538920,31,5 Place sales order,201,Created,"Buy, receive and ship 1-3",text,true,,269,216,1,1,http://127.0.0.1:60409/sales-orders,31,0,0
+1796134538951,1,6 Ship part of the order,201,Created,"Buy, receive and ship 1-3",text,false,"Value in json path '$.order.status' expected to be 'partially_shipped', but found 'shipped'",355,213,1,1,http://127.0.0.1:60409/sales-orders/SO-1040/shipments,1,0,0
+1796134538953,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-3",text,true,,304,271,1,1,http://127.0.0.1:60409/purchase-orders,1,0,0
+1796134538954,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-3",text,true,,445,267,1,1,http://127.0.0.1:60409/purchase-orders/PO-1042/receipts,1,0,0
+1796134538956,0,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-3",text,true,,439,267,1,1,http://127.0.0.1:60409/purchase-orders/PO-1042/receipts,0,0,0
+1796134538957,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-3",text,true,,331,273,1,1,http://127.0.0.1:60409/purchase-orders/PO-1042/receipts,1,0,0
+1796134538958,25,5 Place sales order,201,Created,"Buy, receive and ship 1-3",text,true,,267,214,1,1,http://127.0.0.1:60409/sales-orders,25,0,0
+1796134538984,1,6 Ship part of the order,201,Created,"Buy, receive and ship 1-3",text,false,"Value in json path '$.order.status' expected to be 'partially_shipped', but found 'shipped'",353,214,1,1,http://127.0.0.1:60409/sales-orders/SO-1044/shipments,1,0,0
+1796134538986,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-3",text,true,,304,271,1,1,http://127.0.0.1:60409/purchase-orders,1,0,0
+1796134538987,2,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-3",text,true,,445,267,1,1,http://127.0.0.1:60409/purchase-orders/PO-1046/receipts,2,0,0
+1796134538989,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-3",text,true,,439,267,1,1,http://127.0.0.1:60409/purchase-orders/PO-1046/receipts,1,0,0
+1796134538991,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-3",text,true,,331,273,1,1,http://127.0.0.1:60409/purchase-orders/PO-1046/receipts,1,0,0
+1796134538993,21,5 Place sales order,201,Created,"Buy, receive and ship 1-3",text,true,,267,214,1,1,http://127.0.0.1:60409/sales-orders,21,0,0
+1796134539014,1,6 Ship part of the order,201,Created,"Buy, receive and ship 1-3",text,false,"Value in json path '$.order.status' expected to be 'partially_shipped', but found 'shipped'",351,213,1,1,http://127.0.0.1:60409/sales-orders/SO-1048/shipments,1,0,0
+1796134539051,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-4",text,true,,304,271,1,1,http://127.0.0.1:60409/purchase-orders,1,0,1
+1796134539053,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-4",text,true,,445,267,1,1,http://127.0.0.1:60409/purchase-orders/PO-1050/receipts,1,0,0
+1796134539054,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-4",text,true,,439,267,1,1,http://127.0.0.1:60409/purchase-orders/PO-1050/receipts,1,0,0
+1796134539055,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-4",text,true,,331,273,1,1,http://127.0.0.1:60409/purchase-orders/PO-1050/receipts,1,0,0
+1796134539056,36,5 Place sales order,201,Created,"Buy, receive and ship 1-4",text,true,,267,214,1,1,http://127.0.0.1:60409/sales-orders,36,0,0
+1796134539093,2,6 Ship part of the order,201,Created,"Buy, receive and ship 1-4",text,false,"Value in json path '$.order.status' expected to be 'partially_shipped', but found 'shipped'",353,214,1,1,http://127.0.0.1:60409/sales-orders/SO-1052/shipments,2,0,0
+1796134539097,2,1 Create purchase order,201,Created,"Buy, receive and ship 1-4",text,true,,306,273,1,1,http://127.0.0.1:60409/purchase-orders,2,0,0
+1796134539100,2,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-4",text,true,,449,269,1,1,http://127.0.0.1:60409/purchase-orders/PO-1054/receipts,2,0,0
+1796134539103,2,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-4",text,true,,443,269,1,1,http://127.0.0.1:60409/purchase-orders/PO-1054/receipts,2,0,0
+1796134539106,3,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-4",text,true,,335,275,1,1,http://127.0.0.1:60409/purchase-orders/PO-1054/receipts,3,0,0
+1796134539110,29,5 Place sales order,201,Created,"Buy, receive and ship 1-4",text,true,,269,216,1,1,http://127.0.0.1:60409/sales-orders,29,0,0
+1796134539140,2,6 Ship part of the order,201,Created,"Buy, receive and ship 1-4",text,false,"Value in json path '$.order.status' expected to be 'partially_shipped', but found 'shipped'",355,213,1,1,http://127.0.0.1:60409/sales-orders/SO-1056/shipments,2,0,0
+1796134539143,2,1 Create purchase order,201,Created,"Buy, receive and ship 1-4",text,true,,304,271,1,1,http://127.0.0.1:60409/purchase-orders,2,0,0
+1796134539146,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-4",text,true,,445,267,1,1,http://127.0.0.1:60409/purchase-orders/PO-1058/receipts,1,0,0
+1796134539148,2,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-4",text,true,,439,267,1,1,http://127.0.0.1:60409/purchase-orders/PO-1058/receipts,2,0,0
+1796134539151,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-4",text,true,,331,273,1,1,http://127.0.0.1:60409/purchase-orders/PO-1058/receipts,1,0,0
+1796134539153,32,5 Place sales order,201,Created,"Buy, receive and ship 1-4",text,true,,267,214,1,1,http://127.0.0.1:60409/sales-orders,32,0,0
+1796134539186,2,6 Ship part of the order,201,Created,"Buy, receive and ship 1-4",text,false,"Value in json path '$.order.status' expected to be 'partially_shipped', but found 'shipped'",353,214,1,1,http://127.0.0.1:60409/sales-orders/SO-1060/shipments,2,0,0
+1796134539190,1,1 Create purchase order,201,Created,"Buy, receive and ship 1-4",text,true,,304,271,1,1,http://127.0.0.1:60409/purchase-orders,1,0,0
+1796134539192,2,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-4",text,true,,445,267,1,1,http://127.0.0.1:60409/purchase-orders/PO-1062/receipts,2,0,0
+1796134539195,2,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-4",text,true,,439,267,1,1,http://127.0.0.1:60409/purchase-orders/PO-1062/receipts,2,0,0
+1796134539198,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-4",text,true,,331,273,1,1,http://127.0.0.1:60409/purchase-orders/PO-1062/receipts,1,0,0
+1796134539200,32,5 Place sales order,201,Created,"Buy, receive and ship 1-4",text,true,,267,214,1,1,http://127.0.0.1:60409/sales-orders,32,0,0
+1796134539234,1,6 Ship part of the order,201,Created,"Buy, receive and ship 1-4",text,false,"Value in json path '$.order.status' expected to be 'partially_shipped', but found 'shipped'",351,213,1,1,http://127.0.0.1:60409/sales-orders/SO-1064/shipments,1,0,0
+1796134539250,4,1 Create purchase order,201,Created,"Buy, receive and ship 1-5",text,true,,304,271,1,1,http://127.0.0.1:60409/purchase-orders,3,0,2
+1796134539255,2,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-5",text,true,,445,267,1,1,http://127.0.0.1:60409/purchase-orders/PO-1066/receipts,2,0,0
+1796134539259,2,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-5",text,true,,439,267,1,1,http://127.0.0.1:60409/purchase-orders/PO-1066/receipts,2,0,0
+1796134539262,2,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-5",text,true,,331,273,1,1,http://127.0.0.1:60409/purchase-orders/PO-1066/receipts,2,0,0
+1796134539265,29,5 Place sales order,201,Created,"Buy, receive and ship 1-5",text,true,,267,214,1,1,http://127.0.0.1:60409/sales-orders,29,0,0
+1796134539295,3,6 Ship part of the order,201,Created,"Buy, receive and ship 1-5",text,false,"Value in json path '$.order.status' expected to be 'partially_shipped', but found 'shipped'",353,214,1,1,http://127.0.0.1:60409/sales-orders/SO-1068/shipments,3,0,0
+1796134539299,2,1 Create purchase order,201,Created,"Buy, receive and ship 1-5",text,true,,306,273,1,1,http://127.0.0.1:60409/purchase-orders,2,0,0
+1796134539302,2,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-5",text,true,,449,269,1,1,http://127.0.0.1:60409/purchase-orders/PO-1070/receipts,2,0,0
+1796134539305,2,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-5",text,true,,443,269,1,1,http://127.0.0.1:60409/purchase-orders/PO-1070/receipts,2,0,0
+1796134539308,4,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-5",text,true,,335,275,1,1,http://127.0.0.1:60409/purchase-orders/PO-1070/receipts,3,0,0
+1796134539314,28,5 Place sales order,201,Created,"Buy, receive and ship 1-5",text,true,,269,216,1,1,http://127.0.0.1:60409/sales-orders,27,0,0
+1796134539343,2,6 Ship part of the order,201,Created,"Buy, receive and ship 1-5",text,false,"Value in json path '$.order.status' expected to be 'partially_shipped', but found 'shipped'",355,213,1,1,http://127.0.0.1:60409/sales-orders/SO-1072/shipments,2,0,0
+1796134539346,2,1 Create purchase order,201,Created,"Buy, receive and ship 1-5",text,true,,304,271,1,1,http://127.0.0.1:60409/purchase-orders,2,0,0
+1796134539349,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-5",text,true,,445,267,1,1,http://127.0.0.1:60409/purchase-orders/PO-1074/receipts,1,0,0
+1796134539351,2,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-5",text,true,,439,267,1,1,http://127.0.0.1:60409/purchase-orders/PO-1074/receipts,1,0,0
+1796134539353,2,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-5",text,true,,331,273,1,1,http://127.0.0.1:60409/purchase-orders/PO-1074/receipts,2,0,0
+1796134539356,32,5 Place sales order,201,Created,"Buy, receive and ship 1-5",text,true,,267,214,1,1,http://127.0.0.1:60409/sales-orders,31,0,0
+1796134539388,1,6 Ship part of the order,201,Created,"Buy, receive and ship 1-5",text,false,"Value in json path '$.order.status' expected to be 'partially_shipped', but found 'shipped'",353,214,1,1,http://127.0.0.1:60409/sales-orders/SO-1076/shipments,1,0,0
+1796134539390,0,1 Create purchase order,201,Created,"Buy, receive and ship 1-5",text,true,,304,271,1,1,http://127.0.0.1:60409/purchase-orders,0,0,0
+1796134539391,1,2 Receive against the shipping notice,201,Created,"Buy, receive and ship 1-5",text,true,,445,267,1,1,http://127.0.0.1:60409/purchase-orders/PO-1078/receipts,0,0,0
+1796134539392,1,3 Same notice again (duplicate),200,OK,"Buy, receive and ship 1-5",text,true,,439,267,1,1,http://127.0.0.1:60409/purchase-orders/PO-1078/receipts,1,0,0
+1796134539393,1,4 Over-receipt is refused,409,Conflict,"Buy, receive and ship 1-5",text,true,,331,273,1,1,http://127.0.0.1:60409/purchase-orders/PO-1078/receipts,1,0,0
+1796134539394,25,5 Place sales order,201,Created,"Buy, receive and ship 1-5",text,true,,267,214,1,1,http://127.0.0.1:60409/sales-orders,25,0,0
+1796134539419,1,6 Ship part of the order,201,Created,"Buy, receive and ship 1-5",text,false,"Value in json path '$.order.status' expected to be 'partially_shipped', but found 'shipped'",351,213,1,1,http://127.0.0.1:60409/sales-orders/SO-1080/shipments,1,0,0
+1796134539422,2,9 Read the last unit's stock,200,OK,Check the last unit was sold once 1-1,text,true,,265,165,1,1,http://127.0.0.1:60409/items/STAND-1,2,0,1

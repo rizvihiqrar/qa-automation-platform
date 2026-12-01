@@ -46,6 +46,7 @@
   "selector-drill": "browser",
   "browser-matrix": "browser",
   "sql-data-integrity": "tools",
+  "supply-chain-api": "api",
   "synthetic-monitor": "browser",
   "test-data-factory": "tools",
   "test-management-kit": "tools",
