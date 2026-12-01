@@ -12,12 +12,5 @@
     "library": "@faker-js/faker",
     "reason": "The same Faker 5 inside Newman (postman-collection), used only for {{$random...}} variables. This collection uses {{$guid}} alone, and the exploit needs an attacker-written template. The fix is Faker 10, which Newman doesn't support yet.",
     "review_by": "2027-01-18"
-  },
-  {
-    "package": "llm-judge-check",
-    "advisory": "GHSA-xcx6-jx8p-x3h5",
-    "library": "@azure/msal-node",
-    "reason": "Inside promptfoo, through @azure/identity, which pins msal-node 6 (the fix is 7.1.0). It matters only for Azure sign-in flows. This package runs only a local replay provider: no Azure provider, no sign-in. Revisit when @azure/identity allows msal-node 7.",
-    "review_by": "2027-01-24"
   }
 ]
