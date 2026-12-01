@@ -95,7 +95,7 @@ Strongest first within each area. Counts are automated checks. The [full descrip
 | Package | What it does | Checks |
 |---|---|---:|
 | [k6-performance](packages/k6-performance) | Load and spike tests with per-endpoint limits; found that each login froze every other request for about 70 ms | 5 + 3 k6 tests |
-| [supply-chain-api](packages/supply-chain-api) | Purchasing, inventory and shipping on invented data: four worked examples (over-receipt, a duplicate shipping notice, two orders for the last unit, a partial shipment), each with a planted bug its test catches, and a JMeter plan over the same flow that fails the build on a wrong answer or a slow p95 | 49 + JMeter run |
+| [supply-chain-api](packages/supply-chain-api) | Purchasing, inventory and shipping on invented data: four worked examples (over-receipt, a duplicate shipping notice, two orders for the last unit, a partial shipment), each with a planted bug its test catches, and a JMeter plan over the same flow that fails the build on a wrong answer or a slow p95 | 52 + JMeter run |
 | [worker-scaling-benchmark](packages/worker-scaling-benchmark) | Measures whether running tests in parallel actually makes a suite faster | 12 |
 
 ### AI quality

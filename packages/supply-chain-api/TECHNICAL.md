@@ -173,7 +173,7 @@ A wrong answer anywhere is a bug, so the limit is 0 over the whole run. The tabl
 
 ```bash
 npm ci
-npm test                                   # 49 tests
+npm test                                   # 52 tests
 npm start                                  # the API on port 3300
 SUPPLY_BUGS=last-unit npm run perf:jmeter  # must fail
 node ../../scripts/typecheck.mjs           # from the package, or npm run typecheck at the root

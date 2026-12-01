@@ -21,7 +21,7 @@ Node 20 or later, with no dependencies. JMeter 5.6.3 and Java 8 or later are nee
 ```bash
 npm run examples                         # the four worked examples, step by step, as sentences
 npm run examples -- --bug last-unit      # the same with one rule switched off: the bug is caught
-npm test                                 # 49 tests
+npm test                                 # 52 tests
 npm run perf:jmeter                      # the JMeter plan against the API, with pass or fail limits
 ```
 

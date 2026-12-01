@@ -260,6 +260,14 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      # The download is kept between runs; install-jmeter.sh still checks its checksum.
+      - name: Cache JMeter download
+        if: matrix.jmeter
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/jmeter/apache-jmeter-5.6.3.tgz
+          key: jmeter-5.6.3
+
       - name: Install JMeter
         if: matrix.jmeter
         run: bash "$GITHUB_WORKSPACE/packages/supply-chain-api/scripts/install-jmeter.sh"
