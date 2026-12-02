@@ -1,0 +1,47 @@
+{
+  "title": "Release 2.0 of a demo web app: build and handover",
+  "currency": "CAD",
+  "day_rate": 800,
+  "start": "2026-09-07",
+  "end": "2026-10-09",
+  "deliverables": [
+    { "id": "D1", "name": "Login and account screens", "days": 12 },
+    { "id": "D2", "name": "Report export", "days": 8 },
+    { "id": "D3", "name": "Test report and handover", "days": 4 }
+  ],
+  "authority": [
+    { "role": "Project manager", "max_cost": 1600, "max_days": 2 },
+    { "role": "Program sponsor", "max_cost": 8000, "max_days": 10 }
+  ],
+  "change_requests": [
+    { "id": "CR-1", "title": "A status column in the CSV export", "raised": "2026-09-10", "cost": 800, "days": 1, "status": "approved", "approved_by": "Project manager", "approved_on": "2026-09-11" },
+    { "id": "CR-2", "title": "A second export format, PDF", "raised": "2026-09-14", "cost": 4800, "days": 6, "status": "approved", "approved_by": "Program sponsor", "approved_on": "2026-09-16" },
+    { "id": "CR-3", "title": "Dark colours on the login screen", "raised": "2026-09-17", "cost": 1600, "days": 2, "status": "pending", "approved_by": null, "approved_on": null },
+    { "id": "CR-4", "title": "An audit log of exports", "raised": "2026-09-21", "cost": 2400, "days": 3, "status": "approved", "approved_by": "Program sponsor", "approved_on": "2026-09-28" },
+    { "id": "CR-5", "title": "Single sign-on", "raised": "2026-09-23", "cost": 6400, "days": 8, "status": "approved", "approved_by": "Project manager", "approved_on": "2026-09-24" },
+    { "id": "CR-6", "title": "Bulk import of accounts", "raised": "2026-09-25", "cost": 3200, "days": null, "status": "approved", "approved_by": "Program sponsor", "approved_on": "2026-09-28" }
+  ],
+  "work": [
+    { "id": "W-01", "date": "2026-09-08", "what": "Build the login screen", "deliverable": "D1", "cr": null },
+    { "id": "W-02", "date": "2026-09-09", "what": "Build the account screen", "deliverable": "D1", "cr": null },
+    { "id": "W-03", "date": "2026-09-11", "what": "Add the status column to the CSV", "deliverable": null, "cr": "CR-1" },
+    { "id": "W-04", "date": "2026-09-15", "what": "Build the CSV export", "deliverable": "D2", "cr": null },
+    { "id": "W-05", "date": "2026-09-16", "what": "Build the PDF export", "deliverable": null, "cr": "CR-2" },
+    { "id": "W-06", "date": "2026-09-18", "what": "Restyle the login screen in dark colours", "deliverable": null, "cr": "CR-3" },
+    { "id": "W-07", "date": "2026-09-22", "what": "Build the export audit log screen", "deliverable": null, "cr": "CR-4" },
+    { "id": "W-08", "date": "2026-09-24", "what": "Rework the navigation menu", "deliverable": null, "cr": null },
+    { "id": "W-09", "date": "2026-09-25", "what": "Set up single sign-on", "deliverable": null, "cr": "CR-5" },
+    { "id": "W-10", "date": "2026-09-28", "what": "Write the test report", "deliverable": "D3", "cr": null },
+    { "id": "W-11", "date": "2026-09-29", "what": "Import accounts in bulk", "deliverable": null, "cr": "CR-6" },
+    { "id": "W-12", "date": "2026-09-30", "what": "Fix the CSV header row", "deliverable": "D2", "cr": null },
+    { "id": "W-13", "date": "2026-10-01", "what": "Test the export end to end", "deliverable": "D2", "cr": null },
+    { "id": "W-14", "date": "2026-10-02", "what": "Hand over the release notes", "deliverable": "D3", "cr": null }
+  ],
+  "seeded": [
+    { "kind": "out-of-scope", "ref": "W-08" },
+    { "kind": "not-approved", "ref": "W-06" },
+    { "kind": "before-approval", "ref": "W-07" },
+    { "kind": "above-authority", "ref": "CR-5" },
+    { "kind": "incomplete", "ref": "CR-6" }
+  ]
+}

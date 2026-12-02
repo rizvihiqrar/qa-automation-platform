@@ -1,0 +1,390 @@
+{
+  "title": "Forty tickets and reviews about a demo app, grouped into five themes by an AI draft and then checked",
+  "min_precision": 0.75,
+  "themes": [
+    {
+      "id": "signin",
+      "name": "Sign-in and account access",
+      "claim": "People are locked out, or the codes and reset emails never reach them.",
+      "claimed_count": 5,
+      "quotes": [
+        {
+          "item": "F01",
+          "quote": "Password reset email never arrives"
+        },
+        {
+          "item": "F03",
+          "quote": "no way to move the code app to the new phone"
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "name": "Slow pages",
+      "claim": "Screens take many seconds to open or respond, and it got worse after an update.",
+      "claimed_count": 7,
+      "quotes": [
+        {
+          "item": "F09",
+          "quote": "about 20 seconds"
+        },
+        {
+          "item": "F12",
+          "quote": "much slower after the last update"
+        }
+      ]
+    },
+    {
+      "id": "billing",
+      "name": "Billing and charges",
+      "claim": "People are charged twice, charged the wrong amount or not refunded.",
+      "claimed_count": 11,
+      "quotes": [
+        {
+          "item": "F17",
+          "quote": "Charged twice for the same month"
+        },
+        {
+          "item": "F20",
+          "quote": "still not on the card"
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "name": "Export problems",
+      "claim": "Exported files are missing data, cut off or garbled.",
+      "claimed_count": 12,
+      "quotes": [
+        {
+          "item": "F25",
+          "quote": "drops the last column"
+        },
+        {
+          "item": "F28",
+          "quote": "cuts off the right side of wide tables"
+        }
+      ]
+    },
+    {
+      "id": "notifications",
+      "name": "Notifications",
+      "claim": "Alerts come late, too often or after being switched off.",
+      "claimed_count": 8,
+      "quotes": [
+        {
+          "item": "F33",
+          "quote": "arrive hours after the event"
+        },
+        {
+          "item": "F36",
+          "quote": "turned every alert off and the summary still comes"
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "F01",
+      "kind": "ticket",
+      "text": "Password reset email never arrives. Tried three times, checked spam.",
+      "ai": "signin",
+      "checked": "signin"
+    },
+    {
+      "id": "F02",
+      "kind": "review",
+      "text": "Two-step code expires before the text message shows up.",
+      "ai": "signin",
+      "checked": "signin"
+    },
+    {
+      "id": "F03",
+      "kind": "ticket",
+      "text": "Locked out after a phone change; no way to move the code app to the new phone.",
+      "ai": "signin",
+      "checked": "signin"
+    },
+    {
+      "id": "F04",
+      "kind": "review",
+      "text": "Sign-in page forgets the email address every single time.",
+      "ai": "signin",
+      "checked": "signin"
+    },
+    {
+      "id": "F05",
+      "kind": "ticket",
+      "text": "Locked out after five tries and the unlock took two days. A 10 dollar unlock fee was charged on top.",
+      "ai": "billing",
+      "checked": "signin"
+    },
+    {
+      "id": "F06",
+      "kind": "review",
+      "text": "Account locked while travelling. Support unlocked it, then a reactivation charge appeared on the card.",
+      "ai": "billing",
+      "checked": "signin"
+    },
+    {
+      "id": "F07",
+      "kind": "ticket",
+      "text": "Cannot sign in on the tablet, the page loops back to the start. Was billed for the month anyway.",
+      "ai": "billing",
+      "checked": "signin"
+    },
+    {
+      "id": "F08",
+      "kind": "review",
+      "text": "Sign-in with the work account fails with a blank error screen.",
+      "ai": "signin",
+      "checked": "signin"
+    },
+    {
+      "id": "F09",
+      "kind": "ticket",
+      "text": "Dashboard takes about 20 seconds to open.",
+      "ai": "speed",
+      "checked": "speed"
+    },
+    {
+      "id": "F10",
+      "kind": "review",
+      "text": "Search freezes the whole page for several seconds on every key press.",
+      "ai": "speed",
+      "checked": "speed"
+    },
+    {
+      "id": "F11",
+      "kind": "ticket",
+      "text": "Slow on mobile data, spinner for ages.",
+      "ai": "speed",
+      "checked": "speed"
+    },
+    {
+      "id": "F12",
+      "kind": "review",
+      "text": "Page loads got much slower after the last update.",
+      "ai": "speed",
+      "checked": "speed"
+    },
+    {
+      "id": "F13",
+      "kind": "ticket",
+      "text": "The list of orders stops responding when it has more than a few hundred rows.",
+      "ai": "speed",
+      "checked": "speed"
+    },
+    {
+      "id": "F14",
+      "kind": "review",
+      "text": "Report page times out after a minute, so the file never gets made.",
+      "ai": "export",
+      "checked": "speed"
+    },
+    {
+      "id": "F15",
+      "kind": "ticket",
+      "text": "Opening an old project takes longer than making coffee.",
+      "ai": "speed",
+      "checked": "speed"
+    },
+    {
+      "id": "F16",
+      "kind": "review",
+      "text": "Typing in the notes box lags behind by a second or two.",
+      "ai": "speed",
+      "checked": "speed"
+    },
+    {
+      "id": "F17",
+      "kind": "ticket",
+      "text": "Charged twice for the same month.",
+      "ai": "billing",
+      "checked": "billing"
+    },
+    {
+      "id": "F18",
+      "kind": "review",
+      "text": "Invoice shows the old plan price, not the discounted one.",
+      "ai": "billing",
+      "checked": "billing"
+    },
+    {
+      "id": "F19",
+      "kind": "ticket",
+      "text": "Receipt shows the wrong company name and cannot be edited.",
+      "ai": "billing",
+      "checked": "billing"
+    },
+    {
+      "id": "F20",
+      "kind": "review",
+      "text": "Refund promised ten days ago, still not on the card.",
+      "ai": "billing",
+      "checked": "billing"
+    },
+    {
+      "id": "F21",
+      "kind": "ticket",
+      "text": "Annual renewal charged without any warning email.",
+      "ai": "billing",
+      "checked": "billing"
+    },
+    {
+      "id": "F22",
+      "kind": "review",
+      "text": "Tax is added twice on the invoice.",
+      "ai": "billing",
+      "checked": "billing"
+    },
+    {
+      "id": "F23",
+      "kind": "ticket",
+      "text": "Cancelled the plan but the charge came again the next month.",
+      "ai": "billing",
+      "checked": "billing"
+    },
+    {
+      "id": "F24",
+      "kind": "review",
+      "text": "Card update form rejects a valid card, so the payment fails.",
+      "ai": "billing",
+      "checked": "billing"
+    },
+    {
+      "id": "F25",
+      "kind": "ticket",
+      "text": "CSV export drops the last column.",
+      "ai": "export",
+      "checked": "export"
+    },
+    {
+      "id": "F26",
+      "kind": "review",
+      "text": "Exported dates come out as numbers in the spreadsheet.",
+      "ai": "export",
+      "checked": "export"
+    },
+    {
+      "id": "F27",
+      "kind": "ticket",
+      "text": "No way to export only the selected rows.",
+      "ai": "export",
+      "checked": "export"
+    },
+    {
+      "id": "F28",
+      "kind": "review",
+      "text": "PDF export cuts off the right side of wide tables.",
+      "ai": "export",
+      "checked": "export"
+    },
+    {
+      "id": "F29",
+      "kind": "ticket",
+      "text": "Export of a large project stops at 10000 rows without saying so.",
+      "ai": "export",
+      "checked": "export"
+    },
+    {
+      "id": "F30",
+      "kind": "review",
+      "text": "Wish the export kept the filters that are on screen.",
+      "ai": "export",
+      "checked": "export"
+    },
+    {
+      "id": "F31",
+      "kind": "ticket",
+      "text": "Exported file opens with garbled accents in names.",
+      "ai": "export",
+      "checked": "export"
+    },
+    {
+      "id": "F32",
+      "kind": "review",
+      "text": "Scheduled export emails arrive with an empty attachment.",
+      "ai": "export",
+      "checked": "export"
+    },
+    {
+      "id": "F33",
+      "kind": "ticket",
+      "text": "Alert emails arrive hours after the event.",
+      "ai": "notifications",
+      "checked": "notifications"
+    },
+    {
+      "id": "F34",
+      "kind": "review",
+      "text": "Too many notifications; cannot choose which ones to keep.",
+      "ai": "notifications",
+      "checked": "notifications"
+    },
+    {
+      "id": "F35",
+      "kind": "ticket",
+      "text": "Phone alerts keep coming after the setting is switched off.",
+      "ai": "notifications",
+      "checked": "notifications"
+    },
+    {
+      "id": "F36",
+      "kind": "review",
+      "text": "Switched off every alert, yet the daily summary still arrives.",
+      "ai": "notifications",
+      "checked": "notifications"
+    },
+    {
+      "id": "F37",
+      "kind": "ticket",
+      "text": "Same notification shows up three times on the phone.",
+      "ai": "notifications",
+      "checked": "notifications"
+    },
+    {
+      "id": "F38",
+      "kind": "review",
+      "text": "Alert links open the sign-in page instead of the item.",
+      "ai": "notifications",
+      "checked": "notifications"
+    },
+    {
+      "id": "F39",
+      "kind": "ticket",
+      "text": "Quiet hours setting ignores the time zone.",
+      "ai": "notifications",
+      "checked": "notifications"
+    },
+    {
+      "id": "F40",
+      "kind": "review",
+      "text": "Notification sound cannot be changed or muted separately.",
+      "ai": "notifications",
+      "checked": "notifications"
+    }
+  ],
+  "seeded": {
+    "wrong_themes": [
+      {
+        "theme": "billing",
+        "reason": "precision"
+      },
+      {
+        "theme": "export",
+        "reason": "count"
+      },
+      {
+        "theme": "notifications",
+        "reason": "quote"
+      }
+    ],
+    "misgrouped": [
+      "F05",
+      "F06",
+      "F07",
+      "F14"
+    ]
+  }
+}

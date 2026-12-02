@@ -12,3 +12,6 @@ Documents about running a program: where the risks are, who decides, and what is
 | [Process redesign](process-redesign/README.md) | Root causes tested against data before a refund process is changed, with an owner, a measure and when to retire it |
 | [Change readiness](change-readiness/README.md) | Readiness by team before a rollout, the change plan around it and who was using the new way thirty days later |
 | [Business case](business-case/README.md) | Cost, benefit, payback and a sensitivity table for one feature against two alternatives |
+| [Statement of work](statement-of-work/README.md) | A statement of work and change-request template, and a test that finds work done without an approved change |
+| [Document review](document-review/README.md) | A checklist for a set of documents that must agree, and a script that finds figures, references and revisions that do not |
+| [Feedback synthesis](feedback-synthesis/README.md) | An AI draft that groups forty tickets and reviews into themes, with each theme checked against its quotes |

@@ -1,0 +1,70 @@
+{
+  "title": "Release pack for a demo product: a specification, a user guide and an installation sheet",
+  "issue_date": "2026-09-30",
+  "register": [
+    { "doc": "SPEC", "revision": "A", "date": "2026-08-10" },
+    { "doc": "SPEC", "revision": "B", "date": "2026-09-02" },
+    { "doc": "SPEC", "revision": "C", "date": "2026-09-21" },
+    { "doc": "GUIDE", "revision": "A", "date": "2026-08-24" },
+    { "doc": "GUIDE", "revision": "B", "date": "2026-09-22" },
+    { "doc": "SHEET", "revision": "A", "date": "2026-09-01" },
+    { "doc": "SHEET", "revision": "B", "date": "2026-10-02" }
+  ],
+  "documents": [
+    {
+      "id": "SPEC",
+      "title": "Product specification",
+      "revision": "C",
+      "date": "2026-09-21",
+      "sections": ["1", "2", "3", "3.1", "3.2", "4", "5"],
+      "figures": [
+        { "key": "width", "label": "Width", "value": "600", "unit": "mm" },
+        { "key": "load", "label": "Maximum load", "value": "40", "unit": "kg" },
+        { "key": "cable", "label": "Cable length", "value": "1.8", "unit": "m" },
+        { "key": "temperature", "label": "Operating temperature", "value": "5 to 35", "unit": "°C" }
+      ],
+      "refs": [
+        { "from": "2", "to": "SHEET", "section": "2", "revision": "B" }
+      ]
+    },
+    {
+      "id": "GUIDE",
+      "title": "User guide",
+      "revision": "B",
+      "date": "2026-09-23",
+      "sections": ["1", "2", "3", "4"],
+      "figures": [
+        { "key": "load", "label": "Maximum load", "value": "45", "unit": "kg" },
+        { "key": "cable", "label": "Cable length", "value": "1.8", "unit": "m" },
+        { "key": "temperature", "label": "Operating temperature", "value": "5 to 35", "unit": "°C" }
+      ],
+      "refs": [
+        { "from": "3", "to": "SPEC", "section": "3.2", "revision": "C" },
+        { "from": "4", "to": "SPEC", "section": "3.4", "revision": "C" },
+        { "from": "4", "to": "SHEET", "section": "2", "revision": "B" }
+      ]
+    },
+    {
+      "id": "SHEET",
+      "title": "Installation sheet",
+      "revision": "B",
+      "date": "2026-10-02",
+      "sections": ["1", "2", "3"],
+      "figures": [
+        { "key": "width", "label": "Width", "value": "600", "unit": "mm" },
+        { "key": "cable", "label": "Cable length", "value": "180", "unit": "cm" }
+      ],
+      "refs": [
+        { "from": "2", "to": "SPEC", "section": "3.1", "revision": "B" }
+      ]
+    }
+  ],
+  "seeded": [
+    { "kind": "figure-value", "ref": "GUIDE:load" },
+    { "kind": "figure-unit", "ref": "SHEET:cable" },
+    { "kind": "missing-target", "ref": "GUIDE:4>SPEC 3.4" },
+    { "kind": "stale-ref", "ref": "SHEET:2>SPEC 3.1" },
+    { "kind": "register", "ref": "GUIDE" },
+    { "kind": "late-date", "ref": "SHEET B" }
+  ]
+}
