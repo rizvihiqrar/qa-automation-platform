@@ -17,6 +17,10 @@ export default defineConfig({
     videosFolder: 'reports/cypress/videos',
     video: true, // kept only for specs with a failure (after:spec below)
     retries: 0, // a flaky UI test should fail, not pass on a second try
+    // Every wait (a status, a balance, a button coming back) is for a real request to a real
+    // server. On 2026-12-02 two requests stalled for seconds on a busy runner (a 7 s test, then a
+    // button still disabled after the default 4 s), so a wait gets 10 s. A real hang still fails.
+    defaultCommandTimeout: 10_000,
     viewportWidth: 1100,
     viewportHeight: 800,
     async setupNodeEvents(on, config) {

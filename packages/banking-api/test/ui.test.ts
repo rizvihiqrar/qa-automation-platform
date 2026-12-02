@@ -11,6 +11,18 @@ const file = (name: string) => readFileSync(new URL(`../public/${name}`, import.
 const html = file('index.html');
 const js = file('app.js');
 
+describe('the Cypress run settings', () => {
+  // Read as text with the comments cut out: importing the config loads all of Cypress (15 s).
+  const config = readFileSync(new URL('../cypress.config.ts', import.meta.url), 'utf8').replace(/\/\/.*$/gm, '');
+
+  test('a Cypress wait is at least 10 s (a 4 s wait failed once when a runner stalled), and a failed test is not retried', () => {
+    const wait = /^\s*defaultCommandTimeout:\s*(\d[\d_]*)\s*,\s*$/m.exec(config)?.[1];
+    assert.ok(wait, 'defaultCommandTimeout must be a plain number such as 10_000, or Cypress waits only 4 s');
+    assert.ok(Number(wait.replaceAll('_', '')) >= 10_000, `defaultCommandTimeout is ${wait}`);
+    assert.match(config, /^\s*retries:\s*0\s*,/m);
+  });
+});
+
 describe('the UI files as served', () => {
   for (const [path, type] of [['/', 'text/html'], ['/app.js', 'text/javascript'], ['/app.css', 'text/css']] as const) {
     test(`BK-R32 GET ${path} is ${type}, with the page policy, nosniff and no-store`, async () => {
