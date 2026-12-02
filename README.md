@@ -145,6 +145,9 @@ Not code: the thinking around it. Each keeps its facts in a data file that a tes
 | [Process redesign](docs/program-management/process-redesign/README.md) | A refund process: four suspected causes tested against invented tickets, one rejected, and the redesign modelled on the same tickets |
 | [Change readiness](docs/program-management/change-readiness/README.md) | A survey scored by team (small teams not shown), a plan for the lowest team shown, a change plan and a thirty-day adoption check |
 | [Business case](docs/program-management/business-case/README.md) | Three options for password resets with payback, and the two assumptions out of ten that change the decision |
+| [Statement of work](docs/program-management/statement-of-work/README.md) | A statement of work and a change-request template, and a scope-change test that caught 5 of 5 planted unapproved changes in an invented work log |
+| [Document review](docs/program-management/document-review/README.md) | A ten-line checklist for a set of documents, with a script that caught 6 of 6 planted mismatches in figures, references and revisions |
+| [Feedback synthesis](docs/program-management/feedback-synthesis/README.md) | Forty invented tickets and reviews grouped by an AI draft: 3 of 5 themes wrong on the check, and 36 of 40 items in the right one |
 
 ## How a change gets tested
 
