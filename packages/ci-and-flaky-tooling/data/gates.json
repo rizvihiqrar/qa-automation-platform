@@ -44,7 +44,7 @@
     "enforcedIn": ".github/workflows/ci.yml",
     "checks": [
       {
-        "pattern": "pip-audit -r requirements.txt",
+        "pattern": "bash ../../scripts/pip-audit.sh requirements.txt",
         "count": 3
       }
     ]

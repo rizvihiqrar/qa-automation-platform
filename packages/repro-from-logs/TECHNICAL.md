@@ -98,10 +98,13 @@ Example from RFL-04: the code was set to one use in total, so a second customer 
 
 The `repro-from-logs` job in [ci.yml](../../.github/workflows/ci.yml) installs the API's dependencies, audits the Python dependencies with `pip-audit`, runs `pytest`, then runs `python -m repro` so the printed result is in the job log. Reports go to `reports/` and are uploaded like every other package's.
 
+`requirements.txt` pins the libraries asked for and everything they pull in, so a new release reaches CI only as a Dependabot pull request (the audit tool is pinned the same way, in [scripts/pip-audit](../../scripts/pip-audit/requirements.txt)). [scripts/check-pins.py](../../scripts/check-pins.py) fails the job if an installed library is not pinned. To add or upgrade a library, run it after installing and add what it names.
+
 ```yaml
 - run: npm ci --prefix ../qa-practice-api
-- run: pip install -r requirements.txt pip-audit
-- run: pip-audit -r requirements.txt
+- run: pip install -r requirements.txt
+- run: python ../../scripts/check-pins.py requirements.txt
+- run: bash ../../scripts/pip-audit.sh requirements.txt
 - run: pytest
 - run: python -m repro
 ```
