@@ -354,11 +354,14 @@ The fault tests run in their own job, `hcm-conversion-validation-faults`: it pul
 
 The `hcm-conversion-validation` job in [ci.yml](../../.github/workflows/ci.yml) installs the pinned requirements, runs `pip-audit`, runs pytest, then runs the three cycles, the payroll parallel and the masking for real (each must end with exit code 0), and keeps `reports/` (JUnit XML, the exception and parallel workbooks, the masked copy) for 7 days. The masking step uses a new key on every run, made from the run ID (`ci-run-<run id>`), so its checks must pass whatever the key is, and a failure can be rebuilt locally with the same key (the data is fake, so the key is no secret). Dependabot watches `requirements.txt` ([scripts/dependabot.test.mjs](../../scripts/dependabot.test.mjs) fails if any package with a `requirements.txt` is left out).
 
+`requirements.txt` pins the libraries asked for and everything they pull in, so a new release reaches CI only as a Dependabot pull request (the audit tool is pinned the same way, in [scripts/pip-audit](../../scripts/pip-audit/requirements.txt)). [scripts/check-pins.py](../../scripts/check-pins.py) fails the job if an installed library is not pinned. To add or upgrade a library, run it after installing and add what it names.
+
 ```yaml
 - uses: actions/setup-python@v5
   with: { python-version: '3.12', cache: pip, cache-dependency-path: packages/hcm-conversion-validation/requirements.txt }
-- run: pip install -r requirements.txt pip-audit
-- run: pip-audit -r requirements.txt
+- run: pip install -r requirements.txt
+- run: python ../../scripts/check-pins.py requirements.txt
+- run: bash ../../scripts/pip-audit.sh requirements.txt
 - run: pytest
 - run: python -m hcm_conv run
 - run: python -m hcm_conv parallel

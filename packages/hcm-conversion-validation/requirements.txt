@@ -1,3 +1,4 @@
+# The libraries this package asks for.
 Faker==40.44.0
 fastapi==0.165.0
 httpx2==2.16.2
@@ -7,3 +8,35 @@ python-multipart==0.0.33
 PyYAML==6.0.3
 testcontainers==4.15.0
 uvicorn==0.54.0
+
+# Everything they pull in, pinned too: an unpinned release (opentelemetry-api 1.46.0,
+# 2026-12-04) broke CI with no change here. scripts/check-pins.py fails CI if one is missing.
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+colorama==0.4.6 ; sys_platform == "win32"
+docker==7.2.0
+et_xmlfile==2.0.0
+h11==0.16.0
+httpcore2==2.16.2
+idna==3.20
+iniconfig==2.3.1
+opentelemetry-api==1.45.3
+packaging==26.4
+pluggy==1.7.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+Pygments==2.21.0
+python-dotenv==1.2.4
+pywin32==312 ; sys_platform == "win32"
+requests==2.34.2
+starlette==1.10.0
+truststore==0.10.5
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+tzdata==2026.6 ; sys_platform == "win32"
+urllib3==2.8.0
+wrapt==2.5.2

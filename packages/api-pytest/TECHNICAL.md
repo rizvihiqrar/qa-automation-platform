@@ -64,12 +64,15 @@ FAILED tests/test_boundaries.py::test_price_is_at_least_zero[TC-BVA-01 price -0.
 
 The `api-pytest` job in [ci.yml](../../.github/workflows/ci.yml) sets up Node 24 (the API) and Python 3.12, installs both sets of dependencies, audits the Python ones, runs pytest and keeps `reports/` for 7 days.
 
+`requirements.txt` pins the libraries asked for and everything they pull in, so a new release reaches CI only as a Dependabot pull request (the audit tool is pinned the same way, in [scripts/pip-audit](../../scripts/pip-audit/requirements.txt)). [scripts/check-pins.py](../../scripts/check-pins.py) fails the job if an installed library is not pinned. To add or upgrade a library, run it after installing and add what it names.
+
 ```yaml
 - uses: actions/setup-python@v5
   with: { python-version: '3.12', cache: pip, cache-dependency-path: packages/api-pytest/requirements.txt }
 - run: npm ci --prefix ../qa-practice-api
-- run: pip install -r requirements.txt pip-audit
-- run: pip-audit -r requirements.txt
+- run: pip install -r requirements.txt
+- run: python ../../scripts/check-pins.py requirements.txt
+- run: bash ../../scripts/pip-audit.sh requirements.txt
 - run: pytest
 ```
 
