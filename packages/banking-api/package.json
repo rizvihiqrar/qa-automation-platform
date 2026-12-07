@@ -21,11 +21,11 @@
   "license": "MIT",
   "devDependencies": {
     "@testcontainers/postgresql": "^12.2.2",
-    "@types/node": "^24.19.2",
+    "@types/node": "^24.19.4",
     "@types/pg": "^8.23.1",
     "axe-core": "^4.14.1",
-    "cypress": "^16.3.0",
-    "fast-check": "^4.10.3",
+    "cypress": "^16.5.0",
+    "fast-check": "^4.11.0",
     "testcontainers": "^12.2.2",
     "typescript": "^7.0.2"
   },
