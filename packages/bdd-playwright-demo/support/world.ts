@@ -1,4 +1,4 @@
-import { setWorldConstructor, World, Before, After } from '@cucumber/cucumber';
+import { setWorldConstructor, setDefaultTimeout, World, Before, After } from '@cucumber/cucumber';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
 
 const BASE_URL = process.env.BASE_URL || 'https://www.saucedemo.com';
@@ -28,6 +28,11 @@ export class PlaywrightWorld extends World {
 }
 
 setWorldConstructor(PlaywrightWorld);
+
+// Cucumber's own limit for a hook or step is 5 s. The Before hook opens a browser, and a cold CI runner
+// took longer once (test/timeouts.test.ts keeps this). The limit is above Playwright's own 30 s, so a hung
+// page fails with Playwright's message naming the locator or address, not a bare Cucumber timeout.
+setDefaultTimeout(60_000);
 
 Before(async function (this: PlaywrightWorld) {
   await this.openBrowser();
