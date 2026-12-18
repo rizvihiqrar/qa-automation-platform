@@ -34,7 +34,7 @@ The tests sign in with Sauce Demo's public test accounts. Set `SAUCEDEMO_PASSWOR
 
 In CI, pull requests that don't change this package run `npm run smoke` (2 scenarios); main and the nightly run use `npm test` (all 9). See the root README for the rules.
 
-`smoke` and `regression` first run `scripts/require-scenarios.ts`, which fails if the tag selects no scenarios. `cucumber-js --tags` exits 0 when nothing matches, so without it a mistyped tag (`@smok`) would give a green run that tested nothing. Playwright's `--grep` already fails in that case. The guard has 4 tests of its own (`npm run test:guard`, run first in CI); see the [root-cause analysis](../../docs/rca/04-mistyped-tag-passed-green.md).
+`smoke` and `regression` first run `scripts/require-scenarios.ts`, which fails if the tag selects no scenarios. `cucumber-js --tags` exits 0 when nothing matches, so without it a mistyped tag (`@smok`) would give a green run that tested nothing. Playwright's `--grep` already fails in that case. The guard has 4 tests of its own, and 2 more keep the Cucumber timeout (`npm run test:guard`, run first in CI); see the [root-cause analysis](../../docs/rca/04-mistyped-tag-passed-green.md).
 
 ---
 
@@ -55,6 +55,7 @@ In CI, pull requests that don't change this package run `npm run smoke` (2 scena
 
 ## Fix Log
 
+- **Browser launch timed out (2026-12-07):** Cucumber waits 5 s for a hook or step by default, and the `Before` hook that opens the browser took longer on a cold CI runner, so the first scenario failed with "function timed out". `support/world.ts` now sets the limit to 60 s, above Playwright's own 30 s so a hung page still fails with Playwright's message. `test/timeouts.test.ts` fails if the limit drops to 30 s or less, or the call is removed or commented out.
 - **Config ignored:** `cucumber.js` exported `{ default: {...} }`. In an ESM config the default export already *is* the default profile, so every option was ignored, `support/world.js` never loaded, and every scenario failed with an undefined `page`. The config is now flat and uses `import` for ES modules.
 - **Count read too early:** the product count used `locator.count()`, which doesn't wait, so it sometimes counted 0 before the page rendered. It now waits for the first product, then counts.
 - **Moved to TypeScript (Day 20):** step functions are typed against the custom World, so a typo like `this.pgae` fails the type-check instead of failing at runtime as `undefined`. The world's `page` throws a clear error if a step runs before the browser opens. An unknown sort value in a feature file now fails with the list of valid options, where before it timed out inside `selectOption`. Cucumber moved from 11 to 13, which supports Node 24.
