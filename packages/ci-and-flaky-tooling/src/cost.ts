@@ -11,7 +11,7 @@ export interface Snapshot { repo: string; from: string; to: string; runs: RunTim
 
 /**
  * The name a job is counted under. The shards of one matrix are one job ("regression (shard 1/3)",
- * "(shard 2/3)", and after a change "(shard 1/1)"), so their minutes are added up and the name
+ * "(shard 2/3)", and after a change "(shard 1/1)"; since 2026-12-20 every shard is named just "regression", and older runs in a snapshot still carry the shard names), so their minutes are added up and the name
  * does not change when the number of shards does.
  */
 export const jobKey = (name: string): string => name.replace(/\(shard [^)]*\)/, '(shards)');
