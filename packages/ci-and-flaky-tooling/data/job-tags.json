@@ -37,6 +37,7 @@
   "qa-practice-api-collector": "container",
   "qa-practice-api-postgres": "container",
   "qa-practice-api-sampling": "container",
+  "regression": "browser",
   "regression (shards)": "browser",
   "regression report": "housekeeping",
   "regression scope": "housekeeping",

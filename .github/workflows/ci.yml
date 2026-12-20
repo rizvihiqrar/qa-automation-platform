@@ -715,8 +715,13 @@ jobs:
       - id: scope
         run: node scripts/test-scope.mjs ai-test-generator
 
+  # The name is fixed on purpose. The matrix comes from regression-scope's output, so when a run is
+  # cancelled before that job finishes (Dependabot opens a PR and labels it, and the label event
+  # cancels the first run) the shards never expand, and a name built from the matrix is left behind
+  # as a cancelled check that the next run never replaces. That entry blocked merge.ps1 on six
+  # Dependabot PRs (found 2026-12-20). scripts/job-names.test.mjs keeps it that way.
   regression:
-    name: regression (shard ${{ matrix.shard }}/${{ matrix.total }})
+    name: regression
     needs: regression-scope
     runs-on: ubuntu-latest
     timeout-minutes: 15
