@@ -1,10 +1,19 @@
 # Change readiness: a new ticket workflow
 
+[← Back to Program management](../README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** The team with the best readiness score shown still adopted least. Teams, answers and figures are invented. **Adoption line in week 4: 70%, missed by Billing and Escalations.**
+
+<details>
+<summary>About this page</summary>
+
 A survey and interview guide used before a rollout, scores by team, a plan for the lowest team, a one-page change plan and a check thirty days after go-live.
 
-**In plain English:** before changing how people work, ask whether they are ready, help the team that is least ready, and then look at whether the new way is being used.
+**Overview:** Before changing how people work, ask whether they are ready, help the team that is least ready, and then look at whether the new way is being used.
 
-The rollout, teams, answers and figures are invented. Claude, an AI assistant, wrote them and the page, and no person has reviewed them yet. No survey was sent to anyone, and nothing here shows that readiness scores predict adoption.
+The rollout, teams, answers and figures are invented. Claude, an AI assistant, wrote them and the page, and Iqrar Rizvi has reviewed them. No survey was sent to anyone, and nothing here shows that readiness scores predict adoption.
+
+</details>
 
 <!-- gen:dates -->
 Survey 2026-08-17, go-live 2026-09-07, thirty-day check 2026-10-05.
@@ -22,6 +31,9 @@ Survey 2026-08-17, go-live 2026-09-07, thirty-day check 2026-10-05.
 <!-- /gen:questions -->
 
 ## Scores by team
+
+<details>
+<summary>Show details</summary>
 
 <!-- gen:readiness -->
 | Team | Answers | Reason | Know-how | Time and tools | Support | Overall |
@@ -42,7 +54,12 @@ A team with fewer than 5 answers gets no scores, and no total across teams is gi
 
 A team with no scores is still followed up, with the interview guide and in person.
 
+</details>
+
 ## Interview guide
+
+<details>
+<summary>Show details</summary>
 
 Half an hour, one person at a time, notes shared back before anyone else sees them.
 
@@ -55,6 +72,8 @@ Half an hour, one person at a time, notes shared back before anyone else sees th
 6. What should stay exactly as it is?
 <!-- /gen:interview -->
 
+</details>
+
 ## Plan for the lowest team
 
 <!-- gen:plan -->
@@ -65,6 +84,9 @@ Half an hour, one person at a time, notes shared back before anyone else sees th
 <!-- /gen:plan -->
 
 ## Change plan
+
+<details>
+<summary>Show details</summary>
 
 ### Stakeholders
 
@@ -120,7 +142,12 @@ Half an hour, one person at a time, notes shared back before anyone else sees th
 | Thirty-day check: adoption, reopened tickets and open concerns | 2026-10-05 | Support manager |
 <!-- /gen:monitor -->
 
+</details>
+
 ## Concerns log
+
+<details>
+<summary>Show details</summary>
 
 <!-- gen:concerns -->
 | ID | From | Raised | Concern | Owner | Closed | Answer or next date |
@@ -135,6 +162,8 @@ Half an hour, one person at a time, notes shared back before anyone else sees th
 <!-- gen:concernResult -->
 **Concerns:** 4 of 5 closed by the check.
 <!-- /gen:concernResult -->
+
+</details>
 
 ## Thirty-day check
 

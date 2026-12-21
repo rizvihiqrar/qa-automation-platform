@@ -1,8 +1,17 @@
 # Test plan: qa-practice-api
 
-**In plain English:** the rules the shop API must follow, written down with an ID each, and the test cases that check them. Every case says which technique produced it and which rule it checks, so a failing test points straight at the rule that broke.
+[← Back to the test strategy](README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** Every rule and case has an ID, so a failing test points at the broken rule. Covers this repository's own practice API.
+
+<details>
+<summary>About this page</summary>
+
+**Overview:** The rules the shop API must follow, written down with an ID each, and the test cases that check them. Every case says which technique produced it and which rule it checks, so a failing test points straight at the rule that broke.
 
 The strategy behind it (risks, scope, exit criteria) is in [README.md](README.md). Each case below is a test in [packages/qa-practice-api/tests/design](../../packages/qa-practice-api/tests/design) whose title starts with its ID. [scripts/test-plan.test.mjs](../../scripts/test-plan.test.mjs) fails if a case is in this plan but not in the tests, or the reverse. The [traceability matrix](https://rizvihiqrar.github.io/qa-automation-platform/reports/traceability/) is generated from this file and shows each requirement's cases with their latest CI results.
+
+</details>
 
 ## Requirements
 
@@ -28,6 +37,9 @@ The strategy behind it (risks, scope, exit criteria) is in [README.md](README.md
 | REQ-18 | Sign-in allows 5 attempts per email and client in 15 minutes without a success. Further attempts get `429` with `Retry-After`, even with the right password, until the window ends; a success clears the count; other emails are unaffected; concurrent attempts are counted as they start | R-09 |
 
 ## Equivalence partitioning
+
+<details>
+<summary>Show details</summary>
 
 JSON lets a client send any type in any field, so each field's inputs are split into classes the API should treat the same way. One value stands for each class.
 
@@ -62,7 +74,12 @@ JSON lets a client send any type in any field, so each field's inputs are split 
 | TC-EP-19 | REQ-11 | sign-up with email `{ "$ne": "" }` | 400 |
 | TC-EP-20 | REQ-11 | sign-in with password `12345` (a number) | 400 |
 
+</details>
+
 ## Boundary value analysis
+
+<details>
+<summary>Show details</summary>
 
 For each range: the edge value, and one step inside and outside it. The step is 0.01 for prices (cents) and 1 for counts.
 
@@ -107,7 +124,12 @@ For each range: the edge value, and one step inside and outside it. The step is 
 
 The last case is the same edge under concurrency. Checking a password takes tens of milliseconds, so a limit that counts only finished failures lets a burst of guesses all start before the first one is counted: with that version put back, all 20 guesses were checked.
 
+</details>
+
 ## Decision tables
+
+<details>
+<summary>Show details</summary>
 
 ### Updating a user: `PUT /users/:id`
 
@@ -180,7 +202,12 @@ Rules 9 to 12 became testable on Day 36, when the server could be seeded with an
 | TC-DT-22 | REQ-18 | 5 wrong for one email, then the right password for another | 200 |
 | TC-DT-23 | REQ-18 | 5 attempts for an email with no account, then a 6th | 429 |
 
+</details>
+
 ## State transitions: the order lifecycle
+
+<details>
+<summary>Show details</summary>
 
 ```mermaid
 stateDiagram-v2
@@ -239,7 +266,12 @@ Each case reaches its starting status through allowed moves only, then tries the
 | TC-ST-28 | REQ-07 | cancel a shipped order of 4 | 409, stock stays 6 |
 | TC-ST-29 | REQ-07 | cancel after the product was deleted | 200 |
 
+</details>
+
 ## Access control
+
+<details>
+<summary>Show details</summary>
 
 Every protected action against every kind of caller: no token, a customer on their own data, a customer on someone else's, the admin, and the token of an account that was deleted. Each cell is what the API must answer; the case that checks it is named in the cell. The cases that checked "who" in the earlier sections only ever used one customer, because there was no way to create an admin until the server could be seeded with one (`ADMIN_EMAIL`, `ADMIN_PASSWORD`).
 
@@ -286,7 +318,12 @@ Tokens and roles are checked apart from the matrix: a token stops working when i
 
 Three of these guard against a regression rather than a defect found. TC-AC-20 passed on the old code, because the JWT library already refuses `alg: none` when it is given a secret. TC-AC-21 and TC-AC-22 failed on it, but only at their last step (a customer could list every user, R-19): the role in the body was already ignored. Putting back a route that copies the role from the body fails exactly these two.
 
+</details>
+
 ## Coverage
+
+<details>
+<summary>Show details</summary>
 
 | Requirement | Cases |
 |---|---:|
@@ -309,3 +346,5 @@ Three of these guard against a regression rather than a defect found. TC-AC-20 p
 | REQ-17 | 6 |
 | REQ-18 | 9 |
 | **Total** | **119** |
+
+</details>

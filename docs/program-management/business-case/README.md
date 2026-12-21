@@ -1,10 +1,19 @@
 # Business case: self-serve password reset
 
+[← Back to Program management](../README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** Self-serve password reset beats a better help article on the base figures. All figures are invented. **Worth CAD 19,848 over 36 months.**
+
+<details>
+<summary>About this page</summary>
+
 Three ways to cut the agent time spent on password resets, their cost, benefit and payback, and which assumption would change the decision.
 
-**In plain English:** is it worth building a button that resets a forgotten password, or would a better help page do? The answer depends on a few guesses, and this page shows which guesses matter.
+**Overview:** Is it worth building a button that resets a forgotten password, or would a better help page do? The answer depends on a few guesses, and this page shows which guesses matter.
 
-Every figure is invented. Claude, an AI assistant, chose them and wrote the page, and no person has reviewed them yet. No such feature has been priced or built for this case.
+Every figure is invented. Claude, an AI assistant, chose them and wrote the page, and Iqrar Rizvi has reviewed them. No such feature has been priced or built for this case.
+
+</details>
 
 ## Recommendation
 
@@ -26,6 +35,9 @@ The saving is agent time that is no longer spent: resets each month, times minut
 
 ## Assumptions
 
+<details>
+<summary>Show details</summary>
+
 <!-- gen:assumptions -->
 | Assumption | Low | Base | High |
 |---|---|---|---|
@@ -41,7 +53,12 @@ The saving is agent time that is no longer spent: resets each month, times minut
 | Self-serve reset: share of resets it removes | 40% | 80% | 90% |
 <!-- /gen:assumptions -->
 
+</details>
+
 ## Sensitivity: one assumption at a time
+
+<details>
+<summary>Show details</summary>
 
 <!-- gen:count -->
 **2 of 20** single moves change the decision.
@@ -78,6 +95,8 @@ The saving is agent time that is no longer spent: resets each month, times minut
 | Self-serve reset: share of resets it removes | low (40%) | CAD 7,680 | CAD 6,024 | B | **Yes** |
 | Self-serve reset: share of resets it removes | high (90%) | CAD 7,680 | CAD 23,304 | C | No |
 <!-- /gen:grid -->
+
+</details>
 
 ## Before deciding
 

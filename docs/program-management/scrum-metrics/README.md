@@ -1,10 +1,19 @@
 # Sprint metrics: two invented sprints
 
+[← Back to Program management](../README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** Two sprints give a forecast range, not a trend. Backlog, dates and points are invented. **3 to 4 more sprints for the 50 points left.**
+
+<details>
+<summary>About this page</summary>
+
 Velocity, predictability and cycle time for two two-week sprints on a small backlog, and what they can and cannot say about the next one.
 
-**In plain English:** a sprint is a short, fixed stretch of work. These numbers describe how much a team finished, how much of its plan that was, and how long each piece took.
+**Overview:** A sprint is a short, fixed stretch of work. These numbers describe how much a team finished, how much of its plan that was, and how long each piece took.
 
-The backlog, dates and points are invented: no team ran these sprints. Claude, an AI assistant, wrote the page and its data, and no person has reviewed them yet. No certification or practice test score is recorded here, no Scrum or SAFe experience is claimed, and SAFe (a framework for many teams together) is not covered.
+The backlog, dates and points are invented: no team ran these sprints. Claude, an AI assistant, wrote the page and its data, and Iqrar Rizvi has reviewed them. No certification or practice test score is recorded here, no Scrum or SAFe experience is claimed, and SAFe (a framework for many teams together) is not covered.
+
+</details>
 
 ## Definitions
 
@@ -38,6 +47,9 @@ The [Scrum Guide](https://scrumguides.org/scrum-guide.html) does not define velo
 
 ## The items
 
+<details>
+<summary>Show details</summary>
+
 <!-- gen:items -->
 | Item | Work | Points | Sprints | Started | Done | Cycle time (days) |
 |---|---|---|---|---|---|---|
@@ -52,6 +64,8 @@ The [Scrum Guide](https://scrumguides.org/scrum-guide.html) does not define velo
 | SM-09 | Send a receipt for an order | 2 | Sprint 2 | 2026-10-26 | 2026-10-28 | 2 |
 | SM-10 | Retry a receipt that failed to send | 2 | Sprint 2 (added) | 2026-10-27 | Not yet |  |
 <!-- /gen:items -->
+
+</details>
 
 ## Keeping it honest
 

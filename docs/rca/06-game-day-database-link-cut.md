@@ -1,13 +1,22 @@
 # Game day: the line to the database was cut
 
+[← Back to Root-cause analyses](README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** A drill cut the database link and found the log hard to read under pressure. A live drill on this repository's API. **146.9 seconds of 503s, no order lost.**
+
+<details>
+<summary>About this page</summary>
+
+This was a drill, not a real outage, and the page is blameless: it asks what the system and the process made easy or hard, not who did what.
+
+</details>
+
 | | |
 |---|---|
 | **Where** | [qa-practice-api](../../packages/qa-practice-api), the API on Postgres with Toxiproxy between them (`npm run game-day`) |
 | **Found by** | A live incident drill on 2026-11-09 (A100): the incident commander cut the line without saying when, and the responder had only the pager, the traffic log, the API's own log and Toxiproxy |
 | **Impact** | Every request that needed the database failed with a 503 for 146.9 seconds (118 of 2,278 one-second checks). Nothing crashed, no order was lost or doubled, and the API recovered 0.8 seconds after the line came back without a restart. The drill found three gaps (below) |
 | **Fixed in** | A100 (S2b), the log fix and its test in the same pull request. The runbook is in [Prevention](#prevention) |
-
-This was a drill, not a real outage, and the page is blameless: it asks what the system and the process made easy or hard, not who did what.
 
 ## Symptom
 
@@ -60,6 +69,9 @@ Each was put back once. With the old `console.error` in place RS-10 fails (the l
 
 ## Prevention
 
+<details>
+<summary>Show details</summary>
+
 **Runbook: database unreachable.** Work down the list; the first four only read.
 
 1. `/health` answers? Then the process is up and the problem is behind it.
@@ -70,3 +82,5 @@ Each was put back once. With the old `console.error` in place RS-10 fails (the l
 6. After it is back, check readiness and an order, and compare orders with what clients were told (a `503` that says "may have been saved" is the only kind that needs a look).
 
 Still not covered: only one fault (a full cut) was drilled live; slow-line and reset faults are covered by the Day 51 tests but have not been run as a game day. The API's log still has no request id, so lines from two requests at the same moment cannot be told apart. And the readiness reply still does not say which side of the line failed.
+
+</details>

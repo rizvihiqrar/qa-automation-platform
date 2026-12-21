@@ -20,10 +20,10 @@
   "license": "MIT",
   "devDependencies": {
     "@types/newman": "^5.3.6",
-    "@types/node": "^24.19.2",
+    "@types/node": "^24.19.5",
     "newman": "^6.2.3",
     "newman-reporter-htmlextra": "^1.23.1",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "//overrides": "Newman and its HTML reporter pin libraries with known issues; these are the fixed releases in the same major. What can't be fixed this way is triaged in scripts/audit-allowlist.json.",
   "overrides": {

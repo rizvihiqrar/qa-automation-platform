@@ -1,10 +1,19 @@
 # Backlog and acceptance criteria: qa-practice-api
 
+[← Back to Product and support work](../README.md) · Drafted with Claude, an AI assistant. No person has reviewed it yet.
+
+**At a glance:** Acceptance criteria tied to tests show what is done. Covers this repository's own practice API. **13 stories, 5 done with every criterion tested.**
+
+<details>
+<summary>About this page</summary>
+
 A small product backlog for [qa-practice-api](../../../packages/qa-practice-api): user stories with acceptance criteria, an order of priority, and a [sprint review](sprint-review.md) of a real two-week window.
 
-**In plain English:** a backlog is the list of what to build next and how anyone will know it is finished. This one holds work already shipped, where each condition points to the test that proves it, and work not yet done, taken from gaps the project had already written down.
+**Overview:** A backlog is the list of what to build next and how anyone will know it is finished. This one holds work already shipped, where each condition points to the test that proves it, and work not yet done, taken from gaps the project had already written down.
 
 This is a one-person project with no product owner or team. Claude, an AI assistant, wrote the stories, reviewed them and set the scores, and no person has reviewed them yet. The stories for shipped work were written after the code, so they show how a criterion is tied to evidence, not how the work was planned.
+
+</details>
 
 ## Result
 
@@ -21,6 +30,9 @@ This is a one-person project with no product owner or team. Claude, an AI assist
 
 ## Priority order
 
+<details>
+<summary>Show details</summary>
+
 Score = (value + risk) / effort, each rated 1 to 3. A tie goes to the older story. The ratings are judgement calls; the arithmetic and the order are checked.
 
 <!-- gen:order -->
@@ -36,7 +48,12 @@ Score = (value + risk) / effort, each rated 1 to 3. A tie goes to the older stor
 
 Blocked stories are not scored into this order. They have no acceptance criteria, because writing them would answer a question that belongs to the product owner.
 
+</details>
+
 ## Rewritten after review
+
+<details>
+<summary>Show details</summary>
 
 Each first draft was read with the questions from the [requirement review](../../requirement-review/README.md): could two people read it differently, would a wrong build pass it, and what does it leave out?
 
@@ -49,6 +66,8 @@ Each first draft was read with the questions from the [requirement review](../..
 | PA-05 | Add sampling to reduce trace volume. | Dropping 90% at random meets that sentence and loses 88 of 100 failures. What must survive is now part of the criterion. |
 | PA-06 | Make passwords more secure. | Storage is already covered (salted scrypt). The recorded gap is the missing rule at sign-up, and it changes the API contract, so the document is part of done. |
 <!-- /gen:rewrites -->
+
+</details>
 
 ## Stories
 

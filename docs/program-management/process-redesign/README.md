@@ -1,10 +1,19 @@
 # Process redesign: refunds by email
 
+[← Back to Program management](../README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** Waiting, not slow agents, makes refunds late. Tickets and roles are invented. **The modelled median falls from 143.6 to 24.6 hours.**
+
+<details>
+<summary>About this page</summary>
+
 A before-and-after write-up for one support process: what slows it, which suspected causes the data supports, what changes, who owns the result and when the process should be retired.
 
-**In plain English:** a customer emails to ask for money back and waits days. This page checks where the waiting happens before changing anything.
+**Overview:** A customer emails to ask for money back and waits days. This page checks where the waiting happens before changing anything.
 
-The process, its tickets and its roles are invented. Claude, an AI assistant, wrote the tickets, the causes and the page, and no person has reviewed them yet. Nothing here has been tried: every "after" figure is worked out from the same invented tickets, not measured.
+The process, its tickets and its roles are invented. Claude, an AI assistant, wrote the tickets, the causes and the page, and Iqrar Rizvi has reviewed them. Nothing here has been tried: every "after" figure is worked out from the same invented tickets, not measured.
+
+</details>
 
 ## The process today
 
@@ -15,6 +24,9 @@ The process, its tickets and its roles are invented. Claude, an AI assistant, wr
 5. Finance pays approved refunds.
 
 ## Root causes
+
+<details>
+<summary>Show details</summary>
 
 <!-- gen:rule -->
 A cause is confirmed when its hours are at least 10% of all the hours in the sample of 20 tickets.
@@ -31,7 +43,12 @@ A cause is confirmed when its hours are at least 10% of all the hours in the sam
 
 C4 is an easy guess to make, and the tickets do not support it: the work itself is a very small part of the time. Nothing in the redesign asks agents to go faster.
 
+</details>
+
 ## The redesign
+
+<details>
+<summary>Show details</summary>
 
 <!-- gen:changes -->
 | Change | Answers | What changes | Owner | What to watch |
@@ -46,6 +63,8 @@ The small refund limit is 100: a refund of exactly 100 still goes to a superviso
 <!-- /gen:limits -->
 
 N2 removes a second pair of eyes from small refunds. The weekly sample is what replaces it, and it should be running before the change starts.
+
+</details>
 
 ## Before and after
 

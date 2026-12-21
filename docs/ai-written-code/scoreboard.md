@@ -1,8 +1,12 @@
 # Scoreboard: what the AI got wrong, and what caught it
 
+[← Back to the case study](README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** No single technique caught every mistake. Scores AI-written code in this repository.
+
 The end of the [case study](README.md). Every mistake found in the AI's discount code (`d775d20`) over Days 38 and 39, and which techniques' tests catch it.
 
-**In plain English:** each mistake was put back into today's fixed code, one at a time, and every test was run. A number is how many tests of that kind failed, so caught it. A dash means none did. No single technique caught everything, and the tests that were already there caught nothing.
+**Overview:** Each mistake was put back into today's fixed code, one at a time, and every test was run. A number is how many tests of that kind failed, so caught it. A dash means none did. No single technique caught everything, and the tests that were already there caught nothing.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/scoreboard-heatmap-dark.svg">

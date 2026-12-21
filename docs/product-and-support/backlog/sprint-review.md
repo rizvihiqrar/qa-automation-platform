@@ -1,8 +1,15 @@
 # Sprint review: qa-practice-api, 2026-11-08 to 2026-11-20
 
-[Back to the backlog](README.md)
+[← Back to the backlog](README.md) · Drafted with Claude, an AI assistant. No person has reviewed it yet.
+
+**At a glance:** What changed in the service over thirteen days. Taken from this repository's own pull requests. **7 pull requests: 4 planned, 3 pulled in.**
+
+<details>
+<summary>About this page</summary>
 
 A review of what changed in the service over thirteen days. "Sprint" here means a dated window of merged pull requests by one person; there was no team, planning meeting or demo. Claude, an AI assistant, wrote this review, and no person has reviewed it yet. Dates are the merge dates GitHub records, in UTC, so an evening merge shows the next day here and the local day in the roadmap.
+
+</details>
 
 ## Delivered
 
