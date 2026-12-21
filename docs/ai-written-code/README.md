@@ -1,8 +1,17 @@
 # Validating AI-written code: discount codes
 
+[← Back to overview](../../README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** AI-written code passed every check it was given and still broke the spec. Covers code an AI wrote for this repository's practice API. **The 165 existing tests caught none of the seven mistakes.**
+
+<details>
+<summary>About this page</summary>
+
 A small feature for qa-practice-api, discount codes, written by an AI from a spec, and tested the way any code from an unknown author should be: review the requirement before the code exists, then review the code, then test it with techniques chosen to find what a happy-path check misses. The result to publish at the end is a list of what the AI got wrong and which technique caught each mistake.
 
-**In plain English:** an AI can write working-looking code in seconds. This shows how to check it: first make sure everyone agrees on what it should do, then read it, then test it hard, and keep score of what each step found.
+**Overview:** An AI can write working-looking code in seconds. This shows how to check it: first make sure everyone agrees on what it should do, then read it, then test it hard, and keep score of what each step found.
+
+</details>
 
 | Day | Step | Status |
 |---:|---|---|
@@ -11,6 +20,9 @@ A small feature for qa-practice-api, discount codes, written by an AI from a spe
 | 39 | Property-based tests (fast-check) and mutation testing; what the AI got wrong and what caught it | ✅ [properties and mutation](properties-and-mutation.md), [scoreboard](scoreboard.md) |
 
 ## Day 37: the requirement, then the code
+
+<details>
+<summary>Show details</summary>
 
 1. **The [request](request.md)**, kept as it arrived: nine lines, the kind of text a product owner writes.
 2. **The [review log](review-log.md)**: every line read for what it leaves out. All nine needed work; 24 findings, each with a question and a decision.
@@ -46,7 +58,12 @@ A small feature for qa-practice-api, discount codes, written by an AI from a spe
 
 Typecheck, the 165 existing tests, the drift check and the root tests were all green on the AI's first commit, and none of them ran a line of the discount code (details in the [AI run](ai-run/README.md)). That is the starting point for Day 38: green CI on AI-written code says the code compiles and broke nothing already tested, not that it does what the spec says.
 
+</details>
+
 ## Day 38: the code review, then designed tests
+
+<details>
+<summary>Show details</summary>
 
 The [code review](code-review.md) read `d775d20` rule by rule, then 126 designed cases, each naming the rule it checks, were run against it before anything was fixed. 12 failed. They come down to four defects and one gap in the spec:
 
@@ -60,6 +77,8 @@ All five are fixed, and each fix was checked by putting the mistake back: each t
 
 The drift scenario now calls all four `/discounts` operations: the AI's API document matched all 39 responses. Its request schemas say less than the rules do, and no tool checks request schemas, so each field now states its rule.
 
+</details>
+
 ## Day 39: properties, mutation testing, and the scoreboard
 
 [Property-based tests](properties-and-mutation.md) stated rules for any input and let fast-check try thousands of values. On its first generated case, one found a mistake nothing else had: with no limit on an order, a subtotal of 141,669,743,892,942.18 came back as …942.2, because cents past 2^53 don't fit exactly in a JavaScript number (PM-01; orders are now limited to 999,999,999.99). Putting CR-02 back showed another half of it the review had missed: the AI's tolerance also refused about 9% of valid amounts from 131,072.02 up (PM-02). A model-based test runs random sequences of orders, cancellations and admin changes and checks `uses` against a model after every step.
@@ -69,6 +88,9 @@ The drift scenario now calls all four `/discounts` operations: the AI's API docu
 The [scoreboard](scoreboard.md) puts each of the seven mistakes back and runs every test: the 165 tests that existed before caught none, the code review found five, and catching all seven with tests takes four techniques together (boundary values, decision tables, equivalence classes and properties).
 
 ## Keeping it honest
+
+<details>
+<summary>Show details</summary>
 
 [`scripts/ai-written-code.test.mjs`](../../scripts/ai-written-code.test.mjs) runs with the root tests and fails if:
 
@@ -87,3 +109,5 @@ The [scoreboard](scoreboard.md) puts each of the seven mistakes back and runs ev
 - the scoreboard doesn't put back every defect and spec gap, a put-back makes no test fail, or a finding's listed test passes with its mistake put back;
 - a row of the scoreboard table differs from the scoreboard run;
 - the lines of `orders.ts` that Stryker mutates are no longer the ones the AI wrote.
+
+</details>

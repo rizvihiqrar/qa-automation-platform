@@ -1,10 +1,19 @@
 # AI feedback synthesis: forty tickets and reviews, five themes, every theme checked
 
+[← Back to Program management](../README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** Checking each AI-drafted theme against its items exposes the wrong ones. Tickets and reviews are invented. **3 of 5 themes failed the check.**
+
+<details>
+<summary>About this page</summary>
+
 An AI draft groups customer feedback into themes. This page checks each theme against the items it came from, and counts what the draft got wrong.
 
-**In plain English:** an AI tool can read forty messages and hand back five tidy themes in seconds, and the themes will sound right. This page shows how to find out whether they are: count what each theme claims, look up each quote in the message it came from, and see how many messages ended up in the wrong place.
+**Overview:** An AI tool can read forty messages and hand back five tidy themes in seconds, and the themes will sound right. This page shows how to find out whether they are: count what each theme claims, look up each quote in the message it came from, and see how many messages ended up in the wrong place.
 
-Every ticket and review is invented, written in the short style of real ones. Claude, an AI assistant, wrote them, wrote the draft grouping with three wrong themes and four misplaced items planted in it, and wrote the check. In real use a person does the check, reading each message; here that second reading was done by Claude as well, and no person has reviewed it yet. No customer said any of these things.
+Every ticket and review is invented, written in the short style of real ones. Claude, an AI assistant, wrote them, wrote the draft grouping with three wrong themes and four misplaced items planted in it, and wrote the check. In real use a person does the check, reading each message; here that second reading was done by Claude as well, and Iqrar Rizvi has reviewed it. No customer said any of these things.
+
+</details>
 
 ## Result
 
@@ -32,6 +41,9 @@ Each item is also checked once on its own: the draft's theme against the checked
 
 ## What the draft claimed
 
+<details>
+<summary>Show details</summary>
+
 <!-- gen:claims -->
 | Theme | The draft’s claim |
 |---|---|
@@ -42,7 +54,12 @@ Each item is also checked once on its own: the draft's theme against the checked
 | Notifications | Alerts come late, too often or after being switched off. |
 <!-- /gen:claims -->
 
+</details>
+
 ## Each theme against its items
+
+<details>
+<summary>Show details</summary>
 
 <!-- gen:themes -->
 | Theme | Claims | In the draft | Right | Share right | Belong to it but put elsewhere | Verdict |
@@ -92,7 +109,12 @@ Each item is also checked once on its own: the draft's theme against the checked
 | F14 | Report page times out after a minute, so the file never gets made. | Export problems | Slow pages |
 <!-- /gen:misgrouped -->
 
+</details>
+
 ## All forty items
+
+<details>
+<summary>Show details</summary>
 
 <!-- gen:items -->
 | ID | Kind | Text | The draft | The check |
@@ -138,6 +160,8 @@ Each item is also checked once on its own: the draft's theme against the checked
 | F39 | ticket | Quiet hours setting ignores the time zone. | Notifications | Notifications |
 | F40 | review | Notification sound cannot be changed or muted separately. | Notifications | Notifications |
 <!-- /gen:items -->
+
+</details>
 
 ## What this does not show
 

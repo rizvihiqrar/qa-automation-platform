@@ -1,5 +1,9 @@
 # Logins blocked the whole API
 
+[← Back to Root-cause analyses](README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** Password hashing made every other request wait, and no load threshold noticed. A real bug in this repository. **Browsing p95 67–84 ms instead of about 1 ms.**
+
 | | |
 |---|---|
 | **Where** | [qa-practice-api](../../packages/qa-practice-api), password hashing in the auth routes |
@@ -36,6 +40,9 @@ Half the users, yet browsing was about 100 times slower. The slow requests took 
 
 ## Root cause
 
+<details>
+<summary>Show details</summary>
+
 Node runs JavaScript on one main thread. `bcryptjs` is pure JavaScript, so hashing runs on that thread:
 
 ```js
@@ -49,7 +56,12 @@ The async version didn't help because bcryptjs's async mode only yields between 
 
 **Why it wasn't caught earlier:** the 34 API tests send one request at a time, so nothing ever waited behind a login. The first k6 thresholds (browsing p95 under 250 ms) were a guess, and 67–84 ms passed them.
 
+</details>
+
 ## Fix
+
+<details>
+<summary>Show details</summary>
 
 Hash with Node's built-in `crypto.scrypt`, which runs in libuv's thread pool, off the main thread, and remove bcryptjs ([src/security/password.ts](../../packages/qa-practice-api/src/security/password.ts)). Comparison uses `timingSafeEqual`.
 
@@ -64,7 +76,12 @@ Making register async opened a new gap: two registrations with the same email co
 
 Rejected: raising bcrypt's chunking, or moving hashing to a worker pool by hand. Both add code to work around a library, when Node has a non-blocking hash built in.
 
+</details>
+
 ## Regression tests
+
+<details>
+<summary>Show details</summary>
 
 - [`packages/qa-practice-api/tests/password.spec.ts`](../../packages/qa-practice-api/tests/password.spec.ts) › `hashing does not block the event loop`
 - [`packages/qa-practice-api/tests/password.spec.ts`](../../packages/qa-practice-api/tests/password.spec.ts) › `a hash verifies its own password and rejects others`
@@ -81,6 +98,8 @@ The unit test measures event-loop utilization (the share of time the main thread
 A first version of this test timed a 5 ms timer instead and was flaky (20 of 40 failed under parallel load): Windows timers tick about every 15 ms, and parallel workers starve each other's timers. Utilization barely moves under CPU contention, so it replaced the timer.
 
 The k6 threshold is the end-to-end guard: CI runs the load test, and 67–84 ms fails a 50 ms limit.
+
+</details>
 
 ## Prevention
 

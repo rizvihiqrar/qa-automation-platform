@@ -1,6 +1,15 @@
 # Test strategy: qa-practice-api
 
-**In plain English:** before writing more tests for the shop API, list what could go wrong, score how likely and how costly each problem would be, and spend testing effort in that order. The cases themselves come from named test design techniques instead of guesswork. Designing them this way found 9 defects in an API that already had 38 passing tests, and testing who may do what found 8 more security defects.
+[← Back to overview](../../README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** Risk-ranked test design finds defects that earlier tests missed. Covers this repository's own practice API. **9 defects missed by 38 existing tests.**
+
+<details>
+<summary>About this page</summary>
+
+**Overview:** Before writing more tests for the shop API, list what could go wrong, score how likely and how costly each problem would be, and spend testing effort in that order. The cases themselves come from named test design techniques instead of guesswork. Designing them this way found 9 defects in an API that already had 38 passing tests, and testing who may do what found 8 more security defects.
+
+</details>
 
 | | |
 |---|---|
@@ -11,6 +20,9 @@
 | **Kept honest by** | [scripts/test-plan.test.mjs](../../scripts/test-plan.test.mjs): every case in the plan exists as a test and the reverse, every case cites a requirement, every high risk has tests or a scheduled day |
 
 ## Scope
+
+<details>
+<summary>Show details</summary>
 
 In scope: the 17 routes in the [API reference](../../packages/qa-practice-api/README.md#api-reference), their input rules, the order lifecycle and stock, the error contract (`{ error }` JSON on every failure), who may call each route (customers, the admin, other users' data, tokens), the sign-in limit, and a passive security scan.
 
@@ -24,7 +36,12 @@ Out of scope here, and where it is covered instead:
 | Decimal money, concurrent writes against a real database | Days 43–45 and 49 |
 | Durability across restarts | Not tested: the store is in memory by design |
 
+</details>
+
 ## How risks are scored
+
+<details>
+<summary>Show details</summary>
 
 Each risk gets a **likelihood** (how probable the defect is, given the code and its history) and an **impact** (what it costs if it reaches users), each from 1 to 3. Score = likelihood × impact.
 
@@ -36,7 +53,12 @@ Each risk gets a **likelihood** (how probable the defect is, given the code and 
 
 Likelihood was scored from reading the code before testing, then checked by probing the running API; a risk confirmed by a probe was set to 3.
 
+</details>
+
 ## Risk register
+
+<details>
+<summary>Show details</summary>
 
 | ID | Risk | L | I | Score | Tested by | Status |
 |---|---|---:|---:|---:|---|---|
@@ -70,7 +92,12 @@ Likelihood was scored from reading the code before testing, then checked by prob
 
 **R-23 in detail.** Sign-up answers `409 Email already in use` for a taken email, and sign-in skips the password check for an email with no account, so it answers sooner. Both tell a caller whether an email is registered. Hiding it at sign-in alone would hide nothing while sign-up still says so, and hiding it at sign-up needs a confirm-by-email flow this API doesn't have. The sign-in limit (R-09) applies to unknown emails the same way (TC-DT-23), so the timing can't be sampled quickly. Accepted for a practice API; a real shop would send a confirmation email instead of the 409.
 
+</details>
+
 ## Test levels
+
+<details>
+<summary>Show details</summary>
 
 | Level | What it proves | Where |
 |---|---|---|
@@ -82,7 +109,12 @@ Likelihood was scored from reading the code before testing, then checked by prob
 
 API level is where most of the effort goes. The rules live in route handlers, and every client sees them through HTTP, so testing there catches wiring mistakes (a missing check on one route) that unit tests of a shared helper would miss. That is how the Day 19 bug, PUT skipping the validation POST had, went unnoticed.
 
+</details>
+
 ## Test design techniques
+
+<details>
+<summary>Show details</summary>
 
 | Technique | Used for | Why this technique | Cases |
 |---|---|---|---:|
@@ -94,7 +126,12 @@ API level is where most of the effort goes. The rules live in route handlers, an
 
 Details, partitions and the exact cases: [test-plan.md](test-plan.md).
 
+</details>
+
 ## Entry and exit criteria
+
+<details>
+<summary>Show details</summary>
 
 A change to qa-practice-api **starts testing** when it type-checks and the server answers `GET /health` with 200.
 
@@ -104,6 +141,8 @@ It **can merge** when:
 - the k6 thresholds hold;
 - the ZAP scan raises no finding that is untriaged or was fixed before (the `zap-baseline` job);
 - every High risk in the register has tests or a scheduled day (enforced by `scripts/test-plan.test.mjs`).
+
+</details>
 
 ## Test data and environments
 

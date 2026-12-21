@@ -1,8 +1,17 @@
 # Root-cause analyses
 
+[← Back to overview](../../README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** One page per real bug found in this repository, plus one drill. Each names the regression test that keeps it fixed.
+
+<details>
+<summary>About this page</summary>
+
 One page per real bug found while building this repo, and one for a live incident drill. Each covers the symptom, how it was found, the root cause in the code, the fix, the regression tests that keep it fixed, and what changed so the same kind of bug is caught earlier next time.
 
-**In plain English:** when something breaks, fixing it is half the job. The other half is understanding why it broke, proving it can't quietly come back, and changing how the work is done so similar bugs are caught sooner.
+**Overview:** When something breaks, fixing it is half the job. The other half is understanding why it broke, proving it can't quietly come back, and changing how the work is done so similar bugs are caught sooner.
+
+</details>
 
 | # | Bug | Found by | Impact |
 |---:|---|---|---|

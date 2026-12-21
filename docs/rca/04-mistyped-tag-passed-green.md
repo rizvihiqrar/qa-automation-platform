@@ -1,5 +1,9 @@
 # A mistyped tag passed green
 
+[← Back to Root-cause analyses](README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** A mistyped tag would have passed a check that ran nothing. A real bug in this repository. **It never reached main.**
+
 | | |
 |---|---|
 | **Where** | [bdd-playwright-demo](../../packages/bdd-playwright-demo), the `smoke` and `regression` scripts |

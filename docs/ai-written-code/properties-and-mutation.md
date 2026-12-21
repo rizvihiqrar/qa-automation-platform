@@ -1,8 +1,17 @@
 # Property-based tests and mutation testing of the AI's discount codes
 
+[← Back to the case study](README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** Random-value tests and planted breaks find what chosen values miss. Tests AI-written code in this repository. **Together they detected 93.9% of 412 mutants, against 85.0% for the designed cases alone.**
+
+<details>
+<summary>About this page</summary>
+
 Day 39 of the [case study](README.md). Day 38's [code review](code-review.md) and 126 designed cases checked the AI's code (`d775d20`) at the values a tester picks: boundaries, table rows, one value per class. Two questions were left. What happens at the values nobody picks? And would the tests notice if the code were wrong in a way nobody thought of? Property-based tests answer the first, mutation testing the second.
 
-**In plain English:** instead of choosing test values by hand, a property-based test states a rule ("the total is always the subtotal minus the discount, to the cent") and lets a tool try hundreds of random values against it. Mutation testing then breaks the code on purpose, hundreds of small ways, and counts how many of those breaks the tests notice.
+**Overview:** Instead of choosing test values by hand, a property-based test states a rule ("the total is always the subtotal minus the discount, to the cent") and lets a tool try hundreds of random values against it. Mutation testing then breaks the code on purpose, hundreds of small ways, and counts how many of those breaks the tests notice.
+
+</details>
 
 ## Result
 
@@ -25,6 +34,9 @@ Day 39 of the [case study](README.md). Day 38's [code review](code-review.md) an
 Properties found the two mistakes; mutation testing found weak tests, not wrong code. The [scoreboard](scoreboard.md) puts every mistake from Days 38 and 39 back and records which technique catches it.
 
 ## Property-based tests
+
+<details>
+<summary>Show details</summary>
 
 17 properties in [`packages/qa-practice-api/tests/properties`](../../packages/qa-practice-api/tests/properties), written with [fast-check](https://fast-check.dev) and run by `node --test` (`npm run test:properties`, about 10 seconds, part of the qa-practice-api CI job). The first 13 were written before mutation testing, DC-PR-14 to 17 after it (below). Each test title starts with its ID and the rules it checks, like the designed cases.
 
@@ -57,7 +69,12 @@ A property is code too, and two were wrong before the API was:
 - **DC-PR-04's first version** said any text with a third decimal must be refused. fast-check's first counterexample was `537704868.1699999`, which JSON reads as exactly the same number as `537704868.17`: a double holds about 16 significant digits, and the extra digits are gone before any code sees the request. No server reading JSON numbers can refuse it. The property now says exactly that, and DC-PR-05 keeps the strict version for amounts under a million, where it does hold.
 - **DC-PR-07's carts** could exceed the order limit added for PM-01, so the property was really testing the limit, not the discount. Its prices now stay under it; DC-PR-09 covers the limit.
 
+</details>
+
 ## Findings
+
+<details>
+<summary>Show details</summary>
 
 ### PM-01 No limit on an order, so a large subtotal lost cents
 
@@ -89,7 +106,12 @@ A property is code too, and two were wrong before the API was:
 - **Tests:** none
 - **Fix:** none yet. Passing a clock into the code (or using fake timers in tests that import it) would let a test set now to exactly `expires_at`. Recorded rather than changed, since the AI's code meets the rule.
 
+</details>
+
 ## Mutation testing
+
+<details>
+<summary>Show details</summary>
 
 [Stryker](https://stryker-mutator.io) 10 changed the AI's code one small way at a time, 412 ways in all (`src/money.ts`, `src/routes/discounts.ts`, and the part of `POST /orders` the AI wrote), and ran the tests against each change: `<` for `<=`, a condition replaced by `true`, an error message emptied, a regular expression loosened. A change the tests don't notice "survives", and points at something the tests run but don't really check. Mutation testing doesn't find bugs in the code; it finds tests that would miss them.
 
@@ -130,3 +152,5 @@ Each new or tightened property was checked by making its mutant by hand: the pro
 
 - **Running several mutants at once gave wrong answers.** With three Stryker workers each starting its own API server and four Playwright workers each, a mutant that refuses every fixed-value code "survived", and a harmless one was "killed". The same changes made by hand gave the right answers, and so did Stryker running one mutant at a time. The Playwright set now runs alone (about 50 minutes); the properties start no server and run four at a time (about 28 minutes). The parallel run had reported 93.4% for the designed cases; the true figure is 85.0%.
 - **Incremental runs, without stale results.** The weekly [Mutation workflow](../../.github/workflows/mutation.yml) keeps each run's results and tests only mutants whose code changed. Stryker can't see test changes through the command runner (it reuses every result whose code is unchanged), so the results file is named after a hash of the tests, configs and other source: change a test and the next run is a full one.
+
+</details>

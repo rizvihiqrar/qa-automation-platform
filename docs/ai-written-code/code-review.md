@@ -1,8 +1,17 @@
 # Code review of the AI's discount codes
 
+[← Back to the case study](README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** Reading the code against the spec finds what the automatic checks missed. Reviews AI-written code in this repository. **12 designed cases failed, out of 126.**
+
+<details>
+<summary>About this page</summary>
+
 Day 38 of the [case study](README.md). The code under review is commit `d775d20`, written by an AI from the [reviewed spec](spec.md) and committed unedited (see the [AI run](ai-run/README.md)). It was reviewed rule by rule against the spec, then tested with 126 designed cases in [`packages/qa-practice-api/tests/discounts`](../../packages/qa-practice-api/tests/discounts), each naming the rule it checks. The cases were run against the AI's code before anything was fixed.
 
-**In plain English:** the AI's code passed every check it was given on Day 37. Reading it against the spec and testing the edges found four places where it does something the spec says it must not, plus one gap in the spec itself. All are fixed, and each fix has a test that fails if the mistake comes back.
+**Overview:** The AI's code passed every check it was given on Day 37. Reading it against the spec and testing the edges found four places where it does something the spec says it must not, plus one gap in the spec itself. All are fixed, and each fix has a test that fails if the mistake comes back.
+
+</details>
 
 ## Result
 
@@ -23,6 +32,9 @@ Day 38 of the [case study](README.md). The code under review is commit `d775d20`
 Every finding was first suspected while reading the code. Each defect and the spec gap was then confirmed by a designed case that fails on `d775d20` and passes on the fix. What the reading and these cases both missed is Day 39's question (property-based tests and mutation testing).
 
 ## Findings
+
+<details>
+<summary>Show details</summary>
 
 ### CR-01 Impossible dates accepted as expires_at
 
@@ -104,7 +116,12 @@ Every finding was first suspected while reading the code. Each defect and the sp
 - **Tests:** DC-ST-06
 - **Fix:** accepted; DC-ST-06 will fail if the check and the save are ever split
 
+</details>
+
 ## What the AI got right
+
+<details>
+<summary>Show details</summary>
 
 Reading the code was not only a search for mistakes. These are the places a reviewer would expect slips, and the AI had none:
 
@@ -115,7 +132,12 @@ Reading the code was not only a search for mistakes. These are the places a revi
 - **Uses counted from orders**, so cancelling gives a use back and `max_uses` can't be set below the uses already counted (409, with nothing changed).
 - **PATCH checks everything before changing anything.**
 
+</details>
+
 ## Rule coverage
+
+<details>
+<summary>Show details</summary>
 
 Every rule has at least one case. A rule is marked broken when a defect above names it.
 
@@ -157,6 +179,8 @@ The cases, by technique:
 | Access control | DC-AC | 14 |
 | State transitions of uses | DC-ST | 6 |
 | The spec's worked examples | DC-EX | 6 |
+
+</details>
 
 ## How the tests were checked
 

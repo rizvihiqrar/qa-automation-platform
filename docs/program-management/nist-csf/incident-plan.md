@@ -1,8 +1,15 @@
 # Security incident plan
 
-[Back to the assessment](README.md)
+[← Back to the assessment](README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
 
-For qa-practice-api and this repository. Claude, an AI assistant, wrote this plan, and no person has reviewed it yet. **It has not been practised:** until it has, the assessment scores what it covers as 1, written but never used. The one runbook that has been used is for [an unreachable database](../../rca/06-game-day-database-link-cut.md#prevention).
+**At a glance:** How an incident would be contained and reported. Covers this repository's own practice API. **Not yet practised.**
+
+<details>
+<summary>About this page</summary>
+
+For qa-practice-api and this repository. Claude, an AI assistant, wrote this plan, and Iqrar Rizvi has reviewed it. **It has not been practised:** until it has, the assessment scores what it covers as 1, written but never used. The one runbook that has been used is for [an unreachable database](../../rca/06-game-day-database-link-cut.md#prevention).
+
+</details>
 
 ## When this starts
 
@@ -16,6 +23,9 @@ The maintainer declares the incident, writes down the time, and keeps notes in U
 
 ## Contain
 
+<details>
+<summary>Show details</summary>
+
 Do the reversible step first, then investigate.
 
 | What happened | First step |
@@ -28,6 +38,8 @@ Do the reversible step first, then investigate.
 | A dependency advisory | Follow the audit's triage: update, or record why it cannot be reached and a date to look again |
 
 Keep the logs and reports from before the change: do not overwrite them while investigating.
+
+</details>
 
 ## Fix and recover
 
@@ -47,6 +59,9 @@ Keep the logs and reports from before the change: do not overwrite them while in
 
 ## What the tests already show
 
+<details>
+<summary>Show details</summary>
+
 These are the claims above that a test proves today. The rest of the plan is a statement of intent.
 
 <!-- gen:claims -->
@@ -57,3 +72,5 @@ These are the claims above that a test proves today. The rest of the plan is a s
 | One customer reading another customer's order gets 404 | [access-control.spec.ts](../../../packages/qa-practice-api/tests/design/access-control.spec.ts) |
 | A line to the database that goes silent is answered with 503, and the API recovers when it returns | [resilience.spec.ts](../../../packages/qa-practice-api/tests/postgres/resilience.spec.ts) |
 <!-- /gen:claims -->
+
+</details>

@@ -1,5 +1,9 @@
 # The AI run
 
+[← Back to the case study](../README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** One AI run, committed unedited.
+
 | | |
 |---|---|
 | Date | 2026-10-17 |

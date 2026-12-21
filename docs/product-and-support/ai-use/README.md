@@ -1,10 +1,22 @@
 # AI tool use on product tasks, with the errors caught
 
+[← Back to Product and support work](../README.md) · Drafted with Claude, an AI assistant. No person has reviewed it yet.
+
+**At a glance:** Checking AI answers to product tasks finds errors in each one. The tasks use invented or already public text. **10, 4 and 5 errors found in the 3 answers.**
+
+<details>
+<summary>About this page</summary>
+
 Three product tasks given to free AI models, each answer saved exactly as returned, then checked. The point is the checking: what the answer got right, what it got wrong, and what caught each mistake.
 
-**In plain English:** an AI tool can produce a tidy specification or summary in under a minute. This shows how often something in it is wrong or missing, and how you find out before anyone relies on it.
+**Overview:** An AI tool can produce a tidy specification or summary in under a minute. This shows how often something in it is wrong or missing, and how you find out before anyone relies on it.
+
+</details>
 
 ## Who did what
+
+<details>
+<summary>Show details</summary>
 
 | Step | Who |
 |---|---|
@@ -15,6 +27,8 @@ Three product tasks given to free AI models, each answer saved exactly as return
 Only invented or already public text was sent to a model.
 
 **The prototype was judged by reading and never run.** Its checks were first written as scripted scenarios, committed before the answer arrived. Running them meant executing a model's code on every test run, with a sandbox that is not a security boundary, so they were removed and each check was judged from the code instead. The [answer](03-prototype-flow/output.txt) is kept as a text file.
+
+</details>
 
 ## Result
 
@@ -29,6 +43,9 @@ Only invented or already public text was sent to a model.
 The counts are findings, not a score: one missed rule about returning stock twice matters more than five wrong cross-references.
 
 ## The examples
+
+<details>
+<summary>Show details</summary>
 
 <!-- gen:details -->
 ### Draft a specification: cancel one item from an order
@@ -84,6 +101,8 @@ Attempts:
 | PF-04 | unclear | reading | Text such as "2", and an empty list, are turned into numbers and accepted, though a quantity was asked for. |
 | PF-05 | wrong | reading | The answer ends with a code fence that was never opened, though one complete code block was asked for. |
 <!-- /gen:details -->
+
+</details>
 
 ## What this does not show
 

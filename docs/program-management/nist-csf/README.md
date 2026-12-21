@@ -1,10 +1,19 @@
 # NIST CSF 2.0 self-assessment: qa-practice-api
 
+[← Back to Program management](../README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** Written policies move scores little until someone uses them. Assesses this repository's own practice API, and is not an audit. **Five categories moved from 0 to 1.**
+
+<details>
+<summary>About this page</summary>
+
 The practice API and the repository around it, scored against the 22 categories of the [NIST Cybersecurity Framework 2.0](https://doi.org/10.6028/NIST.CSWP.29), with a plan for the lowest scores and the first two items of that plan built.
 
-**In plain English:** the framework is a checklist of what an organisation should be able to do about security, in six groups. This scores a small demo system against it, says what is missing, and shows how little two documents change the picture until someone uses them.
+**Overview:** The framework is a checklist of what an organisation should be able to do about security, in six groups. This scores a small demo system against it, says what is missing, and shows how little two documents change the picture until someone uses them.
 
-This is a one-person project assessing its own demo system. Claude, an AI assistant, chose the scores, and no person has reviewed them yet. It is not an audit or a certification, the 0 to 3 scale was made for this page (not the framework's Tiers), and NIST has not reviewed it.
+This is a one-person project assessing its own demo system. Claude, an AI assistant, chose the scores, and Iqrar Rizvi has reviewed them. It is not an audit or a certification, the 0 to 3 scale was made for this page (not the framework's Tiers), and NIST has not reviewed it.
+
+</details>
 
 ## Result
 
@@ -24,6 +33,9 @@ Two documents moved five categories from 0 to 1. Nothing moved past 1, because n
 
 ## How scores are given
 
+<details>
+<summary>Show details</summary>
+
 <!-- gen:scale -->
 | Score | Meaning |
 |---|---|
@@ -35,7 +47,12 @@ Two documents moved five categories from 0 to 1. Nothing moved past 1, because n
 
 A function's score is the plain average of its categories. Every score above 0 links to evidence, and every 3 to the check that would fail.
 
+</details>
+
 ## Plan
+
+<details>
+<summary>Show details</summary>
 
 Lowest scores first, then the cheapest. Both finished items are files only. [The policy](../../../SECURITY.md) and [the incident plan](incident-plan.md) are what they produced. A finished item takes each category it names up one step, and never to 3, which needs an automatic check.
 
@@ -50,7 +67,12 @@ Lowest scores first, then the cheapest. Both finished items are files only. [The
 | CSF-6 | Record security training taken | PR.AT | open |
 <!-- /gen:plan -->
 
+</details>
+
 ## Scores by category
+
+<details>
+<summary>Show details</summary>
 
 <!-- gen:detail -->
 | Category | Before | Now | Evidence | Gap when assessed |
@@ -78,6 +100,8 @@ Lowest scores first, then the cheapest. Both finished items are files only. [The
 | RC.RP Incident Recovery Plan Execution | 1 | 1 | [06-game-day-database-link-cut.md](../../../docs/rca/06-game-day-database-link-cut.md) | Recovery steps exist for one availability fault only. |
 | RC.CO Incident Recovery Communication | 0 | 1 | [incident-plan.md](../../../docs/program-management/nist-csf/incident-plan.md) | Nothing says what is announced once service is restored. |
 <!-- /gen:detail -->
+
+</details>
 
 ## What this does not cover
 

@@ -1,10 +1,19 @@
 # AI tool governance: a usage policy and one assessment
 
+[← Back to Program management](../README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** Reading the code finds risks that a README-only draft misses. Assesses this repository's own AI test generator. **The first draft missed 3 risks.**
+
+<details>
+<summary>About this page</summary>
+
 A short usage policy and an assessment template, applied to one AI tool this repository uses: the model call in [ai-test-generator](../../../packages/ai-test-generator).
 
-**In plain English:** before a team relies on an AI tool, someone should write down what is sent to it, what comes back, what could go wrong and what stops it. This does that for a tool that writes test code, and counts what a first attempt missed.
+**Overview:** Before a team relies on an AI tool, someone should write down what is sent to it, what comes back, what could go wrong and what stops it. This does that for a tool that writes test code, and counts what a first attempt missed.
 
-A one-person project assessing its own tool. The "team" is a demo team. Claude, an AI assistant, wrote the first draft, read the code and chose the ratings, and no person has reviewed them yet.
+A one-person project assessing its own tool. The "team" is a demo team. Claude, an AI assistant, wrote the first draft, read the code and chose the ratings, and Iqrar Rizvi has reviewed them.
+
+</details>
 
 ## Result
 
@@ -23,6 +32,9 @@ The measure is the second row. The [first draft](first-draft.json) was written f
 
 ## The tool
 
+<details>
+<summary>Show details</summary>
+
 <!-- gen:facts -->
 | Question | Answer | Shown in |
 |---|---|---|
@@ -33,7 +45,12 @@ The measure is the second row. The [first draft](first-draft.json) was written f
 | How it is funded | A paid API key; ten calls for each run of the eval | [ai-eval.yml](../../../.github/workflows/ai-eval.yml) |
 <!-- /gen:facts -->
 
+</details>
+
 ## Usage policy
+
+<details>
+<summary>Show details</summary>
 
 Whether a rule is met follows from its risks: **yes** when all are controlled, **no** when any is open.
 
@@ -50,7 +67,12 @@ Whether a rule is met follows from its risks: **yes** when all are controlled, *
 | AP-8 | Read and date the provider's data terms before sending a new kind of data. | AR-08 | no |
 <!-- /gen:policy -->
 
+</details>
+
 ## Risks, highest rating first
+
+<details>
+<summary>Show details</summary>
 
 Likelihood and impact are each rated 1 to 3, by judgement.
 
@@ -70,7 +92,12 @@ Likelihood and impact are each rated 1 to 3, by judgement.
 | AR-04 | Paid calls run more often than intended and cost money. | first draft | 1 x 1 = 1 | partly | The workflow is started by hand and each of its two jobs stops after 20 minutes. No spending limit is recorded. **Action:** Set a monthly spending limit with the provider and record the figure. [ai-eval.yml](../../../.github/workflows/ai-eval.yml) |
 <!-- /gen:risks -->
 
+</details>
+
 ## Assessment template
+
+<details>
+<summary>Show details</summary>
 
 Answer these for any new AI tool before its first use.
 
@@ -84,6 +111,8 @@ Answer these for any new AI tool before its first use.
 8. How is it switched off?
 
 Then list the risks, rate them, link each control to the line that implements it, give each open risk an action, and tie every risk to a policy rule. Read the code or the settings, not only the description: that is where the misses above were.
+
+</details>
 
 ## What this does not cover
 

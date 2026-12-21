@@ -1,5 +1,9 @@
 # Windows line endings rejected every SQL check
 
+[← Back to Root-cause analyses](README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** Windows line endings broke a parser while Linux CI stayed green. A real bug in this repository. **All 15 check files were rejected on Windows.**
+
 | | |
 |---|---|
 | **Where** | [sql-data-integrity](../../packages/sql-data-integrity), the check-file parser |
@@ -23,6 +27,9 @@ The CI job runs on `ubuntu-latest`, so the package had never been run on Windows
 
 ## Root cause
 
+<details>
+<summary>Show details</summary>
+
 Git on Windows (`core.autocrlf=true`, the installer default) checks text files out with CRLF line endings. Each check file starts with header lines like `-- id: orphan_order_items`. The parser split on `\n` only, so every line kept a trailing `\r`:
 
 ```js
@@ -34,6 +41,8 @@ for (const line of text.split('\n')) {
 `.` doesn't match `\r`, and without the `m` flag `$` only matches at the very end of the string, so `(.+)$` could not match `orphan_order_items\r`. No header line matched, and the file was rejected as missing all three.
 
 **Why it wasn't caught earlier:** CI runs on Linux only, and every test fixture was written with `\n`. A whole class of input (files edited or checked out on Windows) had no test.
+
+</details>
 
 ## Fix
 
