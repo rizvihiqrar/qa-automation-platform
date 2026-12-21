@@ -11,8 +11,8 @@
   },
   "devDependencies": {
     "@cucumber/cucumber": "^13.3.0",
-    "@playwright/test": "^1.65.1",
-    "@types/node": "^24.19.2",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
     "playwright": "^1.49.0"
   }
 }
