@@ -3,7 +3,7 @@
 // against the app in this process (harness.ts).
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { startApi, centsOf, amountOf, type Api } from './harness.ts';
 import { MAX_ORDER_CENTS } from '../../src/money.ts';
 
