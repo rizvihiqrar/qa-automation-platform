@@ -116,7 +116,8 @@ test('the Jest, Stryker and promptfoo packages keep glob, minimatch, fast-uri an
     const lock = readJson(PACKAGES, name, 'package-lock.json');
     for (const dep of deps) {
       const floor = floors[dep];
-      assert.ok(overrides[dep]?.startsWith(`^${floor.join('.')}`), `${name} must override ${dep} with ^${floor.join('.')} or newer (found ${overrides[dep]})`);
+      const range = /^\^(\d+\.\d+\.\d+)$/.exec(overrides[dep] ?? '');
+      assert.ok(range && atLeast(range[1], floor), `${name} must override ${dep} with ^${floor.join('.')} or newer (found ${overrides[dep]})`);
       for (const copy of lockedVersions(lock, dep)) {
         assert.ok(atLeast(copy.version, floor), `${name}: ${copy.key} is ${copy.version} in package-lock.json, the patched release is ${floor.join('.')}. Run: npm install`);
       }
