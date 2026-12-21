@@ -1,5 +1,9 @@
 # Discount codes: reviewed spec
 
+[← Back to the case study](README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** The reviewed spec the AI was given.
+
 The [request](request.md) after the [review](review-log.md). This is the text the AI was given, word for word, between the two lines below (see [ai-run](ai-run/README.md)). Rule IDs are what the Day 38 and 39 tests will name.
 
 ---

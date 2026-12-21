@@ -1,5 +1,9 @@
 # Live tokens in published reports
 
+[← Back to Root-cause analyses](README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** Test reports held live tokens, caught before the first publish. A real finding in this repository. **19 tokens in each Postman report, never published to Pages.**
+
 | | |
 |---|---|
 | **Where** | [postman-api-collection](../../packages/postman-api-collection) report, published by [ci-dashboard](../../packages/ci-dashboard) |
@@ -29,6 +33,9 @@ HTML test reports are built for debugging, so they record everything: every head
 
 ## Fix
 
+<details>
+<summary>Show details</summary>
+
 Two layers.
 
 **At publish (Day 25),** [src/reports.js](../../packages/ci-dashboard/src/reports.js) redacts token-shaped strings in text files. Playwright reports keep their data in a zip embedded in the page, which can't be patched in place, so it is unzipped and scanned, and a report containing a token is withheld, not published. An archive that can't be read is withheld too.
@@ -41,6 +48,8 @@ Two layers.
 ```
 
 Measured on a live run: 19 tokens → 0, and all 25 assertions still pass. The report still shows every request, status and assertion.
+
+</details>
 
 ## Regression tests
 

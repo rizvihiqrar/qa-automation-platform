@@ -1,10 +1,22 @@
 # Review log: the discount code request
 
+[← Back to the case study](README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** Every line of the request read for gaps before any code was written.
+
+<details>
+<summary>About this page</summary>
+
 Every line of the [request](request.md) read for what it leaves out, before any code was written. Each finding records the question, the decision, and the rule in the [reviewed spec](spec.md) that holds the answer. The [README](README.md) has the totals and the method.
 
 A finding with **Rule: none** is an open question: deliberately left out of scope rather than answered by guessing.
 
+</details>
+
 ## The request, line by line
+
+<details>
+<summary>Show details</summary>
 
 | # | Line | Verdict | Findings |
 |---|---|---|---|
@@ -20,7 +32,12 @@ A finding with **Rule: none** is an open question: deliberately left out of scop
 
 All nine lines needed work. None is wrong; each leaves at least one decision to whoever writes the code, and an AI asked to "add discount codes" from this text would make those decisions silently.
 
+</details>
+
 ## Findings
+
+<details>
+<summary>Show details</summary>
 
 ### DC-01 What makes a code invalid, and what happens then
 
@@ -213,3 +230,5 @@ All nine lines needed work. None is wrong; each leaves at least one decision to 
 - **Question:** codes for one category, first orders only, or named customers?
 - **Decision:** left out. Every code applies to the whole order for any signed-in customer.
 - **Rule:** none
+
+</details>

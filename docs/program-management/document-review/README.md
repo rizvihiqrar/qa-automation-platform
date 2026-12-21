@@ -1,10 +1,19 @@
 # Document and specification review checklist: one document set, six planted mistakes
 
+[← Back to Program management](../README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** A checklist script finds documents that disagree with each other. Documents and figures are invented. **6 of 6 planted mistakes caught.**
+
+<details>
+<summary>About this page</summary>
+
 A short checklist for a set of documents that must agree with each other, and a script that applies the parts of it a machine can.
 
-**In plain English:** when a product has a specification, a guide and an installation sheet, a change in one often has to be made in the others, and it is easy to miss one. This page lists what to check, runs the checks that can be run by a script, and counts how many planted mistakes it finds.
+**Overview:** When a product has a specification, a guide and an installation sheet, a change in one often has to be made in the others, and it is easy to miss one. This page lists what to check, runs the checks that can be run by a script, and counts how many planted mistakes it finds.
 
-Every document, figure and date is invented. Claude, an AI assistant, wrote the checklist, made up the set and planted six mistakes in it, and no person has reviewed them yet. The set is generic on purpose: the same checks apply to any group of documents that state the same things.
+Every document, figure and date is invented. Claude, an AI assistant, wrote the checklist, made up the set and planted six mistakes in it, and Iqrar Rizvi has reviewed them. The set is generic on purpose: the same checks apply to any group of documents that state the same things.
+
+</details>
 
 ## Result
 
@@ -21,6 +30,9 @@ Every document, figure and date is invented. Claude, an AI assistant, wrote the 
 
 ## The checklist
 
+<details>
+<summary>Show details</summary>
+
 Do the script's checks first, then the by-eye ones. A document is not ready to issue until every line is ticked.
 
 | # | Check | Done by |
@@ -36,7 +48,12 @@ Do the script's checks first, then the by-eye ones. A document is not ready to i
 | 9 | A change listed in the revision note is made in every document it touches | By eye |
 | 10 | Terms, product names and part numbers are spelled the same way throughout | By eye |
 
+</details>
+
 ## The invented set
+
+<details>
+<summary>Show details</summary>
 
 Issued on 2026-09-30.
 
@@ -85,7 +102,12 @@ The cross-references:
 | SHEET | 2 | SPEC section 3.1 | B |
 <!-- /gen:refs -->
 
+</details>
+
 ## What the script found
+
+<details>
+<summary>Show details</summary>
 
 <!-- gen:findings -->
 | # | Finding | What the script saw |
@@ -99,6 +121,8 @@ The cross-references:
 <!-- /gen:findings -->
 
 The first document to state a figure owns it, so the other documents are compared with the specification, which comes first in the set.
+
+</details>
 
 ## What the script cannot see
 

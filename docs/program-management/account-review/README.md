@@ -1,10 +1,19 @@
 # Strategic account review: invented customers
 
+[← Back to Program management](../README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** A monthly review of three numbers gives notice of some escalations, not all. Accounts and figures are invented. **3 of 5 escalations had an earlier warning.**
+
+<details>
+<summary>About this page</summary>
+
 A written review for one customer account, filled in each month: how usage is moving, which escalations are open, what could go wrong and who acts. Three warning rules then run over six months of history to show how many escalations a review would have seen coming.
 
-**In plain English:** an escalation is a customer saying something is wrong loudly enough that managers get involved. This page asks whether a monthly look at three numbers would have given notice, and shows where it would not.
+**Overview:** An escalation is a customer saying something is wrong loudly enough that managers get involved. This page asks whether a monthly look at three numbers would have given notice, and shows where it would not.
 
-Every account and number is invented. Claude, an AI assistant, wrote the histories, the rules and the page, and no person has reviewed them yet. No real customer or account review is behind it.
+Every account and number is invented. Claude, an AI assistant, wrote the histories, the rules and the page, and Iqrar Rizvi has reviewed them. No real customer or account review is behind it.
+
+</details>
 
 ## The template
 
@@ -24,6 +33,9 @@ Every account and number is invented. Claude, an AI assistant, wrote the histori
 <!-- /gen:rules -->
 
 ## A filled review: ACC-C, 1 November 2026
+
+<details>
+<summary>Show details</summary>
 
 ### Usage trend
 
@@ -61,6 +73,8 @@ The sign-in defect is still open 20 days after the escalation, and weekly users 
 | Users move their month-end work elsewhere and do not come back | Account owner | Ask their manager which tasks have moved | 2026-11-13 |
 | The next update is promised and not sent | Support lead | Write to them every Friday while the escalation is open | 2026-11-06 |
 <!-- /gen:risks -->
+
+</details>
 
 ## Would the reviews have seen it coming?
 

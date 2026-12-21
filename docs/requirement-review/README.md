@@ -1,10 +1,19 @@
 # Requirement review: the ten Day 4 feature files
 
+[← Back to overview](../../README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** Reviewing requirements finds defects that generated tests pass over. Reviews this repository's feature files against a public demo shop. **29 findings from 43 criteria, 8 of them defects.**
+
+<details>
+<summary>About this page</summary>
+
 The ten plain-English feature files in [`packages/ai-test-generator/examples/input`](../../packages/ai-test-generator/examples/input) were written first and then handed to an AI, which wrote 43 tests from them. This is the review that should have come before that: every one of their 43 acceptance criteria read for what it fails to say, checked against the live Sauce Demo site, and followed through to a test or a question.
 
-**In plain English:** a requirement is a promise about what the software does. This page lists where those promises were vague, missing or too weak to catch a mistake, what the real site does in each case, and which of those turned out to be bugs.
+**Overview:** A requirement is a promise about what the software does. This page lists where those promises were vague, missing or too weak to catch a mistake, what the real site does in each case, and which of those turned out to be bugs.
 
 The full list is the [review log](review-log.md).
+
+</details>
 
 ## Result
 
@@ -52,6 +61,9 @@ For every criterion, in this order:
 
 ## Keeping it honest
 
+<details>
+<summary>Show details</summary>
+
 [`scripts/requirement-review.test.mjs`](../../scripts/requirement-review.test.mjs) runs with the rest of the root tests and fails if:
 
 - a criterion in a feature file is missing from the log, reworded, or its verdict doesn't match its findings;
@@ -60,3 +72,5 @@ For every criterion, in this order:
 - an open question has a test (it shouldn't) or any other finding has none;
 - a review test cites a finding that is not in the log;
 - the totals on this page differ from the log.
+
+</details>

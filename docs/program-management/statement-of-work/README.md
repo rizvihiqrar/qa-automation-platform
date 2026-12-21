@@ -1,10 +1,19 @@
 # Statement of work and change requests: a template pair and a scope-change test
 
+[← Back to Program management](../README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** A script finds work done without an approved change. The contract and work log are invented. **5 of 5 planted mistakes caught.**
+
+<details>
+<summary>About this page</summary>
+
 A one-page statement of work, a one-page change-request form, and a script that reads a work log and finds the changes nobody approved.
 
-**In plain English:** a statement of work says what will be built, for how much and by when. When someone asks for more, that is a change, and a change should say what it costs, how many days it adds and who agreed to it before anyone starts. This page has the two forms and a check that finds work done without that.
+**Overview:** A statement of work says what will be built, for how much and by when. When someone asks for more, that is a change, and a change should say what it costs, how many days it adds and who agreed to it before anyone starts. This page has the two forms and a check that finds work done without that.
 
-Every figure and name is invented. Claude, an AI assistant, wrote the templates, made up the log and planted five mistakes in it, and no person has reviewed them yet. No real contract is behind this.
+Every figure and name is invented. Claude, an AI assistant, wrote the templates, made up the log and planted five mistakes in it, and Iqrar Rizvi has reviewed them. No real contract is behind this.
+
+</details>
 
 ## Result
 
@@ -20,6 +29,9 @@ Every figure and name is invented. Claude, an AI assistant, wrote the templates,
 
 ## The statement of work template
 
+<details>
+<summary>Show details</summary>
+
 One page, in this order. A section that is left empty is a decision nobody made.
 
 | Section | What goes in it |
@@ -34,7 +46,12 @@ One page, in this order. A section that is left empty is a decision nobody made.
 | Change control | How a change is asked for, who may approve it, and how much each may approve |
 | Assumptions | What the price and dates rely on; if one fails, the change process starts |
 
+</details>
+
 ## The change-request template
+
+<details>
+<summary>Show details</summary>
 
 One page for one change. It is not approved until every line has an answer.
 
@@ -49,6 +66,8 @@ One page for one change. It is not approved until every line has an answer.
 | Approval | The role, the person and the date. The approver must be allowed to approve this cost and this many days |
 | Status | Pending until approved. Work starts on the day of approval or later |
 
+</details>
+
 ## The scope-change test
 
 Five rules, applied to every entry in the log and every change request:
@@ -60,6 +79,9 @@ Five rules, applied to every entry in the log and every change request:
 5. A change request must show its cost and its schedule impact, and an approved one must show who approved it and when.
 
 ## The invented contract
+
+<details>
+<summary>Show details</summary>
 
 Release 2.0 of a demo web app, from 2026-09-07 to 2026-10-09, at a day rate of CAD 800.
 
@@ -81,7 +103,12 @@ Who may approve a change:
 | Program sponsor | CAD 8,000 | 10 |
 <!-- /gen:authority -->
 
+</details>
+
 ## The change requests
+
+<details>
+<summary>Show details</summary>
 
 <!-- gen:requests -->
 | ID | Change | Raised | Cost | Days | Status | Approved by | On |
@@ -94,7 +121,12 @@ Who may approve a change:
 | CR-6 | Bulk import of accounts | 2026-09-25 | CAD 3,200 | **None shown** | Approved | Program sponsor | 2026-09-28 |
 <!-- /gen:requests -->
 
+</details>
+
 ## The work log
+
+<details>
+<summary>Show details</summary>
 
 <!-- gen:log -->
 | ID | Date | Work | In |
@@ -115,7 +147,12 @@ Who may approve a change:
 | W-14 | 2026-10-02 | Hand over the release notes | D3 |
 <!-- /gen:log -->
 
+</details>
+
 ## What the test found
+
+<details>
+<summary>Show details</summary>
 
 <!-- gen:findings -->
 | # | Finding | What the test saw |
@@ -130,6 +167,8 @@ Who may approve a change:
 <!-- gen:revised -->
 **Contract after the change requests that stand** (CR-1, CR-2, CR-4): CAD 27,200 and 34 days, ending 2026-10-23. That is CAD 8,000 and 10 working days on top of the original CAD 19,200, ending 2026-10-09. A change request with a finding does not count until it is put right.
 <!-- /gen:revised -->
+
+</details>
 
 ## What the test cannot see
 

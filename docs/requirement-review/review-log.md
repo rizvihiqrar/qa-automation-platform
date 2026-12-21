@@ -1,12 +1,24 @@
 # Review log
 
+[← Back to the requirement review](README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** Every criterion with its verdict and findings. Observed on a public demo shop. **All 43 acceptance criteria.**
+
+<details>
+<summary>About this page</summary>
+
 All 43 acceptance criteria of the ten Day 4 feature files, in the order of the files in [`examples/input`](../../packages/ai-test-generator/examples/input). Each feature has a table of its criteria with a verdict, then the findings. [README](README.md) explains the method and the totals.
 
 Every finding names its test. A test marked `[known defect]` is expected to fail today: the site is wrong, so it stays green in CI while the defect exists and turns red when the site is fixed. A finding with **Test: none** is a question only the product owner can answer.
 
 Live observations were made on the public demo site on 2026-10-17 with the `standard_user` account unless a finding says otherwise.
 
+</details>
+
 ## cart-persistence
+
+<details>
+<summary>Show details</summary>
 
 Feature file: [feature-cart-persistence.txt](../../packages/ai-test-generator/examples/input/feature-cart-persistence.txt)
 
@@ -38,7 +50,12 @@ Feature file: [feature-cart-persistence.txt](../../packages/ai-test-generator/ex
 - **Decision:** the cart page shows each added item once, with its list name and price, quantity 1, in the order added.
 - **Test:** review RV-02
 
+</details>
+
 ## cart
+
+<details>
+<summary>Show details</summary>
 
 Feature file: [feature-cart.txt](../../packages/ai-test-generator/examples/input/feature-cart.txt)
 
@@ -61,7 +78,12 @@ Feature file: [feature-cart.txt](../../packages/ai-test-generator/examples/input
 - **Decision:** "the cart badge is not on the page". The existing test already checks exactly that.
 - **Test:** regression `cart.spec.js` › `removing the last item hides the badge`
 
+</details>
+
 ## checkout-complete
+
+<details>
+<summary>Show details</summary>
 
 Feature file: [feature-checkout-complete.txt](../../packages/ai-test-generator/examples/input/feature-checkout-complete.txt)
 
@@ -94,7 +116,12 @@ Feature file: [feature-checkout-complete.txt](../../packages/ai-test-generator/e
 - **Decision:** the confirmation is shown only after Finish. Only this page is tested; the same gap on the overview page is covered by RV-09.
 - **Test:** review RV-05
 
+</details>
+
 ## checkout-info
+
+<details>
+<summary>Show details</summary>
 
 Feature file: [feature-checkout-info.txt](../../packages/ai-test-generator/examples/input/feature-checkout-info.txt)
 
@@ -162,7 +189,12 @@ Feature file: [feature-checkout-info.txt](../../packages/ai-test-generator/examp
 - **Decision:** both destinations are kept as written (they are explicit in the criteria); cancelling never discards the cart. The inconsistency is raised for the owner.
 - **Test:** review RV-10
 
+</details>
+
 ## checkout-overview
+
+<details>
+<summary>Show details</summary>
 
 Feature file: [feature-checkout-overview.txt](../../packages/ai-test-generator/examples/input/feature-checkout-overview.txt)
 
@@ -207,7 +239,12 @@ Feature file: [feature-checkout-overview.txt](../../packages/ai-test-generator/e
 - **Decision:** every amount is a whole number of cents, written with two decimals. Money as a binary float is the cause and the reason Day 43 builds the banking API with decimal amounts.
 - **Test:** review RV-13
 
+</details>
+
 ## inventory-sort
+
+<details>
+<summary>Show details</summary>
 
 Feature file: [feature-inventory-sort.txt](../../packages/ai-test-generator/examples/input/feature-inventory-sort.txt)
 
@@ -252,7 +289,12 @@ Feature file: [feature-inventory-sort.txt](../../packages/ai-test-generator/exam
 - **Decision:** none possible; both behaviours are defensible.
 - **Test:** none
 
+</details>
+
 ## login
+
+<details>
+<summary>Show details</summary>
 
 Feature file: [feature-login.txt](../../packages/ai-test-generator/examples/input/feature-login.txt)
 
@@ -319,7 +361,12 @@ Feature file: [feature-login.txt](../../packages/ai-test-generator/examples/inpu
 - **Decision:** the page lists the six products by name.
 - **Test:** review RV-21
 
+</details>
+
 ## logout
+
+<details>
+<summary>Show details</summary>
 
 Feature file: [feature-logout.txt](../../packages/ai-test-generator/examples/input/feature-logout.txt)
 
@@ -351,7 +398,12 @@ Feature file: [feature-logout.txt](../../packages/ai-test-generator/examples/inp
 - **Decision:** after logout, going back never shows a page that needs a session.
 - **Test:** review RV-23
 
+</details>
+
 ## product-details
+
+<details>
+<summary>Show details</summary>
 
 Feature file: [feature-product-details.txt](../../packages/ai-test-generator/examples/input/feature-product-details.txt)
 
@@ -406,7 +458,12 @@ Feature file: [feature-product-details.txt](../../packages/ai-test-generator/exa
 - **Decision:** the criterion applies to every accepted account, and "its details page" means the page of the product clicked.
 - **Test:** review RV-27
 
+</details>
+
 ## reset-app-state
+
+<details>
+<summary>Show details</summary>
 
 Feature file: [feature-reset-app-state.txt](../../packages/ai-test-generator/examples/input/feature-reset-app-state.txt)
 
@@ -439,3 +496,5 @@ The three criteria are clear and the three generated tests pass. The findings ar
 - **Generated test:** none.
 - **Decision:** none possible until the owner defines the scope of a reset.
 - **Test:** none
+
+</details>

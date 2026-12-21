@@ -1,12 +1,24 @@
 # Operating cadence: an invented three-team program
 
+[← Back to Program management](../README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** A script finds decisions with no written record and gates with no evidence. The program and people are invented. **2 of 14 decisions have no record; 2 of 9 gates have no evidence.**
+
+<details>
+<summary>About this page</summary>
+
 A one-page cadence for three teams: who meets, who decides what, which gates a change passes and what is written down. A checklist then runs over a sample of decisions and gates.
 
-**In plain English:** teams lose time when nobody can say who decided something or where it is written. This page sets that out and shows a script finding the gaps in a sample that has them on purpose.
+**Overview:** Teams lose time when nobody can say who decided something or where it is written. This page sets that out and shows a script finding the gaps in a sample that has them on purpose.
 
-The program, its teams, people and decisions are invented. Claude, an AI assistant, wrote the page and its sample, and no person has reviewed them yet. It does not describe a program anyone has run. The CI jobs it links to are real jobs in this repository, borrowed as stand-ins.
+The program, its teams, people and decisions are invented. Claude, an AI assistant, wrote the page and its sample, and Iqrar Rizvi has reviewed them. It does not describe a program anyone has run. The CI jobs it links to are real jobs in this repository, borrowed as stand-ins.
+
+</details>
 
 ## Forums
+
+<details>
+<summary>Show details</summary>
 
 <!-- gen:forums -->
 | Forum | Every | Chair | Decides | Written record |
@@ -19,6 +31,8 @@ The program, its teams, people and decisions are invented. Claude, an AI assista
 
 A decision goes to the one forum that holds its kind. A forum that cannot decide something passes it on in writing, with a date by which an answer is needed.
 
+</details>
+
 ## Ownership boundaries
 
 <!-- gen:ownership -->
@@ -30,6 +44,9 @@ A decision goes to the one forum that holds its kind. A forum that cannot decide
 <!-- /gen:ownership -->
 
 ## Quality gates and their evidence
+
+<details>
+<summary>Show details</summary>
 
 <!-- gen:gates -->
 | Gate | Starts when | Passes when | Owner | Evidence |
@@ -47,7 +64,12 @@ A decision goes to the one forum that holds its kind. A forum that cannot decide
 
 A gate with no evidence is not passed by saying so: it is listed as a gap until a job or a written report produces it.
 
+</details>
+
 ## Decision sample
+
+<details>
+<summary>Show details</summary>
 
 <!-- gen:decisions -->
 | Decision | Date | Forum | What was decided | Owner | Record |
@@ -67,6 +89,8 @@ A gate with no evidence is not passed by saying so: it is listed as a gap until 
 | D-13 | 2026-11-11 | Cross-team sync | Someone updates the contract test when the sign-in reply changes | None | Decision log 2026-11-11 |
 | D-14 | 2026-11-18 | Release review | Release 1.1 is held for one failing access test | Quality lead | No-go note 2026-11-18 |
 <!-- /gen:decisions -->
+
+</details>
 
 ## Review checklist
 

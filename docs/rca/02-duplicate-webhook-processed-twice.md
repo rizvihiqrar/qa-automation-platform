@@ -1,5 +1,9 @@
 # Duplicate webhook processed twice
 
+[← Back to Root-cause analyses](README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
+
+**At a glance:** Two copies of one webhook could both run. A real bug in this repository. **Writing the page found a second bug in the sender.**
+
 | | |
 |---|---|
 | **Where** | [webhook-harness](../../packages/webhook-harness): the receiver, then the sender |
@@ -17,6 +21,9 @@ Webhook senders retry on timeouts, so duplicates are normal, and the receiver ha
 
 ## Root cause
 
+<details>
+<summary>Show details</summary>
+
 A check-then-act gap across an `await`:
 
 ```js
@@ -30,7 +37,12 @@ Node runs one request at a time, but only up to each `await`. While copy 1 waite
 
 **Why the obvious test missed it:** sequential sends never interleave. Only sends that overlap the `await` hit the gap.
 
+</details>
+
 ## Fix
+
+<details>
+<summary>Show details</summary>
 
 Track ids in progress, and answer a copy that arrives meanwhile with `409`:
 
@@ -53,6 +65,8 @@ Writing this page meant following the `409` to the sender, which treated it like
 3. Attempt 1's handler then fails and answers `500` to a sender that has stopped listening.
 
 The id was never marked processed and nobody retries, so the event is lost. An end-to-end test reproduced it (attempts `[network error, 409]`, handler never succeeded). The fix is one line: `409` joins `408` and `429` as retryable, so the next attempt finds either `duplicate` (attempt 1 succeeded) or a free id (it failed) and processes it.
+
+</details>
 
 ## Regression tests
 
