@@ -67,3 +67,9 @@ test('the total adds every number in the Checks column, thousands separators inc
   assert.equal(total(['328 + 17 properties + ZAP scan']), 345);
   assert.equal(total(['9 scenarios + 4', '1,000']), 1013);
 });
+
+// The Checks cell is one number. A cell such as "5 + 3 k6 tests" was added up as 14, not 8, because
+// the digit in "k6" counted too (found in review on 2026-12-21).
+test('every Checks cell is one plain number', () => {
+  for (const [name, cell] of Object.entries(cellsByPackage(readme))) assert.match(cell, /^\d{1,3}(,\d{3})*$/, `${name}: "${cell}" must be one number; put the breakdown in the package README or TECHNICAL.md`);
+});
