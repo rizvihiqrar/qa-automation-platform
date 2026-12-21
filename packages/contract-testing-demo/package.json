@@ -6,15 +6,19 @@
   "scripts": {
     "test:consumer": "jest consumer/",
     "test:provider": "jest provider/",
-    "test":          "npm run test:consumer && npm run test:provider",
+    "test": "npm run test:consumer && npm run test:provider",
     "repro:slow-connect": "node scripts/slow-connect-repro.js"
   },
   "devDependencies": {
     "@pact-foundation/pact": "^17.1.4",
-    "jest":                  "^30.5.2"
+    "jest": "^30.5.2"
   },
   "jest": {
     "testEnvironment": "node",
-    "testTimeout":     30000
+    "testTimeout": 30000
+  },
+  "overrides": {
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8"
   }
 }

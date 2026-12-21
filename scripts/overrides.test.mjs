@@ -94,3 +94,32 @@ test('the Newman packages override node-forge with a release that has the known 
     assert.ok(version.localeCompare('1.4.5', 'en', { numeric: true }) >= 0, `${name}: node-forge ${version} still has advisories: use 1.4.5 or newer`);
   }
 });
+
+// Jest 30 and Stryker pin glob and minimatch below the patched releases, and promptfoo's mongoose pulls
+// an old mongodb, so Dependabot's security updates for them failed on 2026-12-21 (security_update_not_possible,
+// the update would have downgraded Jest). Each package below overrides them with a range that starts at
+// the first patched release, and every copy in its lockfile must be at or above that floor. A range,
+// not an exact pin, so the next advisory resolves on its own. The break: delete an override and run npm install.
+test('the Jest, Stryker and promptfoo packages keep glob, minimatch, fast-uri and mongodb at the patched releases', () => {
+  const floors = { glob: [14, 0, 6], minimatch: [11, 0, 8], 'fast-uri': [3, 1, 9], mongodb: [7, 9, 0] };
+  const packages = {
+    'matrix-build-demo': ['glob', 'minimatch'],
+    'pipeline-templates-demo': ['glob', 'minimatch'],
+    'contract-testing-demo': ['glob', 'minimatch'],
+    'mutation-testing-demo': ['glob', 'minimatch', 'fast-uri'],
+    'qa-practice-api': ['glob', 'minimatch', 'fast-uri'],
+    'llm-judge-check': ['mongodb'],
+  };
+  const atLeast = (version, min) => { const v = version.split('.').map(Number); for (let i = 0; i < 3; i += 1) if (v[i] !== min[i]) return v[i] > min[i]; return true; };
+  for (const [name, deps] of Object.entries(packages)) {
+    const overrides = readJson(PACKAGES, name, 'package.json').overrides ?? {};
+    const lock = readJson(PACKAGES, name, 'package-lock.json');
+    for (const dep of deps) {
+      const floor = floors[dep];
+      assert.ok(overrides[dep]?.startsWith(`^${floor.join('.')}`), `${name} must override ${dep} with ^${floor.join('.')} or newer (found ${overrides[dep]})`);
+      for (const copy of lockedVersions(lock, dep)) {
+        assert.ok(atLeast(copy.version, floor), `${name}: ${copy.key} is ${copy.version} in package-lock.json, the patched release is ${floor.join('.')}. Run: npm install`);
+      }
+    }
+  }
+});
