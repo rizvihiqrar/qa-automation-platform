@@ -3,7 +3,7 @@
 // random sequences of orders, cancellations and admin changes must agree with.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { startApi, type Api } from './harness.ts';
 
 let api: Api;

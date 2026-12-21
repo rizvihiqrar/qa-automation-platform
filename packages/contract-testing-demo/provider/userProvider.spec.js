@@ -7,16 +7,19 @@ const { Verifier } = require('@pact-foundation/pact');
 const net = require('net');
 const path = require('path');
 const { ATTEMPT_MS } = require('./network');
+const { startProxy } = require('./rate-limit-proxy');
 
 describe('Users API — Provider verification', () => {
-  // Guards the CI fix in network.js: the Pact proxy connects with Node's default.
+  // Guards the CI fix in network.js: connections to the API use Node's default.
   it('gives a slow first connect 5 s before trying the next address', () => {
     expect(net.getDefaultAutoSelectFamilyAttemptTimeout()).toBe(ATTEMPT_MS);
   });
 
-  it('honours all consumer contracts', () => {
+  it('honours all consumer contracts', async () => {
+    // Through a local pass-through that waits out a 429 (see rate-limit-proxy.js).
+    const proxy = await startProxy('https://dummyjson.com');
     return new Verifier({
-      providerBaseUrl: 'https://dummyjson.com',
+      providerBaseUrl: proxy.url,
       pactUrls: [
         path.resolve(__dirname, '..', 'pacts', 'FrontendApp-UsersAPI.json'),
       ],
@@ -31,6 +34,6 @@ describe('Users API — Provider verification', () => {
         'user with id 1 exists':     () => Promise.resolve(),
         'user with id 9999 does not exist': () => Promise.resolve(),
       },
-    }).verifyProvider();
-  });
+    }).verifyProvider().finally(() => proxy.close());
+  }, 60000); // room for the pass-through's waits
 });

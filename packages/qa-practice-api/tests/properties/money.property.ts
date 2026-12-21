@@ -4,7 +4,7 @@
 // shares nothing with the floats under test.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { toCents, fromCents, isWholeCents, MAX_ORDER_CENTS as MAX_CENTS } from '../../src/money.ts';
 import { centsOf, amountOf } from './harness.ts';
 
