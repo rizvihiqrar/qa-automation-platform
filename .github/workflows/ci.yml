@@ -771,10 +771,10 @@ jobs:
       run:
         working-directory: packages/ai-test-generator
     steps:
-      - if: env.RUN == 'true'
-        uses: actions/checkout@v4
-      - if: env.RUN == 'true'
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+        if: env.RUN == 'true'
+      - uses: actions/setup-node@v4
+        if: env.RUN == 'true'
         with:
           node-version: 24
           cache: npm
