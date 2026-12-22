@@ -100,3 +100,9 @@ npm test           # unit tests, then the browser tests
 ```
 
 The store and its products are fictional.
+
+## Full description (moved from the platform guide)
+
+The platform's [technical guide](../../TECHNICAL.md#package-reference) now carries one sentence per package. This is the longer description that used to sit in that table row.
+
+Audits a demo store against the WCAG 2.0 AA standard Ontario's AODA requires, before and after fixes; also catches issues axe misses (placeholder-only labels, removed focus outlines, an upload with no keyboard path, an unannounced status, focus lost after delete)

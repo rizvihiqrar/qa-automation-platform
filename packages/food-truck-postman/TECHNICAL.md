@@ -209,3 +209,9 @@ npx tsc -p tsconfig.json
 ## License
 
 MIT
+
+## Full description (moved from the platform guide)
+
+The platform's [technical guide](../../TECHNICAL.md#package-reference) now carries one sentence per package. This is the longer description that used to sit in that table row.
+
+A food truck API tested from Postman: test-card payments, a chained order flow, data-driven runs and schema checks in Newman. Nine planted bugs must go red on every run. Checks: 39 + 266 Postman tests.

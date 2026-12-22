@@ -97,3 +97,9 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/pytest
 .venv/bin/python ../../scripts/check-pins.py requirements.txt
 ```
+
+## Full description (moved from the platform guide)
+
+The platform's [technical guide](../../TECHNICAL.md#package-reference) now carries one sentence per package. This is the longer description that used to sit in that table row.
+
+A small Python app that reports one handled and one unhandled ZeroDivisionError to Sentry (release `test-app@0.1.0`, environment `local-test`). A fake transport catches the events, so CI needs no DSN; the DSN is read only from `SENTRY_DSN`. Emails and tokens are removed before an event leaves, and a test fails if any file holds a real-looking DSN

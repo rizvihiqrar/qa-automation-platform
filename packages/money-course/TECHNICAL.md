@@ -203,3 +203,9 @@ npm run test:quiz      # the quiz page only
 npm run proof          # the table above
 npm run screenshots    # redo docs/*.png (start npm run quiz first)
 ```
+
+## Full description (moved from the platform guide)
+
+The platform's [technical guide](../../TECHNICAL.md#package-reference) now carries one sentence per package. This is the longer description that used to sit in that table row.
+
+A short course, Testing money in software, built on the banking API: six objectives, a quiz for each, and an ungraded practical with six planted bugs and a model answer. Being run as a pilot

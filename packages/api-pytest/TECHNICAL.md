@@ -123,3 +123,9 @@ python -m venv .venv
 .venv/bin/python -m pytest                  # 40 cases
 .venv/bin/python -m pip_audit -r requirements.txt
 ```
+
+## Full description (moved from the platform guide)
+
+The platform's [technical guide](../../TECHNICAL.md#package-reference) now carries one sentence per package. This is the longer description that used to sit in that table row.
+
+The same designed cases as the Playwright API suite, written again in Python with pytest and requests, under the same case IDs. A fixture starts the API, so one command runs it

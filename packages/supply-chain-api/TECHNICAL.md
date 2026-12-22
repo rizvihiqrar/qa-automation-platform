@@ -178,3 +178,9 @@ npm start                                  # the API on port 3300
 SUPPLY_BUGS=last-unit npm run perf:jmeter  # must fail
 node ../../scripts/typecheck.mjs           # from the package, or npm run typecheck at the root
 ```
+
+## Full description (moved from the platform guide)
+
+The platform's [technical guide](../../TECHNICAL.md#package-reference) now carries one sentence per package. This is the longer description that used to sit in that table row.
+
+Purchasing, inventory and shipping on invented data. Four worked examples run over HTTP: over-receipt (10% tolerance, then refused), a duplicate shipping notice (the notice number is the idempotency key), two orders for the last unit (20 at once, exactly one wins) and a partial shipment (stays open with the rest reserved). Each rule can be switched off, and CI checks that each planted bug fails its own example and no other. A JMeter 5.6.3 plan (CSV data, correlation, assertions, 20 buyers released together) drives the same flow with limits on errors, p95, sample count and missing requests; each planted bug turns it red. Checks: 52 + JMeter run.

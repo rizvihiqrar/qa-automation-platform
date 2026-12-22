@@ -173,3 +173,9 @@ The label is a repository setting. To create it: on GitHub, open **Issues**, the
 ## License
 
 MIT
+
+## Full description (moved from the platform guide)
+
+The platform's [technical guide](../../TECHNICAL.md#package-reference) now carries one sentence per package. This is the longer description that used to sit in that table row.
+
+A one-page quality report for a manager, built from this repo's real CI runs and a log of escaped bugs: escaped bugs, flaky rate, time to fix a red main and CI run time, each with a definition, why it is tracked and how it can mislead. The six root-cause pages are the first escaped-bug entries, and a GitHub issue form logs new ones. No number-of-tests or coverage metric, on purpose. A checked policy file lists every quality gate, and a log records each fixed pipeline failure with the check that stops it returning. A Playwright reporter stops a run once 30% of the first 20 or more tests have failed, a sprint burndown is checked against a hand count, and estimates against actuals per release carry a trend line. A CI cost audit reads the job timings of 142 real runs and totals billed minutes by kind of job: rounding up to whole minutes is 51% of the bill, and the page lists the savings it measured.

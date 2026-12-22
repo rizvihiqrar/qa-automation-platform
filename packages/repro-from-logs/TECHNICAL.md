@@ -171,3 +171,9 @@ npm ci --prefix ../qa-practice-api
 .venv/bin/python -m pytest      # 48 tests
 .venv/bin/python -m repro       # replay the log set
 ```
+
+## Full description (moved from the platform guide)
+
+The platform's [technical guide](../../TECHNICAL.md#package-reference) now carries one sentence per package. This is the longer description that used to sit in that table row.
+
+Rebuilds customer-style failures from request logs: reads a log (skipping lines that are not requests), replays it against qa-practice-api on the build the log came from, and compares each answer by status and error words. Six cases (five reproduce, one honestly does not) and two fixes replayed and verified (a feature flag, a data change). Python, pytest and requests
