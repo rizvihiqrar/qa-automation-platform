@@ -10,7 +10,7 @@
     "repro:slow-connect": "node scripts/slow-connect-repro.js"
   },
   "devDependencies": {
-    "@pact-foundation/pact": "^17.1.4",
+    "@pact-foundation/pact": "^17.1.5",
     "jest":                  "^30.5.2"
   },
   "jest": {
