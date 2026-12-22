@@ -1,0 +1,13 @@
+# The libraries this package asks for.
+pytest==9.2.0
+sentry-sdk==2.78.0
+
+# Everything they pull in, pinned too, so an unpinned release cannot break CI.
+# scripts/check-pins.py fails CI if one is missing.
+certifi==2026.11.20
+colorama==0.4.6 ; sys_platform == "win32"
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0
+urllib3==2.8.1

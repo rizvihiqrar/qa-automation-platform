@@ -44,6 +44,7 @@ updates:
       - "/packages/api-pytest"
       - "/packages/hcm-conversion-validation"
       - "/packages/repro-from-logs"
+      - "/packages/sentry-error-demo"
       - "/scripts/pip-audit"
     # The requirements files pin the whole tree, so the small bumps move together.
     groups:

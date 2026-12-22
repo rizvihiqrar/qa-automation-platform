@@ -402,6 +402,36 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+  # Sentry error reporting checked with a fake transport, so no address (DSN) is ever needed (Python, pytest).
+  sentry-error-demo:
+    name: sentry-error-demo
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: packages/sentry-error-demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: packages/sentry-error-demo/requirements.txt
+      - run: pip install -r requirements.txt
+      - run: python ../../scripts/check-pins.py requirements.txt
+      - name: Dependency audit
+        run: bash ../../scripts/pip-audit.sh requirements.txt
+      - name: Test
+        run: pytest
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-sentry-error-demo
+          path: packages/sentry-error-demo/reports/
+          if-no-files-found: ignore
+          retention-days: 7
+
   # HR and payroll data conversion checks in Python (FastAPI mock API, pytest, SQLite and
   # openpyxl). The mock API runs in-process, so the job needs Python only. After the tests,
   # mock cycles 1 to 3 run for real and must end with every check passed and no open

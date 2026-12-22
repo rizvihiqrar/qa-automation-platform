@@ -35,7 +35,7 @@ Each folder under `packages/` is a small project that either tests something (a 
 
 ## At a glance
 
-- **Scale:** 38 packages, about 3,290 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
+- **Scale:** 39 packages, about 3,320 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
 - **Live:** a [CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/) of pass rate, run time and flaky jobs, rebuilt after every run on main
 - **Flaky tests:** tracked across the last 14 runs, one GitHub issue each, opened and closed automatically
 - **AI tests reviewed** before they count, and an AI grader checked against a person’s answers
@@ -75,7 +75,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [flaky-test-analyzer](packages/flaky-test-analyzer) | Finds tests that only pass on a retry and keeps one GitHub issue per test. | 37 |
 
 <details>
-<summary><b>The other 30 packages, by area</b></summary>
+<summary><b>The other 31 packages, by area</b></summary>
 
 ### UI
 
@@ -130,6 +130,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [test-management-kit](packages/test-management-kit) | Test cases as plain data, sent to TestRail and Jira, each tested against a local mock. | 128 |
 | [log-signature-grouper](packages/log-signature-grouper) | Groups thousands of log errors into patterns and flags those new since last release. | 15 |
 | [exploratory-session-tracker](packages/exploratory-session-tracker) | Charters, timeboxes and tagged notes that turn exploratory sessions into a team debrief. | 14 |
+| [sentry-error-demo](packages/sentry-error-demo) | Reports a handled and an unhandled error to Sentry with the right release and no secrets, tested without sending. | 29 |
 
 ### Learning
 

@@ -45,6 +45,7 @@
   "release-gate-promotion": "container",
   "repro-from-logs": "api",
   "selector-drill": "browser",
+  "sentry-error-demo": "tools",
   "browser-matrix": "browser",
   "sql-data-integrity": "tools",
   "supply-chain-api": "api",
