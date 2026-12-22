@@ -45,7 +45,7 @@
     "checks": [
       {
         "pattern": "bash ../../scripts/pip-audit.sh requirements.txt",
-        "count": 3
+        "count": 4
       }
     ]
   },
