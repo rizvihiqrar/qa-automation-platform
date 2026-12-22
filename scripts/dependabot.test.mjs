@@ -76,3 +76,17 @@ test('Dependabot watches every Python package', () => {
   assert.ok(packages.length >= 2, 'expected api-pytest and hcm-conversion-validation');
   for (const p of packages) assert.ok(pip.includes(`"/packages/${p}"`), `add "/packages/${p}" to the pip directories in .github/dependabot.yml`);
 });
+
+// Dependabot pull request 274 (2026-12-22) bumped TypeScript to 7 in tools/playwright-lint, and
+// npm ci failed with ERESOLVE because typescript-eslint only accepts TypeScript below 6.1. The major
+// stays held back while the locked typescript-eslint cannot take TypeScript 7.
+test('TypeScript majors stay held back while typescript-eslint cannot take TypeScript 7', () => {
+  const lock = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'playwright-lint', 'package-lock.json'), 'utf8'));
+  const range = lock.packages['node_modules/typescript-eslint']?.peerDependencies?.typescript;
+  assert.ok(range, 'typescript-eslint declares a TypeScript range: update this test if it moved');
+  const upper = range.match(/<\s*(\d+)\./);
+  const takesSeven = !upper || Number(upper[1]) > 7;
+  const entry = /dependency-name: "typescript"\s*\n\s*update-types: \["version-update:semver-major"\]/;
+  if (takesSeven) assert.doesNotMatch(npmBlock(), entry, 'typescript-eslint accepts TypeScript 7 now: remove the TypeScript major hold-back from .github/dependabot.yml');
+  else assert.match(npmBlock(), entry, `typescript-eslint accepts TypeScript ${range}: keep the TypeScript major hold-back in .github/dependabot.yml`);
+});

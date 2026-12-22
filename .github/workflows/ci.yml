@@ -730,8 +730,8 @@ jobs:
   # split across runners. Each shard uploads a blob report; regression-report merges
   # them into one HTML report and checks every listed test ran exactly once.
   # Full suite: 3 shards. Smoke (a PR that doesn't touch the suite): the 10 @smoke
-  # tests on 1 shard. To change the shard count, edit both lists in `shards` and
-  # `total` below.
+  # tests on 1 shard. To change the shard count, edit the `shard` list and the
+  # `TOTAL` value below.
   regression-scope:
     name: regression scope
     runs-on: ubuntu-latest
@@ -745,39 +745,49 @@ jobs:
       - id: scope
         run: node scripts/test-scope.mjs ai-test-generator
 
-  # The name is fixed on purpose. The matrix comes from regression-scope's output, so when a run is
-  # cancelled before that job finishes (Dependabot opens a PR and labels it, and the label event
-  # cancels the first run) the shards never expand, and a name built from the matrix is left behind
-  # as a cancelled check that the next run never replaces. That entry blocked merge.ps1 on six
-  # Dependabot PRs (found 2026-12-20). scripts/job-names.test.mjs keeps it that way.
+  # The three shards are written out in the file, not read from regression-scope. A matrix read
+  # from another job's output never expands when a run is cancelled early (Dependabot opens a PR
+  # and labels it, and the label event cancels the first run), and the one unexpanded check it
+  # leaves behind is never replaced by the next run, because the next run's checks are named
+  # "regression (shard 1)" and so on. That entry blocked merge.ps1 on Dependabot PRs 247 to 256
+  # (found 2026-12-20) and again on 272 and 273 (2026-12-22): a fixed name was not enough.
+  # Shards 2 and 3 are skipped on a smoke run, which uses shard 1 of 1.
+  # scripts/job-names.test.mjs keeps every matrix in the file.
   regression:
-    name: regression
+    name: regression (shard ${{ matrix.shard }})
     needs: regression-scope
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
       GREP: ${{ needs.regression-scope.outputs.scope == 'smoke' && '@smoke' || '' }}
+      # A smoke run uses shard 1 only. The job-level `if:` cannot read the matrix, so the steps check this.
+      RUN: ${{ needs.regression-scope.outputs.scope != 'smoke' || matrix.shard == 1 }}
+      TOTAL: ${{ needs.regression-scope.outputs.scope == 'smoke' && 1 || 3 }}
     strategy:
       fail-fast: false
       matrix:
-        shard: ${{ fromJSON(needs.regression-scope.outputs.scope == 'smoke' && '[1]' || '[1, 2, 3]') }}
-        total: ${{ fromJSON(needs.regression-scope.outputs.scope == 'smoke' && '[1]' || '[3]') }}
+        shard: [1, 2, 3]
     defaults:
       run:
         working-directory: packages/ai-test-generator
     steps:
       - uses: actions/checkout@v4
+        if: env.RUN == 'true'
       - uses: actions/setup-node@v4
+        if: env.RUN == 'true'
         with:
           node-version: 24
           cache: npm
           cache-dependency-path: packages/ai-test-generator/package-lock.json
-      - run: npm ci
-      - run: bash "$GITHUB_WORKSPACE/scripts/install-playwright-browser.sh"
+      - if: env.RUN == 'true'
+        run: npm ci
+      - if: env.RUN == 'true'
+        run: bash "$GITHUB_WORKSPACE/scripts/install-playwright-browser.sh"
       - name: Test shard
-        run: npx playwright test -c playwright.regression.config.js --shard=${{ matrix.shard }}/${{ matrix.total }} --reporter=blob ${GREP:+--grep "$GREP"}
+        if: env.RUN == 'true'
+        run: npx playwright test -c playwright.regression.config.js --shard=${{ matrix.shard }}/$TOTAL --reporter=blob ${GREP:+--grep "$GREP"}
       - name: Upload blob report
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && env.RUN == 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: blob-report-${{ matrix.shard }}
