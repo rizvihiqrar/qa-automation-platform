@@ -319,3 +319,9 @@ npx tsc -p tsconfig.json --noEmit   # from the repo root: npm run typecheck
 ```
 
 The screenshots are real command output, captured by [`scripts/screenshots/terminal.mjs`](../../scripts/screenshots/terminal.mjs): `cd scripts/screenshots && npm run terminal -- coverage plan validate-broken integration-demo kit-tests`.
+
+## Full description (moved from the platform guide)
+
+The platform's [technical guide](../../TECHNICAL.md#package-reference) now carries one sentence per package. This is the longer description that used to sit in that table row.
+
+Keeps test cases as plain data with a validator and exporters for TestRail and other tools, then sends run results to TestRail and files Jira issues for failed cases, each tested against a local mock

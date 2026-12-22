@@ -73,3 +73,9 @@ Needs [k6](https://grafana.com/docs/k6/latest/set-up/install-k6/) on the PATH, o
 ```bash
 npm test   # 5 tests for the report builder, using a real k6 summary as the fixture
 ```
+
+## Full description (moved from the platform guide)
+
+The platform's [technical guide](../../TECHNICAL.md#package-reference) now carries one sentence per package. This is the longer description that used to sit in that table row.
+
+Load and spike tests with per-endpoint limits; found that each login froze every other request for ~70 ms, now fixed (browsing p95 67 ms → 1 ms). Checks: 5 + 3 k6 tests.

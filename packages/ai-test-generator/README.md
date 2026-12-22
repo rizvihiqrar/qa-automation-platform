@@ -198,3 +198,9 @@ The tool is strict TypeScript, run directly by Node 24 with no build step. The g
 
 - The reviewer reads text, not a syntax tree. Braces inside string literals can confuse its test-body matching.
 - Passing the review doesn't mean a test is correct. It means the obvious problems are gone; a person still checks the logic.
+
+## Full description (moved from the platform guide)
+
+The platform's [technical guide](../../TECHNICAL.md#package-reference) now carries one sentence per package. This is the longer description that used to sit in that table row.
+
+Uses Claude to write browser tests from a feature description, reviews the output for weak tests, and measures how often generated tests are usable as-is (first run: 42 of 43 passed). The reviewed tests now run as a regression suite split across 3 CI runners, with a check that no test was lost or run twice. A written [requirement review](../../docs/requirement-review/README.md) of the ten feature files it started from found 29 gaps (8 of them defects in the demo shop, such as an item total printed as `$119.94999999999999`), each followed to a test or a question

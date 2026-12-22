@@ -196,3 +196,9 @@ The statistics are checked against published values (Wilson 0/10, 5/10, 9/10), a
 - It labels results. It doesn't explain them. Check timing, selectors, and shared state when a test stays flaky.
 - `--repeat-each` runs all happen minutes apart on one machine. They measure flakiness from timing and test isolation, not from a slow day on the site or a different runner, so repeated runs and CI history answer slightly different questions.
 - The intervals assume each run is independent of the others. A site outage fails many tests at once; read a cluster of failures in one run as one event, not many.
+
+## Full description (moved from the platform guide)
+
+The platform's [technical guide](../../TECHNICAL.md#package-reference) now carries one sentence per package. This is the longer description that used to sit in that table row.
+
+Reads results from many test runs and points out the tests that only pass after a retry. After every CI run on main it checks the last 14 runs and keeps one GitHub issue per flaky test, opened and closed automatically. Also puts a confidence interval on each pass rate and works out how many runs it takes to catch a rare flake

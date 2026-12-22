@@ -57,6 +57,19 @@ test('the README and the technical guide state the package count, and a total cl
   }
 });
 
+test('every package count in TECHNICAL.md (the 30-second callout, the FAQ) matches the packages folder', () => {
+  const folders = fs.readdirSync(path.join(ROOT, 'packages')).filter((d) => fs.statSync(path.join(ROOT, 'packages', d)).isDirectory()).length;
+  const guide = read('TECHNICAL.md');
+  for (const re of [/\*\*What:\*\* (\d+) packages/, /There are (\d+) packages/]) {
+    const match = guide.match(re);
+    assert.ok(match, `TECHNICAL.md has the text ${re}`);
+    assert.equal(Number(match[1]), folders, `TECHNICAL.md ${re}: package count`);
+  }
+  const fixes = guide.match(/Show the (\d+) fixes[\s\S]*?<\/details>/);
+  assert.ok(fixes, 'the fixes table sits in a closed details block');
+  assert.equal(Number(fixes[1]), fixes[0].split('\n').filter((l) => /^\| /.test(l)).length - 2, 'the label counts the table rows');
+});
+
 test('TECHNICAL.md gives every package the same Checks cell as the README', () => {
   const [readmeCells, guideCells] = [cellsByPackage(readme), cellsByPackage(read('TECHNICAL.md'))];
   assert.deepEqual(Object.keys(guideCells).sort(), Object.keys(readmeCells).sort(), 'both files list the same packages');

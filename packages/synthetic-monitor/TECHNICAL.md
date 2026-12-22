@@ -203,3 +203,9 @@ npm run test:unit        # only the unit checks
 npm run monitor -- --data data   # one real run against the four sites
 npx tsc -p . --noEmit
 ```
+
+## Full description (moved from the platform guide)
+
+The platform's [technical guide](../../TECHNICAL.md#package-reference) now carries one sentence per package. This is the longer description that used to sit in that table row.
+
+Scheduled synthetic monitoring. Every 30 minutes a real browser opens Sauce Demo, the-internet, playwright.dev and this repo's dashboard, and passes a site only if the page loads with a status under 400, the expected title and a visible element; the first failure is retried once inside the run. The history (30 days, one JSON file on a one-commit `monitoring-data` branch) gives each site a status (down after 2 failed runs in a row, degraded after 1), an uptime, a median, and a slow flag at more than 3 times its own median, which never alerts. A site that is down opens a GitHub issue (label `monitoring`) that closes by itself when it passes. 56 checks in Chromium and Firefox against a local site that returns errors, wrong titles, hangs and dropped connections; 13 deliberate breaks in the package and 28 more in the workflow, dashboard and CI health checks

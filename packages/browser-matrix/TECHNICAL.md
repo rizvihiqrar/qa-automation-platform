@@ -69,3 +69,9 @@ The six run in the first project only, so Firefox and WebKit report them as skip
 - Eleven questions are a sample, chosen because they differ or used to differ. They say nothing about a page's layout or scripts: for that, run the page's own tests in all three projects.
 - An answer depends on the browser version. The versions are pinned by `package-lock.json`, so a change shows up in the pull request that updates Playwright, which is the moment to re-record.
 - Mobile browsers and touch input are not covered.
+
+## Full description (moved from the platform guide)
+
+The platform's [technical guide](../../TECHNICAL.md#package-reference) now carries one sentence per package. This is the longer description that used to sit in that table row.
+
+A cross-browser matrix without a paid grid: 11 probes of things browsers do differently (input types, validation wording, number formats, tab order) asked in Chromium, Firefox and WebKit through Playwright, each browser's answer recorded so a change is noticed, and a table of where they differ

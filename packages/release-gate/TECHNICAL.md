@@ -236,3 +236,9 @@ npm run test:promotion                   # 2 tests: real registry, image and smo
 node examples/build-memos.js             # rewrite the example memos, pages and plan report
 node src/drift-cli.js --history drift/history.json --playwright smoke.json --label run-21 --record
 ```
+
+## Full description (moved from the platform guide)
+
+The platform's [technical guide](../../TECHNICAL.md#package-reference) now carries one sentence per package. This is the longer description that used to sit in that table row.
+
+Reads smoke, contract and performance results, applies a policy, and blocks a deployment with clear reasons when a rule is broken, writes the go / no-go memo, applies ITIL change types, builds a release readiness page, checks the release plan, checks that release notes promise only what a passing test backs, flags release drift and moves the release tag only after smoke passes on the exact image
