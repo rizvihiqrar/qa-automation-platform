@@ -39,6 +39,12 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@types/express"
         update-types: ["version-update:semver-major"]
+      # Held back on purpose (Dependabot pull request 274, 2026-12-22): TypeScript 7 fails npm ci in
+      # tools/playwright-lint with ERESOLVE, because typescript-eslint 8.76 accepts TypeScript below 6.1.
+      # Dependabot cannot ignore per directory, so this holds TypeScript majors for every npm package.
+      # Remove this entry once the typescript-eslint in tools/playwright-lint accepts TypeScript 7.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: pip
     directories:
       - "/packages/api-pytest"
