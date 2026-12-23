@@ -236,7 +236,7 @@ test('renderHtml shows the summary, a row per package, and escapes names', () =>
   const html = renderHtml(computeMetrics(tricky), { repo: 'o/r', generatedAt: '2026-10-16T09:00:00Z' });
   assert.match(html, /<title>CI Dashboard<\/title>/);
   assert.match(html, /Runs fully green<\/div><div class="value">80%/);
-  assert.match(html, /<td>api<\/td>/);
+  assert.match(html, /<td data-v="api">api<\/td>/);
   assert.ok(!html.includes('<img src=x'), 'job names must be escaped');
   assert.ok(html.includes(esc('<img src=x onerror=alert(1)>')));
 });
@@ -426,8 +426,8 @@ test('the theme button sits right after the title, and the run-by-run drawer sho
 
 test('every table collapses to labelled cards on a phone, so nothing scrolls sideways', () => {
   const html = page([steady(1), steady(2)]);
-  assert.equal((html.match(/<table class="stack">/g) || []).length, 2);
-  assert.match(html, /<td class="num" data-label="p90">/);
+  assert.equal((html.match(/<table class="stack"[^>]*>/g) || []).length, 2);
+  assert.match(html, /<td class="num" data-label="p90"[^>]*>/);
   assert.match(renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' }), /@media \(max-width: 720px\)[^]*?table\.stack td::before \{ content: attr\(data-label\)/);
 });
 
@@ -450,4 +450,51 @@ test('review fixes: every slow run is counted, a run with no job data is not a d
   const head = out.split('</head>')[0];
   assert.match(head, /localStorage\.getItem\('ci-theme'\)/);
   assert.match(out, /id="theme"[^>]*hidden>/);
+});
+
+test('packages can be searched and filtered, and the toolbar stays hidden until the script runs', () => {
+  const html = page([steady(1), steady(2, 'failure')]);
+  assert.match(html, /<div class="tools" id="tools" hidden>/);
+  assert.match(html, /<input type="search" id="q" placeholder="Search packages" aria-label="Search packages"/);
+  for (const k of ['all', 'slowest', 'failing', 'flaky', 'recovered']) assert.match(html, new RegExp(`data-f="${k}" aria-pressed="${k === 'all'}"`));
+  assert.match(html, /<tr data-name="api" data-group="failing"/);
+  assert.match(html, /<tr data-name="ui" data-group="stable"/);
+  assert.match(html, /<p class="none" id="none" hidden>No packages match/);
+});
+
+test('pill counts match the rows, and Slowest marks at most five packages', () => {
+  const html = page([steady(1), steady(2, 'failure')]);
+  assert.match(html, /data-f="all"[^>]*>All<span class="n">2<\/span>/);
+  assert.match(html, /data-f="failing"[^>]*>Failing<span class="n">1<\/span>/);
+  assert.match(html, /data-f="recovered"[^>]*>Recovered<span class="n">0<\/span>/);
+  assert.ok((html.match(/data-slow="1"/g) || []).length <= 5);
+});
+
+test('every column header sorts, with a value to sort on in each cell', () => {
+  const html = page([steady(1), steady(2)]);
+  const heads = html.match(/<th[^>]*data-sort="(num|text)"/g) || [];
+  assert.equal(heads.length, 7 + 6, 'seven package columns and six run columns');
+  assert.match(html, /<td class="num" data-label="Median" data-v="\d+/);
+  assert.match(html, /<tr id="run-1"><td data-v="1">#1<\/td>/);
+  assert.match(html, /aria-label="Sort packages"/);
+  assert.match(renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' }), /th\[aria-sort=descending\] button::after/);
+});
+
+test('a bar jumps to its package row and a point on Run duration to its run row', () => {
+  const html = renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' });
+  assert.match(html, /row\.addEventListener\('click', go\)/);
+  assert.match(html, /getElementById\('run-' \+/);
+  assert.match(html, /tr\.closest\('details'\)\.open = true/);
+  assert.match(html, /\.bar-row\[data-name\] \{ cursor: pointer; \}/);
+});
+
+test('review fixes: text columns carry sort values, hidden really hides, dates sort as numbers', () => {
+  const html = page([steady(1), steady(2)]);
+  assert.match(html, /<td data-label="Trigger" data-v="push">push<\/td><td data-label="Result" data-v="success">/);
+  assert.match(html, /<th data-sort="num">Last failure<\/th>/);
+  assert.match(html, /<tr data-name="api"[^>]*data-i|data-v="api"/);
+  const full = renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' });
+  // A rule with display:flex or grid beats the browser's [hidden], so hidden must win on purpose (phone cards too).
+  assert.match(full, /\[hidden\] \{ display: none !important; \}/);
+  assert.match(full, /b\.title = tip\.dataset\.tip/, 'the p90 hint moves onto the sort button, not a second tab stop inside it');
 });
