@@ -13,7 +13,7 @@
 import fs from 'fs';
 import path from 'path';
 import zlib from 'zlib';
-import { esc, day, PAGE_STYLE } from './render.js';
+import { esc, day, pageStyle } from './render.js';
 
 /** Strings that must never reach a public page. */
 export const SECRET_PATTERNS = [
@@ -222,7 +222,7 @@ export function renderReportsPage(rows, { repo, run, generatedAt, traceabilityHr
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Test Reports</title>
-<style>${PAGE_STYLE}</style>
+<style>${pageStyle('../fonts/')}</style>
 </head>
 <body>
 <div class="viz-root">
