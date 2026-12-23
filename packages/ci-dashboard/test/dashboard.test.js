@@ -637,3 +637,49 @@ test('B: a p90 only 1.5x the median is not wide, and exactly 2x is not either', 
   assert.doesNotMatch(html, /data-name="edge"[^>]*data-wide/, 'median 100, p90 200: "more than twice" means over 2x');
   assert.match(html, /data-f="wide" data-n="0"/);
 });
+
+test('C: the address keeps the view: status, search, sort, bars, failures only and the open package', () => {
+  const html = page([steady(1), steady(2, 'failure')]);
+  for (const key of ['status', 'q', 'sort', 'bars', 'failures', 'pkg']) assert.match(html, new RegExp(`p\\.set\\('${key}'`), `${key} is written to the address`);
+  for (const key of ['status', 'sort', 'bars', 'failures', 'pkg', 'q']) assert.match(html, new RegExp(`params\\.get\\('${key}'\\)`), `${key} is read back`);
+  assert.match(html, /history\.replaceState\(null, '', location\.pathname/, 'replaceState, so Back does not step through every click');
+  assert.match(html, /if \(!ready\) return;/, 'nothing is written while the page is still being set up');
+  assert.match(html, /try \{ history\.replaceState[^]*?catch/, 'a page that cannot change its address still works');
+  assert.match(html, /location\.hash\)/, 'a #fragment is kept');
+  assert.match(html, /const p = new URLSearchParams\(location\.search\);\s*\['status', 'q', 'sort', 'bars', 'failures', 'pkg'\]\.forEach\(\(k\) => p\.delete\(k\)\)/, 'a utm_source on the link is not thrown away');
+  assert.match(html, /opener = from \|\| r\.cells\[0\]\.querySelector\('\.namebtn'\)/, 'a shared link that opens a package still hands focus back');
+});
+
+test('C: the sort key in the address names the same column as the header it came from', () => {
+  const html = page([steady(1), steady(2)]);
+  const keys = html.match(/const SORTKEYS = \[([^\]]*)\]/)[1].split(',').map((k) => k.trim().replace(/'/g, ''));
+  const heads = [...html.match(/<table class="stack" id="pkgs">[^]*?<\/thead>/)[0].matchAll(/<th[^>]*>(?:<span[^>]*>)?([^<]+)</g)].map((m) => m[1].toLowerCase().replace(/[^a-z0-9]/g, ''));
+  assert.equal(keys.length, heads.length);
+  keys.forEach((k, i) => assert.ok(heads[i].startsWith(k), `column ${i} is "${heads[i]}" but the address calls it "${k}"`));
+  assert.deepEqual(html.match(/const STATUSES = \[([^\]]*)\]/)[1].split(',').map((k) => k.trim().replace(/'/g, '')), ['all', 'slowest', 'failing', 'flaky', 'recovered', 'wide'], 'the same filters as the pills');
+});
+
+test('C: a made-up address is ignored, never trusted', () => {
+  const html = page([steady(1), steady(2)]);
+  assert.match(html, /if \(STATUSES\.includes\(st\)\) setFilter\(st\)/);
+  assert.match(html, /Object\.hasOwn\(NOTES, bs \?\? ''\)/, 'bars=constructor must not reach the sort');
+  assert.match(html, /params\.get\('q'\)\.slice\(0, 80\)/, 'a very long search is cut');
+  assert.match(html, /if \(soCol >= 0\) sortBy/, 'an unknown sort column is ignored');
+  assert.match(html, /const r = pkgRows\(\)\.find\(\(x\) => x\.dataset\.name === name\);\s*if \(!r\) return;/, 'pkg=nope opens nothing');
+  assert.doesNotMatch(html, /innerHTML = [^;]*params/, 'nothing from the address is put in as markup');
+});
+
+test('C: a package name opens a native dialog drawer with its numbers, and Escape or Close brings the focus back', () => {
+  const html = page([steady(1), steady(2, 'failure')]);
+  assert.match(html, /<dialog class="drawer" id="drawer" aria-labelledby="dr-h">/);
+  assert.match(html, /<dialog class="drawer"[^]*<\/dialog>\s*<\/div>\s*<script>/, 'inside the page wrapper, so the colours follow the theme');
+  assert.match(html, /b\.className = 'namebtn'/);
+  assert.match(html, /drawer\.showModal\(\)/, 'a modal dialog: Escape closes it and focus stays inside');
+  for (const [label, cell] of [['Status', 5], ['Pass rate', 1], ['Results', 2], ['Median job time', 3], ['p90', 4], ['Last failure', 6]]) assert.ok(html.includes(`['${label}', c[${cell}].`), `${label} comes from column ${cell}`);
+  assert.match(html, /opener\.focus\(\)/, 'focus goes back to the name that opened it');
+  assert.match(html, /e\.target !== drawer\) return/, 'only a click on the backdrop closes it');
+  assert.match(html, /dr-note/);
+  const css = renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' });
+  assert.match(css, /dialog\.drawer \{ margin: 0 0 0 auto; height: 100%;[^}]*width: min\(380px, 100%\)/, 'a panel on the right, full width on a phone');
+  assert.match(css, /\.namebtn:focus-visible/);
+});

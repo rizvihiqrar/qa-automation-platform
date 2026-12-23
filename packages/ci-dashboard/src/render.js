@@ -181,6 +181,16 @@ tr.hl > td { background: color-mix(in srgb, var(--series-1) 14%, transparent); }
 .fonly { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary); margin: 8px 0; }
 .info::before { content: 'i'; display: inline-grid; place-items: center; width: 14px; height: 14px; margin-right: 5px; border-radius: 50%; border: 1px solid var(--text-muted); color: var(--text-muted); font-size: 10px; font-style: italic; font-weight: 700; vertical-align: 1px; }
 .how .info { margin-right: 14px; white-space: nowrap; }
+.namebtn { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-decoration: underline dotted var(--text-muted); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.namebtn:hover { text-decoration-style: solid; }
+.namebtn:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; border-radius: 4px; }
+dialog.drawer { margin: 0 0 0 auto; height: 100%; max-height: none; width: min(380px, 100%); border: 0; padding: 18px 20px; background: var(--surface-1); color: var(--text-primary); box-shadow: -8px 0 24px rgba(0,0,0,0.25); overflow-y: auto; }
+dialog.drawer::backdrop { background: rgba(0,0,0,0.35); }
+.dr-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.dr-head h2 { font-size: 18px; margin: 0; overflow-wrap: anywhere; }
+.dr-list { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; margin: 0 0 14px; font-size: 14px; }
+.dr-list dt { color: var(--text-secondary); } .dr-list dd { margin: 0; font-variant-numeric: tabular-nums; }
+.dr-note { color: var(--text-secondary); font-size: 13.5px; margin: 0 0 8px; }
 footer { color: var(--text-muted); font-size: 13px; margin-top: 24px; }`;
 
 // Round an axis maximum up to a clean number.
@@ -382,6 +392,11 @@ ${PAGE_STYLE}
 
   <footer>Built from the GitHub Actions API by packages/ci-dashboard.</footer>
 </div>
+<dialog class="drawer" id="drawer" aria-labelledby="dr-h">
+  <div class="dr-head"><h2 id="dr-h"></h2><button type="button" class="more" id="dr-x">Close</button></div>
+  <dl class="dr-list" id="dr-list"></dl>
+  <div id="dr-notes"></div>
+</dialog>
 </div>
 <script>
 (() => {
@@ -453,7 +468,25 @@ ${PAGE_STYLE}
   const q = document.getElementById('q'), tools = document.getElementById('tools'), none = document.getElementById('none'), shown = document.getElementById('shown');
   const sel = document.getElementById('sortsel');
   const PAGE = 12, attnBox = document.getElementById('attn'), more = document.getElementById('pkmore');
-  let filter = 'all', expanded = false;
+  let filter = 'all', expanded = false, ready = false;
+  const STATUSES = ['all', 'slowest', 'failing', 'flaky', 'recovered', 'wide'];
+  const SORTKEYS = ['package', 'pass', 'results', 'median', 'p90', 'status', 'lastfailure'];
+  // The view lives in the address, so a link shows what you were looking at: ?status=recovered&q=api&sort=-p90&bars=var&failures=1&pkg=api
+  function save() {
+    if (!ready) return;
+    // Only the keys this page owns are rewritten; a tag such as utm_source on the link stays.
+    const p = new URLSearchParams(location.search);
+    ['status', 'q', 'sort', 'bars', 'failures', 'pkg'].forEach((k) => p.delete(k));
+    if (filter !== 'all') p.set('status', filter);
+    if (q.value.trim()) p.set('q', q.value.trim());
+    const th = [...pkgs.tHead.rows[0].cells].find((c) => c.hasAttribute('aria-sort'));
+    if (th) p.set('sort', (th.getAttribute('aria-sort') === 'descending' ? '-' : '') + SORTKEYS[th.cellIndex]);
+    if (barsel.value !== 'med') p.set('bars', barsel.value);
+    if (fonly.checked) p.set('failures', '1');
+    if (drawer.open) p.set('pkg', drawer.dataset.name);
+    const s = p.toString();
+    try { history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash); } catch (e) { /* a page opened some other way cannot change its address */ }
+  }
   const pkgRows = () => [...pkgs.tBodies[0].rows];
   pkgRows().forEach((r, i) => { r.dataset.i = i; });
   const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
@@ -472,6 +505,7 @@ ${PAGE_STYLE}
     more.hidden = n <= PAGE;
     more.textContent = expanded ? 'Show first ' + PAGE : 'Show all ' + n;
     more.setAttribute('aria-expanded', String(expanded));
+    save();
   }
   function setFilter(f) {
     filter = f; expanded = false;
@@ -498,6 +532,7 @@ ${PAGE_STYLE}
     if (table === pkgs) apply();
     if (table === pkgs) sel.value = [0, 1, 3, 4, 5].includes(col) && dir === (th.dataset.sort === 'num' ? 'descending' : 'ascending') ? String(col) : '';
     [...table.tHead.rows[0].cells].forEach((c) => { if (c === th) c.setAttribute('aria-sort', dir); else c.removeAttribute('aria-sort'); });
+    if (table === pkgs) save();
   }
   [pkgs, runs].forEach((t) => [...t.tHead.rows[0].cells].forEach((th, col) => {
     if (!th.dataset.sort) return;
@@ -527,7 +562,7 @@ ${PAGE_STYLE}
 
   // Run-by-run: Failures only hides every run that passed.
   const fonly = document.getElementById('fonly');
-  const applyRuns = () => [...runs.tBodies[0].rows].forEach((r) => { r.hidden = fonly.checked && r.cells[3].dataset.v === 'success'; });
+  const applyRuns = () => { [...runs.tBodies[0].rows].forEach((r) => { r.hidden = fonly.checked && r.cells[3].dataset.v === 'success'; }); save(); };
   fonly.addEventListener('change', applyRuns);
   document.getElementById('fonlyl').hidden = false;
 
@@ -549,6 +584,7 @@ ${PAGE_STYLE}
     document.getElementById('barnote').textContent = NOTES[m];
     barmore.textContent = allBars ? 'Show the top ${TOP}' : 'Show all ' + bars.length + ' packages';
     barmore.setAttribute('aria-expanded', String(allBars));
+    save();
   }
   barsel.addEventListener('change', paintBars);
   barmore.addEventListener('click', () => { allBars = !allBars; paintBars(); });
@@ -603,6 +639,57 @@ ${PAGE_STYLE}
     row.addEventListener('pointerleave', hide);
     row.addEventListener('blur', hide);
   });
+
+  // A package name opens a small panel with its numbers. It is a native dialog, so Escape closes it and focus stays inside.
+  const drawer = document.getElementById('drawer'), drList = document.getElementById('dr-list'), drNotes = document.getElementById('dr-notes');
+  let opener = null;
+  function openDrawer(name, from) {
+    const r = pkgRows().find((x) => x.dataset.name === name);
+    if (!r) return;
+    const c = r.cells;
+    document.getElementById('dr-h').textContent = name;
+    drList.replaceChildren();
+    [['Status', c[5].dataset.v], ['Pass rate', c[1].textContent], ['Results', c[2].textContent], ['Median job time', c[3].textContent], ['p90', c[4].textContent], ['Last failure', c[6].textContent]].forEach(([k, v]) => {
+      const dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = k; dd.textContent = v;
+      drList.append(dt, dd);
+    });
+    drNotes.replaceChildren();
+    const notes = [];
+    if (r.dataset.wide === '1') notes.push('Wide p90: the slowest 1 run in 10 takes more than twice the median.');
+    if (r.dataset.group === 'recovered') notes.push('Failed earlier in these runs and has passed since.');
+    if (r.dataset.group === 'flaky') notes.push('Failed, then passed on a re-run or on the same commit.');
+    if (r.dataset.group === 'failing') notes.push('Its latest run on main failed.');
+    notes.forEach((t) => { const p = document.createElement('p'); p.className = 'dr-note'; p.textContent = t; drNotes.append(p); });
+    drawer.dataset.name = name;
+    opener = from || r.cells[0].querySelector('.namebtn');
+    if (!drawer.open) drawer.showModal();
+    save();
+  }
+  pkgRows().forEach((r) => {
+    const cell = r.cells[0], b = document.createElement('button');
+    b.type = 'button'; b.className = 'namebtn'; b.textContent = r.dataset.name;
+    b.title = 'Show the details of ' + r.dataset.name;
+    cell.replaceChildren(b);
+    b.addEventListener('click', () => openDrawer(r.dataset.name, b));
+  });
+  document.getElementById('dr-x').addEventListener('click', () => drawer.close());
+  drawer.addEventListener('click', (e) => { if (e.target !== drawer) return; const b = drawer.getBoundingClientRect(); if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) drawer.close(); });
+  drawer.addEventListener('close', () => { save(); if (opener && opener.isConnected) opener.focus(); opener = null; });
+
+  // Open the view the address describes. Anything it does not recognize is ignored, then the address is rewritten to what is on screen.
+  const params = new URLSearchParams(location.search);
+  const st = params.get('status');
+  if (STATUSES.includes(st)) setFilter(st);
+  if (params.get('q')) { q.value = params.get('q').slice(0, 80); apply(); }
+  const so = params.get('sort') || '', soDesc = so.startsWith('-'), soCol = SORTKEYS.indexOf(soDesc ? so.slice(1) : so);
+  if (soCol >= 0) sortBy(pkgs, soCol, soDesc ? 'descending' : 'ascending');
+  const bs = params.get('bars');
+  if (Object.hasOwn(NOTES, bs ?? '')) { barsel.value = bs; paintBars(); }
+  if (params.get('failures') === '1') { fonly.checked = true; runs.closest('details').open = true; applyRuns(); }
+  ready = true;
+  if (params.get('pkg')) openDrawer(params.get('pkg'));
+  save();
 })();
 </script>
 </body>
