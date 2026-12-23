@@ -66,7 +66,8 @@ svg { width: 100%; height: auto; display: block; overflow: visible; }
 .hit:focus { outline: none; }
 .plot:focus-within { outline: 2px solid var(--series-1); outline-offset: 4px; border-radius: 6px; }
 .bars { display: grid; gap: 6px; }
-@media (min-width: 1180px) { .bars { display: block; columns: 2; column-gap: 32px; } .bars .bar-row { break-inside: avoid; margin-bottom: 6px; } }
+.p90m { color: var(--text-muted); font-size: 12px; white-space: nowrap; }
+@media (max-width: 640px) { .p90m { display: none; } }
 .bar-row { display: grid; grid-template-columns: minmax(110px, 200px) 1fr; align-items: center; gap: 12px; padding: 2px 0; border-radius: 4px; }
 .bar-row .cat { color: var(--text-secondary); font-size: 13px; text-align: right; overflow-wrap: anywhere; }
 .track { display: flex; align-items: center; gap: 6px; min-width: 0; border-left: 1px solid var(--axis); }
@@ -127,7 +128,10 @@ th.num .tip:hover::after, th.num .tip:focus::after { left: auto; right: 0; }
 .slow-lbl { fill: var(--amber-text); font-size: 12px; font-weight: 600; paint-order: stroke; stroke: var(--surface-1); stroke-width: 4px; stroke-linejoin: round; }
 .passcard .pr-big { font-size: 44px; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; margin: 6px 0 10px; }
 .passcard .pr-big.good { color: var(--good); } .passcard .pr-big.warning { color: var(--amber-text); } .passcard .pr-big.critical { color: var(--critical); }
-.dots { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 10px; }
+.dots { position: relative; display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 10px; }
+.dots i { cursor: pointer; }
+.dots:focus-visible { outline: 2px solid var(--series-1); outline-offset: 4px; border-radius: 6px; }
+.dots i.cur { box-shadow: 0 0 0 2px var(--surface-1), 0 0 0 4px var(--text-muted); }
 .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--good); }
 .dots i.warning { background: var(--warning); } .dots i.critical { background: var(--critical); }
 .dots-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 10px; font-size: 12px; color: var(--text-muted); }
@@ -201,7 +205,12 @@ tr.hl > td { background: color-mix(in srgb, var(--series-1) 14%, transparent); }
 .attn button[data-n="0"] { color: var(--text-muted); background: none; }
 .attn button[aria-pressed=true] { outline: 2px solid var(--series-1); outline-offset: 1px; }
 .attn button:focus-visible, .more:focus-visible, .fonly input:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
-.bar-tools { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 0 0 12px; font-size: 13px; color: var(--text-secondary); }
+.bar-tools { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 0 0 8px; font-size: 13px; color: var(--text-secondary); }
+.bar-tools input[type=search] { flex: 1 1 200px; max-width: 280px; font: inherit; font-size: 14px; color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--ring); border-radius: 10px; padding: 7px 10px; min-width: 0; }
+.bar-tools input:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.bar-tools .sortr { margin-left: auto; display: inline-flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
+@media (max-width: 720px) { .bar-tools .sortr { margin-left: 0; } }
+#barnote { margin: 0 0 10px; font-size: 13px; color: var(--text-muted); }
 .bar-tools label { display: inline-flex; align-items: center; gap: 6px; }
 .bar-tools select { font: inherit; font-size: 14px; color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--ring); border-radius: 10px; padding: 6px 10px; }
 .bar-tools select:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
@@ -220,6 +229,14 @@ dialog.drawer::backdrop { background: rgba(0,0,0,0.35); }
 .dr-head h2 { font-size: 18px; margin: 0; overflow-wrap: anywhere; }
 .dr-list { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; margin: 0 0 14px; font-size: 14px; }
 .dr-list dt { color: var(--text-secondary); } .dr-list dd { margin: 0; font-variant-numeric: tabular-nums; }
+.dr-spark { margin: 0 0 12px; }
+.dr-spark svg { width: 100%; height: 56px; display: block; overflow: visible; }
+.dr-spark .sp-line { fill: none; stroke: var(--series-1); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.dr-spark .sp-last { fill: var(--series-1); }
+.dr-spark .sp-fail { fill: var(--critical); stroke: var(--surface-1); stroke-width: 1.5; }
+.dr-actions { margin: 14px 0 0; }
+.dr-list a { color: var(--link); }
+#pkgs tbody tr.rowlink { cursor: pointer; }
 .dr-note { color: var(--text-secondary); font-size: 13.5px; margin: 0 0 8px; }
 footer { color: var(--text-muted); font-size: 13px; margin-top: 24px; }`;
 export const PAGE_STYLE = pageStyle();
@@ -265,20 +282,23 @@ function lineChart({ id, title, subtitle, points, yMax, format, wide = false, me
 // Horizontal bars as HTML rather than SVG, so labels stay at the page's text size
 // at any width (a scaled SVG made them huge on desktop and tiny on phones).
 const TOP = 8;
-function barChart({ title, subtitle, rows }) {
+function barChart({ title, subtitle, rows, pills }) {
   const max = niceMax(Math.max(...rows.map((r) => r.value ?? 0), 1));
   return `
   <figure class="card wide">
     <figcaption><h2>${esc(title)}</h2><p class="sub">${esc(subtitle)}</p></figcaption>
     <div class="bar-tools" id="bar-tools" hidden>
-      <label>Sort by <select id="barsel" aria-label="Sort the bars"><option value="med">Slowest median</option><option value="p90">Highest p90</option><option value="gap">Highest p90 spread</option><option value="var">Most variable</option></select></label>
-      <button type="button" class="more" id="barmore" aria-expanded="false"${rows.length <= TOP ? ' hidden' : ''}>Show all ${rows.length} packages</button>
-      <span id="barnote" aria-live="polite">Bar length is the median job time.</span>
+      <input type="search" id="bq" placeholder="Search packages..." aria-label="Search the bars" autocomplete="off">
+      <div class="pills" role="group" aria-label="Filter the bars">${pills.map(([k, label, n]) => `<button type="button" class="pill" data-bf="${k}" aria-pressed="${k === 'all'}">${esc(label)}<span class="n">${n}</span></button>`).join('')}</div>
+      <span class="sortr"><label>Sort by <select id="barsel" aria-label="Sort the bars"><option value="med">Slowest median</option><option value="p90">Highest p90</option><option value="gap">Highest p90 spread</option><option value="var">Most variable</option></select></label>
+      <button type="button" class="more" id="barmore" aria-expanded="false"${rows.length <= TOP ? ' hidden' : ''}>Show all ${rows.length}</button></span>
     </div>
+    <p id="barnote" aria-live="polite">Bar length is the median job time.</p>
+    <p class="none" id="barnone" hidden>No packages match. Clear the search or choose All.</p>
     <div class="plot bars" id="bars" role="list" aria-label="${esc(title)}">
-      ${rows.map((r) => `<div class="bar-row" role="listitem" tabindex="0" data-name="${esc(r.name)}" data-value="${esc(fmtSec(r.value))}" data-p90="${esc(fmtSec(r.p90))}" data-m-med="${r.value ?? -1}" data-m-p90="${r.p90 ?? -1}" data-m-gap="${r.gap ?? -1}" data-m-var="${r.ratio ?? -1}" data-t-med="${esc(fmtSec(r.value))}" data-t-p90="${esc(fmtSec(r.p90))}" data-t-gap="${r.gap === null ? '—' : '+' + esc(fmtSec(r.gap))}" data-t-var="${r.ratio === null ? '—' : r.ratio + 'x'}">
+      ${rows.map((r) => `<div class="bar-row" role="listitem" tabindex="0" data-name="${esc(r.name)}" data-group="${r.group}"${r.wide ? ' data-wide="1"' : ''} data-value="${esc(fmtSec(r.value))}" data-p90="${esc(fmtSec(r.p90))}" data-m-med="${r.value ?? -1}" data-m-p90="${r.p90 ?? -1}" data-m-gap="${r.gap ?? -1}" data-m-var="${r.ratio ?? -1}" data-t-med="${esc(fmtSec(r.value))}" data-t-p90="${esc(fmtSec(r.p90))}" data-t-gap="${r.gap === null ? '—' : '+' + esc(fmtSec(r.gap))}" data-t-var="${r.ratio === null ? '—' : r.ratio + 'x'}">
         <span class="cat">${esc(r.name)}</span>
-        <span class="track"><span class="bar" style="width:${(((r.value ?? 0) / max) * 100).toFixed(1)}%"></span><span class="value">${esc(fmtSec(r.value))}</span></span>
+        <span class="track"><span class="bar" style="width:${(((r.value ?? 0) / max) * 78).toFixed(1)}%"></span><span class="value">${esc(fmtSec(r.value))}</span><span class="p90m">(p90 ${esc(fmtSec(r.p90))})</span></span>
       </div>`).join('')}
     </div>
   </figure>`;
@@ -298,7 +318,7 @@ export function statusOf(p) {
 export function renderHtml(metrics, { repo, generatedAt, reportsHref = null, tracesHref = null, monitoringHtml = '', author = repo.split('/')[0] }) {
   const { overall, packages, trend } = metrics;
   const pctClass = (v) => (v === null ? 'warning' : v >= 100 ? 'good' : v >= 90 ? 'warning' : 'critical');
-  const minPts = trend.map((t) => ({ y: t.minutes, label: `#${t.number}`, date: day(t.createdAt), note: t.conclusion === 'success' ? '' : ` · ${t.conclusion}` }));
+  const minPts = trend.map((t) => ({ y: t.minutes, label: `#${t.number}`, event: t.event, pass: fmtPct(t.jobPassPct), date: day(t.createdAt), note: t.conclusion === 'success' ? '' : ` · ${t.conclusion}` }));
   // A run that took more than twice the median is marked. The page says how long it took, never why: it does not know.
   const median = overall.medianRunMinutes;
   const word = (c) => ({ failure: 'failed', cancelled: 'was cancelled', timed_out: 'timed out', skipped: 'was skipped' }[c] ?? (c ? `ended as ${c}` : 'is still running'));
@@ -317,11 +337,11 @@ export function renderHtml(metrics, { repo, generatedAt, reportsHref = null, tra
   const health = failing > 0 ? { cls: 'critical', icon: '✕', label: 'Needs attention' } : flaky > 0 || (lastRun && lastRun.conclusion !== 'success') ? { cls: 'warning', icon: '!', label: 'Watch' } : { cls: 'good', icon: '✓', label: 'Healthy' };
   const banner = `<p class="banner ${health.cls}" role="status"><span class="icon" aria-hidden="true">${health.icon}</span><span><strong>${health.label}:</strong> ${failing > 0 ? `${failing} package${failing === 1 ? '' : 's'} failing now (${esc(failingNames.slice(0, 3).join(', '))}${failingNames.length > 3 ? ` and ${failingNames.length - 3} more` : ''})` : lastRun && lastRun.conclusion !== 'success' ? `no package failed its latest run, but the latest run (#${lastRun.number}) ${word(lastRun.conclusion)}` : 'every package passed its latest run'}; ${passed}/${trend.length} ${esc(overall.branch)} runs passed${failedRuns.length ? ` (${esc(failedRuns.map((t) => `#${t.number} ${t.event} ${word(t.conclusion).replace(/^was /, '')}`).join(', '))}${failing === 0 && lastRun?.conclusion === 'success' ? ', since recovered' : ''})` : ''}; ${flaky} flaky · ${overall.jobs} CI jobs${overall.distinctPackages != null ? ` across ${overall.distinctPackages} packages` : ''} · Updated ${esc(day(generatedAt))}</span></p>`;
   const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
-  const dots = trend.map((t) => `<i class="${t.conclusion !== 'success' ? 'critical' : t.jobPassPct !== null && t.jobPassPct < 100 ? 'warning' : ''}" title="Run #${t.number} · ${esc(fmtPct(t.jobPassPct))} of jobs passed"></i>`).join('');
+  const dots = trend.map((t) => `<i class="${t.conclusion !== 'success' ? 'critical' : t.jobPassPct !== null && t.jobPassPct < 100 ? 'warning' : ''}" title="Run #${t.number} · ${esc(fmtPct(t.jobPassPct))} of jobs passed" data-run="#${t.number}" data-event="${esc(t.event)}" data-pct="${esc(fmtPct(t.jobPassPct))}" data-min="${t.minutes ?? '—'} min" data-date="${esc(day(t.createdAt))}"></i>`).join('');
   const passCard = `<section class="card passcard" aria-labelledby="pass-h">
     <h2 id="pass-h">Job pass rate</h2><p class="sub">Share of package jobs that passed in the latest run${lastRun ? ` (#${lastRun.number})` : ''}. One dot per run, oldest first.</p>
     <div class="pr-big ${pctClass(lastRun?.jobPassPct ?? null)}">${esc(fmtPct(lastRun?.jobPassPct ?? null))}</div>
-    <div class="dots" role="img" aria-label="One dot per run, oldest first: ${passed} green, ${trend.length - passed} not">${dots}</div>
+    <div class="dots" id="dots" tabindex="0" role="img" aria-label="One dot per run, oldest first: ${passed} green, ${trend.length - passed} not">${dots}</div>
     <p class="dots-key"><span><i></i> passed</span><span><i class="warning"></i> some jobs failed</span><span><i class="critical"></i> run failed</span></p>
     <p class="pr-facts">${overall.jobs} active jobs · ${failing} failing now · ${flaky} flaky</p>
     ${lastRun ? `<div class="pr-latest"><b>Latest run (#${lastRun.number})</b>${esc(lastRun.event)}, ${esc(lastRun.conclusion)}; ${esc(fmtPct(lastRun.jobPassPct))} of jobs passed in ${lastRun.minutes ?? '—'} min</div>` : ''}
@@ -366,10 +386,12 @@ export function renderHtml(metrics, { repo, generatedAt, reportsHref = null, tra
     </div>
     <p class="none" id="none" hidden>No packages match. Clear the search or choose All.</p>`;
   const byDuration = [...packages].sort((a, b) => (b.medianSeconds ?? 0) - (a.medianSeconds ?? 0))
-    .map((p) => ({ name: p.name, value: p.medianSeconds, p90: p.p90Seconds, gap: p.p90Seconds !== null && p.medianSeconds !== null ? p.p90Seconds - p.medianSeconds : null, ratio: p.p90Seconds !== null && p.medianSeconds > 0 ? Math.round((p.p90Seconds / p.medianSeconds) * 10) / 10 : null }));
+    .map((p) => ({ name: p.name, group: groupOf(p), wide: isWide(p), value: p.medianSeconds, p90: p.p90Seconds, gap: p.p90Seconds !== null && p.medianSeconds !== null ? p.p90Seconds - p.medianSeconds : null, ratio: p.p90Seconds !== null && p.medianSeconds > 0 ? Math.round((p.p90Seconds / p.medianSeconds) * 10) / 10 : null }));
   // Data for the tooltip script; "<" is escaped so the JSON can't close the script tag.
   const chartData = JSON.stringify({
     minutes: { points: minPts, unit: 'min' },
+    repo,
+    pkgs: Object.fromEntries(packages.map((p) => [p.name, { h: p.history ?? [], lf: p.lastFailureRun ?? null }])),
   }).replace(/</g, '\\u003c');
 
   return `<!doctype html>
@@ -402,7 +424,7 @@ ${topbar}
     ${passCard}
   </section>
 
-  ${barChart({ title: 'Median job time by package', subtitle: byDuration.length > TOP ? `Slowest first, ${TOP} at a time with Show all for the rest; hover or focus a bar for the 90th percentile` : 'Slowest first; hover or focus a bar for the 90th percentile', rows: byDuration })}
+  ${barChart({ title: 'Median job time by package', pills: [['all', 'All', packages.length], ['slow', 'Slowest > 1m', packages.filter((p) => p.medianSeconds > 60).length], ['fast', 'Fastest < 30s', packages.filter((p) => p.medianSeconds !== null && p.medianSeconds < 30).length], ['recovered', 'Recovered', counts.recovered], ['wide', 'Wide p90', counts.wide]], subtitle: byDuration.length > TOP ? `Slowest first, ${TOP} at a time with Show all for the rest; click a bar for the package details` : 'Slowest first; hover or focus a bar for the 90th percentile', rows: byDuration })}
 
   ${monitoringHtml}
 
@@ -438,7 +460,9 @@ ${topbar}
 <dialog class="drawer" id="drawer" aria-labelledby="dr-h">
   <div class="dr-head"><h2 id="dr-h"></h2><button type="button" class="more" id="dr-x">Close</button></div>
   <dl class="dr-list" id="dr-list"></dl>
+  <div class="dr-spark" id="dr-spark"></div>
   <div id="dr-notes"></div>
+  <p class="dr-actions"><button type="button" class="more" id="dr-show">Show in the table</button></p>
 </dialog>
 </div>
 <script>
@@ -492,6 +516,33 @@ ${topbar}
   }
   const hide = () => { tip.hidden = true; };
 
+  // The pass-rate strip: hover, focus or arrow keys show the run; a click opens it in the run-by-run table.
+  const dotsBox = document.getElementById('dots');
+  if (dotsBox) {
+    const ds = [...dotsBox.querySelectorAll('i')];
+    let cur = ds.length - 1;
+    const showDot = (i) => {
+      cur = Math.max(0, Math.min(ds.length - 1, i));
+      ds.forEach((x, k) => x.classList.toggle('cur', k === cur && document.activeElement === dotsBox));
+      const d = ds[cur];
+      show(dotsBox, d.offsetLeft + d.offsetWidth / 2, d.offsetTop, 'Run ' + d.dataset.run + ' · ' + d.dataset.event, d.dataset.pct + ' of jobs passed · ' + d.dataset.min + ' · ' + d.dataset.date);
+    };
+    const hideDot = () => { hide(); ds.forEach((x) => x.classList.remove('cur')); };
+    ds.forEach((d, i) => {
+      d.removeAttribute('title'); // the floating tooltip replaces the plain one
+      d.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') showDot(i); }); // a tap goes straight to the run
+      d.addEventListener('click', () => openRun(d.dataset.run));
+    });
+    dotsBox.addEventListener('pointerleave', hideDot);
+    dotsBox.addEventListener('focus', () => showDot(cur));
+    dotsBox.addEventListener('blur', hideDot);
+    dotsBox.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { showDot(cur - 1); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { showDot(cur + 1); e.preventDefault(); }
+      if (e.key === 'Enter') { openRun(ds[cur].dataset.run); e.preventDefault(); }
+    });
+  }
+
   document.querySelectorAll('.plot[data-chart]').forEach((plot) => {
     const { points, unit } = data[plot.dataset.chart];
     const svg = plot.querySelector('svg');
@@ -508,7 +559,7 @@ ${topbar}
       cross.setAttribute('x1', xv); cross.setAttribute('x2', xv); cross.setAttribute('visibility', 'visible');
       const scale = svg.clientWidth / vb.width;
       const value = p.y === null ? 'no data' : (Math.round(p.y * 10) / 10) + (unit === 'min' ? ' min' : '%');
-      show(plot, xv * scale, hit.y.baseVal.value * scale, value, 'Run ' + p.label + ' · ' + p.date + (p.note || ''));
+      show(plot, xv * scale, hit.y.baseVal.value * scale, value, 'Run ' + p.label + ' · ' + p.event + ' · ' + p.pass + ' of jobs passed · ' + p.date + (p.note || ''));
     }
     hit.addEventListener('pointermove', (e) => {
       const r = svg.getBoundingClientRect();
@@ -537,12 +588,14 @@ ${topbar}
     if (!ready) return;
     // Only the keys this page owns are rewritten; a tag such as utm_source on the link stays.
     const p = new URLSearchParams(location.search);
-    ['status', 'q', 'sort', 'bars', 'failures', 'pkg'].forEach((k) => p.delete(k));
+    ['status', 'q', 'sort', 'bars', 'barq', 'barf', 'failures', 'pkg'].forEach((k) => p.delete(k));
     if (filter !== 'all') p.set('status', filter);
     if (q.value.trim()) p.set('q', q.value.trim());
     const th = [...pkgs.tHead.rows[0].cells].find((c) => c.hasAttribute('aria-sort'));
     if (th) p.set('sort', (th.getAttribute('aria-sort') === 'descending' ? '-' : '') + SORTKEYS[th.cellIndex]);
     if (barsel.value !== 'med') p.set('bars', barsel.value);
+    if (bq.value.trim()) p.set('barq', bq.value.trim());
+    if (barFilter !== 'all') p.set('barf', barFilter);
     if (fonly.checked) p.set('failures', '1');
     if (drawer.open) p.set('pkg', drawer.dataset.name);
     const s = p.toString();
@@ -627,55 +680,66 @@ ${topbar}
   fonly.addEventListener('change', applyRuns);
   document.getElementById('fonlyl').hidden = false;
 
-  // Median job time by package: the top 8, re-sorted and re-scaled by the metric chosen.
+  // Median job time by package: search, filter pills and a sort menu act together; the top 8 of what matches show first.
   const bars = [...document.querySelectorAll('#bars .bar-row')], barsel = document.getElementById('barsel'), barmore = document.getElementById('barmore');
+  const bq = document.getElementById('bq'), barnone = document.getElementById('barnone'), barPills = [...document.querySelectorAll('#bar-tools .pill')];
+  const BARFILTERS = ['all', 'slow', 'fast', 'recovered', 'wide'];
   const NOTES = { med: 'Bar length is the median job time.', p90: 'Bar length is the 90th percentile: 9 runs in 10 finish faster.', gap: 'Bar length is p90 minus median: how much slower the slow runs are.', var: 'Bar length is p90 divided by median: 1.0x means steady.' };
-  let allBars = false;
+  let allBars = false, barFilter = 'all';
+  function setBarFilter(f) { barFilter = f; barPills.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.bf === f))); }
+  const barOk = (r, term) => {
+    if (term && !r.dataset.name.toLowerCase().includes(term)) return false;
+    const med = Number(r.dataset.mMed);
+    return barFilter === 'all' || (barFilter === 'slow' ? med > 60 : barFilter === 'fast' ? med >= 0 && med < 30 : barFilter === 'recovered' ? r.dataset.group === 'recovered' : r.dataset.wide === '1');
+  };
   function paintBars() {
-    const m = barsel.value, val = (r) => Number(r.dataset['m' + m[0].toUpperCase() + m.slice(1)]);
-    const sorted = [...bars].sort((a, b) => val(b) - val(a));
-    const max = Math.max(...sorted.map(val), 1);
+    const m = barsel.value, key = m[0].toUpperCase() + m.slice(1), val = (r) => Number(r.dataset['m' + key]);
+    const term = bq.value.trim().toLowerCase();
+    const match = bars.filter((r) => barOk(r, term)).sort((a, b) => val(b) - val(a));
+    const max = Math.max(...match.map(val), 1);
     const body = document.getElementById('bars');
-    sorted.forEach((r, i) => {
+    const f0 = barFilter;
+    barPills.forEach((b) => { barFilter = b.dataset.bf; b.querySelector('.n').textContent = bars.filter((r) => barOk(r, term)).length; });
+    barFilter = f0;
+    bars.forEach((r) => { if (!match.includes(r)) r.hidden = true; });
+    match.forEach((r, i) => {
       body.append(r);
-      r.querySelector('.bar').style.width = (Math.max(val(r), 0) / max * 100).toFixed(1) + '%';
-      r.querySelector('.value').textContent = r.dataset['t' + m[0].toUpperCase() + m.slice(1)];
+      r.querySelector('.bar').style.width = (Math.max(val(r), 0) / max * 78).toFixed(1) + '%';
+      r.querySelector('.value').textContent = r.dataset['t' + key];
+      r.querySelector('.p90m').textContent = m === 'p90' ? '(median ' + r.dataset.tMed + ')' : '(p90 ' + r.dataset.tP90 + ')';
       r.hidden = !allBars && i >= ${TOP};
     });
     document.getElementById('barnote').textContent = NOTES[m];
-    barmore.textContent = allBars ? 'Show the top ${TOP}' : 'Show all ' + bars.length + ' packages';
+    barnone.hidden = match.length > 0;
+    barmore.hidden = match.length <= ${TOP};
+    barmore.textContent = allBars ? 'Show the top ${TOP}' : 'Show all ' + match.length;
     barmore.setAttribute('aria-expanded', String(allBars));
     save();
   }
   barsel.addEventListener('change', paintBars);
+  bq.addEventListener('input', () => { allBars = false; paintBars(); });
+  barPills.forEach((b) => b.addEventListener('click', () => { setBarFilter(b.dataset.bf); allBars = false; paintBars(); }));
   barmore.addEventListener('click', () => { allBars = !allBars; paintBars(); });
   paintBars();
   document.getElementById('bar-tools').hidden = false;
 
-  // Cross-highlight: a bar jumps to its package row, a point on Run duration to its run row.
+  // Cross-highlight: a point on Run duration to its run row, and Show in the table to a package row.
   function flash(el) {
     document.querySelectorAll('tr.hl, .bar-row.hl').forEach((x) => x.classList.remove('hl'));
     el.classList.add('hl');
     el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
-  document.querySelectorAll('.bar-row').forEach((row) => {
-    const go = () => {
-      q.value = ''; setFilter('all'); expanded = true; apply();
-      const tr = pkgRows().find((r) => r.dataset.name === row.dataset.name);
-      if (tr) { flash(tr); row.classList.add('hl'); }
-    };
-    row.addEventListener('click', go);
-    row.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
-  });
+  // A point on Run duration, or a dot on the pass-rate strip, opens that run in the run-by-run table.
+  function openRun(label) {
+    const tr = document.getElementById('run-' + String(label).replace('#', ''));
+    if (!tr) return;
+    tr.closest('details').open = true;
+    if (tr.hidden) { fonly.checked = false; applyRuns(); }
+    flash(tr);
+  }
   document.querySelectorAll('#minutes .hit').forEach((hit) => {
     const pts = data.minutes.points;
-    const pick = (i) => {
-      const tr = document.getElementById('run-' + String(pts[i].label).replace('#', ''));
-      if (!tr) return;
-      tr.closest('details').open = true;
-      if (tr.hidden) { fonly.checked = false; applyRuns(); }
-      flash(tr);
-    };
+    const pick = (i) => openRun(pts[i].label);
     hit.addEventListener('click', (e) => {
       const r = hit.getBoundingClientRect();
       pick(pts.length <= 1 ? 0 : Math.round(((e.clientX - r.left) / r.width) * (pts.length - 1)));
@@ -702,19 +766,57 @@ ${topbar}
   });
 
   // A package name opens a small panel with its numbers. It is a native dialog, so Escape closes it and focus stays inside.
-  const drawer = document.getElementById('drawer'), drList = document.getElementById('dr-list'), drNotes = document.getElementById('dr-notes');
+  const drawer = document.getElementById('drawer'), drList = document.getElementById('dr-list'), drNotes = document.getElementById('dr-notes'), drSpark = document.getElementById('dr-spark');
   let opener = null;
+  // Job time over the recent runs; a failed run is a red dot.
+  function sparkline(h) {
+    drSpark.replaceChildren();
+    const pts = h.filter((x) => x.seconds !== null);
+    if (pts.length < 2) return;
+    const NS = 'http://www.w3.org/2000/svg', W = 320, H = 56, P = 6, max = Math.max(...pts.map((x) => x.seconds), 1);
+    const X = (i) => P + (i * (W - 2 * P)) / (pts.length - 1), Y = (v) => H - P - (v / max) * (H - 2 * P);
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Job time over the last ' + pts.length + ' runs');
+    const line = document.createElementNS(NS, 'polyline');
+    line.setAttribute('class', 'sp-line');
+    line.setAttribute('points', pts.map((x, i) => X(i).toFixed(1) + ',' + Y(x.seconds).toFixed(1)).join(' '));
+    svg.append(line);
+    pts.forEach((x, i) => {
+      if (x.passed && i !== pts.length - 1) return;
+      const c = document.createElementNS(NS, 'circle'), t = document.createElementNS(NS, 'title');
+      c.setAttribute('cx', X(i).toFixed(1)); c.setAttribute('cy', Y(x.seconds).toFixed(1)); c.setAttribute('r', x.passed ? 3 : 3.5);
+      c.setAttribute('class', x.passed ? 'sp-last' : 'sp-fail');
+      t.textContent = 'Run #' + x.run + (x.passed ? '' : ' failed') + ': ' + x.seconds + ' s';
+      c.append(t); svg.append(c);
+    });
+    const cap = document.createElement('p');
+    cap.className = 'dr-note';
+    cap.textContent = 'Job time over the last ' + pts.length + ' runs with a recorded time; a red dot is a failed run.';
+    drSpark.append(svg, cap);
+  }
   function openDrawer(name, from) {
     const r = pkgRows().find((x) => x.dataset.name === name);
     if (!r) return;
     const c = r.cells;
     document.getElementById('dr-h').textContent = name;
     drList.replaceChildren();
+    let lastDd = null;
     [['Status', c[5].dataset.v], ['Pass rate', c[1].textContent], ['Results', c[2].textContent], ['Median job time', c[3].textContent], ['p90', c[4].textContent], ['Last failure', c[6].textContent]].forEach(([k, v]) => {
       const dt = document.createElement('dt'), dd = document.createElement('dd');
       dt.textContent = k; dd.textContent = v;
       drList.append(dt, dd);
+      if (k === 'Last failure') lastDd = dd;
     });
+    const info = data.pkgs[name] || { h: [], lf: null };
+    if (info.lf && lastDd) {
+      const a = document.createElement('a'), dd = lastDd;
+      a.href = 'https://github.com/' + encodeURI(data.repo) + '/actions/runs/' + Number(info.lf.id);
+      a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Run #' + Number(info.lf.number) + ' \u2197';
+      dd.append(' · ', a);
+    }
+    sparkline(info.h);
     drNotes.replaceChildren();
     const notes = [];
     if (r.dataset.wide === '1') notes.push('Wide p90: the slowest 1 run in 10 takes more than twice the median.');
@@ -733,6 +835,21 @@ ${topbar}
     b.title = 'Show the details of ' + r.dataset.name;
     cell.replaceChildren(b);
     b.addEventListener('click', () => openDrawer(r.dataset.name, b));
+    r.classList.add('rowlink');
+    r.addEventListener('click', (e) => { if (!e.target.closest('.namebtn')) openDrawer(r.dataset.name, b); });
+  });
+  // A bar opens the same panel as a table row.
+  bars.forEach((row) => {
+    row.addEventListener('click', () => openDrawer(row.dataset.name, row));
+    row.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { openDrawer(row.dataset.name, row); e.preventDefault(); } });
+  });
+  document.getElementById('dr-show').addEventListener('click', () => {
+    const name = drawer.dataset.name;
+    opener = null; // the row is about to be highlighted: focus must not pull the page back to the bar
+    drawer.close();
+    q.value = ''; setFilter('all'); expanded = true; apply();
+    const tr = pkgRows().find((x) => x.dataset.name === name);
+    if (tr) flash(tr);
   });
   document.getElementById('dr-x').addEventListener('click', () => drawer.close());
   drawer.addEventListener('click', (e) => { if (e.target !== drawer) return; const b = drawer.getBoundingClientRect(); if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) drawer.close(); });
@@ -745,8 +862,11 @@ ${topbar}
   if (params.get('q')) { q.value = params.get('q').slice(0, 80); apply(); }
   const so = params.get('sort') || '', soDesc = so.startsWith('-'), soCol = SORTKEYS.indexOf(soDesc ? so.slice(1) : so);
   if (soCol >= 0) sortBy(pkgs, soCol, soDesc ? 'descending' : 'ascending');
-  const bs = params.get('bars');
-  if (Object.hasOwn(NOTES, bs ?? '')) { barsel.value = bs; paintBars(); }
+  const bs = params.get('bars'), bf = params.get('barf');
+  if (Object.hasOwn(NOTES, bs ?? '')) barsel.value = bs;
+  if (BARFILTERS.includes(bf)) setBarFilter(bf);
+  if (params.get('barq')) bq.value = params.get('barq').slice(0, 80);
+  paintBars();
   if (params.get('failures') === '1') { fonly.checked = true; runs.closest('details').open = true; applyRuns(); }
   ready = true;
   if (params.get('pkg')) openDrawer(params.get('pkg'));

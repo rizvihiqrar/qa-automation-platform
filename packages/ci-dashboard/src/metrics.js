@@ -3,6 +3,8 @@ import path from 'path';
 // Turns normalized runs into the numbers the dashboard shows.
 
 const COUNTED = new Set(['success', 'failure']);
+// How many recent results per package go into metrics.json (about 50 bytes each).
+const HISTORY = 20;
 
 export function quantile(values, q) {
   const v = values.filter((x) => typeof x === 'number').sort((a, b) => a - b);
@@ -64,7 +66,7 @@ export function computeMetrics(runsInput, { branch = 'main', packageFolders = nu
   const runs = all.filter((r) => r.branch === branch);
   const pkgs = new Map();
   const pkg = (name) => {
-    if (!pkgs.has(name)) pkgs.set(name, { name, results: 0, passed: 0, durations: [], flakyRerun: 0, flakyCommit: 0, lastFailure: null, latest: null, latestAt: null });
+    if (!pkgs.has(name)) pkgs.set(name, { name, results: 0, passed: 0, durations: [], history: [], lastFailureRun: null, flakyRerun: 0, flakyCommit: 0, lastFailure: null, latest: null, latestAt: null });
     return pkgs.get(name);
   };
 
@@ -74,8 +76,10 @@ export function computeMetrics(runsInput, { branch = 'main', packageFolders = nu
       const p = pkg(j.name);
       p.results += 1;
       if (j.conclusion === 'success') p.passed += 1;
-      else p.lastFailure = run.createdAt;
+      else { p.lastFailure = run.createdAt; p.lastFailureRun = { number: run.number, id: run.id }; }
       if (j.seconds !== null) p.durations.push(j.seconds);
+      // The last results in order, for the sparkline in the package panel.
+      p.history.push({ run: run.number, seconds: j.seconds, passed: j.conclusion === 'success' });
       // Runs are in date order, so this ends as the package's latest result on main:
       // what its status says now, while the pass rate keeps the history.
       p.latest = j.conclusion;
@@ -117,6 +121,8 @@ export function computeMetrics(runsInput, { branch = 'main', packageFolders = nu
       p90Seconds: quantile(p.durations, 0.9),
       flaky: p.flakyRerun + p.flakyCommit,
       lastFailure: p.lastFailure,
+      lastFailureRun: p.lastFailureRun,
+      history: p.history.slice(-HISTORY),
       latest: p.latest,
       latestAt: p.latestAt,
     }))
