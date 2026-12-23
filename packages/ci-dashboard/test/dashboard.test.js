@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { computeMetrics, distinctPackages, listPackageFolders, quantile } from '../src/metrics.js';
 import { normalizeRun, fetchRuns } from '../src/github.js';
-import { renderHtml, esc, niceMax, statusOf } from '../src/render.js';
+import { renderHtml, esc, niceMax, statusOf, stamp } from '../src/render.js';
 
 const job = (name, conclusion, seconds = 10, attempt = 1) => ({ name, conclusion, seconds, attempt });
 const run = (number, sha, conclusion, jobs, seconds = 60) => ({
@@ -364,4 +364,76 @@ test('H1 the folders counted as packages are the ones the root README lists', ()
   const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
   const rows = readme.split(/\r?\n/).filter((l) => /^\| \[[^\]]+\]\(packages\//.test(l)).length;
   assert.equal(listPackageFolders(path.join(root, 'packages')).length, rows);
+});
+
+// The 2-second scan: a banner under the title, coloured tiles, a median line and a marked slow run, plain-English help.
+const steady = (n, conclusion = 'success', seconds = 60) => run(n, `s${n}`, conclusion, [job('api', conclusion === 'success' ? 'success' : 'failure', 10), job('ui', 'success', 30)], seconds);
+// The page without its style block, so a class name in the CSS is not mistaken for the mark on the chart.
+const page = (rs, opts = {}) => renderHtml(computeMetrics(rs), { repo: 'o/r', generatedAt: '2026-12-22T18:11:51.240Z', ...opts }).split('</style>')[1];
+
+test('the banner says how things stand in one line, and the colour is backed by words', () => {
+  const healthy = page([steady(1), steady(2), steady(3)]);
+  assert.match(healthy, /class="banner good"[^>]*>[^]*?<strong>Healthy:<\/strong> 3\/3 main runs passed \(0 failing, 0 flaky\)[^]*?Updated 2026-12-22/);
+  const failing = page([steady(1), steady(2, 'failure')]);
+  assert.match(failing, /class="banner critical"[^>]*>[^]*?<strong>Needs attention:<\/strong> 1\/2 main runs passed \(1 failing, 0 flaky\)\. Failing now: api/);
+  assert.ok(healthy.indexOf('class="banner') > healthy.indexOf('<h1>') && healthy.indexOf('class="banner') < healthy.indexOf('class="lede"'));
+});
+
+test('the five tiles carry a colour and a badge in words', () => {
+  const html = page([steady(1), steady(2), steady(3)]);
+  assert.equal((html.match(/<div class="tile /g) || []).length, 5);
+  assert.match(html, /<div class="tile good"><div class="label">Runs fully green<\/div><div class="value">100%<\/div><span class="badge">✓ 3\/3 passing<\/span>/);
+  assert.match(html, /<div class="tile good"><div class="label">Failing now<\/div><div class="value">0<\/div><span class="badge">✓ Stable<\/span>/);
+  const bad = page([steady(1), steady(2, 'failure')]);
+  assert.match(bad, /class="tile critical"><div class="label">Failing now<\/div><div class="value">1<\/div><span class="badge">✕ 1 failing/, 'a failing package turns its tile red');
+});
+
+test('a run that took more than twice the median is marked with its numbers and no invented cause', () => {
+  const html = page([steady(1), steady(2), steady(3), steady(4, 'success', 360), steady(5)]);
+  assert.match(html, /class="slow-ring"/);
+  assert.match(html, /Run #4: 6 min, 6x the median/);
+  assert.match(html, /class="tile warning"><div class="label">Median run time<\/div>[^]*?1 slow run/);
+  assert.match(html, /class="median-line"/);
+  assert.doesNotMatch(page([steady(1), steady(2), steady(3)]), /slow-ring/, 'no outlier, no mark');
+  assert.doesNotMatch(html, /dependency install|because|caused by/i);
+});
+
+test('the pass-rate card replaces the flat line chart, with a dot for every run', () => {
+  const html = page([steady(1), steady(2, 'failure'), steady(3)]);
+  assert.doesNotMatch(html, /Jobs passed per run/);
+  assert.match(html, /<h2 id="pass-h">Job pass rate<\/h2>/);
+  assert.equal((html.match(/<i class="[^"]*" title="Run #\d/g) || []).length, 3);
+  assert.match(html, /<i class="critical" title="Run #2/);
+});
+
+test('p90 and flaky are explained in plain words, and the spelling is North American', () => {
+  const html = page([steady(1), steady(2)]);
+  assert.match(html, /p90 means 90% of runs finish faster than this/);
+  assert.match(html, /Flaky means failed once, then passed on the same commit/);
+  assert.match(html, /data-tip="90% of runs finish faster than this\."/);
+  assert.match(html, /data-tip="Failed once, then passed on the same commit\."/);
+  for (const file of ['render.js', 'monitoring.js', 'reports.js', '../README.md']) {
+    assert.doesNotMatch(fs.readFileSync(new URL(`../src/${file}`, import.meta.url), 'utf8'), /analys(e|ed|ing)\b/i, `${file} uses a British spelling`);
+  }
+});
+
+test('the theme button sits right after the title, and the run-by-run drawer shows its count', () => {
+  const html = page([steady(1), steady(2), steady(3)]);
+  assert.match(html, /<h1>CI Dashboard<\/h1><button type="button" id="theme"/);
+  assert.match(html, /Show run-by-run data <span class="count">3 runs<\/span>/);
+  assert.match(renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' }), /--page: #0e1013; --surface-1: #15181d;/);
+});
+
+test('every table collapses to labelled cards on a phone, so nothing scrolls sideways', () => {
+  const html = page([steady(1), steady(2)]);
+  assert.equal((html.match(/<table class="stack">/g) || []).length, 2);
+  assert.match(html, /<td class="num" data-label="p90">/);
+  assert.match(renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' }), /@media \(max-width: 720px\)[^]*?table\.stack td::before \{ content: attr\(data-label\)/);
+});
+
+test('a time is shown for people, not as raw ISO text', () => {
+  assert.equal(stamp('2026-12-22T18:11:51.240Z'), 'Dec 22, 2026 · 18:11 UTC');
+  assert.equal(stamp('2026-01-05T09:03:00Z'), 'Jan 5, 2026 · 09:03 UTC');
+  assert.equal(stamp(undefined), 'unknown');
+  assert.equal(stamp('not a time'), 'not a time');
 });

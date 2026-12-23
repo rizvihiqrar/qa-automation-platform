@@ -2,7 +2,7 @@
 // monitoring-data branch (summary.json), shown as a table with a sparkline of load times.
 import fs from 'node:fs';
 import path from 'node:path';
-import { esc } from './render.js';
+import { esc, stamp } from './render.js';
 
 // The monitor runs every 30 minutes; three missed runs (90 minutes) mean it has stopped. The page
 // is rebuilt on a 3-hourly schedule and this is checked when it is built, so the limit is shorter than that.
@@ -57,14 +57,14 @@ export function renderMonitoring(summary, now) {
     // A status this page does not know is shown as it is, in the warning colour, not as an outage.
     const st = STATUS[s.status] ?? { cls: 'warning', icon: '?', label: String(s.status ?? 'unknown') };
     const slow = s.slow ? ' <span class="status warning"><span class="icon" aria-hidden="true">!</span>Slow</span>' : '';
-    return `<tr><td>${esc(s.site)}</td><td><span class="status ${st.cls}"><span class="icon" aria-hidden="true">${st.icon}</span>${esc(st.label)}</span>${slow}${s.lastError ? `<div class="sub">${esc(s.lastError)}</div>` : ''}</td><td class="num">${esc(pct(s.uptimePct))}</td><td class="num">${esc(ms(s.medianMs))}</td><td class="num">${esc(ms(s.latestMs))}</td><td>${sparkline(s.series ?? [])}</td></tr>`;
+    return `<tr><td>${esc(s.site)}</td><td data-label="Status"><span class="status ${st.cls}"><span class="icon" aria-hidden="true">${st.icon}</span>${esc(st.label)}</span>${slow}${s.lastError ? `<div class="sub">${esc(s.lastError)}</div>` : ''}</td><td class="num" data-label="Uptime">${esc(pct(s.uptimePct))}</td><td class="num" data-label="Median">${esc(ms(s.medianMs))}</td><td class="num" data-label="Latest">${esc(ms(s.latestMs))}</td><td data-label="Load time, last 24 hours">${sparkline(s.series ?? [])}</td></tr>`;
   }).join('');
   return `<section class="card wide" id="monitoring">
     <h2>Uptime of public demo sites</h2>
-    <p class="sub">A real browser opens each site every 30 minutes (packages/synthetic-monitor). <strong>Down</strong> means 2 failed runs in a row, each tried twice; <strong>Slow</strong> means the latest load took more than 3 times the site's own median. Uptime and median cover the last 30 days. Last check ${esc(summary.generatedAt ?? 'unknown')}.</p>${stale ? `
+    <p class="sub">A real browser opens each site every 30 minutes (packages/synthetic-monitor). <strong>Down</strong> means 2 failed runs in a row, each tried twice; <strong>Slow</strong> means the latest load took more than 3 times the site's own median. Uptime and median cover the last 30 days. Last check ${esc(stamp(summary.generatedAt))}.</p>${stale ? `
     <p class="status critical stale"><span class="icon" aria-hidden="true">✕</span>The monitor has not reported for more than 90 minutes: these numbers may be out of date.</p>` : ''}
     <div class="table-wrap">
-    <table>
+    <table class="stack">
       <thead><tr><th>Site</th><th>Status</th><th class="num">Uptime</th><th class="num">Median</th><th class="num">Latest</th><th>Load time, last 24 hours</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>

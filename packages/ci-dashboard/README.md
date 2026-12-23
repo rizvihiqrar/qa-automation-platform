@@ -12,13 +12,15 @@ A dashboard of this repository's CI health: how often each package passes, how l
 
 | Section | Shows |
 |---|---|
+| Status banner | One line under the title: Healthy, Watch or Needs attention, with how many main runs passed (for example "16/17 main runs passed (0 failing, 0 flaky)") and the date it was built. The colour always comes with the word |
 | Headline | The number of CI jobs and, separately, the number of packages they belong to (for example "47 CI jobs from 35 packages"): qa-practice-api also runs on Postgres and through the Collector, banking-api also runs its UI tests, and typecheck and lint belong to no package |
-| Summary tiles | Runs analysed, share of runs fully green, median run time, flaky job results |
-| Jobs passed per run | Share of package jobs that passed in each of the last runs |
-| Run duration | Wall-clock minutes per run (a separate chart, not a second axis) |
+| Summary tiles | Five tiles, each with a green, amber or red edge and a badge in words: runs analyzed, share of runs fully green, median run time (amber when a run took more than twice the median), failing now, flaky job results |
+| Run duration | Wall-clock minutes per run, with a dashed line at the median. A run over twice the median is ringed in amber with its own numbers (never a guessed cause) |
+| Job pass rate | The latest run's share of package jobs that passed, a dot for every run (red where a run failed), and the latest run in a sentence. It replaces a chart that was a flat line at 100% |
 | Median job time by package | Slowest packages first; hover or focus a bar for the 90th percentile |
-| Packages table | Pass rate, result count, median and p90 time, status, last failure |
-| Run-by-run data | The same numbers as a table, behind "Show run-by-run data" |
+| Packages table | Pass rate, result count, median and p90 time, status, last failure, with "How to read this" in plain words (p90: 90% of runs finish faster than this; flaky: failed once, then passed on the same commit). On a phone every table becomes labelled cards, so nothing scrolls sideways |
+| Run-by-run data | The same numbers as a table, behind "Show run-by-run data" with the run count beside it |
+| Light and dark | A button after the title; it remembers the choice and starts from the system setting. The dark colours are the portfolio's |
 
 **Flaky** counts two patterns:
 1. A job that failed and then passed when the same run was **re-run**.
