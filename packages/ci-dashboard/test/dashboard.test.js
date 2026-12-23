@@ -485,9 +485,10 @@ test('every column header sorts, with a value to sort on in each cell', () => {
   assert.match(renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' }), /th\[aria-sort=descending\] button::after/);
 });
 
-test('a bar jumps to its package row and a point on Run duration to its run row', () => {
+test('a point on Run duration to its run row', () => {
   const html = renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' });
-  assert.match(html, /row\.addEventListener\('click', go\)/);
+  assert.match(html, /function openRun\(label\)/);
+  assert.match(html, /const pick = \(i\) => openRun\(pts\[i\]\.label\)/);
   assert.match(html, /getElementById\('run-' \+/);
   assert.match(html, /tr\.closest\('details'\)\.open = true/);
   assert.match(html, /\.bar-row\[data-name\] \{ cursor: pointer; \}/);
@@ -521,14 +522,14 @@ test('a failed run is marked on Run duration, and not marked when every run pass
   assert.doesNotMatch(page([steady(1), steady(2), steady(3)]), /fail-mark/);
   const full = renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' });
   assert.match(full, /\.fail-mark circle \{ fill: var\(--critical\)/);
-  assert.match(full, /'Run ' \+ p\.label \+ ' · ' \+ p\.date \+ \(p\.note \|\| ''\)/, 'hover and arrow keys also say failed');
+  assert.match(full, /'Run ' \+ p\.label \+ ' · ' \+ p\.event \+ ' · ' \+ p\.pass \+ ' of jobs passed · ' \+ p\.date \+ \(p\.note \|\| ''\)/, 'hover and arrow keys also say failed');
 });
 
-test('wide screens get more room, and the by-package bars go into two columns', () => {
+test('wide screens get more room, and the by-package bars stay one full-width column', () => {
   const full = renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' });
   assert.match(full, /\.wrap \{ max-width: 1440px; margin: 0 auto; padding: 24px 24px 0; \}/);
-  assert.match(full, /@media \(min-width: 1180px\) \{ \.bars \{ display: block; columns: 2;/);
-  assert.match(full, /\.bars \.bar-row \{ break-inside: avoid;/, 'columns, so rank 1, 2, 3 read down the left column');
+  assert.doesNotMatch(full, /\.bars \{ display: block; columns: 2/, 'one column, as in the mockup: rank 1, 2, 3 read straight down');
+  assert.match(full, /\.p90m \{ color: var\(--text-muted\)/);
 });
 
 test('review fixes: a cancelled run is not called failed, and the banner never contradicts the latest run', () => {
@@ -566,9 +567,10 @@ test('B: Median job time by package starts as a top 8, with a sort menu and a Sh
   assert.match(html, /<div class="bar-tools" id="bar-tools" hidden>/, 'hidden until the script runs: without it every bar is shown, in rank order');
   for (const v of ['med', 'p90', 'gap', 'var']) assert.match(html, new RegExp(`<option value="${v}">`));
   assert.match(html, /Slowest median<\/option><option value="p90">Highest p90<\/option><option value="gap">Highest p90 spread<\/option><option value="var">Most variable/);
-  assert.match(html, /id="barmore" aria-expanded="false">Show all 14 packages</);
+  assert.match(html, /id="barmore" aria-expanded="false">Show all 14</);
   assert.equal((html.match(/class="bar-row"/g) || []).length, 14, 'every bar is in the page; the script folds it');
   assert.match(html, /r\.hidden = !allBars && i >= 8/);
+  assert.match(html, /<input type="search" id="bq"/);
   assert.match(html, /Slowest first, 8 at a time with Show all for the rest/);
   assert.match(page([steady(1), steady(2)]), /<p class="sub">Slowest first; hover or focus a bar/, 'a short list says nothing about folding');
   // A short list needs no button.
@@ -643,13 +645,13 @@ test('B: a p90 only 1.5x the median is not wide, and exactly 2x is not either', 
 
 test('C: the address keeps the view: status, search, sort, bars, failures only and the open package', () => {
   const html = page([steady(1), steady(2, 'failure')]);
-  for (const key of ['status', 'q', 'sort', 'bars', 'failures', 'pkg']) assert.match(html, new RegExp(`p\\.set\\('${key}'`), `${key} is written to the address`);
-  for (const key of ['status', 'sort', 'bars', 'failures', 'pkg', 'q']) assert.match(html, new RegExp(`params\\.get\\('${key}'\\)`), `${key} is read back`);
+  for (const key of ['status', 'q', 'sort', 'bars', 'barq', 'barf', 'failures', 'pkg']) assert.match(html, new RegExp(`p\\.set\\('${key}'`), `${key} is written to the address`);
+  for (const key of ['status', 'sort', 'bars', 'barf', 'barq', 'failures', 'pkg', 'q']) assert.match(html, new RegExp(`params\\.get\\('${key}'\\)`), `${key} is read back`);
   assert.match(html, /history\.replaceState\(null, '', location\.pathname/, 'replaceState, so Back does not step through every click');
   assert.match(html, /if \(!ready\) return;/, 'nothing is written while the page is still being set up');
   assert.match(html, /try \{ history\.replaceState[^]*?catch/, 'a page that cannot change its address still works');
   assert.match(html, /location\.hash\)/, 'a #fragment is kept');
-  assert.match(html, /const p = new URLSearchParams\(location\.search\);\s*\['status', 'q', 'sort', 'bars', 'failures', 'pkg'\]\.forEach\(\(k\) => p\.delete\(k\)\)/, 'a utm_source on the link is not thrown away');
+  assert.match(html, /const p = new URLSearchParams\(location\.search\);\s*\['status', 'q', 'sort', 'bars', 'barq', 'barf', 'failures', 'pkg'\]\.forEach\(\(k\) => p\.delete\(k\)\)/, 'a utm_source on the link is not thrown away');
   assert.match(html, /opener = from \|\| r\.cells\[0\]\.querySelector\('\.namebtn'\)/, 'a shared link that opens a package still hands focus back');
 });
 
@@ -667,6 +669,8 @@ test('C: a made-up address is ignored, never trusted', () => {
   assert.match(html, /if \(STATUSES\.includes\(st\)\) setFilter\(st\)/);
   assert.match(html, /Object\.hasOwn\(NOTES, bs \?\? ''\)/, 'bars=constructor must not reach the sort');
   assert.match(html, /params\.get\('q'\)\.slice\(0, 80\)/, 'a very long search is cut');
+  assert.match(html, /BARFILTERS\.includes\(bf\)/, 'barf=anything is ignored');
+  assert.match(html, /params\.get\('barq'\)\.slice\(0, 80\)/);
   assert.match(html, /if \(soCol >= 0\) sortBy/, 'an unknown sort column is ignored');
   assert.match(html, /const r = pkgRows\(\)\.find\(\(x\) => x\.dataset\.name === name\);\s*if \(!r\) return;/, 'pkg=nope opens nothing');
   assert.doesNotMatch(html, /innerHTML = [^;]*params/, 'nothing from the address is put in as markup');
@@ -767,4 +771,112 @@ test('D: on a phone the bar is two short lines: the crumb and the theme button, 
   const html = page([steady(1)]);
   assert.match(html, /<strong class="crumb-author">o<\/strong>/);
   assert.equal((html.match(/class="sum-opt"/g) || []).length, 2, 'runs and median drop out of the strip on a phone so it stays on one line');
+});
+
+test('E: metrics keep each package last results and its last failed run, for the sparkline and the run link', () => {
+  const m = computeMetrics([steady(1), steady(2, 'failure'), steady(3)]);
+  const api = m.packages.find((p) => p.name === 'api');
+  assert.deepEqual(api.history.map((h) => [h.run, h.passed]), [[1, true], [2, false], [3, true]]);
+  assert.equal(api.lastFailureRun.number, 2);
+  assert.ok(api.lastFailureRun.id);
+  const ui = m.packages.find((p) => p.name === 'ui');
+  assert.equal(ui.history.length, 3);
+  assert.equal(computeMetrics([steady(1)]).packages[0].lastFailureRun, null, 'no failure, no link');
+  const long = computeMetrics(Array.from({ length: 30 }, (_, i) => steady(i + 1)));
+  assert.equal(long.packages[0].history.length, 20, 'only the last 20 are kept');
+  assert.equal(long.packages[0].history.at(-1).run, 30);
+});
+
+test('E: the bars get a toolbar with search, filter pills with counts, sort and Show all', () => {
+  const html = page(many(14));
+  const tools = html.match(/<div class="bar-tools" id="bar-tools" hidden>[^]*?<p class="none" id="barnone" hidden>/)[0];
+  assert.match(tools, /<input type="search" id="bq" placeholder="Search packages\.\.\."/);
+  for (const k of ['all', 'slow', 'fast', 'recovered', 'wide']) assert.match(tools, new RegExp(`data-bf="${k}" aria-pressed="${k === 'all'}"`));
+  assert.match(tools, /data-bf="all" aria-pressed="true">All<span class="n">14<\/span>/);
+  assert.match(tools, /Slowest &gt; 1m/);
+  assert.match(tools, /Fastest &lt; 30s/);
+  assert.match(tools, /<label>Sort by <select id="barsel"/);
+  assert.match(tools, /id="barmore"/);
+  // The pill counts match the rows they filter: one package here is slow (median over a minute).
+  const slow = Number(tools.match(/data-bf="slow"[^>]*>[^<]*<span class="n">(\d+)/)[1]);
+  const rows = [...html.matchAll(/<div class="bar-row"[^>]*data-m-med="(\d+)"/g)].map((m) => Number(m[1]));
+  assert.equal(slow, rows.filter((v) => v > 60).length);
+  const fast = Number(tools.match(/data-bf="fast"[^>]*>[^<]*<span class="n">(\d+)/)[1]);
+  assert.equal(fast, rows.filter((v) => v < 30).length);
+});
+
+test('E: each bar shows its exact time and a muted p90, and the bar leaves room for the label', () => {
+  const html = page(many(5));
+  const row = html.match(/<div class="bar-row"[^>]*data-name="pkg-04"[^]*?<\/div>/)[0];
+  assert.match(row, /data-group="[a-z]+"/);
+  assert.match(row, /<span class="value">25s<\/span><span class="p90m">\(p90 3m 45s\)<\/span>/);
+  const widths = [...html.matchAll(/<span class="bar" style="width:([\d.]+)%/g)].map((m) => Number(m[1]));
+  assert.equal(widths.length, 5);
+  assert.ok(Math.max(...widths) <= 78 && Math.max(...widths) > 40, 'the scale tops out at 78% so a label fits beside the longest bar');
+  assert.match(html, /\* 78\)\.toFixed\(1\) \+ '%'/, 'the script rescales to the same 78%');
+  assert.match(html, /m === 'p90' \? '\(median ' \+ r\.dataset\.tMed/, 'sorted by p90, the muted part shows the median instead');
+  assert.doesNotMatch(renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' }), /columns: 2/);
+});
+
+test('E: the search and the pills decide which bars show, then the top 8 of those', () => {
+  const html = page(many(14));
+  assert.match(html, /r\.dataset\.name\.toLowerCase\(\)\.includes\(term\)/);
+  assert.match(html, /barFilter === 'slow' \? med > 60 :/);
+  assert.match(html, /barFilter === 'fast' \? med >= 0 && med < 30/);
+  assert.match(html, /barFilter === 'recovered' \? r\.dataset\.group === 'recovered'/);
+  assert.match(html, /r\.dataset\.wide === '1'/);
+  assert.match(html, /barnone\.hidden = match\.length > 0/, 'nothing matching says so');
+  assert.match(html, /barmore\.hidden = match\.length <= 8/, 'the button follows the matches, not the total');
+  assert.match(html, /'Show all ' \+ match\.length/);
+  assert.match(html, /bq\.addEventListener\('input', \(\) => \{ allBars = false; paintBars\(\); \}\)/, 'a new search starts folded again');
+  assert.match(html, /<p class="none" id="barnone" hidden>No packages match\./);
+});
+
+test('E: every run dot carries what its tooltip says, opens its run, and works from the keyboard', () => {
+  const html = page([steady(1), steady(2, 'failure'), steady(3)]);
+  assert.match(html, /<i class="critical" title="Run #2 [^"]*" data-run="#2" data-event="push" data-pct="[^"]*" data-min="[^"]*" data-date="[^"]*"><\/i>/);
+  assert.match(html, /<div class="dots" id="dots" tabindex="0" role="img"/);
+  assert.match(html, /d\.removeAttribute\('title'\)/, 'the floating tooltip replaces the browser one, which would show twice');
+  assert.match(html, /d\.addEventListener\('click', \(\) => openRun\(d\.dataset\.run\)\)/);
+  assert.match(html, /e\.key === 'ArrowLeft'[^]*e\.key === 'ArrowRight'[^]*e\.key === 'Enter'/);
+  const full = renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' });
+  assert.match(full, /\.dots \{ position: relative;/, 'the tooltip is placed against the strip');
+  // The Run duration chart tooltip names the trigger and the pass rate too.
+  assert.match(html, /"event":"push"/);
+  assert.match(html, /"pass":"[^"]*"/);
+});
+
+test('E: a bar or a table row opens the details panel, with a sparkline, the last failed run and a way to the table', () => {
+  const html = page([steady(1), steady(2, 'failure'), steady(3)]);
+  assert.match(html, /bars\.forEach\(\(row\) => \{\s*row\.addEventListener\('click', \(\) => openDrawer\(row\.dataset\.name, row\)\)/);
+  assert.match(html, /r\.addEventListener\('click', \(e\) => \{ if \(!e\.target\.closest\('\.namebtn'\)\) openDrawer/, 'the name button keeps its own click');
+  assert.match(html, /<div class="dr-spark" id="dr-spark"><\/div>/);
+  assert.match(html, /id="dr-show">Show in the table</);
+  assert.match(html, /'https:\/\/github\.com\/' \+ encodeURI\(data\.repo\) \+ '\/actions\/runs\/' \+ Number\(info\.lf\.id\)/, 'the link is built from numbers and the repo only');
+  assert.match(html, /a\.rel = 'noopener'/);
+  const data = JSON.parse(html.match(/const data = (\{[^\n]*\});/)[1]);
+  assert.equal(data.repo, 'o/r');
+  assert.equal(data.pkgs.api.lf.number, 2);
+  assert.equal(data.pkgs.api.h.length, 3);
+  assert.equal(data.pkgs.ui.lf, null);
+  const full = renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' });
+  assert.match(full, /\.sp-fail \{ fill: var\(--critical\)/);
+  assert.match(full, /\.rowlink \{ cursor: pointer; \}|#pkgs tbody tr\.rowlink \{ cursor: pointer; \}/);
+});
+
+test('E: the bar search and filter are kept in the address and a made-up one is ignored', () => {
+  const html = page([steady(1), steady(2)]);
+  assert.match(html, /if \(bq\.value\.trim\(\)\) p\.set\('barq', bq\.value\.trim\(\)\)/);
+  assert.match(html, /if \(barFilter !== 'all'\) p\.set\('barf', barFilter\)/);
+  assert.match(html, /const BARFILTERS = \['all', 'slow', 'fast', 'recovered', 'wide'\]/);
+});
+
+test('E review fixes: Show in the table keeps the page on the row, a tap opens the run, counts follow the search', () => {
+  const html = page([steady(1), steady(2, 'failure')]);
+  assert.match(html, /opener = null;[^\n]*\n\s*drawer\.close\(\);/, 'focus is not handed back to the bar, which would scroll the page up again');
+  assert.match(html, /if \(e\.pointerType === 'mouse'\) showDot\(i\)/, 'a tap goes to the run instead of showing a tooltip that vanishes');
+  assert.match(html, /if \(k === 'Last failure'\) lastDd = dd;/, 'the run link sits beside the Last failure value, not whatever row is last');
+  assert.match(html, /dd = lastDd;/);
+  assert.match(html, /b\.querySelector\('\.n'\)\.textContent = bars\.filter\(\(r\) => barOk\(r, term\)\)\.length/, 'a pill count is what that pill would show for this search');
+  assert.match(html, /runs with a recorded time; a red dot is a failed run/);
 });
