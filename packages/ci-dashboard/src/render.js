@@ -136,6 +136,27 @@ th.num .tip:hover::after, th.num .tip:focus::after { left: auto; right: 0; }
   table.stack td:first-child::before { display: none; }
   table.stack svg.spark { width: 100%; max-width: 160px; }
 }
+.tools { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 4px 0 12px; }
+.tools input[type=search], .tools select { font: inherit; font-size: 14px; color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--ring); border-radius: 10px; padding: 7px 10px; min-width: 0; }
+.tools input[type=search] { flex: 1 1 200px; max-width: 320px; }
+.tools input:focus-visible, .tools select:focus-visible, .pill:focus-visible, th button:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--ring); background: var(--surface-1); color: var(--text-secondary); cursor: pointer; }
+.pill[aria-pressed=true] { color: var(--text-primary); border-color: var(--series-1); background: color-mix(in srgb, var(--series-1) 14%, var(--surface-1)); }
+.pill .n { margin-left: 5px; color: var(--text-muted); font-size: 12px; }
+.tools .shown { color: var(--text-muted); font-size: 13px; margin-left: auto; }
+[hidden] { display: none !important; }
+.sortsel { display: none; }
+@media (max-width: 720px) { .sortsel { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary); } .tools .shown { margin-left: 0; } }
+th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-transform: inherit; letter-spacing: inherit; }
+th button::after { content: ' \\2195'; color: var(--text-muted); font-size: 11px; }
+th[aria-sort=ascending] button::after { content: ' \\2191'; color: var(--text-primary); }
+th[aria-sort=descending] button::after { content: ' \\2193'; color: var(--text-primary); }
+tr.hl > td { background: color-mix(in srgb, var(--series-1) 14%, transparent); }
+.bar-row.hl .bar { outline: 2px solid var(--series-1); }
+.bar-row[data-name] { cursor: pointer; }
+.hit { cursor: pointer; }
+.none { color: var(--text-muted); font-size: 14px; margin: 10px 0; }
 footer { color: var(--text-muted); font-size: 13px; margin-top: 24px; }`;
 
 // Round an axis maximum up to a clean number.
@@ -235,6 +256,17 @@ export function renderHtml(metrics, { repo, generatedAt, reportsHref = null, tra
     ['Failing now', String(failing), failing ? 'critical' : 'good', failing ? `✕ ${failing} failing` : '✓ Stable', ''],
     ['Flaky job results', String(flaky), flaky ? 'warning' : 'good', flaky ? `! ${flaky} flaky` : '✓ No flakiness', FLAKY_TIP],
   ];
+  const groupOf = (p) => (p.latest === 'failure' ? 'failing' : p.flaky > 0 ? 'flaky' : p.passRate !== null && p.passRate < 100 ? 'recovered' : 'stable');
+  const slowNames = new Set([...packages].sort((a, b) => (b.medianSeconds ?? 0) - (a.medianSeconds ?? 0)).slice(0, 5).map((p) => p.name));
+  const counts = { all: packages.length, slowest: slowNames.size, failing: 0, flaky: 0, recovered: 0 };
+  for (const p of packages) { const g = groupOf(p); if (counts[g] !== undefined) counts[g] += 1; }
+  const toolbar = `<div class="tools" id="tools" hidden>
+      <input type="search" id="q" placeholder="Search packages" aria-label="Search packages" autocomplete="off">
+      <div class="pills" role="group" aria-label="Filter by status">${['all', 'slowest', 'failing', 'flaky', 'recovered'].map((k) => `<button type="button" class="pill" data-f="${k}" aria-pressed="${k === 'all'}">${k[0].toUpperCase() + k.slice(1)}<span class="n">${counts[k]}</span></button>`).join('')}</div>
+      <label class="sortsel">Sort by <select id="sortsel" aria-label="Sort packages"><option value="">Default</option><option value="0">Package</option><option value="1">Pass rate</option><option value="3">Median</option><option value="4">p90</option><option value="5">Status</option></select></label>
+      <span class="shown" id="shown" aria-live="polite"></span>
+    </div>
+    <p class="none" id="none" hidden>No packages match. Clear the search or choose All.</p>`;
   const byDuration = [...packages].sort((a, b) => (b.medianSeconds ?? 0) - (a.medianSeconds ?? 0))
     .map((p) => ({ name: p.name, value: p.medianSeconds, p90: p.p90Seconds }));
   // Data for the tooltip script; "<" is escaped so the JSON can't close the script tag.
@@ -277,22 +309,23 @@ ${PAGE_STYLE}
     <h2>Packages</h2>
     <p class="sub">Pass rate over the analyzed runs on <code>${esc(overall.branch)}</code>, where a failure means something is broken (a failure on a feature branch is usually a change still in progress). Flaky counts jobs on any branch that failed then passed on a re-run, or failed and passed on the same commit. Status is the package now: <strong>Failing</strong> if its latest run on <code>${esc(overall.branch)}</code> failed, <strong>Flaky</strong> if it failed and passed on the same commit, <strong>Recovered</strong> if it failed earlier in the window and has passed since, otherwise <strong>Stable</strong>.</p>
     <p class="how"><strong>How to read this:</strong> p90 means 90% of runs finish faster than this. Flaky means failed once, then passed on the same commit.</p>
+    ${toolbar}
     <div class="table-wrap">
-    <table class="stack">
-      <thead><tr><th>Package</th><th>Pass rate</th><th class="num">Results</th><th class="num">Median</th><th class="num"><span class="tip" tabindex="0" data-tip="90% of runs finish faster than this.">p90</span></th><th>Status</th><th>Last failure</th></tr></thead>
+    <table class="stack" id="pkgs">
+      <thead><tr><th data-sort="text">Package</th><th data-sort="num">Pass rate</th><th class="num" data-sort="num">Results</th><th class="num" data-sort="num">Median</th><th class="num" data-sort="num"><span class="tip" tabindex="0" data-tip="90% of runs finish faster than this.">p90</span></th><th data-sort="text">Status</th><th data-sort="num">Last failure</th></tr></thead>
       <tbody>
       ${packages.map((p) => {
         const s = statusOf(p);
-        return `<tr><td>${esc(p.name)}</td><td data-label="Pass rate"><span class="meter" aria-hidden="true"><span style="width:${p.passRate ?? 0}%"></span></span>${esc(fmtPct(p.passRate))}</td><td class="num" data-label="Results">${p.results}</td><td class="num" data-label="Median">${esc(fmtSec(p.medianSeconds))}</td><td class="num" data-label="p90">${esc(fmtSec(p.p90Seconds))}</td><td data-label="Status"><span class="status ${s.cls}"><span class="icon" aria-hidden="true">${s.icon}</span>${esc(s.label)}</span></td><td data-label="Last failure">${esc(day(p.lastFailure))}</td></tr>`;
+        return `<tr data-name="${esc(p.name)}" data-group="${groupOf(p)}"${slowNames.has(p.name) ? ' data-slow="1"' : ''}><td data-v="${esc(p.name)}">${esc(p.name)}</td><td data-label="Pass rate" data-v="${p.passRate ?? -1}"><span class="meter" aria-hidden="true"><span style="width:${p.passRate ?? 0}%"></span></span>${esc(fmtPct(p.passRate))}</td><td class="num" data-label="Results" data-v="${p.results}">${p.results}</td><td class="num" data-label="Median" data-v="${p.medianSeconds ?? -1}">${esc(fmtSec(p.medianSeconds))}</td><td class="num" data-label="p90" data-v="${p.p90Seconds ?? -1}">${esc(fmtSec(p.p90Seconds))}</td><td data-label="Status" data-v="${esc(s.label)}"><span class="status ${s.cls}"><span class="icon" aria-hidden="true">${s.icon}</span>${esc(s.label)}</span></td><td data-label="Last failure" data-v="${p.lastFailure ? Date.parse(p.lastFailure) || 0 : 0}">${esc(day(p.lastFailure))}</td></tr>`;
       }).join('')}
       </tbody>
     </table>
     </div>
     <details>
       <summary>Show run-by-run data <span class="count">${trend.length} runs</span></summary>
-      <div class="table-wrap"><table class="stack">
-        <thead><tr><th>Run</th><th>Date</th><th>Trigger</th><th>Result</th><th class="num">Jobs passed</th><th class="num">Minutes</th></tr></thead>
-        <tbody>${trend.map((t) => `<tr><td>#${t.number}</td><td data-label="Date">${esc(day(t.createdAt))}</td><td data-label="Trigger">${esc(t.event)}</td><td data-label="Result">${esc(t.conclusion)}</td><td class="num" data-label="Jobs passed">${esc(fmtPct(t.jobPassPct))}</td><td class="num" data-label="Minutes">${t.minutes ?? '—'}</td></tr>`).join('')}</tbody>
+      <div class="table-wrap"><table class="stack" id="runs">
+        <thead><tr><th data-sort="num">Run</th><th data-sort="num">Date</th><th data-sort="text">Trigger</th><th data-sort="text">Result</th><th class="num" data-sort="num">Jobs passed</th><th class="num" data-sort="num">Minutes</th></tr></thead>
+        <tbody>${trend.map((t) => `<tr id="run-${t.number}"><td data-v="${t.number}">#${t.number}</td><td data-label="Date" data-v="${Date.parse(t.createdAt) || 0}">${esc(day(t.createdAt))}</td><td data-label="Trigger" data-v="${esc(t.event)}">${esc(t.event)}</td><td data-label="Result" data-v="${esc(t.conclusion)}">${esc(t.conclusion)}</td><td class="num" data-label="Jobs passed" data-v="${t.jobPassPct ?? -1}">${esc(fmtPct(t.jobPassPct))}</td><td class="num" data-label="Minutes" data-v="${t.minutes ?? -1}">${t.minutes ?? '—'}</td></tr>`).join('')}</tbody>
       </table></div>
     </details>
   </section>
@@ -362,6 +395,103 @@ ${PAGE_STYLE}
     hit.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') { at(current - 1); e.preventDefault(); }
       if (e.key === 'ArrowRight') { at(current + 1); e.preventDefault(); }
+    });
+  });
+
+  // Search, filter pills and sortable columns
+  const pkgs = document.getElementById('pkgs'), runs = document.getElementById('runs');
+  const q = document.getElementById('q'), tools = document.getElementById('tools'), none = document.getElementById('none'), shown = document.getElementById('shown');
+  const sel = document.getElementById('sortsel');
+  let filter = 'all';
+  const pkgRows = () => [...pkgs.tBodies[0].rows];
+  pkgRows().forEach((r, i) => { r.dataset.i = i; });
+  function apply() {
+    const term = q.value.trim().toLowerCase();
+    let n = 0;
+    for (const r of pkgRows()) {
+      const ok = (!term || r.dataset.name.toLowerCase().includes(term)) && (filter === 'all' || (filter === 'slowest' ? r.dataset.slow === '1' : r.dataset.group === filter));
+      r.hidden = !ok; if (ok) n++;
+    }
+    shown.textContent = n + ' of ' + pkgRows().length + ' shown';
+    none.hidden = n > 0;
+  }
+  tools.hidden = false;
+  q.addEventListener('input', apply);
+  tools.querySelectorAll('.pill').forEach((b) => b.addEventListener('click', () => {
+    filter = b.dataset.f;
+    tools.querySelectorAll('.pill').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    apply();
+  }));
+  function sortBy(table, col, dir) {
+    const th = table.tHead.rows[0].cells[col], num = th.dataset.sort === 'num';
+    const body = table.tBodies[0], rows = [...body.rows];
+    rows.sort((a, b) => {
+      const x = a.cells[col].dataset.v ?? a.cells[col].textContent, y = b.cells[col].dataset.v ?? b.cells[col].textContent;
+      return (num ? Number(x) - Number(y) : x.localeCompare(y)) * (dir === 'ascending' ? 1 : -1);
+    });
+    rows.forEach((r) => body.append(r));
+    if (table === pkgs) sel.value = [0, 1, 3, 4, 5].includes(col) && dir === (th.dataset.sort === 'num' ? 'descending' : 'ascending') ? String(col) : '';
+    [...table.tHead.rows[0].cells].forEach((c) => { if (c === th) c.setAttribute('aria-sort', dir); else c.removeAttribute('aria-sort'); });
+  }
+  [pkgs, runs].forEach((t) => [...t.tHead.rows[0].cells].forEach((th, col) => {
+    if (!th.dataset.sort) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    const tip = th.querySelector('.tip');
+    if (tip) { b.title = tip.dataset.tip; b.textContent = tip.textContent; } else b.append(...th.childNodes);
+    th.replaceChildren();
+    th.append(b);
+    b.addEventListener('click', () => {
+      const cur = th.getAttribute('aria-sort');
+      sortBy(t, col, cur === 'descending' ? 'ascending' : cur === 'ascending' ? 'descending' : (th.dataset.sort === 'num' ? 'descending' : 'ascending'));
+    });
+  }));
+  sel.addEventListener('change', (e) => {
+    if (e.target.value === '') {
+      const body = pkgs.tBodies[0];
+      pkgRows().sort((a, b) => a.dataset.i - b.dataset.i).forEach((r) => body.append(r));
+      [...pkgs.tHead.rows[0].cells].forEach((c) => c.removeAttribute('aria-sort'));
+      return;
+    }
+    const col = Number(e.target.value);
+    sortBy(pkgs, col, pkgs.tHead.rows[0].cells[col].dataset.sort === 'num' ? 'descending' : 'ascending');
+  });
+  apply();
+
+  // Cross-highlight: a bar jumps to its package row, a point on Run duration to its run row.
+  function flash(el) {
+    document.querySelectorAll('tr.hl, .bar-row.hl').forEach((x) => x.classList.remove('hl'));
+    el.classList.add('hl');
+    el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  document.querySelectorAll('.bar-row').forEach((row) => {
+    const go = () => {
+      q.value = ''; filter = 'all';
+      tools.querySelectorAll('.pill').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.f === 'all')));
+      apply();
+      const tr = pkgRows().find((r) => r.dataset.name === row.dataset.name);
+      if (tr) { flash(tr); row.classList.add('hl'); }
+    };
+    row.addEventListener('click', go);
+    row.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+  });
+  document.querySelectorAll('#minutes .hit').forEach((hit) => {
+    const pts = data.minutes.points;
+    const pick = (i) => {
+      const tr = document.getElementById('run-' + String(pts[i].label).replace('#', ''));
+      if (!tr) return;
+      tr.closest('details').open = true;
+      flash(tr);
+    };
+    hit.addEventListener('click', (e) => {
+      const r = hit.getBoundingClientRect();
+      pick(pts.length <= 1 ? 0 : Math.round(((e.clientX - r.left) / r.width) * (pts.length - 1)));
+    });
+    hit.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      const c = hit.ownerSVGElement.querySelector('.crosshair');
+      const xv = Number(c.getAttribute('x1')), x0 = hit.x.baseVal.value, w = hit.width.baseVal.value;
+      pick(pts.length <= 1 ? 0 : Math.round(((xv - x0) / w) * (pts.length - 1)));
     });
   });
 

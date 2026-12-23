@@ -19,6 +19,7 @@ A dashboard of this repository's CI health: how often each package passes, how l
 | Job pass rate | The latest run's share of package jobs that passed, a dot for every run (red where a run failed), and the latest run in a sentence. It replaces a chart that was a flat line at 100% |
 | Median job time by package | Slowest packages first; hover or focus a bar for the 90th percentile |
 | Packages table | Pass rate, result count, median and p90 time, status, last failure, with "How to read this" in plain words (p90: 90% of runs finish faster than this; flaky: failed once, then passed on the same commit). On a phone every table becomes labelled cards, so nothing scrolls sideways |
+| Find and sort | Search box and status pills (All, Slowest, Failing, Flaky, Recovered) with counts; click any column heading to sort, or use the sort menu on a phone. Clicking a bar in "Median job time" jumps to its package row, and clicking Run duration opens that run in the run-by-run table |
 | Run-by-run data | The same numbers as a table, behind "Show run-by-run data" with the run count beside it |
 | Light and dark | A button after the title; it remembers the choice and starts from the system setting. The dark colours are the portfolio's |
 
