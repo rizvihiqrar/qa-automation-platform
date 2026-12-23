@@ -89,7 +89,7 @@ test('status is the package now: failing, flaky, recovered or stable', () => {
   assert.equal(statusOf({ latest: 'success', flaky: 2, passRate: 90 }).label, 'Flaky (2)');
   assert.equal(statusOf({ latest: 'failure', flaky: 2, passRate: 90 }).label, 'Failing', 'failing outranks flaky');
   assert.equal(overall.failingNow, 1);
-  assert.match(renderHtml(computeMetrics(history), { repo: 'o/r', generatedAt: '2026-10-16T09:00:00Z' }), /Failing now<\/div><div class="value">1</);
+  assert.match(renderHtml(computeMetrics(history), { repo: 'o/r', generatedAt: '2026-10-16T09:00:00Z' }), /Failing now<\/span><\/div><div class="value">1</);
 });
 
 test('overall totals and the run trend are in date order', () => {
@@ -373,9 +373,9 @@ const page = (rs, opts = {}) => renderHtml(computeMetrics(rs), { repo: 'o/r', ge
 
 test('the banner says how things stand in one line, and the colour is backed by words', () => {
   const healthy = page([steady(1), steady(2), steady(3)]);
-  assert.match(healthy, /class="banner good"[^>]*>[^]*?<strong>Healthy:<\/strong> 3\/3 main runs passed \(0 failing, 0 flaky\)[^]*?Updated 2026-12-22/);
+  assert.match(healthy, /class="banner good"[^>]*>[^]*?<strong>Healthy:<\/strong> every package passed its latest run; 3\/3 main runs passed; 0 flaky[^]*?Updated 2026-12-22/);
   const failing = page([steady(1), steady(2, 'failure')]);
-  assert.match(failing, /class="banner critical"[^>]*>[^]*?<strong>Needs attention:<\/strong> 1\/2 main runs passed \(1 failing, 0 flaky\)\. Failing now: api/);
+  assert.match(failing, /class="banner critical"[^>]*>[^]*?<strong>Needs attention:<\/strong> 1 package failing now \(api\); 1\/2 main runs passed \(#2 push failed\); 0 flaky/);
   assert.ok(healthy.indexOf('class="banner') > healthy.indexOf('<h1>') && healthy.indexOf('class="banner') < healthy.indexOf('class="lede"'));
 });
 
@@ -383,9 +383,9 @@ test('the five tiles carry a colour and a badge in words', () => {
   const html = page([steady(1), steady(2), steady(3)]);
   assert.equal((html.match(/<div class="tile /g) || []).length, 5);
   assert.match(html, /<div class="tile good"><div class="label">Runs fully green<\/div><div class="value">100%<\/div><span class="badge">✓ 3\/3 passing<\/span>/);
-  assert.match(html, /<div class="tile good"><div class="label">Failing now<\/div><div class="value">0<\/div><span class="badge">✓ Stable<\/span>/);
+  assert.match(html, /<div class="tile good"><div class="label"><span class="tip"[^>]*>Failing now<\/span><\/div><div class="value">0<\/div><span class="badge">✓ Stable<\/span>/);
   const bad = page([steady(1), steady(2, 'failure')]);
-  assert.match(bad, /class="tile critical"><div class="label">Failing now<\/div><div class="value">1<\/div><span class="badge">✕ 1 failing/, 'a failing package turns its tile red');
+  assert.match(bad, /class="tile critical"><div class="label"><span class="tip"[^>]*>Failing now<\/span><\/div><div class="value">1<\/div><span class="badge">✕ 1 failing/, 'a failing package turns its tile red');
 });
 
 test('a run that took more than twice the median is marked with its numbers and no invented cause', () => {
@@ -497,4 +497,54 @@ test('review fixes: text columns carry sort values, hidden really hides, dates s
   // A rule with display:flex or grid beats the browser's [hidden], so hidden must win on purpose (phone cards too).
   assert.match(full, /\[hidden\] \{ display: none !important; \}/);
   assert.match(full, /b\.title = tip\.dataset\.tip/, 'the p90 hint moves onto the sort button, not a second tab stop inside it');
+});
+
+test('truth fixes: the page says what Failing now counts, even when an earlier run failed', () => {
+  // Run 2 failed, run 3 passed: nothing is failing now, but the page must not hide run 2.
+  const html = page([steady(1), steady(2, 'failure'), steady(3)]);
+  assert.match(html, /<strong>Healthy:<\/strong> every package passed its latest run; 2\/3 main runs passed \(#2 push failed, since recovered\); 0 flaky/);
+  assert.match(html, /data-tip="Packages whose latest run on main failed\. A run that failed earlier and has since passed does not count here; it shows as a red mark on Run duration and in the run list\."/);
+  assert.match(html, /<p class="dots-key"><span><i><\/i> passed<\/span><span><i class="warning"><\/i> some jobs failed<\/span><span><i class="critical"><\/i> run failed<\/span><\/p>/);
+  assert.match(html, /One dot per run, oldest first\./);
+  assert.match(html, /<i class="critical" title="Run #2 /, 'the red dot is for the failed run, and the key says so');
+});
+
+test('a failed run is marked on Run duration, and not marked when every run passed', () => {
+  const html = page([steady(1), steady(2, 'failure'), steady(3)]);
+  assert.equal((html.match(/<g class="fail-mark">/g) || []).length, 1);
+  assert.match(html, /<text class="fail-lbl"[^>]*>Run #2 failed<\/text>/);
+  assert.doesNotMatch(page([steady(1), steady(2), steady(3)]), /fail-mark/);
+  const full = renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' });
+  assert.match(full, /\.fail-mark circle \{ fill: var\(--critical\)/);
+  assert.match(full, /'Run ' \+ p\.label \+ ' · ' \+ p\.date \+ \(p\.note \|\| ''\)/, 'hover and arrow keys also say failed');
+});
+
+test('wide screens get more room, and the by-package bars go into two columns', () => {
+  const full = renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' });
+  assert.match(full, /\.wrap \{ max-width: 1500px;/);
+  assert.match(full, /@media \(min-width: 1180px\) \{ \.bars \{ display: block; columns: 2;/);
+  assert.match(full, /\.bars \.bar-row \{ break-inside: avoid;/, 'columns, so rank 1, 2, 3 read down the left column');
+});
+
+test('review fixes: a cancelled run is not called failed, and the banner never contradicts the latest run', () => {
+  // The metrics keep only passed and failed runs today, so feed the page a cancelled one directly.
+  const m = computeMetrics([steady(1), steady(2), steady(3)]);
+  m.trend[1].conclusion = 'cancelled';
+  const cancelled = renderHtml(m, { repo: 'o/r', generatedAt: '2026-12-22T18:11:51.240Z' }).split('</style>')[1];
+  assert.match(cancelled, /#2 push cancelled, since recovered/);
+  assert.match(cancelled, /<text class="fail-lbl"[^>]*>Run #2 cancelled<\/text>/);
+  assert.doesNotMatch(cancelled, /#2 push failed/);
+  // The latest run did not pass but no package job failed (for example a setup job): say so, never "every package passed".
+  const odd = page([steady(1), run(2, 's2', 'failure', [job('api', 'success'), job('ui', 'success')])]);
+  assert.match(odd, /no package failed its latest run, but the latest run \(#2\) failed/);
+  assert.doesNotMatch(odd, /every package passed its latest run/);
+});
+
+test('review fixes: a failed run that is also slow has one label, and one with no timing still gets a mark', () => {
+  const html = page([steady(1), steady(2), steady(3), run(4, 's4', 'failure', [job('api', 'failure'), job('ui', 'success')], 600), steady(5)]);
+  assert.equal((html.match(/<text class="fail-lbl"/g) || []).length, 1);
+  assert.match(html, /<text class="fail-lbl"[^>]*>Run #4 failed, \d+(\.\d+)?x the median<\/text>/);
+  assert.doesNotMatch(html, /<text class="slow-lbl"[^>]*>Run #4:/, 'no second label at the same point');
+  const noTime = page([steady(1), { ...steady(2, 'failure'), seconds: null }, steady(3)]);
+  assert.equal((noTime.match(/<g class="fail-mark">/g) || []).length, 1, 'the banner names it, so the chart marks it too');
 });

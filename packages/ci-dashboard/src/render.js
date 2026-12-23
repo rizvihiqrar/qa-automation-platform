@@ -34,7 +34,7 @@ export const PAGE_STYLE = `.viz-root {
 * { box-sizing: border-box; }
 body { margin: 0; }
 .viz-root { background: var(--page); color: var(--text-primary); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh; padding: 24px 16px 48px; }
-.wrap { max-width: 1100px; margin: 0 auto; }
+.wrap { max-width: 1500px; margin: 0 auto; }
 h1 { font-size: 24px; margin: 0 0 4px; }
 .lede { color: var(--text-secondary); margin: 0 0 24px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
@@ -60,6 +60,7 @@ svg { width: 100%; height: auto; display: block; overflow: visible; }
 .hit:focus { outline: none; }
 .plot:focus-within { outline: 2px solid var(--series-1); outline-offset: 4px; border-radius: 6px; }
 .bars { display: grid; gap: 6px; }
+@media (min-width: 1180px) { .bars { display: block; columns: 2; column-gap: 32px; } .bars .bar-row { break-inside: avoid; margin-bottom: 6px; } }
 .bar-row { display: grid; grid-template-columns: minmax(110px, 200px) 1fr; align-items: center; gap: 12px; padding: 2px 0; border-radius: 4px; }
 .bar-row .cat { color: var(--text-secondary); font-size: 13px; text-align: right; overflow-wrap: anywhere; }
 .track { display: flex; align-items: center; gap: 6px; min-width: 0; border-left: 1px solid var(--axis); }
@@ -115,12 +116,17 @@ th.num .tip:hover::after, th.num .tip:focus::after { left: auto; right: 0; }
 .median-line { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 5 4; }
 .median-lbl { fill: var(--text-muted); font-size: 12px; paint-order: stroke; stroke: var(--surface-1); stroke-width: 4px; stroke-linejoin: round; }
 .slow-ring { fill: none; stroke: var(--warning); stroke-width: 2; }
+.fail-mark circle { fill: var(--critical); stroke: var(--surface-1); stroke-width: 2; }
+.fail-lbl { fill: var(--critical); font-size: 12px; font-weight: 600; paint-order: stroke; stroke: var(--surface-1); stroke-width: 4px; stroke-linejoin: round; }
 .slow-lbl { fill: var(--amber-text); font-size: 12px; font-weight: 600; paint-order: stroke; stroke: var(--surface-1); stroke-width: 4px; stroke-linejoin: round; }
 .passcard .pr-big { font-size: 44px; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; margin: 6px 0 10px; }
 .passcard .pr-big.good { color: var(--good); } .passcard .pr-big.warning { color: var(--amber-text); } .passcard .pr-big.critical { color: var(--critical); }
 .dots { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 10px; }
 .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--good); }
 .dots i.warning { background: var(--warning); } .dots i.critical { background: var(--critical); }
+.dots-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 10px; font-size: 12px; color: var(--text-muted); }
+.dots-key i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--good); margin-right: 5px; }
+.dots-key i.warning { background: var(--warning); } .dots-key i.critical { background: var(--critical); }
 .pr-facts { color: var(--text-secondary); font-size: 13.5px; margin: 0 0 12px; }
 .pr-latest { border-top: 1px solid var(--grid); padding-top: 10px; font-size: 13.5px; }
 .pr-latest b { display: block; font-size: 14px; margin-bottom: 2px; }
@@ -166,7 +172,7 @@ export function niceMax(v) {
   return [1, 2, 2.5, 5, 10].map((m) => m * pow).find((m) => m >= v);
 }
 
-function lineChart({ id, title, subtitle, points, yMax, format, wide = false, median = null, slow = [] }) {
+function lineChart({ id, title, subtitle, points, yMax, format, wide = false, median = null, slow = [], fails = [] }) {
   // A viewBox close to the card's real width keeps SVG text near 12px on desktop.
   const W = wide ? 720 : 500, H = 240, L = 44, R = 60, T = 26, B = 28;
   const n = points.length;
@@ -186,6 +192,7 @@ function lineChart({ id, title, subtitle, points, yMax, format, wide = false, me
         ${median !== null ? `<line class="median-line" x1="${L}" x2="${W - R}" y1="${y(median)}" y2="${y(median)}"/><text class="median-lbl" x="${L + 4}" y="${y(median) - 5}">${esc(format(median))} median</text>` : ''}
         ${path ? `<path class="series" d="${path}"/>` : ''}
         ${slow.map((o) => { const right = x(o.i) > W - R - 190; return `<circle class="slow-ring" cx="${x(o.i)}" cy="${y(o.y)}" r="7"><title>${esc(o.text)}</title></circle><text class="slow-lbl" x="${right ? x(o.i) - 12 : x(o.i) + 12}" y="${y(o.y) + 4}" text-anchor="${right ? 'end' : 'start'}">${esc(o.text)}</text>`; }).join('')}
+        ${fails.map((o) => { const right = x(o.i) > W - R - 150; return `<g class="fail-mark"><circle cx="${x(o.i)}" cy="${y(o.y)}" r="6"><title>${esc(o.text)}</title></circle><text class="fail-lbl" x="${right ? x(o.i) - 11 : x(o.i) + 11}" y="${y(o.y) - 8}" text-anchor="${right ? 'end' : 'start'}">${esc(o.text)}</text></g>`; }).join('')}
         ${last ? `<circle class="dot" cx="${x(last.i)}" cy="${y(last.y)}" r="4"/><text class="end-label" x="${x(last.i) + 10}" y="${y(last.y) + 4}">${esc(format(last.y))}</text>` : ''}
         <line class="crosshair" x1="0" x2="0" y1="${T}" y2="${H - B}" visibility="hidden"/>
         <text class="tick" x="${L}" y="${H - 8}">${esc(points[0]?.label ?? '')}</text>
@@ -225,35 +232,42 @@ export function statusOf(p) {
 export function renderHtml(metrics, { repo, generatedAt, reportsHref = null, tracesHref = null, monitoringHtml = '' }) {
   const { overall, packages, trend } = metrics;
   const pctClass = (v) => (v === null ? 'warning' : v >= 100 ? 'good' : v >= 90 ? 'warning' : 'critical');
-  const minPts = trend.map((t) => ({ y: t.minutes, label: `#${t.number}`, date: day(t.createdAt) }));
+  const minPts = trend.map((t) => ({ y: t.minutes, label: `#${t.number}`, date: day(t.createdAt), note: t.conclusion === 'success' ? '' : ` · ${t.conclusion}` }));
   // A run that took more than twice the median is marked. The page says how long it took, never why: it does not know.
   const median = overall.medianRunMinutes;
+  const word = (c) => ({ failure: 'failed', cancelled: 'was cancelled', timed_out: 'timed out', skipped: 'was skipped' }[c] ?? (c ? `ended as ${c}` : 'is still running'));
+  const failIdx = new Set(trend.map((t, i) => (t.conclusion !== 'success' ? i : -1)).filter((i) => i >= 0));
   const slowAll = median ? minPts.map((p, i) => ({ ...p, i })).filter((p) => p.y !== null && p.y > 2 * median).sort((a, b) => b.y - a.y) : [];
-  const slow = slowAll.slice(0, 3)
+  const slow = slowAll.filter((p) => !failIdx.has(p.i)).slice(0, 3)
     .map((p) => ({ ...p, text: `Run ${p.label}: ${Math.round(p.y * 10) / 10} min, ${Math.round((p.y / median) * 10) / 10}x the median` }));
+  // A failed run that was also slow gets one label, not two on top of each other; one with no timing sits on the axis.
+  const fails = minPts.map((p, i) => ({ ...p, i })).filter((p) => failIdx.has(p.i)).map((p) => ({ ...p, y: p.y ?? 0, text: `Run ${p.label} ${word(trend[p.i].conclusion).replace(/^was /, '')}${median && p.y > 2 * median ? `, ${Math.round((p.y / median) * 10) / 10}x the median` : ''}` }));
   const passed = trend.filter((t) => t.conclusion === 'success').length;
+  const failedRuns = trend.filter((t) => t.conclusion !== 'success');
   const failingNames = packages.filter((p) => p.latest === 'failure').map((p) => p.name);
   const flaky = overall.flakyJobs;
   const failing = overall.failingNow ?? 0;
   const lastRun = trend.at(-1) ?? null;
   const health = failing > 0 ? { cls: 'critical', icon: '✕', label: 'Needs attention' } : flaky > 0 || (lastRun && lastRun.conclusion !== 'success') ? { cls: 'warning', icon: '!', label: 'Watch' } : { cls: 'good', icon: '✓', label: 'Healthy' };
-  const banner = `<p class="banner ${health.cls}" role="status"><span class="icon" aria-hidden="true">${health.icon}</span><span><strong>${health.label}:</strong> ${passed}/${trend.length} ${esc(overall.branch)} runs passed (${failing} failing, ${flaky} flaky)${failing > 0 ? `. Failing now: ${esc(failingNames.slice(0, 3).join(', '))}${failingNames.length > 3 ? ` and ${failingNames.length - 3} more` : ''}` : ''} · ${overall.jobs} CI jobs${overall.distinctPackages != null ? ` across ${overall.distinctPackages} packages` : ''} · Updated ${esc(day(generatedAt))}</span></p>`;
+  const banner = `<p class="banner ${health.cls}" role="status"><span class="icon" aria-hidden="true">${health.icon}</span><span><strong>${health.label}:</strong> ${failing > 0 ? `${failing} package${failing === 1 ? '' : 's'} failing now (${esc(failingNames.slice(0, 3).join(', '))}${failingNames.length > 3 ? ` and ${failingNames.length - 3} more` : ''})` : lastRun && lastRun.conclusion !== 'success' ? `no package failed its latest run, but the latest run (#${lastRun.number}) ${word(lastRun.conclusion)}` : 'every package passed its latest run'}; ${passed}/${trend.length} ${esc(overall.branch)} runs passed${failedRuns.length ? ` (${esc(failedRuns.map((t) => `#${t.number} ${t.event} ${word(t.conclusion).replace(/^was /, '')}`).join(', '))}${failing === 0 && lastRun?.conclusion === 'success' ? ', since recovered' : ''})` : ''}; ${flaky} flaky · ${overall.jobs} CI jobs${overall.distinctPackages != null ? ` across ${overall.distinctPackages} packages` : ''} · Updated ${esc(day(generatedAt))}</span></p>`;
   const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
   const dots = trend.map((t) => `<i class="${t.conclusion !== 'success' ? 'critical' : t.jobPassPct !== null && t.jobPassPct < 100 ? 'warning' : ''}" title="Run #${t.number} · ${esc(fmtPct(t.jobPassPct))} of jobs passed"></i>`).join('');
   const passCard = `<section class="card passcard" aria-labelledby="pass-h">
-    <h2 id="pass-h">Job pass rate</h2><p class="sub">Share of package jobs that passed in the latest run</p>
+    <h2 id="pass-h">Job pass rate</h2><p class="sub">Share of package jobs that passed in the latest run${lastRun ? ` (#${lastRun.number})` : ''}. One dot per run, oldest first.</p>
     <div class="pr-big ${pctClass(lastRun?.jobPassPct ?? null)}">${esc(fmtPct(lastRun?.jobPassPct ?? null))}</div>
     <div class="dots" role="img" aria-label="One dot per run, oldest first: ${passed} green, ${trend.length - passed} not">${dots}</div>
+    <p class="dots-key"><span><i></i> passed</span><span><i class="warning"></i> some jobs failed</span><span><i class="critical"></i> run failed</span></p>
     <p class="pr-facts">${overall.jobs} active jobs · ${failing} failing now · ${flaky} flaky</p>
     ${lastRun ? `<div class="pr-latest"><b>Latest run (#${lastRun.number})</b>${esc(lastRun.event)}, ${esc(lastRun.conclusion)}; ${esc(fmtPct(lastRun.jobPassPct))} of jobs passed in ${lastRun.minutes ?? '—'} min</div>` : ''}
   </section>`;
   // Each tile: [label, value, colour, badge, tooltip]. Colour is never the only signal: the badge says it in words.
+  const FAILING_TIP = `Packages whose latest run on ${overall.branch} failed. A run that failed earlier and has since passed does not count here; it shows as a red mark on Run duration and in the run list.`;
   const FLAKY_TIP = 'Failed once, then passed on the same commit.';
   const tiles = [
     [`CI runs on ${overall.branch}`, String(overall.runs), '', `Last ${overall.runs} commits`, ''],
     ['Runs fully green', fmtPct(overall.runPassRate), pctClass(overall.runPassRate), `${passed === trend.length ? '✓ ' : ''}${passed}/${trend.length} passing`, ''],
     ['Median run time', overall.medianRunMinutes === null ? '—' : `${overall.medianRunMinutes} min`, slowAll.length ? 'warning' : 'good', slowAll.length ? `! ${slowAll.length} slow run${slowAll.length === 1 ? '' : 's'} (over 2x median)` : '✓ No slow runs', ''],
-    ['Failing now', String(failing), failing ? 'critical' : 'good', failing ? `✕ ${failing} failing` : '✓ Stable', ''],
+    ['Failing now', String(failing), failing ? 'critical' : 'good', failing ? `✕ ${failing} failing` : '✓ Stable', FAILING_TIP],
     ['Flaky job results', String(flaky), flaky ? 'warning' : 'good', flaky ? `! ${flaky} flaky` : '✓ No flakiness', FLAKY_TIP],
   ];
   const groupOf = (p) => (p.latest === 'failure' ? 'failing' : p.flaky > 0 ? 'flaky' : p.passRate !== null && p.passRate < 100 ? 'recovered' : 'stable');
@@ -297,7 +311,7 @@ ${PAGE_STYLE}
   </section>
 
   <section class="charts top">
-    ${lineChart({ id: 'minutes', title: 'Run duration', subtitle: `Wall-clock minutes per CI run (${minPts[0]?.label ?? ''} to ${minPts.at(-1)?.label ?? ''}); the dashed line is the median`, points: minPts, yMax: niceMax(Math.max(...minPts.map((p) => p.y ?? 0), median ?? 0, 1)), format: (v) => `${Math.round(v * 10) / 10} min`, wide: true, median, slow })}
+    ${lineChart({ id: 'minutes', title: 'Run duration', subtitle: `Wall-clock minutes per CI run (${minPts[0]?.label ?? ''} to ${minPts.at(-1)?.label ?? ''}); the dashed line is the median`, points: minPts, yMax: niceMax(Math.max(...minPts.map((p) => p.y ?? 0), median ?? 0, 1)), format: (v) => `${Math.round(v * 10) / 10} min`, wide: true, median, slow, fails })}
     ${passCard}
   </section>
 
@@ -382,7 +396,7 @@ ${PAGE_STYLE}
       cross.setAttribute('x1', xv); cross.setAttribute('x2', xv); cross.setAttribute('visibility', 'visible');
       const scale = svg.clientWidth / vb.width;
       const value = p.y === null ? 'no data' : (Math.round(p.y * 10) / 10) + (unit === 'min' ? ' min' : '%');
-      show(plot, xv * scale, hit.y.baseVal.value * scale, value, 'Run ' + p.label + ' · ' + p.date);
+      show(plot, xv * scale, hit.y.baseVal.value * scale, value, 'Run ' + p.label + ' · ' + p.date + (p.note || ''));
     }
     hit.addEventListener('pointermove', (e) => {
       const r = svg.getBoundingClientRect();
