@@ -11,6 +11,7 @@ import { fetchRuns } from './github.js';
 import { computeMetrics, listPackageFolders } from './metrics.js';
 import { renderHtml } from './render.js';
 import { loadMonitoring } from './monitoring.js';
+import { copyFonts } from './fonts.js';
 import { buildReports, renderReportsPage, tracesEntry } from './reports.js';
 import { writeTraceability, TRACED_SUITE, RESULTS_FILE } from './traceability.js';
 
@@ -45,6 +46,7 @@ try {
   const packageFolders = listPackageFolders(packagesDir);
   const metrics = computeMetrics(runs, { packageFolders });
   fs.mkdirSync(out, { recursive: true });
+  copyFonts(out);
   const generatedAt = new Date().toISOString();
 
   let reportsHref = null;
@@ -77,7 +79,7 @@ try {
 
   const monitoringHtml = loadMonitoring(monitoringFile, generatedAt, out);
 
-  fs.writeFileSync(path.join(out, 'index.html'), renderHtml(metrics, { repo, generatedAt, reportsHref, tracesHref, monitoringHtml }));
+  fs.writeFileSync(path.join(out, 'index.html'), renderHtml(metrics, { repo, generatedAt, reportsHref, tracesHref, monitoringHtml, author: arg('--author', 'Iqrar Rizvi') }));
   fs.writeFileSync(path.join(out, 'metrics.json'), JSON.stringify(metrics, null, 2));
   console.log(`${metrics.overall.runs} runs, ${metrics.overall.jobs} CI jobs from ${metrics.overall.distinctPackages ?? '?'} packages, ${metrics.overall.flakyJobs} flaky job result(s) -> ${path.join(out, 'index.html')}`);
 } catch (err) {

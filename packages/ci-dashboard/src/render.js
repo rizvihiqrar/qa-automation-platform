@@ -13,28 +13,34 @@ export const stamp = (iso) => {
 };
 
 // Shared by the dashboard and the reports page (src/reports.js).
-export const PAGE_STYLE = `.viz-root {
+// The same Roboto the portfolio site uses (variable font, SIL Open Font License, fonts/OFL-Roboto.txt),
+// shipped beside the page so it stays self-contained. fontBase is where fonts/ sits relative to the page.
+export const pageStyle = (fontBase = 'fonts/') => `@font-face { font-family: "Roboto"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(${fontBase}roboto.woff2) format("woff2"); }
+.viz-root {
   color-scheme: light;
   --page: #f9f9f7; --surface-1: #fcfcfb; --text-primary: #0b0b0b; --text-secondary: #52514e; --text-muted: #898781;
   --grid: #e1e0d9; --axis: #c3c2b7; --series-1: #2a78d6; --meter-track: #cde2fb; --ring: rgba(11,11,11,0.10);
-  --good: #0ca30c; --warning: #fab219; --critical: #d03b3b; --amber-text: #8a5a00;
+  --good: #0ca30c; --warning: #fab219; --critical: #d03b3b; --amber-text: #8a5a00; --link: #3d5a73;
 }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) .viz-root {
     color-scheme: dark;
     --page: #0e1013; --surface-1: #15181d; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #898781;
-    --grid: #262b33; --axis: #353b45; --series-1: #3987e5; --meter-track: #184f95; --ring: rgba(255,255,255,0.09); --amber-text: #fab219;
+    --grid: #262b33; --axis: #353b45; --series-1: #3987e5; --meter-track: #184f95; --ring: rgba(255,255,255,0.09); --amber-text: #fab219; --link: #86b6c6;
   }
 }
 :root[data-theme="dark"] .viz-root {
   color-scheme: dark;
   --page: #0e1013; --surface-1: #15181d; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #898781;
-  --grid: #262b33; --axis: #353b45; --series-1: #3987e5; --meter-track: #184f95; --ring: rgba(255,255,255,0.09); --amber-text: #fab219;
+  --grid: #262b33; --axis: #353b45; --series-1: #3987e5; --meter-track: #184f95; --ring: rgba(255,255,255,0.09); --amber-text: #fab219; --link: #86b6c6;
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
-.viz-root { background: var(--page); color: var(--text-primary); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh; padding: 24px 16px 48px; }
-.wrap { max-width: 1500px; margin: 0 auto; }
+.viz-root { background: var(--page); color: var(--text-primary); font-family: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh; padding: 0 0 48px; }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 24px 24px 0; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:hover { color: var(--text-primary); }
+@media (max-width: 520px) { .wrap, .topbar-in { padding-left: 16px; padding-right: 16px; } }
 h1 { font-size: 24px; margin: 0 0 4px; }
 .lede { color: var(--text-secondary); margin: 0 0 24px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
@@ -163,6 +169,30 @@ tr.hl > td { background: color-mix(in srgb, var(--series-1) 14%, transparent); }
 .bar-row[data-name] { cursor: pointer; }
 .hit { cursor: pointer; }
 .none { color: var(--text-muted); font-size: 14px; margin: 10px 0; }
+.topbar { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--page) 90%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--grid); }
+.topbar-in { max-width: 1440px; margin: 0 auto; padding: 0 24px; min-height: 52px; display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap; }
+.crumbs { display: flex; align-items: baseline; gap: 10px; font-size: 14px; color: var(--text-secondary); min-width: 0; flex-wrap: wrap; }
+.crumbs strong { color: var(--text-primary); font-size: 15px; font-weight: 600; }
+.crumbs .sep { color: var(--axis); }
+.crumbs [aria-current] { color: var(--text-primary); }
+.toplinks { margin-left: auto; display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap; font-size: 13px; }
+.toplinks a { color: var(--text-secondary); text-decoration: none; }
+.toplinks a:hover, .toplinks a:focus-visible { color: var(--text-primary); text-decoration: underline; }
+@media (max-width: 640px) {
+  .topbar-in { min-height: 44px; gap: 2px 12px; }
+  .crumb-author, .sum-opt { display: none; }
+  .crumbs { flex: 1 1 0; }
+  .toplinks { order: 3; flex-basis: 100%; margin-left: 0; font-size: 12.5px; gap: 4px 14px; padding-bottom: 6px; }
+  .topbar-in > .theme-btn { margin-left: auto; width: 32px; height: 32px; }
+}
+.sumbar { max-height: 0; opacity: 0; overflow: hidden; visibility: hidden; border-top: 1px solid transparent; transition: max-height 0.2s ease, opacity 0.2s ease, visibility 0s linear 0.2s; }
+.sumbar.on { max-height: 80px; opacity: 1; visibility: visible; border-top-color: var(--grid); transition: max-height 0.2s ease, opacity 0.2s ease; }
+@media (prefers-reduced-motion: reduce) { .sumbar, .sumbar.on { transition: none; } }
+.sumbar .topbar-in { min-height: 38px; font-size: 13px; color: var(--text-secondary); gap: 4px 18px; padding-top: 4px; padding-bottom: 4px; }
+.sumbar strong { color: var(--text-primary); font-weight: 600; }
+.sdot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: var(--good); }
+.sdot.warning { background: var(--warning); } .sdot.critical { background: var(--critical); }
+#packages, #minutes, #bars .bar-row, #pkgs tbody tr, #runs tbody tr { scroll-margin-top: calc(var(--bar-h, 96px) + 16px); }
 .attn { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 0 0 16px; padding: 10px 14px; border-radius: 12px; background: var(--surface-1); box-shadow: 0 0 0 1px var(--ring); }
 .attn .lead { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-right: 4px; }
 .attn button { font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--ring); background: var(--surface-1); color: var(--text-primary); cursor: pointer; }
@@ -192,6 +222,7 @@ dialog.drawer::backdrop { background: rgba(0,0,0,0.35); }
 .dr-list dt { color: var(--text-secondary); } .dr-list dd { margin: 0; font-variant-numeric: tabular-nums; }
 .dr-note { color: var(--text-secondary); font-size: 13.5px; margin: 0 0 8px; }
 footer { color: var(--text-muted); font-size: 13px; margin-top: 24px; }`;
+export const PAGE_STYLE = pageStyle();
 
 // Round an axis maximum up to a clean number.
 export function niceMax(v) {
@@ -263,7 +294,8 @@ export function statusOf(p) {
   return { cls: 'good', icon: '✓', label: 'Stable' };
 }
 
-export function renderHtml(metrics, { repo, generatedAt, reportsHref = null, tracesHref = null, monitoringHtml = '' }) {
+// author: the name in the breadcrumb. The build passes the portfolio owner's name; by default it is the repository owner, so a page for someone else's repository never names the wrong person.
+export function renderHtml(metrics, { repo, generatedAt, reportsHref = null, tracesHref = null, monitoringHtml = '', author = repo.split('/')[0] }) {
   const { overall, packages, trend } = metrics;
   const pctClass = (v) => (v === null ? 'warning' : v >= 100 ? 'good' : v >= 90 ? 'warning' : 'critical');
   const minPts = trend.map((t) => ({ y: t.minutes, label: `#${t.number}`, date: day(t.createdAt), note: t.conclusion === 'success' ? '' : ` · ${t.conclusion}` }));
@@ -305,6 +337,16 @@ export function renderHtml(metrics, { repo, generatedAt, reportsHref = null, tra
     ['Failing now', String(failing), failing ? 'critical' : 'good', failing ? `✕ ${failing} failing` : '✓ Stable', FAILING_TIP],
     ['Flaky job results', String(flaky), flaky ? 'warning' : 'good', flaky ? `! ${flaky} flaky` : '✓ No flakiness', FLAKY_TIP],
   ];
+  // Top bar: where you are, the links that used to sit in the intro, and the theme button. Under it a
+  // compact summary that slides in once the tiles have scrolled away, so the health is always in view.
+  const topbar = `<header class="topbar">
+  <div class="topbar-in">
+    <nav class="crumbs" aria-label="You are here"><strong class="crumb-author">${esc(author)}</strong><span class="sep crumb-author" aria-hidden="true">/</span><span>${esc(repo.split('/').pop())}</span><span class="sep" aria-hidden="true">/</span><span aria-current="page">CI Dashboard</span></nav>
+    <div class="toplinks">${reportsHref ? `<a href="${esc(reportsHref)}">Test reports <span aria-hidden="true">↗</span></a>` : ''}${tracesHref ? `<a href="${esc(tracesHref)}">Langfuse traces <span aria-hidden="true">↗</span></a>` : ''}<a href="https://github.com/${esc(repo)}/actions" target="_blank" rel="noopener">GitHub Actions <span aria-hidden="true">↗</span></a></div>
+    <button type="button" id="theme" class="theme-btn" aria-label="Switch to dark mode" title="Switch to dark mode" hidden>${SUN}</button>
+  </div>
+  <div class="sumbar" id="sumbar" aria-hidden="true"><div class="topbar-in"><span><span class="sdot ${health.cls}"></span><strong>${health.label}</strong></span><span class="sum-opt">${overall.runs} runs</span><span>${esc(fmtPct(overall.runPassRate))} green</span><span class="sum-opt">${overall.medianRunMinutes === null ? '—' : `${overall.medianRunMinutes} min`} median</span><span>${failing} failing</span><span>${flaky} flaky</span></div></div>
+</header>`;
   const groupOf = (p) => (p.latest === 'failure' ? 'failing' : p.flaky > 0 ? 'flaky' : p.passRate !== null && p.passRate < 100 ? 'recovered' : 'stable');
   const slowNames = new Set([...packages].sort((a, b) => (b.medianSeconds ?? 0) - (a.medianSeconds ?? 0)).slice(0, 5).map((p) => p.name));
   // A wide p90: the slowest 1 run in 10 takes more than twice the median, so the time is hard to predict.
@@ -343,10 +385,11 @@ ${PAGE_STYLE}
 </head>
 <body>
 <div class="viz-root">
+${topbar}
 <div class="wrap">
-  <div class="titlebar"><h1>CI Dashboard</h1><button type="button" id="theme" class="theme-btn" aria-label="Switch to dark mode" title="Switch to dark mode" hidden>${SUN}</button></div>
+  <div class="titlebar"><h1>CI Dashboard</h1></div>
   ${banner}
-  <p class="lede">Results of the last ${overall.runs} CI runs on <code>${esc(overall.branch)}</code> of <strong>${esc(repo)}</strong>, across ${overall.distinctPackages != null ? `${overall.jobs} CI jobs from ${overall.distinctPackages} package${overall.distinctPackages === 1 ? '' : 's'}` : `${overall.jobs} CI jobs`}${overall.otherRuns ? `; ${overall.otherRuns} runs on other branches were checked for flaky jobs only` : ''}. Generated ${esc(day(generatedAt))}.${reportsHref ? ` <a href="${esc(reportsHref)}">Test reports from the latest run</a>.` : ''}${tracesHref ? ` <a href="${esc(tracesHref)}">Every AI test with its Langfuse trace</a>.` : ''}</p>
+  <p class="lede">Results of the last ${overall.runs} CI runs on <code>${esc(overall.branch)}</code> of <strong>${esc(repo)}</strong>, across ${overall.distinctPackages != null ? `${overall.jobs} CI jobs from ${overall.distinctPackages} package${overall.distinctPackages === 1 ? '' : 's'}` : `${overall.jobs} CI jobs`}${overall.otherRuns ? `; ${overall.otherRuns} runs on other branches were checked for flaky jobs only` : ''}. Generated ${esc(day(generatedAt))}.</p>
 
   <section class="tiles" aria-label="Summary">
     ${tiles.map(([l, v, c, b, tip]) => `<div class="tile ${c}"><div class="label">${tip ? `<span class="tip" tabindex="0" data-tip="${esc(tip)}">${esc(l)}</span>` : esc(l)}</div><div class="value">${esc(v)}</div><span class="badge">${esc(b)}</span></div>`).join('')}
@@ -409,6 +452,24 @@ ${PAGE_STYLE}
   btn.addEventListener('click', () => { const t = dark() ? 'light' : 'dark'; root.dataset.theme = t; try { localStorage.setItem('ci-theme', t); } catch (e) { /* not saved */ } paint(); });
   paint();
   btn.hidden = false;
+  const topbar = document.querySelector('.topbar'), sumbar = document.getElementById('sumbar'), tilesEl = document.querySelector('.tiles');
+  const navH = () => topbar.querySelector('.topbar-in').offsetHeight;
+  // The bar is taller on a phone, where it wraps: the offset follows its real height, and a jump to a row stops below it.
+  let watcher = null;
+  function watchTiles() {
+    root.style.setProperty('--bar-h', navH() + 44 + 'px');
+    if (!sumbar || !tilesEl || !('IntersectionObserver' in window)) return;
+    if (watcher) watcher.disconnect();
+    // The tiles are above the screen (not merely below it): then their numbers are repeated in the bar.
+    watcher = new IntersectionObserver(([e]) => {
+      const on = !e.isIntersecting && e.boundingClientRect.bottom < 0;
+      sumbar.classList.toggle('on', on);
+      sumbar.setAttribute('aria-hidden', String(!on));
+    }, { rootMargin: '-' + navH() + 'px 0px 0px 0px' });
+    watcher.observe(tilesEl);
+  }
+  watchTiles();
+  if ('ResizeObserver' in window) new ResizeObserver(watchTiles).observe(topbar.querySelector('.topbar-in'));
   const data = ${chartData};
   const tip = document.createElement('div');
   tip.className = 'tooltip';

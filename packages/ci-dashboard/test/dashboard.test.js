@@ -72,7 +72,9 @@ test('a feature branch failure counts for nothing but flakiness', () => {
   assert.match(html, /2 runs on other branches were checked for flaky jobs only/);
   assert.doesNotMatch(html, /Langfuse trace/);
   const linked = renderHtml(computeMetrics(mixed), { repo: 'o/r', generatedAt: '', reportsHref: 'reports/', tracesHref: 'reports/langfuse-traces/index.html' });
-  assert.match(linked, /<a href="reports\/langfuse-traces\/index\.html">Every AI test with its Langfuse trace<\/a>/);
+  assert.match(linked, /<a href="reports\/langfuse-traces\/index\.html">Langfuse traces <span aria-hidden="true">↗<\/span><\/a>/);
+  assert.match(linked, /<a href="reports\/">Test reports /);
+  assert.doesNotMatch(linked.split('<div class="wrap">')[1], /<a href="reports\//, 'the links moved out of the intro paragraph and into the top bar');
 });
 
 test('status is the package now: failing, flaky, recovered or stable', () => {
@@ -419,9 +421,10 @@ test('p90 and flaky are explained in plain words, and the spelling is North Amer
   }
 });
 
-test('the theme button sits right after the title, and the run-by-run drawer shows its count', () => {
+test('the theme button sits at the end of the top bar, and the run-by-run drawer shows its count', () => {
   const html = page([steady(1), steady(2), steady(3)]);
-  assert.match(html, /<h1>CI Dashboard<\/h1><button type="button" id="theme"/);
+  assert.match(html, /<h1>CI Dashboard<\/h1><\/div>/, 'the title stands alone now');
+  assert.match(html, /GitHub Actions <span aria-hidden="true">↗<\/span><\/a><\/div>\s*<button type="button" id="theme"/);
   assert.match(html, /Show run-by-run data <span class="count">3 runs<\/span>/);
   assert.match(renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' }), /--page: #0e1013; --surface-1: #15181d;/);
 });
@@ -523,7 +526,7 @@ test('a failed run is marked on Run duration, and not marked when every run pass
 
 test('wide screens get more room, and the by-package bars go into two columns', () => {
   const full = renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' });
-  assert.match(full, /\.wrap \{ max-width: 1500px;/);
+  assert.match(full, /\.wrap \{ max-width: 1440px; margin: 0 auto; padding: 24px 24px 0; \}/);
   assert.match(full, /@media \(min-width: 1180px\) \{ \.bars \{ display: block; columns: 2;/);
   assert.match(full, /\.bars \.bar-row \{ break-inside: avoid;/, 'columns, so rank 1, 2, 3 read down the left column');
 });
@@ -682,4 +685,86 @@ test('C: a package name opens a native dialog drawer with its numbers, and Escap
   const css = renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' });
   assert.match(css, /dialog\.drawer \{ margin: 0 0 0 auto; height: 100%;[^}]*width: min\(380px, 100%\)/, 'a panel on the right, full width on a phone');
   assert.match(css, /\.namebtn:focus-visible/);
+});
+
+test('D: a sticky top bar names where you are and carries the links and the theme button', () => {
+  const html = page([steady(1), steady(2)], { reportsHref: 'reports/', tracesHref: 'reports/langfuse-traces/index.html' });
+  assert.match(html, /<header class="topbar">\s*<div class="topbar-in">\s*<nav class="crumbs" aria-label="You are here"><strong class="crumb-author">o<\/strong>[^]*?<span>r<\/span>[^]*?<span aria-current="page">CI Dashboard<\/span><\/nav>/);
+  assert.match(html, /<a href="https:\/\/github\.com\/o\/r\/actions" target="_blank" rel="noopener">GitHub Actions /);
+  assert.ok(html.indexOf('<header class="topbar">') < html.indexOf('<div class="wrap">'), 'the bar is above the page, not inside its column');
+  const css = renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' });
+  assert.match(css, /\.topbar \{ position: sticky; top: 0; z-index: 40; background: color-mix\(in srgb, var\(--page\) 90%, transparent\);[^}]*backdrop-filter: blur\(10px\);[^}]*border-bottom: 1px solid var\(--grid\)/);
+  assert.match(css, /\.topbar-in \{ max-width: 1440px;/);
+  const bare = page([steady(1)]);
+  assert.doesNotMatch(bare, /Test reports|Langfuse traces/, 'a link to a page that was not published is not shown');
+});
+
+test('D: the breadcrumb names the repository owner unless the build says otherwise, and the offsets follow the real bar height', () => {
+  assert.match(page([steady(1)]), /<strong class="crumb-author">o<\/strong>/, 'o/r: the owner is o, not a made-up name');
+  assert.match(page([steady(1)], { author: 'Iqrar Rizvi' }), /<strong class="crumb-author">Iqrar Rizvi<\/strong>/);
+  assert.match(page([steady(1)], { author: '<b>x</b>' }), /crumb-author">&lt;b&gt;x&lt;\/b&gt;</, 'escaped');
+  const html = page([steady(1)]);
+  assert.match(html, /root\.style\.setProperty\('--bar-h', navH\(\) \+ 44 \+ 'px'\)/);
+  assert.match(html, /rootMargin: '-' \+ navH\(\) \+ 'px 0px 0px 0px'/);
+  assert.match(html, /new ResizeObserver\(watchTiles\)/, 'a rotated phone or a wrapped bar is measured again');
+  assert.match(renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' }), /scroll-margin-top: calc\(var\(--bar-h, 96px\) \+ 16px\)/);
+});
+
+test('D: a compact summary slides into the bar once the tiles have scrolled away', () => {
+  const html = page([steady(1), steady(2, 'failure'), steady(3)]);
+  assert.match(html, /<div class="sumbar" id="sumbar" aria-hidden="true">/);
+  const bar = html.match(/<div class="sumbar"[^]*?<\/header>/)[0];
+  for (const part of [/Healthy|Watch|Needs attention/, /3 runs/, /% green/, /min median/, /\d+ failing/, /\d+ flaky/]) assert.match(bar, part);
+  assert.match(html, /new IntersectionObserver\(/);
+  assert.match(html, /!e\.isIntersecting && e\.boundingClientRect\.bottom < 0/, 'on only when the tiles are above the screen, not when they are below it');
+  assert.match(html, /sumbar\.setAttribute\('aria-hidden', String\(!on\)\)/);
+  const css = renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' });
+  assert.match(css, /\.sumbar \{ max-height: 0; opacity: 0; overflow: hidden; visibility: hidden;/, 'collapsed without the script');
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{ \.sumbar, \.sumbar\.on \{ transition: none; \} \}/);
+  assert.match(css, /scroll-margin-top: calc\(var\(--bar-h, 96px\) \+ 16px\)/, 'a jump to a row stops below the bar, not under it');
+});
+
+test('D: the page uses Roboto from a file shipped beside it, with its licence', async () => {
+  const css = renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' });
+  assert.match(css, /@font-face \{ font-family: "Roboto"; font-style: normal; font-weight: 100 900; font-display: swap; src: url\(fonts\/roboto\.woff2\) format\("woff2"\); \}/);
+  assert.match(css, /font-family: "Roboto", system-ui/);
+  assert.doesNotMatch(css, /fonts\.googleapis|fonts\.gstatic|<link[^>]*font/i, 'no request to a font service');
+  const { copyFonts, FONT_FILES } = await import('../src/fonts.js');
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'dash-fonts-'));
+  const dir = copyFonts(out);
+  assert.deepEqual(FONT_FILES, ['roboto.woff2', 'OFL-Roboto.txt']);
+  for (const name of FONT_FILES) assert.ok(fs.statSync(path.join(dir, name)).size > 1000, name + ' is copied');
+  assert.equal(fs.readFileSync(path.join(dir, 'roboto.woff2')).subarray(0, 4).toString(), 'wOF2', 'a real woff2 file');
+  assert.match(fs.readFileSync(path.join(dir, 'OFL-Roboto.txt'), 'utf8'), /SIL OPEN FONT LICENSE/);
+});
+
+test('D: the report pages find the font from where they sit', async () => {
+  const { pageStyle } = await import('../src/render.js');
+  assert.match(pageStyle('../fonts/'), /url\(\.\.\/fonts\/roboto\.woff2\)/);
+  const { renderReportsPage } = await import('../src/reports.js');
+  const rows = [{ name: 'regression', entry: 'index.html', result: 'success', redactions: 0, withheld: null }];
+  assert.match(renderReportsPage(rows, { repo: 'o/r', run: null, generatedAt: '' }), /url\(\.\.\/fonts\/roboto\.woff2\)/, 'reports/index.html sits one folder below the fonts');
+  // The traceability page carries its own copy, so it works inside the site and when built on its own.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dash-trace-'));
+  const planFile = path.join(dir, 'plan.md');
+  fs.writeFileSync(planFile, '| Req | Risk | Cases |\n|---|---|---|\n');
+  const { writeTraceability } = await import('../src/traceability.js');
+  writeTraceability({ planFile, resultsFile: null, outDir: path.join(dir, 'out', 'traceability'), repo: 'o/r' });
+  assert.match(fs.readFileSync(path.join(dir, 'out', 'traceability', 'index.html'), 'utf8'), /url\(fonts\/roboto\.woff2\)/);
+  assert.ok(fs.existsSync(path.join(dir, 'out', 'traceability', 'fonts', 'roboto.woff2')), 'the font is next to the page');
+});
+
+test('D: links use a muted colour in both themes, not the browser blue', () => {
+  const css = renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' });
+  assert.match(css, /--link: #3d5a73;/);
+  assert.equal((css.match(/--link: #86b6c6;/g) || []).length, 2, 'dark by system setting and dark by the button');
+  assert.match(css, /\na \{ color: var\(--link\);/);
+});
+
+test('D: on a phone the bar is two short lines: the crumb and the theme button, then the links', () => {
+  const css = renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' });
+  assert.match(css, /@media \(max-width: 640px\) \{[^]*?\.crumb-author, \.sum-opt \{ display: none; \}[^]*?\.toplinks \{ order: 3; flex-basis: 100%;/);
+  const html = page([steady(1)]);
+  assert.match(html, /<strong class="crumb-author">o<\/strong>/);
+  assert.equal((html.match(/class="sum-opt"/g) || []).length, 2, 'runs and median drop out of the strip on a phone so it stays on one line');
 });

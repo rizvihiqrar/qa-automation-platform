@@ -15,7 +15,8 @@
 import fs from 'fs';
 import path from 'path';
 import { pathToFileURL } from 'url';
-import { esc, day, PAGE_STYLE } from './render.js';
+import { esc, day, pageStyle } from './render.js';
+import { copyFonts } from './fonts.js';
 
 /** The suite whose report holds the designed cases, and where its JSON results land. */
 export const TRACED_SUITE = 'qa-practice-api';
@@ -227,7 +228,7 @@ export function renderTraceabilityPage(m, { repo, run, generatedAt, reportHref =
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Traceability Matrix</title>
-<style>${PAGE_STYLE}${EXTRA_STYLE}
+<style>${pageStyle()}${EXTRA_STYLE}
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }</style>
 </head>
 <body>
@@ -287,6 +288,7 @@ export function writeTraceability({ planFile, resultsFile, outDir, repo, run = n
   }
   const matrix = buildMatrix(fs.readFileSync(planFile, 'utf8'), report);
   fs.mkdirSync(outDir, { recursive: true });
+  copyFonts(outDir); // beside the page, so it also works when built on its own (see the command in the README)
   fs.writeFileSync(path.join(outDir, 'index.html'), renderTraceabilityPage(matrix, { repo, run, generatedAt, reportHref }));
   fs.writeFileSync(path.join(outDir, 'matrix.json'), JSON.stringify(matrix, null, 2));
   return matrix;
