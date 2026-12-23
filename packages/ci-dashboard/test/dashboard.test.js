@@ -408,10 +408,12 @@ test('the pass-rate card replaces the flat line chart, with a dot for every run'
 
 test('p90 and flaky are explained in plain words, and the spelling is North American', () => {
   const html = page([steady(1), steady(2)]);
-  assert.match(html, /p90 means 90% of runs finish faster than this/);
-  assert.match(html, /Flaky means failed once, then passed on the same commit/);
+  assert.match(html, /class="tip info" tabindex="0" data-tip="90% of runs finish faster than this\.">p90</);
+  assert.match(html, /class="tip info" tabindex="0" data-tip="Failed, then passed on a re-run or on the same commit, on any branch\.">Flaky</);
+  assert.match(html, /data-tip="Failed earlier in these \d+ runs and has passed since\.">Recovered</);
+  assert.doesNotMatch(html, /How to read this/, 'the long paragraphs became short captions with an info mark');
   assert.match(html, /data-tip="90% of runs finish faster than this\."/);
-  assert.match(html, /data-tip="Failed once, then passed on the same commit\."/);
+  assert.match(html, /data-tip="Failed, then passed on a re-run or on the same commit, on any branch\."/);
   for (const file of ['render.js', 'monitoring.js', 'reports.js', '../README.md']) {
     assert.doesNotMatch(fs.readFileSync(new URL(`../src/${file}`, import.meta.url), 'utf8'), /analys(e|ed|ing)\b/i, `${file} uses a British spelling`);
   }
@@ -547,4 +549,91 @@ test('review fixes: a failed run that is also slow has one label, and one with n
   assert.doesNotMatch(html, /<text class="slow-lbl"[^>]*>Run #4:/, 'no second label at the same point');
   const noTime = page([steady(1), { ...steady(2, 'failure'), seconds: null }, steady(3)]);
   assert.equal((noTime.match(/<g class="fail-mark">/g) || []).length, 1, 'the banner names it, so the chart marks it too');
+});
+
+// A package list long enough to need the top 8 and the 12-row pages.
+const many = (n, slowOne = true) => [
+  run(1, 'm1', 'success', Array.from({ length: n }, (_, i) => job(`pkg-${String(i + 1).padStart(2, '0')}`, 'success', 10 + i * 5))),
+  run(2, 'm2', 'success', Array.from({ length: n }, (_, i) => job(`pkg-${String(i + 1).padStart(2, '0')}`, 'success', 10 + i * 5 + (slowOne && i === 3 ? 200 : 0)))),
+  run(3, 'm3', 'success', Array.from({ length: n }, (_, i) => job(`pkg-${String(i + 1).padStart(2, '0')}`, 'success', 10 + i * 5))),
+];
+
+test('B: Median job time by package starts as a top 8, with a sort menu and a Show all button', () => {
+  const html = page(many(14));
+  assert.match(html, /<div class="bar-tools" id="bar-tools" hidden>/, 'hidden until the script runs: without it every bar is shown, in rank order');
+  for (const v of ['med', 'p90', 'gap', 'var']) assert.match(html, new RegExp(`<option value="${v}">`));
+  assert.match(html, /Slowest median<\/option><option value="p90">Highest p90<\/option><option value="gap">Highest p90 spread<\/option><option value="var">Most variable/);
+  assert.match(html, /id="barmore" aria-expanded="false">Show all 14 packages</);
+  assert.equal((html.match(/class="bar-row"/g) || []).length, 14, 'every bar is in the page; the script folds it');
+  assert.match(html, /r\.hidden = !allBars && i >= 8/);
+  assert.match(html, /Slowest first, 8 at a time with Show all for the rest/);
+  assert.match(page([steady(1), steady(2)]), /<p class="sub">Slowest first; hover or focus a bar/, 'a short list says nothing about folding');
+  // A short list needs no button.
+  assert.match(page([steady(1), steady(2)]), /id="barmore"[^>]*hidden>/);
+});
+
+test('B: every bar carries the numbers each sort needs, and the gap and ratio are right', () => {
+  const html = page(many(5));
+  // pkg-04: median 25s, p90 225s (one run 200s slower) -> gap 200s, 9x.
+  const row = html.match(/<div class="bar-row"[^>]*data-name="pkg-04"[^>]*>/)[0];
+  assert.match(row, /data-m-med="25" data-m-p90="225" data-m-gap="200" data-m-var="9"/);
+  assert.match(row, /data-t-gap="\+3m 20s" data-t-var="9x"/);
+  assert.match(html, /const NOTES = \{ med: [^}]*gap: 'Bar length is p90 minus median[^}]*var: 'Bar length is p90 divided by median/);
+});
+
+test('B: a Needs attention strip counts what to look at, and each pill filters the Packages table', () => {
+  const html = page([steady(1), steady(2, 'failure')]);
+  assert.match(html, /<div class="attn" id="attn" role="group" aria-label="Needs attention" hidden><span class="lead">Needs attention<\/span>/);
+  assert.match(html, /class="critical" data-f="failing" data-n="1" aria-pressed="false">1 failing now</);
+  for (const k of ['flaky', 'recovered', 'wide']) assert.match(html, new RegExp(`data-f="${k}" data-n="\\d+" aria-pressed="false"`));
+  assert.match(html, /filter === 'wide' \? r\.dataset\.wide === '1'/);
+  assert.match(html, /setFilter\(filter === b\.dataset\.f \? 'all' : b\.dataset\.f\)/, 'pressing a pill again clears it');
+  assert.match(html, /<section class="card wide" id="packages">/);
+  // Nothing wrong: it says so, and every count is zero and muted.
+  const calm = page([steady(1), steady(2)]);
+  assert.match(calm, /<span class="lead">Nothing needs attention<\/span>/);
+  assert.equal((calm.match(/data-n="0"/g) || []).length, 4);
+});
+
+test('B: a wide p90 means the slowest 1 run in 10 takes over twice the median', () => {
+  const html = page(many(5));
+  assert.match(html, /<tr data-name="pkg-04"[^>]*data-wide="1"/);
+  assert.doesNotMatch(html, /<tr data-name="pkg-01"[^>]*data-wide/);
+  assert.match(html, /data-f="wide" data-n="1"/);
+  assert.match(html, /data-f="wide" aria-pressed="false">Wide p90<span class="n">1<\/span>/);
+  assert.equal((page(many(5, false)).match(/data-wide="1"/g) || []).length, 0);
+});
+
+test('B: the Packages table shows 12 rows and one button for the rest', () => {
+  const html = page(many(20));
+  assert.match(html, /const PAGE = 12/);
+  assert.match(html, /r\.hidden = !ok \|\| \(!expanded && n > PAGE\)/);
+  assert.match(html, /<button type="button" class="more" id="pkmore" aria-expanded="false" hidden><\/button>/);
+  assert.equal((html.match(/<tr data-name="pkg-/g) || []).length, 20, 'every row is in the page; no script means no folding');
+  // Sorting and the bar jump must re-apply the page limit.
+  assert.match(html, /if \(table === pkgs\) apply\(\);/);
+  assert.match(html, /q\.value = ''; setFilter\('all'\); expanded = true; apply\(\);/);
+});
+
+test('B: run-by-run has a Failures only toggle, and a point on Run duration still opens its row', () => {
+  const html = page([steady(1), steady(2, 'failure'), steady(3)]);
+  assert.match(html, /<label class="fonly" id="fonlyl" title="Every run that did not pass, cancelled ones included" hidden><input type="checkbox" id="fonly"> Failures only <span class="count">1<\/span><\/label>/);
+  assert.match(html, /r\.hidden = fonly\.checked && r\.cells\[3\]\.dataset\.v === 'success'/);
+  assert.match(html, /if \(tr\.hidden\) \{ fonly\.checked = false; applyRuns\(\); \}/, 'jumping to a passed run switches the filter off');
+});
+
+test('B: long paragraphs became one-line captions with info marks, and the Packages caption fits one line', () => {
+  const html = page([steady(1), steady(2)]);
+  const sub = html.match(/<section class="card wide" id="packages">\s*<h2>Packages<\/h2>\s*<p class="sub">([^<]*(?:<code>[^<]*<\/code>[^<]*)*)<\/p>/)[1];
+  assert.ok(sub.replace(/<[^>]+>/g, '').length < 140, 'one short line, not a paragraph');
+  assert.equal((html.match(/class="tip info"/g) || []).length, 5, 'p90, Flaky, Recovered, Failing and Wide p90');
+  assert.match(renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' }), /\.info::before \{ content: 'i'/);
+});
+
+test('B: a p90 only 1.5x the median is not wide, and exactly 2x is not either', () => {
+  const at = (n, a, b) => run(n, `w${n}`, 'success', [job('mild', 'success', a), job('edge', 'success', b)]);
+  const html = page([at(1, 100, 100), at(2, 100, 100), at(3, 150, 200)]);
+  assert.doesNotMatch(html, /data-name="mild"[^>]*data-wide/, 'median 100, p90 150');
+  assert.doesNotMatch(html, /data-name="edge"[^>]*data-wide/, 'median 100, p90 200: "more than twice" means over 2x');
+  assert.match(html, /data-f="wide" data-n="0"/);
 });
