@@ -195,13 +195,13 @@ Flaky-test issues are opened and closed automatically: see [the `flaky-test` lab
 
 ## Results
 
-Each number links to where it comes from. The CI figures are as of 2026-12-21; the live dashboard always has today's.
+Each number links to where it comes from. The CI figures are as of 2026-12-23; the live dashboard always has today's.
 
 | Result | Number | Source |
 |---|---|---|
-| CI jobs passing on main | 60 of 60 (every package has at least one job; the rest are lint, type-check, test shards, the ZAP scan and similar) | [CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/) |
-| CI runs fully green on main | 96.2%: 25 of the 26 runs in the dashboard's window | [CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/) |
-| Flaky job results | 3 job results in 79 runs on all branches, one cause: an unpinned dependency, [fixed in PR #244](https://github.com/rizvihiqrar/qa-automation-platform/pull/244) | [CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/) |
+| CI jobs passing on main | 61 of 61 (every package has at least one job; the rest are lint, type-check, test shards, the ZAP scan and similar) | [CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/) |
+| CI runs fully green on main | 94.7%: 18 of the 19 runs in the dashboard's window | [CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/) |
+| Flaky job results | 0 job results in 76 runs on all branches; the last flakiness had one cause, an unpinned dependency, [fixed in PR #244](https://github.com/rizvihiqrar/qa-automation-platform/pull/244) | [CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/) |
 | Mutation score, shopping cart module | 89.2% (198 of 222 changes caught) | [mutation-testing-demo](packages/mutation-testing-demo/README.md) |
 | Mutation score, AI-written discount code | 93.9% of 412 changes caught by designed cases and properties together | [scoreboard](docs/ai-written-code/scoreboard.md#and-mutation-testing) |
 | Flaky-test tracking | Last 14 runs on main; catches a test failing 1 run in 5 about 96% of the time, 1 in 100 only 13% | [flaky-test-analyzer](packages/flaky-test-analyzer#how-sure-are-we-run-to-run-variance) |
