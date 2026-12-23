@@ -437,3 +437,17 @@ test('a time is shown for people, not as raw ISO text', () => {
   assert.equal(stamp(undefined), 'unknown');
   assert.equal(stamp('not a time'), 'not a time');
 });
+
+test('review fixes: every slow run is counted, a run with no job data is not a dip, and the saved theme is set before the first paint', () => {
+  const many = [steady(1), steady(2), steady(3), steady(4), steady(5), steady(6, 'success', 400), steady(7, 'success', 410), steady(8, 'success', 420), steady(9, 'success', 430), steady(10, 'success', 440)];
+  const html = page(many);
+  assert.match(html, /5 slow runs \(over 2x median\)/);
+  assert.equal((html.match(/class="slow-ring"/g) || []).length, 3, 'the chart marks only the three slowest');
+  const m = computeMetrics([steady(1), steady(2)]);
+  m.trend[1].jobPassPct = null;
+  const out = renderHtml(m, { repo: 'o/r', generatedAt: '' });
+  assert.match(out, /<i class="" title="Run #2/);
+  const head = out.split('</head>')[0];
+  assert.match(head, /localStorage\.getItem\('ci-theme'\)/);
+  assert.match(out, /id="theme"[^>]*hidden>/);
+});

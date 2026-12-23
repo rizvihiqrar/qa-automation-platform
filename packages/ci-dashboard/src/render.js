@@ -207,8 +207,9 @@ export function renderHtml(metrics, { repo, generatedAt, reportsHref = null, tra
   const minPts = trend.map((t) => ({ y: t.minutes, label: `#${t.number}`, date: day(t.createdAt) }));
   // A run that took more than twice the median is marked. The page says how long it took, never why: it does not know.
   const median = overall.medianRunMinutes;
-  const slow = median ? minPts.map((p, i) => ({ ...p, i })).filter((p) => p.y !== null && p.y > 2 * median).sort((a, b) => b.y - a.y).slice(0, 3)
-    .map((p) => ({ ...p, text: `Run ${p.label}: ${Math.round(p.y * 10) / 10} min, ${Math.round((p.y / median) * 10) / 10}x the median` })) : [];
+  const slowAll = median ? minPts.map((p, i) => ({ ...p, i })).filter((p) => p.y !== null && p.y > 2 * median).sort((a, b) => b.y - a.y) : [];
+  const slow = slowAll.slice(0, 3)
+    .map((p) => ({ ...p, text: `Run ${p.label}: ${Math.round(p.y * 10) / 10} min, ${Math.round((p.y / median) * 10) / 10}x the median` }));
   const passed = trend.filter((t) => t.conclusion === 'success').length;
   const failingNames = packages.filter((p) => p.latest === 'failure').map((p) => p.name);
   const flaky = overall.flakyJobs;
@@ -217,7 +218,7 @@ export function renderHtml(metrics, { repo, generatedAt, reportsHref = null, tra
   const health = failing > 0 ? { cls: 'critical', icon: '✕', label: 'Needs attention' } : flaky > 0 || (lastRun && lastRun.conclusion !== 'success') ? { cls: 'warning', icon: '!', label: 'Watch' } : { cls: 'good', icon: '✓', label: 'Healthy' };
   const banner = `<p class="banner ${health.cls}" role="status"><span class="icon" aria-hidden="true">${health.icon}</span><span><strong>${health.label}:</strong> ${passed}/${trend.length} ${esc(overall.branch)} runs passed (${failing} failing, ${flaky} flaky)${failing > 0 ? `. Failing now: ${esc(failingNames.slice(0, 3).join(', '))}${failingNames.length > 3 ? ` and ${failingNames.length - 3} more` : ''}` : ''} · ${overall.jobs} CI jobs${overall.distinctPackages != null ? ` across ${overall.distinctPackages} packages` : ''} · Updated ${esc(day(generatedAt))}</span></p>`;
   const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
-  const dots = trend.map((t) => `<i class="${t.conclusion !== 'success' ? 'critical' : t.jobPassPct < 100 ? 'warning' : ''}" title="Run #${t.number} · ${esc(fmtPct(t.jobPassPct))} of jobs passed"></i>`).join('');
+  const dots = trend.map((t) => `<i class="${t.conclusion !== 'success' ? 'critical' : t.jobPassPct !== null && t.jobPassPct < 100 ? 'warning' : ''}" title="Run #${t.number} · ${esc(fmtPct(t.jobPassPct))} of jobs passed"></i>`).join('');
   const passCard = `<section class="card passcard" aria-labelledby="pass-h">
     <h2 id="pass-h">Job pass rate</h2><p class="sub">Share of package jobs that passed in the latest run</p>
     <div class="pr-big ${pctClass(lastRun?.jobPassPct ?? null)}">${esc(fmtPct(lastRun?.jobPassPct ?? null))}</div>
@@ -230,7 +231,7 @@ export function renderHtml(metrics, { repo, generatedAt, reportsHref = null, tra
   const tiles = [
     [`CI runs on ${overall.branch}`, String(overall.runs), '', `Last ${overall.runs} commits`, ''],
     ['Runs fully green', fmtPct(overall.runPassRate), pctClass(overall.runPassRate), `${passed === trend.length ? '✓ ' : ''}${passed}/${trend.length} passing`, ''],
-    ['Median run time', overall.medianRunMinutes === null ? '—' : `${overall.medianRunMinutes} min`, slow.length ? 'warning' : 'good', slow.length ? `! ${slow.length} slow run${slow.length === 1 ? '' : 's'} (over 2x median)` : '✓ No slow runs', ''],
+    ['Median run time', overall.medianRunMinutes === null ? '—' : `${overall.medianRunMinutes} min`, slowAll.length ? 'warning' : 'good', slowAll.length ? `! ${slowAll.length} slow run${slowAll.length === 1 ? '' : 's'} (over 2x median)` : '✓ No slow runs', ''],
     ['Failing now', String(failing), failing ? 'critical' : 'good', failing ? `✕ ${failing} failing` : '✓ Stable', ''],
     ['Flaky job results', String(flaky), flaky ? 'warning' : 'good', flaky ? `! ${flaky} flaky` : '✓ No flakiness', FLAKY_TIP],
   ];
@@ -247,6 +248,7 @@ export function renderHtml(metrics, { repo, generatedAt, reportsHref = null, tra
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CI Dashboard</title>
+<script>try { const t = localStorage.getItem('ci-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) { /* storage blocked */ }</script>
 <style>
 ${PAGE_STYLE}
 </style>
@@ -254,7 +256,7 @@ ${PAGE_STYLE}
 <body>
 <div class="viz-root">
 <div class="wrap">
-  <div class="titlebar"><h1>CI Dashboard</h1><button type="button" id="theme" class="theme-btn" aria-label="Switch to dark mode" title="Switch to dark mode">${SUN}</button></div>
+  <div class="titlebar"><h1>CI Dashboard</h1><button type="button" id="theme" class="theme-btn" aria-label="Switch to dark mode" title="Switch to dark mode" hidden>${SUN}</button></div>
   ${banner}
   <p class="lede">Results of the last ${overall.runs} CI runs on <code>${esc(overall.branch)}</code> of <strong>${esc(repo)}</strong>, across ${overall.distinctPackages != null ? `${overall.jobs} CI jobs from ${overall.distinctPackages} package${overall.distinctPackages === 1 ? '' : 's'}` : `${overall.jobs} CI jobs`}${overall.otherRuns ? `; ${overall.otherRuns} runs on other branches were checked for flaky jobs only` : ''}. Generated ${esc(day(generatedAt))}.${reportsHref ? ` <a href="${esc(reportsHref)}">Test reports from the latest run</a>.` : ''}${tracesHref ? ` <a href="${esc(tracesHref)}">Every AI test with its Langfuse trace</a>.` : ''}</p>
 
@@ -308,6 +310,7 @@ ${PAGE_STYLE}
   try { const t = localStorage.getItem('ci-theme'); if (t) root.dataset.theme = t; } catch (e) { /* storage blocked: follow the system */ }
   btn.addEventListener('click', () => { const t = dark() ? 'light' : 'dark'; root.dataset.theme = t; try { localStorage.setItem('ci-theme', t); } catch (e) { /* not saved */ } paint(); });
   paint();
+  btn.hidden = false;
   const data = ${chartData};
   const tip = document.createElement('div');
   tip.className = 'tooltip';
