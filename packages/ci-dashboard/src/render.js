@@ -163,6 +163,24 @@ tr.hl > td { background: color-mix(in srgb, var(--series-1) 14%, transparent); }
 .bar-row[data-name] { cursor: pointer; }
 .hit { cursor: pointer; }
 .none { color: var(--text-muted); font-size: 14px; margin: 10px 0; }
+.attn { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 0 0 16px; padding: 10px 14px; border-radius: 12px; background: var(--surface-1); box-shadow: 0 0 0 1px var(--ring); }
+.attn .lead { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-right: 4px; }
+.attn button { font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--ring); background: var(--surface-1); color: var(--text-primary); cursor: pointer; }
+.attn button.critical { border-color: color-mix(in srgb, var(--critical) 60%, var(--ring)); background: color-mix(in srgb, var(--critical) 10%, var(--surface-1)); }
+.attn button.warning { border-color: color-mix(in srgb, var(--warning) 60%, var(--ring)); background: color-mix(in srgb, var(--warning) 12%, var(--surface-1)); }
+.attn button[data-n="0"] { color: var(--text-muted); background: none; }
+.attn button[aria-pressed=true] { outline: 2px solid var(--series-1); outline-offset: 1px; }
+.attn button:focus-visible, .more:focus-visible, .fonly input:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.bar-tools { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 0 0 12px; font-size: 13px; color: var(--text-secondary); }
+.bar-tools label { display: inline-flex; align-items: center; gap: 6px; }
+.bar-tools select { font: inherit; font-size: 14px; color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--ring); border-radius: 10px; padding: 6px 10px; }
+.bar-tools select:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.more { font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--ring); background: var(--surface-1); color: var(--text-primary); cursor: pointer; }
+.more:hover { border-color: var(--axis); }
+.pkmore { margin: 10px 0 0; }
+.fonly { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary); margin: 8px 0; }
+.info::before { content: 'i'; display: inline-grid; place-items: center; width: 14px; height: 14px; margin-right: 5px; border-radius: 50%; border: 1px solid var(--text-muted); color: var(--text-muted); font-size: 10px; font-style: italic; font-weight: 700; vertical-align: 1px; }
+.how .info { margin-right: 14px; white-space: nowrap; }
 footer { color: var(--text-muted); font-size: 13px; margin-top: 24px; }`;
 
 // Round an axis maximum up to a clean number.
@@ -205,13 +223,19 @@ function lineChart({ id, title, subtitle, points, yMax, format, wide = false, me
 
 // Horizontal bars as HTML rather than SVG, so labels stay at the page's text size
 // at any width (a scaled SVG made them huge on desktop and tiny on phones).
+const TOP = 8;
 function barChart({ title, subtitle, rows }) {
   const max = niceMax(Math.max(...rows.map((r) => r.value ?? 0), 1));
   return `
   <figure class="card wide">
     <figcaption><h2>${esc(title)}</h2><p class="sub">${esc(subtitle)}</p></figcaption>
-    <div class="plot bars" role="list" aria-label="${esc(title)}">
-      ${rows.map((r) => `<div class="bar-row" role="listitem" tabindex="0" data-name="${esc(r.name)}" data-value="${esc(fmtSec(r.value))}" data-p90="${esc(fmtSec(r.p90))}">
+    <div class="bar-tools" id="bar-tools" hidden>
+      <label>Sort by <select id="barsel" aria-label="Sort the bars"><option value="med">Slowest median</option><option value="p90">Highest p90</option><option value="gap">Highest p90 spread</option><option value="var">Most variable</option></select></label>
+      <button type="button" class="more" id="barmore" aria-expanded="false"${rows.length <= TOP ? ' hidden' : ''}>Show all ${rows.length} packages</button>
+      <span id="barnote" aria-live="polite">Bar length is the median job time.</span>
+    </div>
+    <div class="plot bars" id="bars" role="list" aria-label="${esc(title)}">
+      ${rows.map((r) => `<div class="bar-row" role="listitem" tabindex="0" data-name="${esc(r.name)}" data-value="${esc(fmtSec(r.value))}" data-p90="${esc(fmtSec(r.p90))}" data-m-med="${r.value ?? -1}" data-m-p90="${r.p90 ?? -1}" data-m-gap="${r.gap ?? -1}" data-m-var="${r.ratio ?? -1}" data-t-med="${esc(fmtSec(r.value))}" data-t-p90="${esc(fmtSec(r.p90))}" data-t-gap="${r.gap === null ? '—' : '+' + esc(fmtSec(r.gap))}" data-t-var="${r.ratio === null ? '—' : r.ratio + 'x'}">
         <span class="cat">${esc(r.name)}</span>
         <span class="track"><span class="bar" style="width:${(((r.value ?? 0) / max) * 100).toFixed(1)}%"></span><span class="value">${esc(fmtSec(r.value))}</span></span>
       </div>`).join('')}
@@ -262,7 +286,8 @@ export function renderHtml(metrics, { repo, generatedAt, reportsHref = null, tra
   </section>`;
   // Each tile: [label, value, colour, badge, tooltip]. Colour is never the only signal: the badge says it in words.
   const FAILING_TIP = `Packages whose latest run on ${overall.branch} failed. A run that failed earlier and has since passed does not count here; it shows as a red mark on Run duration and in the run list.`;
-  const FLAKY_TIP = 'Failed once, then passed on the same commit.';
+  const FLAKY_TIP = 'Failed, then passed on a re-run or on the same commit, on any branch.';
+  const P90_TIP = '90% of runs finish faster than this.';
   const tiles = [
     [`CI runs on ${overall.branch}`, String(overall.runs), '', `Last ${overall.runs} commits`, ''],
     ['Runs fully green', fmtPct(overall.runPassRate), pctClass(overall.runPassRate), `${passed === trend.length ? '✓ ' : ''}${passed}/${trend.length} passing`, ''],
@@ -272,17 +297,24 @@ export function renderHtml(metrics, { repo, generatedAt, reportsHref = null, tra
   ];
   const groupOf = (p) => (p.latest === 'failure' ? 'failing' : p.flaky > 0 ? 'flaky' : p.passRate !== null && p.passRate < 100 ? 'recovered' : 'stable');
   const slowNames = new Set([...packages].sort((a, b) => (b.medianSeconds ?? 0) - (a.medianSeconds ?? 0)).slice(0, 5).map((p) => p.name));
-  const counts = { all: packages.length, slowest: slowNames.size, failing: 0, flaky: 0, recovered: 0 };
+  // A wide p90: the slowest 1 run in 10 takes more than twice the median, so the time is hard to predict.
+  const isWide = (p) => p.p90Seconds !== null && p.medianSeconds > 0 && p.p90Seconds > 2 * p.medianSeconds;
+  const counts = { all: packages.length, slowest: slowNames.size, failing: 0, flaky: 0, recovered: 0, wide: packages.filter(isWide).length };
   for (const p of packages) { const g = groupOf(p); if (counts[g] !== undefined) counts[g] += 1; }
+  const needs = counts.failing + counts.flaky + counts.recovered + counts.wide;
+  const attn = `<div class="attn" id="attn" role="group" aria-label="Needs attention" hidden><span class="lead">${needs ? 'Needs attention' : 'Nothing needs attention'}</span>${[
+    ['failing', 'failing now', 'critical'], ['flaky', 'flaky', 'warning'], ['recovered', 'recovered', ''], ['wide', 'with a wide p90', ''],
+  ].map(([k, l, c]) => `<button type="button" class="${counts[k] ? c : ''}" data-f="${k}" data-n="${counts[k]}" aria-pressed="false">${counts[k]} ${l}</button>`).join('')}</div>`;
+  const info = (label, tip) => `<span class="tip info" tabindex="0" data-tip="${esc(tip)}">${esc(label)}</span>`;
   const toolbar = `<div class="tools" id="tools" hidden>
       <input type="search" id="q" placeholder="Search packages" aria-label="Search packages" autocomplete="off">
-      <div class="pills" role="group" aria-label="Filter by status">${['all', 'slowest', 'failing', 'flaky', 'recovered'].map((k) => `<button type="button" class="pill" data-f="${k}" aria-pressed="${k === 'all'}">${k[0].toUpperCase() + k.slice(1)}<span class="n">${counts[k]}</span></button>`).join('')}</div>
+      <div class="pills" role="group" aria-label="Filter by status">${['all', 'slowest', 'failing', 'flaky', 'recovered', 'wide'].map((k) => `<button type="button" class="pill" data-f="${k}" aria-pressed="${k === 'all'}">${k === 'wide' ? 'Wide p90' : k[0].toUpperCase() + k.slice(1)}<span class="n">${counts[k]}</span></button>`).join('')}</div>
       <label class="sortsel">Sort by <select id="sortsel" aria-label="Sort packages"><option value="">Default</option><option value="0">Package</option><option value="1">Pass rate</option><option value="3">Median</option><option value="4">p90</option><option value="5">Status</option></select></label>
       <span class="shown" id="shown" aria-live="polite"></span>
     </div>
     <p class="none" id="none" hidden>No packages match. Clear the search or choose All.</p>`;
   const byDuration = [...packages].sort((a, b) => (b.medianSeconds ?? 0) - (a.medianSeconds ?? 0))
-    .map((p) => ({ name: p.name, value: p.medianSeconds, p90: p.p90Seconds }));
+    .map((p) => ({ name: p.name, value: p.medianSeconds, p90: p.p90Seconds, gap: p.p90Seconds !== null && p.medianSeconds !== null ? p.p90Seconds - p.medianSeconds : null, ratio: p.p90Seconds !== null && p.medianSeconds > 0 ? Math.round((p.p90Seconds / p.medianSeconds) * 10) / 10 : null }));
   // Data for the tooltip script; "<" is escaped so the JSON can't close the script tag.
   const chartData = JSON.stringify({
     minutes: { points: minPts, unit: 'min' },
@@ -310,33 +342,37 @@ ${PAGE_STYLE}
     ${tiles.map(([l, v, c, b, tip]) => `<div class="tile ${c}"><div class="label">${tip ? `<span class="tip" tabindex="0" data-tip="${esc(tip)}">${esc(l)}</span>` : esc(l)}</div><div class="value">${esc(v)}</div><span class="badge">${esc(b)}</span></div>`).join('')}
   </section>
 
+  ${attn}
+
   <section class="charts top">
     ${lineChart({ id: 'minutes', title: 'Run duration', subtitle: `Wall-clock minutes per CI run (${minPts[0]?.label ?? ''} to ${minPts.at(-1)?.label ?? ''}); the dashed line is the median`, points: minPts, yMax: niceMax(Math.max(...minPts.map((p) => p.y ?? 0), median ?? 0, 1)), format: (v) => `${Math.round(v * 10) / 10} min`, wide: true, median, slow, fails })}
     ${passCard}
   </section>
 
-  ${barChart({ title: 'Median job time by package', subtitle: 'Slowest first; hover or focus a bar for the 90th percentile', rows: byDuration })}
+  ${barChart({ title: 'Median job time by package', subtitle: byDuration.length > TOP ? `Slowest first, ${TOP} at a time with Show all for the rest; hover or focus a bar for the 90th percentile` : 'Slowest first; hover or focus a bar for the 90th percentile', rows: byDuration })}
 
   ${monitoringHtml}
 
-  <section class="card wide">
+  <section class="card wide" id="packages">
     <h2>Packages</h2>
-    <p class="sub">Pass rate over the analyzed runs on <code>${esc(overall.branch)}</code>, where a failure means something is broken (a failure on a feature branch is usually a change still in progress). Flaky counts jobs on any branch that failed then passed on a re-run, or failed and passed on the same commit. Status is the package now: <strong>Failing</strong> if its latest run on <code>${esc(overall.branch)}</code> failed, <strong>Flaky</strong> if it failed and passed on the same commit, <strong>Recovered</strong> if it failed earlier in the window and has passed since, otherwise <strong>Stable</strong>.</p>
-    <p class="how"><strong>How to read this:</strong> p90 means 90% of runs finish faster than this. Flaky means failed once, then passed on the same commit.</p>
+    <p class="sub">Pass rate over the last ${overall.runs} runs on <code>${esc(overall.branch)}</code>; a failure on a feature branch does not count. Status is how a package stands now.</p>
+    <p class="how">${info('p90', P90_TIP)}${info('Flaky', FLAKY_TIP)}${info('Recovered', `Failed earlier in these ${overall.runs} runs and has passed since.`)}${info('Failing', `Its latest run on ${overall.branch} failed.`)}${info('Wide p90', 'The slowest 1 run in 10 takes more than twice the median, so the time is hard to predict.')}</p>
     ${toolbar}
     <div class="table-wrap">
     <table class="stack" id="pkgs">
-      <thead><tr><th data-sort="text">Package</th><th data-sort="num">Pass rate</th><th class="num" data-sort="num">Results</th><th class="num" data-sort="num">Median</th><th class="num" data-sort="num"><span class="tip" tabindex="0" data-tip="90% of runs finish faster than this.">p90</span></th><th data-sort="text">Status</th><th data-sort="num">Last failure</th></tr></thead>
+      <thead><tr><th data-sort="text">Package</th><th data-sort="num">Pass rate</th><th class="num" data-sort="num">Results</th><th class="num" data-sort="num">Median</th><th class="num" data-sort="num"><span class="tip" tabindex="0" data-tip="${P90_TIP}">p90</span></th><th data-sort="text">Status</th><th data-sort="num">Last failure</th></tr></thead>
       <tbody>
       ${packages.map((p) => {
         const s = statusOf(p);
-        return `<tr data-name="${esc(p.name)}" data-group="${groupOf(p)}"${slowNames.has(p.name) ? ' data-slow="1"' : ''}><td data-v="${esc(p.name)}">${esc(p.name)}</td><td data-label="Pass rate" data-v="${p.passRate ?? -1}"><span class="meter" aria-hidden="true"><span style="width:${p.passRate ?? 0}%"></span></span>${esc(fmtPct(p.passRate))}</td><td class="num" data-label="Results" data-v="${p.results}">${p.results}</td><td class="num" data-label="Median" data-v="${p.medianSeconds ?? -1}">${esc(fmtSec(p.medianSeconds))}</td><td class="num" data-label="p90" data-v="${p.p90Seconds ?? -1}">${esc(fmtSec(p.p90Seconds))}</td><td data-label="Status" data-v="${esc(s.label)}"><span class="status ${s.cls}"><span class="icon" aria-hidden="true">${s.icon}</span>${esc(s.label)}</span></td><td data-label="Last failure" data-v="${p.lastFailure ? Date.parse(p.lastFailure) || 0 : 0}">${esc(day(p.lastFailure))}</td></tr>`;
+        return `<tr data-name="${esc(p.name)}" data-group="${groupOf(p)}"${slowNames.has(p.name) ? ' data-slow="1"' : ''}${isWide(p) ? ' data-wide="1"' : ''}><td data-v="${esc(p.name)}">${esc(p.name)}</td><td data-label="Pass rate" data-v="${p.passRate ?? -1}"><span class="meter" aria-hidden="true"><span style="width:${p.passRate ?? 0}%"></span></span>${esc(fmtPct(p.passRate))}</td><td class="num" data-label="Results" data-v="${p.results}">${p.results}</td><td class="num" data-label="Median" data-v="${p.medianSeconds ?? -1}">${esc(fmtSec(p.medianSeconds))}</td><td class="num" data-label="p90" data-v="${p.p90Seconds ?? -1}">${esc(fmtSec(p.p90Seconds))}</td><td data-label="Status" data-v="${esc(s.label)}"><span class="status ${s.cls}"><span class="icon" aria-hidden="true">${s.icon}</span>${esc(s.label)}</span></td><td data-label="Last failure" data-v="${p.lastFailure ? Date.parse(p.lastFailure) || 0 : 0}">${esc(day(p.lastFailure))}</td></tr>`;
       }).join('')}
       </tbody>
     </table>
     </div>
+    <p class="pkmore"><button type="button" class="more" id="pkmore" aria-expanded="false" hidden></button></p>
     <details>
       <summary>Show run-by-run data <span class="count">${trend.length} runs</span></summary>
+      <label class="fonly" id="fonlyl" title="Every run that did not pass, cancelled ones included" hidden><input type="checkbox" id="fonly"> Failures only <span class="count">${failedRuns.length}</span></label>
       <div class="table-wrap"><table class="stack" id="runs">
         <thead><tr><th data-sort="num">Run</th><th data-sort="num">Date</th><th data-sort="text">Trigger</th><th data-sort="text">Result</th><th class="num" data-sort="num">Jobs passed</th><th class="num" data-sort="num">Minutes</th></tr></thead>
         <tbody>${trend.map((t) => `<tr id="run-${t.number}"><td data-v="${t.number}">#${t.number}</td><td data-label="Date" data-v="${Date.parse(t.createdAt) || 0}">${esc(day(t.createdAt))}</td><td data-label="Trigger" data-v="${esc(t.event)}">${esc(t.event)}</td><td data-label="Result" data-v="${esc(t.conclusion)}">${esc(t.conclusion)}</td><td class="num" data-label="Jobs passed" data-v="${t.jobPassPct ?? -1}">${esc(fmtPct(t.jobPassPct))}</td><td class="num" data-label="Minutes" data-v="${t.minutes ?? -1}">${t.minutes ?? '—'}</td></tr>`).join('')}</tbody>
@@ -416,25 +452,40 @@ ${PAGE_STYLE}
   const pkgs = document.getElementById('pkgs'), runs = document.getElementById('runs');
   const q = document.getElementById('q'), tools = document.getElementById('tools'), none = document.getElementById('none'), shown = document.getElementById('shown');
   const sel = document.getElementById('sortsel');
-  let filter = 'all';
+  const PAGE = 12, attnBox = document.getElementById('attn'), more = document.getElementById('pkmore');
+  let filter = 'all', expanded = false;
   const pkgRows = () => [...pkgs.tBodies[0].rows];
   pkgRows().forEach((r, i) => { r.dataset.i = i; });
+  const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+  // Twelve rows at a time: the rest wait behind one button, so the table never runs off the screen.
   function apply() {
     const term = q.value.trim().toLowerCase();
-    let n = 0;
+    let n = 0, vis = 0;
     for (const r of pkgRows()) {
-      const ok = (!term || r.dataset.name.toLowerCase().includes(term)) && (filter === 'all' || (filter === 'slowest' ? r.dataset.slow === '1' : r.dataset.group === filter));
-      r.hidden = !ok; if (ok) n++;
+      const ok = (!term || r.dataset.name.toLowerCase().includes(term)) && (filter === 'all' || (filter === 'slowest' ? r.dataset.slow === '1' : filter === 'wide' ? r.dataset.wide === '1' : r.dataset.group === filter));
+      if (ok) n++;
+      r.hidden = !ok || (!expanded && n > PAGE);
+      if (!r.hidden) vis++;
     }
-    shown.textContent = n + ' of ' + pkgRows().length + ' shown';
+    shown.textContent = vis + ' of ' + pkgRows().length + ' shown';
     none.hidden = n > 0;
+    more.hidden = n <= PAGE;
+    more.textContent = expanded ? 'Show first ' + PAGE : 'Show all ' + n;
+    more.setAttribute('aria-expanded', String(expanded));
   }
-  tools.hidden = false;
-  q.addEventListener('input', apply);
-  tools.querySelectorAll('.pill').forEach((b) => b.addEventListener('click', () => {
-    filter = b.dataset.f;
-    tools.querySelectorAll('.pill').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  function setFilter(f) {
+    filter = f; expanded = false;
+    document.querySelectorAll('.pill, #attn button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.f === f)));
     apply();
+  }
+  tools.hidden = false; attnBox.hidden = false;
+  q.addEventListener('input', () => { expanded = false; apply(); });
+  more.addEventListener('click', () => { expanded = !expanded; apply(); });
+  tools.querySelectorAll('.pill').forEach((b) => b.addEventListener('click', () => setFilter(b.dataset.f)));
+  // A pill in the Needs attention strip filters the table below; pressing it again clears the filter.
+  attnBox.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+    setFilter(filter === b.dataset.f ? 'all' : b.dataset.f);
+    document.getElementById('packages').scrollIntoView({ block: 'start', behavior: smooth() });
   }));
   function sortBy(table, col, dir) {
     const th = table.tHead.rows[0].cells[col], num = th.dataset.sort === 'num';
@@ -444,6 +495,7 @@ ${PAGE_STYLE}
       return (num ? Number(x) - Number(y) : x.localeCompare(y)) * (dir === 'ascending' ? 1 : -1);
     });
     rows.forEach((r) => body.append(r));
+    if (table === pkgs) apply();
     if (table === pkgs) sel.value = [0, 1, 3, 4, 5].includes(col) && dir === (th.dataset.sort === 'num' ? 'descending' : 'ascending') ? String(col) : '';
     [...table.tHead.rows[0].cells].forEach((c) => { if (c === th) c.setAttribute('aria-sort', dir); else c.removeAttribute('aria-sort'); });
   }
@@ -465,12 +517,43 @@ ${PAGE_STYLE}
       const body = pkgs.tBodies[0];
       pkgRows().sort((a, b) => a.dataset.i - b.dataset.i).forEach((r) => body.append(r));
       [...pkgs.tHead.rows[0].cells].forEach((c) => c.removeAttribute('aria-sort'));
+      apply();
       return;
     }
     const col = Number(e.target.value);
     sortBy(pkgs, col, pkgs.tHead.rows[0].cells[col].dataset.sort === 'num' ? 'descending' : 'ascending');
   });
   apply();
+
+  // Run-by-run: Failures only hides every run that passed.
+  const fonly = document.getElementById('fonly');
+  const applyRuns = () => [...runs.tBodies[0].rows].forEach((r) => { r.hidden = fonly.checked && r.cells[3].dataset.v === 'success'; });
+  fonly.addEventListener('change', applyRuns);
+  document.getElementById('fonlyl').hidden = false;
+
+  // Median job time by package: the top 8, re-sorted and re-scaled by the metric chosen.
+  const bars = [...document.querySelectorAll('#bars .bar-row')], barsel = document.getElementById('barsel'), barmore = document.getElementById('barmore');
+  const NOTES = { med: 'Bar length is the median job time.', p90: 'Bar length is the 90th percentile: 9 runs in 10 finish faster.', gap: 'Bar length is p90 minus median: how much slower the slow runs are.', var: 'Bar length is p90 divided by median: 1.0x means steady.' };
+  let allBars = false;
+  function paintBars() {
+    const m = barsel.value, val = (r) => Number(r.dataset['m' + m[0].toUpperCase() + m.slice(1)]);
+    const sorted = [...bars].sort((a, b) => val(b) - val(a));
+    const max = Math.max(...sorted.map(val), 1);
+    const body = document.getElementById('bars');
+    sorted.forEach((r, i) => {
+      body.append(r);
+      r.querySelector('.bar').style.width = (Math.max(val(r), 0) / max * 100).toFixed(1) + '%';
+      r.querySelector('.value').textContent = r.dataset['t' + m[0].toUpperCase() + m.slice(1)];
+      r.hidden = !allBars && i >= ${TOP};
+    });
+    document.getElementById('barnote').textContent = NOTES[m];
+    barmore.textContent = allBars ? 'Show the top ${TOP}' : 'Show all ' + bars.length + ' packages';
+    barmore.setAttribute('aria-expanded', String(allBars));
+  }
+  barsel.addEventListener('change', paintBars);
+  barmore.addEventListener('click', () => { allBars = !allBars; paintBars(); });
+  paintBars();
+  document.getElementById('bar-tools').hidden = false;
 
   // Cross-highlight: a bar jumps to its package row, a point on Run duration to its run row.
   function flash(el) {
@@ -480,9 +563,7 @@ ${PAGE_STYLE}
   }
   document.querySelectorAll('.bar-row').forEach((row) => {
     const go = () => {
-      q.value = ''; filter = 'all';
-      tools.querySelectorAll('.pill').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.f === 'all')));
-      apply();
+      q.value = ''; setFilter('all'); expanded = true; apply();
       const tr = pkgRows().find((r) => r.dataset.name === row.dataset.name);
       if (tr) { flash(tr); row.classList.add('hl'); }
     };
@@ -495,6 +576,7 @@ ${PAGE_STYLE}
       const tr = document.getElementById('run-' + String(pts[i].label).replace('#', ''));
       if (!tr) return;
       tr.closest('details').open = true;
+      if (tr.hidden) { fonly.checked = false; applyRuns(); }
       flash(tr);
     };
     hit.addEventListener('click', (e) => {
