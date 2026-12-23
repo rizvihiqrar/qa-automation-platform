@@ -84,7 +84,9 @@ svg { width: 100%; height: auto; display: block; overflow: visible; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--grid); }
 th { color: var(--text-secondary); font-weight: 600; }
-td.num { text-align: right; font-variant-numeric: tabular-nums; }
+th.num, td.num { text-align: right; }
+td.num { font-variant-numeric: tabular-nums; }
+@media (min-width: 721px) { th.num + th:not(.num), td.num + td:not(.num) { padding-left: 24px; } } /* a number column never touches the next text column */
 .meter { display: inline-block; width: 64px; height: 6px; border-radius: 3px; background: var(--meter-track); vertical-align: middle; margin-right: 8px; overflow: hidden; }
 .meter span { display: block; height: 100%; background: var(--series-1); }
 .status { white-space: nowrap; }
