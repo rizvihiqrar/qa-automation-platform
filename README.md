@@ -35,7 +35,7 @@ Each folder under `packages/` is a small project that either tests something (a 
 
 ## At a glance
 
-- **Scale:** 39 packages, about 3,320 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
+- **Scale:** 39 packages, about 3,390 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
 - **Live:** a [CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/) of pass rate, run time and flaky jobs, rebuilt after every run on main
 - **Flaky tests:** tracked across the last 14 runs, one GitHub issue each, opened and closed automatically
 - **AI tests reviewed** before they count, and an AI grader checked against a person’s answers
@@ -120,7 +120,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 
 | Package | What it does | Checks |
 |---|---|---:|
-| [ci-dashboard](packages/ci-dashboard) | Live page of CI health, published reports, traceability matrix and uptime of four sites. | 125 |
+| [ci-dashboard](packages/ci-dashboard) | Live page of CI health, published reports, traceability matrix and uptime of four sites. | 128 |
 | [synthetic-monitor](packages/synthetic-monitor) | A real browser checks four public sites every 30 minutes and files its own issues. | 56 |
 | [ci-and-flaky-tooling](packages/ci-and-flaky-tooling) | A manager’s quality report, a quality gate policy file and a CI cost audit. | 124 |
 | [mutation-testing-demo](packages/mutation-testing-demo) | Deliberately breaks code to prove the tests notice: 89.2% of changes caught. | 89 |

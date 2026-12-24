@@ -199,6 +199,32 @@ export function tracesEntry(rows) {
   return r?.entry && !r.withheld ? `${TRACES_SUITE}/${r.entry}` : null;
 }
 
+/**
+ * The numbers for the summary strip and the filter pills.
+ * @param {ReportRow[]} rows
+ */
+export function summarizeReports(rows) {
+  const published = rows.filter((r) => r.entry && !r.withheld).length;
+  return { suites: rows.length, passed: rows.filter((r) => r.result === 'success').length, published, without: rows.length - published };
+}
+
+// Filter pills for the table. They stay hidden until this runs, so without scripts every row shows.
+const FILTER_SCRIPT = `<script>
+(() => {
+  const tools = document.getElementById('tools'), none = document.getElementById('none');
+  if (!tools) return;
+  const rows = [...document.querySelectorAll('tbody tr[data-report]')], pills = [...tools.querySelectorAll('.pill')];
+  const set = (f) => {
+    let shown = 0;
+    rows.forEach((r) => { const ok = f === 'all' || r.dataset.report === f; r.hidden = !ok; if (ok) shown += 1; });
+    pills.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.f === f)));
+    none.hidden = shown > 0;
+  };
+  pills.forEach((p) => p.addEventListener('click', () => set(p.dataset.f)));
+  tools.hidden = false;
+})();
+</script>`;
+
 const RESULT = /** @type {Record<string, { cls: string, icon: string, label: string }>} */ ({
   success: { cls: 'good', icon: '✓', label: 'Passed' },
   failure: { cls: 'critical', icon: '✕', label: 'Failed' },
@@ -218,6 +244,18 @@ export function renderReportsPage(rows, { repo, run, generatedAt, traceabilityHr
     if (!r.entry) return 'No page to show';
     return r.redactions ? `${r.redactions} token${r.redactions === 1 ? '' : 's'} redacted` : '';
   };
+  const published = (/** @type {ReportRow} */ r) => Boolean(r.entry && !r.withheld);
+  const counts = summarizeReports(rows);
+  const tiles = [
+    ['Suites passed', `${counts.passed}/${counts.suites}`, counts.suites === 0 ? '' : counts.passed === counts.suites ? 'good' : 'critical', 'in this CI run'],
+    ['Reports published', String(counts.published), counts.published > 0 ? 'good' : '', 'with an HTML page to open'],
+    ['Without an HTML report', String(counts.without), counts.without > 0 ? 'warning' : 'good', counts.without > 0 ? 'no page to open' : 'every suite has one'],
+  ];
+  const tracesHref = tracesEntry(rows);
+  const cards = [
+    traceabilityHref ? `<a class="linkcard" href="${esc(traceabilityHref)}"><strong>Traceability matrix</strong><span>Each qa-practice-api requirement, its test cases and their results in this run.</span></a>` : '',
+    tracesHref ? `<a class="linkcard" href="${esc(encodeURI(tracesHref))}"><strong>LLM judge traces</strong><span>Each AI test linked to its trace in a self-hosted Langfuse.</span></a>` : '',
+  ].filter(Boolean).join('');
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -233,11 +271,16 @@ ${topbar}
 <div class="wrap">
   <h1>Test Reports</h1>
   <p class="lede">The HTML reports from ${runText} on main, one per suite. Generated ${esc(utcDay(generatedAt))}.</p>
-  ${traceabilityHref ? `<p class="lede">Requirement by requirement: the <a href="${esc(traceabilityHref)}">traceability matrix</a> shows each qa-practice-api requirement, the test cases that check it, and their results in this run.</p>` : ''}
-  ${tracesEntry(rows) ? `<p class="lede">AI test by AI test: the <a href="${esc(encodeURI(tracesEntry(rows) ?? ''))}">LLM judge traces</a> link each of llm-judge-check's AI tests to its trace in a self-hosted Langfuse, as Langfuse stored it.</p>` : ''}
+  <section class="tiles" aria-label="Summary">
+    ${rows.length ? tiles.map(([l, v, c, b]) => `<div class="tile ${c}"><div class="label">${esc(l)}</div><div class="value">${esc(v)}</div><span class="badge">${esc(b)}</span></div>`).join('') : ''}
+  </section>
+  ${cards ? `<nav class="linkcards" aria-label="Related pages">${cards}</nav>` : ''}
   <section class="card wide">
     <h2>Reports</h2>
     <p class="sub">Updated after every CI run on main. Tokens are redacted before publishing; a report whose zipped data contains one is withheld.</p>
+    ${rows.length ? `<div class="tools" id="tools" hidden>
+      <div class="pills" role="group" aria-label="Filter the reports"><button type="button" class="pill" data-f="all" aria-pressed="true">All <span class="n">${counts.suites}</span></button><button type="button" class="pill" data-f="yes" aria-pressed="false">With a report <span class="n">${counts.published}</span></button><button type="button" class="pill" data-f="no" aria-pressed="false">No report <span class="n">${counts.without}</span></button></div>
+    </div>` : ''}
     <div class="table-wrap">
     <table>
       <thead><tr><th>Suite</th><th>CI result</th><th>Report</th><th>Notes</th></tr></thead>
@@ -245,17 +288,19 @@ ${topbar}
       ${rows.length === 0 ? '<tr><td colspan="4">No reports were uploaded by this run.</td></tr>' : rows.map((r) => {
         const s = RESULT[r.result] ?? { cls: 'warning', icon: '!', label: r.result };
         const link = r.entry && !r.withheld ? `<a href="${esc(encodeURI(`${r.name}/${r.entry}`))}">Open</a>` : '—';
-        return `<tr><td>${esc(r.name)}</td><td><span class="status ${s.cls}"><span class="icon" aria-hidden="true">${s.icon}</span>${esc(s.label)}</span></td><td>${link}</td><td>${note(r)}</td></tr>`;
+        return `<tr data-report="${published(r) ? 'yes' : 'no'}"${published(r) ? '' : ' class="noreport"'}><td>${esc(r.name)}</td><td><span class="status ${s.cls}"><span class="icon" aria-hidden="true">${s.icon}</span>${esc(s.label)}</span></td><td>${link}</td><td>${note(r)}</td></tr>`;
       }).join('')}
       </tbody>
     </table>
     </div>
+    <p class="none" id="none" role="status" hidden>No suites match. Choose All.</p>
   </section>
   <footer>Published by packages/ci-dashboard (src/reports.js).</footer>
 </div>
 ${TOP_BUTTON}
 </div>
 ${SHELL_SCRIPT}
+${FILTER_SCRIPT}
 </body>
 </html>
 `;
