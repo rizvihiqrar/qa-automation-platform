@@ -19,7 +19,7 @@ test('the traces page uses the same palette as the dashboard, light and dark', (
 
 test('the traces page copies the dashboard rules for the top bar, theme button and Top button word for word', () => {
   const lines = tracesSource.split('\n');
-  for (const start of ['.topbar {', '.topbar-in {', '.crumbs {', '.toplinks {', '.theme-btn {', '.totop {', '.totop[hidden]']) {
+  for (const start of ['.topbar {', '.topbar-in {', '.crumbs {', '.toplinks {', '.theme-btn {', '.totop {', '.totop[hidden]', '.tools {', '.tools input[type=search], .tools select {', '.pills {', '.pill {', '.pill[aria-pressed=true]', '.pill .n {', '.tools .shown {']) {
     const own = lines.find((l) => l.startsWith(start));
     assert.ok(own, `the traces page has a ${start} rule`);
     assert.ok(norm(dashboardCss).includes(norm(own)), `the dashboard has the same ${start} rule`);
@@ -30,6 +30,11 @@ test('both carry the same Top button behaviour', () => {
   const behaviour = "top.hidden = scrollY < Math.max(400, innerHeight * 0.6)";
   assert.ok(tracesSource.includes(behaviour));
   assert.ok(fs.readFileSync(new URL('../packages/ci-dashboard/src/shell.js', import.meta.url), 'utf8').includes(behaviour));
+});
+
+test('the traces page hides [hidden] things for real, as the dashboard does', () => {
+  assert.ok(norm(dashboardCss).includes('[hidden] { display: none !important; }'));
+  assert.ok(norm(tracesSource).includes('[hidden] { display: none !important; }'));
 });
 
 test('both style table links the same way: faint underline, solid on hover or keyboard focus', () => {

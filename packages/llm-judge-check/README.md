@@ -70,6 +70,7 @@ Every AI test in this package is linked to a trace in a self-hosted [Langfuse](h
 | Where Langfuse runs | The `langfuse-traces` CI job starts Langfuse's own compose stack (six containers), pinned to 4.50.0, with a throwaway project ([`langfuse/`](langfuse/README.md)). The same file runs locally with Docker; nothing needs it. |
 | The link from test to trace | The trace ID is derived from the suite, the run, the case and the prompt's SHA-256, not generated. Every promptfoo result carries it (`metadata.traceId`), `npm run eval` checks each one against its own derivation, and the published report anchors each test by it (`…/langfuse-traces/#<trace id>`). The same test has the same trace ID in every run and on any Langfuse instance. |
 | The check | [`src/traces.ts`](src/traces.ts) reads every observation back from Langfuse's v2 API (the real-time read path) and compares them with what the recorded runs say, not with what was sent: one generation and one evaluator per test, the prompt's hash, the reply, the model, the session, promptfoo's result, and no trace that no test explains. |
+| Filters on the page | Pills All, Passed and Failed with counts (781 and 119 of 900 in the recorded runs), a session picker, and a faint red tint with a left border on failed rows (the word "fail" stays, so colour is not the only cue). A test with no traced result gets its own No result pill, shown only when there is one. Without scripts every row shows. |
 
 ### What it found
 
@@ -103,7 +104,7 @@ flowchart LR
 
 ```bash
 npm ci
-npm test            # 72 unit tests: statistics, cases, labels, runs, citations, replay, red team, tracing (against a fake Langfuse)
+npm test            # 77 unit tests: statistics, cases, labels, runs, citations, replay, red team, tracing (against a fake Langfuse)
 npm run check       # cases and both reports up to date; both promptfoo replays match this package's scoring; every trace ID as derived
 npm run traces -- --out traces-report   # needs a running Langfuse: see langfuse/README.md (the langfuse-traces CI job)
 npm run evidence    # the 10 label-evidence tests in a browser
