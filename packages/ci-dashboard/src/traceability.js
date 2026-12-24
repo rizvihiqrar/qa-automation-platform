@@ -202,7 +202,7 @@ td.id { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; white-sp
 
 /**
  * @param {Matrix} m
- * @param {{ repo: string, run: { id: number, number: number, event: string, createdAt: string, sha?: string } | null, generatedAt: string, reportHref?: string | null }} meta
+ * @param {{ repo: string, run: { id: number, number: number, event: string, createdAt: string, sha?: string } | null, generatedAt: string, reportHref?: string | null, author?: string }} meta
  */
 export function renderTraceabilityPage(m, { repo, run, generatedAt, reportHref = null, author = repo.split('/')[0] }) {
   const topbar = renderTopbar({ author, repo, current: 'Traceability matrix', links: [{ href: '../../', label: 'CI Dashboard' }, { href: '../', label: 'Test reports' }, { href: `https://github.com/${repo}/actions`, label: 'GitHub Actions', external: true }] });
@@ -284,7 +284,7 @@ ${SHELL_SCRIPT}
 /**
  * Writes index.html and matrix.json into outDir. A missing or unreadable results
  * file is the "no results" case, not an error: the page then says so.
- * @param {{ planFile: string, resultsFile: string | null, outDir: string, repo: string, run?: any, generatedAt?: string, reportHref?: string | null }} options
+ * @param {{ planFile: string, resultsFile: string | null, outDir: string, repo: string, run?: any, generatedAt?: string, reportHref?: string | null, author?: string }} options
  * @returns {Matrix}
  */
 export function writeTraceability({ planFile, resultsFile, outDir, repo, run = null, generatedAt = new Date().toISOString(), reportHref = null, author }) {

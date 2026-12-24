@@ -206,7 +206,7 @@ const RESULT = /** @type {Record<string, { cls: string, icon: string, label: str
 
 /**
  * @param {ReportRow[]} rows
- * @param {{ repo: string, run: { id: number, number: number, event: string, createdAt: string, conclusion: string | null } | null, generatedAt: string, traceabilityHref?: string | null }} meta
+ * @param {{ repo: string, run: { id: number, number: number, event: string, createdAt: string, conclusion: string | null } | null, generatedAt: string, traceabilityHref?: string | null, author?: string }} meta
  */
 export function renderReportsPage(rows, { repo, run, generatedAt, traceabilityHref = null, author = repo.split('/')[0] }) {
   const topbar = renderTopbar({ author, repo, current: 'Test reports', links: [{ href: '../', label: 'CI Dashboard' }, ...(traceabilityHref ? [{ href: traceabilityHref, label: 'Traceability matrix' }] : []), ...(tracesEntry(rows) ? [{ href: encodeURI(tracesEntry(rows) ?? ''), label: 'LLM judge traces' }] : []), { href: `https://github.com/${repo}/actions`, label: 'GitHub Actions', external: true }] });
