@@ -14,6 +14,7 @@ import fs from 'fs';
 import path from 'path';
 import zlib from 'zlib';
 import { esc, day, pageStyle } from './render.js';
+import { renderTopbar, THEME_HEAD, SHELL_SCRIPT, TOP_BUTTON } from './shell.js';
 
 /** Strings that must never reach a public page. */
 export const SECRET_PATTERNS = [
@@ -205,9 +206,10 @@ const RESULT = /** @type {Record<string, { cls: string, icon: string, label: str
 
 /**
  * @param {ReportRow[]} rows
- * @param {{ repo: string, run: { id: number, number: number, event: string, createdAt: string, conclusion: string | null } | null, generatedAt: string, traceabilityHref?: string | null }} meta
+ * @param {{ repo: string, run: { id: number, number: number, event: string, createdAt: string, conclusion: string | null } | null, generatedAt: string, traceabilityHref?: string | null, author?: string }} meta
  */
-export function renderReportsPage(rows, { repo, run, generatedAt, traceabilityHref = null }) {
+export function renderReportsPage(rows, { repo, run, generatedAt, traceabilityHref = null, author = repo.split('/')[0] }) {
+  const topbar = renderTopbar({ author, repo, current: 'Test reports', links: [{ href: '../', label: 'CI Dashboard' }, ...(traceabilityHref ? [{ href: traceabilityHref, label: 'Traceability matrix' }] : []), ...(tracesEntry(rows) ? [{ href: encodeURI(tracesEntry(rows) ?? ''), label: 'LLM judge traces' }] : []), { href: `https://github.com/${repo}/actions`, label: 'GitHub Actions', external: true }] });
   const runText = run
     ? `CI run <a href="https://github.com/${esc(repo)}/actions/runs/${run.id}">#${run.number}</a> (${esc(run.event)}, ${esc(day(run.createdAt))}, ${esc(run.conclusion ?? 'unknown')})`
     : 'the latest CI run';
@@ -222,13 +224,15 @@ export function renderReportsPage(rows, { repo, run, generatedAt, traceabilityHr
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Test Reports</title>
+${THEME_HEAD}
 <style>${pageStyle('../fonts/')}</style>
 </head>
 <body>
 <div class="viz-root">
+${topbar}
 <div class="wrap">
   <h1>Test Reports</h1>
-  <p class="lede">The HTML reports from ${runText} on main, one per suite. <a href="../">Back to the CI dashboard</a>. Generated ${esc(day(generatedAt))}.</p>
+  <p class="lede">The HTML reports from ${runText} on main, one per suite. Generated ${esc(day(generatedAt))}.</p>
   ${traceabilityHref ? `<p class="lede">Requirement by requirement: the <a href="${esc(traceabilityHref)}">traceability matrix</a> shows each qa-practice-api requirement, the test cases that check it, and their results in this run.</p>` : ''}
   ${tracesEntry(rows) ? `<p class="lede">AI test by AI test: the <a href="${esc(encodeURI(tracesEntry(rows) ?? ''))}">LLM judge traces</a> link each of llm-judge-check's AI tests to its trace in a self-hosted Langfuse, as Langfuse stored it.</p>` : ''}
   <section class="card wide">
@@ -250,6 +254,8 @@ export function renderReportsPage(rows, { repo, run, generatedAt, traceabilityHr
   <footer>Published by packages/ci-dashboard (src/reports.js).</footer>
 </div>
 </div>
+${TOP_BUTTON}
+${SHELL_SCRIPT}
 </body>
 </html>
 `;

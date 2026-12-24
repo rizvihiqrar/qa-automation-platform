@@ -5,6 +5,7 @@ import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { planCases, requirements, caseResults, requirementStatus, buildMatrix, renderTraceabilityPage, writeTraceability, inline } from '../src/traceability.js';
+import { THEME_HEAD, SHELL_SCRIPT } from '../src/shell.js';
 import { renderReportsPage } from '../src/reports.js';
 
 const REAL_PLAN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../docs/test-strategy/test-plan.md');
@@ -131,7 +132,9 @@ test('the page escapes plan text, keeps code spans, and links the run and commit
     repo: 'o/r', generatedAt: '2026-10-17T00:00:00Z', reportHref: '../qa-practice-api/playwright-report/index.html',
     run: { id: 42, number: 7, event: 'push', createdAt: '2026-10-17T00:00:00Z', sha: 'abcdef1234567' },
   });
-  assert.doesNotMatch(html, /<script>/);
+  assert.doesNotMatch(html, /<script>alert/, 'the plan text never becomes script');
+  const unknown = html.replace(THEME_HEAD, '').replace(SHELL_SCRIPT, '');
+  assert.doesNotMatch(unknown, /<script/i, 'once the two shell scripts are taken out, no script is left: nothing from the plan');
   assert.match(html, /&lt;script&gt;/);
   assert.match(html, /<code>&gt;= 0<\/code>/);
   assert.match(html, /actions\/runs\/42">#7<\/a>.*<code>abcdef1<\/code>/);

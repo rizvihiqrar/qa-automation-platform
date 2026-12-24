@@ -128,3 +128,15 @@ test('caught: two tests given the same trace ID', () => {
   const twin = result.expected.map((e, i) => (i === 1 ? { ...e, traceId: result.expected[0]!.traceId } : e));
   assert.ok(compareTraces(twin, result.observations).some((p) => /share a trace ID/.test(p)));
 });
+
+test('the report page has the dashboard shell: top bar with ways back, theme button, Top button, Roboto', () => {
+  const html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+  assert.match(html, /<header class="topbar">[^]*<span aria-current="page">LLM judge traces<\/span>/);
+  assert.match(html, /<div class="toplinks"><a href="\.\.\/\.\.\/">CI Dashboard<\/a><a href="\.\.\/">Test reports<\/a><a href="https:\/\/github\.com\/[^"]+\/actions"/, 'the dashboard is two folders up, the reports index one');
+  assert.match(html, /id="theme" class="theme-btn"/);
+  assert.match(html, /class="totop" id="totop" aria-label="Back to top" hidden/);
+  assert.match(html, /src: url\(\.\.\/\.\.\/fonts\/roboto\.woff2\)/);
+  assert.match(html, /localStorage\.getItem\('ci-theme'\)/);
+  assert.match(html, /main \{ max-width: 1440px;/);
+  assert.doesNotMatch(html, /system-ui, -apple-system, "Segoe UI", sans-serif; }\nmain \{ max-width: 1100px/, 'the old narrow, system-font page is gone');
+});

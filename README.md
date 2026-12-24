@@ -71,7 +71,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [hcm-conversion-validation](packages/hcm-conversion-validation) | HR and payroll conversion checks in Python: three mock cycles take 22 exceptions to 0. | 200 |
 | [k6-performance](packages/k6-performance) | Load and spike tests that found each login froze other requests for about 70 ms. | 8 |
 | [release-gate](packages/release-gate) | Reads smoke, contract and performance results and blocks a deployment with clear reasons. | 215 |
-| [llm-judge-check](packages/llm-judge-check) | Checks an AI grader against a person’s answers; 900 of 900 AI tests traced. | 81 |
+| [llm-judge-check](packages/llm-judge-check) | Checks an AI grader against a person’s answers; 900 of 900 AI tests traced. | 82 |
 | [flaky-test-analyzer](packages/flaky-test-analyzer) | Finds tests that only pass on a retry and keeps one GitHub issue per test. | 37 |
 
 <details>
@@ -120,7 +120,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 
 | Package | What it does | Checks |
 |---|---|---:|
-| [ci-dashboard](packages/ci-dashboard) | Live page of CI health, published reports, traceability matrix and uptime of four sites. | 117 |
+| [ci-dashboard](packages/ci-dashboard) | Live page of CI health, published reports, traceability matrix and uptime of four sites. | 121 |
 | [synthetic-monitor](packages/synthetic-monitor) | A real browser checks four public sites every 30 minutes and files its own issues. | 56 |
 | [ci-and-flaky-tooling](packages/ci-and-flaky-tooling) | A manager’s quality report, a quality gate policy file and a CI cost audit. | 124 |
 | [mutation-testing-demo](packages/mutation-testing-demo) | Deliberately breaks code to prove the tests notice: 89.2% of changes caught. | 89 |

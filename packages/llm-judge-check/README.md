@@ -103,7 +103,7 @@ flowchart LR
 
 ```bash
 npm ci
-npm test            # 71 unit tests: statistics, cases, labels, runs, citations, replay, red team, tracing (against a fake Langfuse)
+npm test            # 72 unit tests: statistics, cases, labels, runs, citations, replay, red team, tracing (against a fake Langfuse)
 npm run check       # cases and both reports up to date; both promptfoo replays match this package's scoring; every trace ID as derived
 npm run traces -- --out traces-report   # needs a running Langfuse: see langfuse/README.md (the langfuse-traces CI job)
 npm run evidence    # the 10 label-evidence tests in a browser
