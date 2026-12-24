@@ -9,6 +9,7 @@ import { after, before, test } from 'node:test';
 import { sha256 } from '../src/render.ts';
 import { spanIdFor, traceIdFor, type Observation } from '../src/trace.ts';
 import { compareTraces, traceAll, type Expected } from '../src/traces.ts';
+import { FILTER_SCRIPT, renderTracesPage, traceState } from '../src/traces-page.ts';
 import { startFake, type Fake } from './fake-langfuse.ts';
 
 let fake: Fake;
@@ -41,7 +42,7 @@ test('every one of the 900 AI tests has exactly its trace', () => {
 
 test('the report page has one row per test, anchored by its trace ID', () => {
   const html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
-  const anchors = [...html.matchAll(/<tr id="([0-9a-f]{32})">/g)].map((m) => m[1]);
+  const anchors = [...html.matchAll(/<tr id="([0-9a-f]{32})"/g)].map((m) => m[1]);
   assert.equal(anchors.length, 900);
   assert.deepEqual(new Set(anchors), new Set(result.expected.map((e) => e.traceId)));
   // Failed promptfoo tests are shown as failures; the trace column must match on every row.
@@ -139,4 +140,70 @@ test('the report page has the dashboard shell: top bar with ways back, theme but
   assert.match(html, /localStorage\.getItem\('ci-theme'\)/);
   assert.match(html, /main \{ max-width: 1440px;/);
   assert.doesNotMatch(html, /system-ui, -apple-system, "Segoe UI", sans-serif; }\nmain \{ max-width: 1100px/, 'the old narrow, system-font page is gone');
+});
+
+const INFO = { langfuseVersion: '3', commit: 'abc', problems: [] as string[] };
+const countOf = (html: string, state: string) => [...html.matchAll(new RegExp(`<tr id="[0-9a-f]{32}" data-result="${state}"`, 'g'))].length;
+
+test('H: a trace state is pass, fail, or none when the result is missing or unreadable', () => {
+  assert.equal(traceState(null), 'none');
+  assert.equal(traceState('{"pass":true,"reason":"ok"}'), 'pass');
+  assert.equal(traceState('{"pass":false,"reason":"no"}'), 'fail');
+  assert.equal(traceState('not json'), 'none');
+  assert.equal(traceState('{}'), 'none', 'no pass field is not a failure');
+  assert.equal(traceState('{"pass":"false"}'), 'none', 'a string is not a boolean');
+  assert.equal(traceState('null'), 'none');
+});
+
+test('H: the result pills count what the rows hold, and only failed rows are tinted', () => {
+  const html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+  const [p, f] = [countOf(html, 'pass'), countOf(html, 'fail')];
+  assert.equal(p + f + countOf(html, 'none'), 900, 'every test is in one group');
+  assert.ok(f > 0 && p > 0, 'the real data has both');
+  assert.match(html, new RegExp(`data-f="all" aria-pressed="true">All <span class="n">900</span>`));
+  assert.match(html, new RegExp(`data-f="pass"[^>]*>Passed <span class="n">${p}</span>`));
+  assert.match(html, new RegExp(`data-f="fail"[^>]*>Failed <span class="n">${f}</span>`));
+  assert.doesNotMatch(html, /data-f="none"/, 'no "No result" pill when every test has a result');
+  assert.equal([...html.matchAll(/<tr id="[0-9a-f]{32}" data-result="fail" class="failed">/g)].length, f);
+  assert.equal([...html.matchAll(/class="failed"/g)].length, f, 'nothing else is tinted');
+  assert.match(html, /tr\.failed > td \{ background: color-mix\(in srgb, var\(--critical\) 8%, transparent\); \} tr\.failed > td:first-child \{ box-shadow: inset 3px 0 0 var\(--critical\); \}/);
+  assert.match(html, /<div class="tools" id="tools" hidden>/, 'hidden until the script runs');
+  assert.match(html, /\n\[hidden\] \{ display: none !important; \}\n\.tools \{ display: flex;/, 'the display rule on the toolbar cannot override hidden');
+});
+
+test('H: the session picker lists each session once, and every table sits in a session block', () => {
+  const html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+  const runs = [...new Set(result.expected.map((e) => e.run))];
+  const options = [...html.matchAll(/<option value="([^"]*)">/g)].map((m) => m[1]);
+  assert.deepEqual(options, ['', ...runs]);
+  assert.equal([...html.matchAll(/<div class="sess" data-run=/g)].length, [...html.matchAll(/<h3>Session/g)].length);
+  assert.equal([...html.matchAll(/<section class="suite"><h2>/g)].length, 2);
+});
+
+test('H: a test whose result is missing gets a No result pill, and it shows only then', () => {
+  const list = obs().filter((o) => o.id !== spanIdFor(result.expected[0]!.traceId, 'evaluator'));
+  const html = renderTracesPage(result.expected, list, INFO);
+  assert.match(html, /data-f="none"[^>]*>No result <span class="n">1<\/span>/);
+  assert.equal(countOf(html, 'none'), 1);
+  assert.doesNotMatch(html, /<tr id="[0-9a-f]{32}" data-result="none" class="failed"/, 'a missing result is not tinted as a failure');
+});
+
+test('H: the filter script combines the pill and the session, hides empty tables, and says how many show', () => {
+  assert.match(FILTER_SCRIPT, /\(f === 'all' \|\| r\.dataset\.result === f\) && \(!s \|\| r\.closest\('\.sess'\)\.dataset\.run === s\)/);
+  assert.match(FILTER_SCRIPT, /g\.hidden = !g\.querySelector\('tbody tr:not\(\[hidden\]\)'\)/);
+  assert.match(FILTER_SCRIPT, /h2'\)\.hidden = g\.querySelectorAll\('\.sess:not\(\[hidden\]\)'\)\.length === 0/);
+  assert.match(FILTER_SCRIPT, /'Showing ' \+ n \+ ' of ' \+ rows\.length/);
+  assert.match(FILTER_SCRIPT, /none\.hidden = n > 0/);
+  assert.match(FILTER_SCRIPT, /p\.setAttribute\('aria-pressed', String\(p\.dataset\.f === f\)\)/);
+  const html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+  assert.match(html, /<p class="muted" id="none" role="status" hidden>No tests match\./);
+  assert.match(html, /<span class="shown" id="shown" aria-live="polite">/);
+});
+
+test('H review: a result with no pass field is shown as unreadable and counted under No result, not Failed', () => {
+  const e = result.expected[0]!;
+  const list = obs().map((o) => (o.id === spanIdFor(e.traceId, 'evaluator') ? { ...o, output: '{"reason":"x"}' } : o));
+  const html = renderTracesPage(result.expected, list, INFO);
+  assert.match(html, new RegExp(`<tr id="${e.traceId}" data-result="none">[^]*?unreadable result`));
+  assert.match(html, /data-f="none"[^>]*>No result <span class="n">1<\/span>/);
 });
