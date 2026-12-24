@@ -186,6 +186,12 @@ tr.hl > td { background: color-mix(in srgb, var(--series-1) 14%, transparent); }
 h1[tabindex="-1"]:focus { outline: none; }
 @media (max-width: 520px) { .totop { right: 12px; bottom: 12px; } }
 .none { color: var(--text-muted); font-size: 14px; margin: 10px 0; }
+.linkcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.linkcard { display: block; background: var(--surface-1); border-radius: 12px; box-shadow: 0 0 0 1px var(--ring); padding: 12px 16px; color: var(--text-primary); text-decoration: none; }
+.linkcard:hover, .linkcard:focus-visible { box-shadow: 0 0 0 1px var(--series-1); }
+.linkcard strong { display: block; font-size: 15px; font-weight: 600; color: var(--link); }
+.linkcard span { color: var(--text-secondary); font-size: 14px; }
+tr.noreport > td { color: var(--text-muted); }
 .topbar { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--page) 90%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--grid); }
 .topbar-in { max-width: 1440px; margin: 0 auto; padding: 0 24px; min-height: 52px; display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap; }
 .crumbs { display: flex; align-items: baseline; gap: 10px; font-size: 14px; color: var(--text-secondary); min-width: 0; flex-wrap: wrap; }

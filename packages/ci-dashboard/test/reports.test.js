@@ -4,7 +4,7 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import zlib from 'zlib';
-import { redact, findSecrets, unzipTexts, embeddedZip, findEntry, resultFor, buildReports, renderReportsPage, tracesEntry } from '../src/reports.js';
+import { redact, findSecrets, unzipTexts, embeddedZip, findEntry, resultFor, buildReports, renderReportsPage, tracesEntry, summarizeReports } from '../src/reports.js';
 
 // Shaped like real tokens, but made up.
 const JWT = 'eyJhbGciOiJIUzI1NiJ9.eyJpZCI6MSwidXNlciI6ImRlbW8ifQ.c2lnbmF0dXJlLXZhbHVl';
@@ -195,4 +195,50 @@ test('G: the reports and traceability pages share the dashboard shell: top bar, 
   assert.match(tr, /<span aria-current="page">Traceability matrix<\/span>/);
   assert.match(tr, /<a href="\.\.\/\.\.\/">CI Dashboard<\/a><a href="\.\.\/">Test reports<\/a>/, 'two folders up to the dashboard');
   assert.match(tr, /id="totop"/);
+});
+
+const ROWS = [
+  { name: 'regression', entry: 'index.html', result: 'success', redactions: 0, withheld: null },
+  { name: 'postman', entry: 'reports/report.html', result: 'failure', redactions: 0, withheld: null },
+  { name: 'api-pytest', entry: null, result: 'success', redactions: 0, withheld: null },
+  { name: 'leaky', entry: 'index.html', result: 'success', redactions: 0, withheld: 'index.html contains JWT' },
+];
+
+test('H: the summary numbers count passed suites, published reports and suites without a page (withheld counts as without)', () => {
+  assert.deepEqual(summarizeReports(ROWS), { suites: 4, passed: 3, published: 2, without: 2 });
+  assert.deepEqual(summarizeReports([]), { suites: 0, passed: 0, published: 0, without: 0 });
+});
+
+test('H: the reports page has a summary strip, two link cards and filter pills with the same counts', () => {
+  const meta = { repo: 'o/r', run: null, generatedAt: '', traceabilityHref: 'traceability/' };
+  const traces = { name: 'langfuse-traces', entry: 'index.html', result: 'success', redactions: 0, withheld: null };
+  const html = renderReportsPage([...ROWS, traces], meta);
+  assert.match(html, /<div class="label">Suites passed<\/div><div class="value">4\/5<\/div>/);
+  assert.match(html, /<div class="tile critical"><div class="label">Suites passed/, 'one failed suite makes the tile red');
+  assert.match(html, /<div class="label">Reports published<\/div><div class="value">3<\/div>/);
+  assert.match(html, /<div class="tile warning"><div class="label">Without an HTML report<\/div><div class="value">2<\/div>/);
+  assert.match(html, /<nav class="linkcards"[^>]*>\s*<a class="linkcard" href="traceability\/">[^]*<a class="linkcard" href="langfuse-traces\/index\.html">/);
+  assert.doesNotMatch(html, /Requirement by requirement|AI test by AI test/, 'the two long sentences are gone');
+  assert.match(html, /data-f="all" aria-pressed="true">All <span class="n">5<\/span>/);
+  assert.match(html, /data-f="yes"[^>]*>With a report <span class="n">3<\/span>/);
+  assert.match(html, /data-f="no"[^>]*>No report <span class="n">2<\/span>/);
+  assert.match(html, /<div class="tools" id="tools" hidden>/, 'hidden until the script runs, so without scripts every row shows');
+  assert.equal((html.match(/<tr data-report="no" class="noreport">/g) ?? []).length, 2, 'rows without a page are marked and dimmed');
+  assert.equal((html.match(/<tr data-report="yes">/g) ?? []).length, 3);
+  const none = renderReportsPage(ROWS.slice(0, 2), meta).match(/Without an HTML report<\/div><div class="value">0<\/div>/);
+  assert.ok(none, 'zero without a page reads 0');
+  assert.match(renderReportsPage(ROWS.slice(0, 2), meta), /<div class="tile good"><div class="label">Without an HTML report/);
+  assert.doesNotMatch(renderReportsPage([], meta), /<div class="tile /, 'no suites, no tiles');
+  assert.doesNotMatch(renderReportsPage([], meta), /id="tools"/, 'no suites, no filter pills that filter nothing');
+  assert.doesNotMatch(renderReportsPage(ROWS, { repo: 'o/r', run: null, generatedAt: '' }), /Traceability matrix<\/strong>/, 'no matrix, no card');
+});
+
+test('H: the filter script shows the matching rows, marks the pressed pill and says when none match', () => {
+  const html = renderReportsPage(ROWS, { repo: 'o/r', run: null, generatedAt: '' });
+  assert.match(html, /r\.hidden = !ok/);
+  assert.match(html, /f === 'all' \|\| r\.dataset\.report === f/);
+  assert.match(html, /p\.setAttribute\('aria-pressed', String\(p\.dataset\.f === f\)\)/);
+  assert.match(html, /none\.hidden = shown > 0/);
+  assert.match(html, /<p class="none" id="none" role="status" hidden>No suites match\./);
+  assert.match(html, /tr\.noreport > td \{ color: var\(--text-muted\); \}/ , 'dimmed with the muted text colour, not opacity');
 });

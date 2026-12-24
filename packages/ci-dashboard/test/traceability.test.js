@@ -174,7 +174,7 @@ test('writeTraceability writes the page and JSON, and treats a missing or corrup
 
 test('the reports index links the matrix only when one was built', () => {
   const meta = { repo: 'o/r', run: null, generatedAt: '2026-10-17T00:00:00Z' };
-  assert.match(renderReportsPage([], { ...meta, traceabilityHref: 'traceability/' }), /<a href="traceability\/">traceability matrix<\/a>/);
+  assert.match(renderReportsPage([], { ...meta, traceabilityHref: 'traceability/' }), /<a class="linkcard" href="traceability\/"><strong>Traceability matrix<\/strong>/);
   assert.doesNotMatch(renderReportsPage([], meta), /traceability/);
 });
 
