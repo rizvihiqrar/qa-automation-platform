@@ -119,3 +119,20 @@ test('the out-of-date banner may wrap: at phone width a no-wrap sentence pushed 
   assert.match(PAGE_STYLE, /\.stale\s*\{[^}]*white-space:\s*normal/);
   assert.match(renderMonitoring(summary([site()], '2026-10-29T01:00:00.000Z'), NOW), /class="status critical stale"/);
 });
+
+test('F: in every table a number column is right-aligned in the header and the rows, and keeps off the next column', () => {
+  const metrics = computeMetrics([]);
+  const html = renderHtml(metrics, { repo: 'o/r', generatedAt: '2026-10-29T12:00:00Z', monitoringHtml: renderMonitoring(summary([site()]), NOW) });
+  assert.match(html, /th\.num, td\.num \{ text-align: right/, 'header and value share one rule');
+  assert.match(html, /@media \(min-width: 721px\) \{ th\.num \+ th:not\(\.num\), td\.num \+ td:not\(\.num\) \{ padding-left/, 'wide screens only, so phone cards stay flush');
+  const tables = [...html.matchAll(/<table[^>]*>[^]*?<\/table>/g)].map((x) => x[0]);
+  assert.ok(tables.length >= 2, 'the Uptime and Packages tables, plus the run list when there are runs');
+  for (const table of tables) {
+    const heads = [...table.match(/<thead>[^]*?<\/thead>/)[0].matchAll(/<th( [^>]*)?>/g)].map((x) => /class="num"/.test(x[1] ?? ''));
+    const row = table.match(/<tbody>[^]*?<\/tr>/);
+    if (!row) continue; // an empty table has no row to compare
+    const cells = [...row[0].matchAll(/<td( [^>]*)?>/g)].map((x) => /class="num"/.test(x[1] ?? ''));
+    assert.deepEqual(heads, cells, 'a column is numeric in the header and in the rows, or in neither');
+  }
+  assert.ok(tables.some((x) => x.includes('<th class="num">Uptime</th>')), 'the Uptime table was checked');
+});
