@@ -71,7 +71,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [hcm-conversion-validation](packages/hcm-conversion-validation) | HR and payroll conversion checks in Python: three mock cycles take 22 exceptions to 0. | 200 |
 | [k6-performance](packages/k6-performance) | Load and spike tests that found each login froze other requests for about 70 ms. | 8 |
 | [release-gate](packages/release-gate) | Reads smoke, contract and performance results and blocks a deployment with reasons; its plan check caught all 23 seeded faults. | 215 |
-| [llm-judge-check](packages/llm-judge-check) | Checks an AI grader against a person’s answers; 900 of 900 AI tests traced. | 89 |
+| [llm-judge-check](packages/llm-judge-check) | Checks an AI grader against a person’s answers; 900 of 900 AI tests traced. | 91 |
 | [flaky-test-analyzer](packages/flaky-test-analyzer) | Finds tests that only pass on a retry and keeps one GitHub issue per test; 37 tests cover it. | 37 |
 
 <details>
