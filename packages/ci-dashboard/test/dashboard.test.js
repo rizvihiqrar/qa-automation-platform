@@ -926,3 +926,18 @@ test('G fix: the Top button sits inside the page wrapper on every page, so it ge
     assert.match(html, /\.totop \{ position: fixed;/, `${name}: the button style is on the page`);
   }
 });
+
+test('H: the dates say UTC, and links inside tables are quiet until hovered', async () => {
+  const { renderReportsPage } = await import('../src/reports.js');
+  const m = computeMetrics(runs);
+  const dash = renderHtml(m, { repo: 'o/r', generatedAt: '2026-12-24T02:50:03Z' });
+  assert.match(dash, /Updated 2026-12-24 UTC/, 'the banner names the zone');
+  assert.match(dash, /Generated 2026-12-24 UTC\./);
+  assert.doesNotMatch(dash, /(Updated|Generated) 2026-12-24(?! UTC)/, 'no bare date is left');
+  assert.match(renderReportsPage([], { repo: 'o/r', run: null, generatedAt: '2026-12-24T02:50:03Z' }), /Generated 2026-12-24 UTC\./);
+  assert.match(renderHtml(m, { repo: 'o/r', generatedAt: '' }), /Generated —\./, 'no date still reads as a dash, not "— UTC"');
+  assert.match(dash, /td a, \.dr-list a \{ text-decoration-color: color-mix\(in srgb, currentColor 35%, transparent\); \}/, 'a faint underline stays, so colour is not the only cue');
+  assert.doesNotMatch(dash, /td a[^{]*\{ text-decoration: none/, 'links in tables are never left without an underline');
+  assert.match(renderHtml(m, { repo: 'o/r', generatedAt: 'unknown' }), /Generated —\./, 'text that is not a date is not shown as one');
+  assert.match(dash, /td a:hover, td a:focus-visible[^}]*text-decoration-color: currentColor;/, 'hover and keyboard focus make it solid');
+});

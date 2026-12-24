@@ -8,6 +8,8 @@ export { esc };
 const fmtSec = (s) => (s === null ? '—' : s >= 60 ? `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, '0')}s` : `${s}s`);
 const fmtPct = (p) => (p === null ? '—' : `${p}%`);
 export const day = (iso) => (iso ? iso.slice(0, 10) : '—');
+// The date the page was made, with the zone named: the workflows run in UTC, which can already be tomorrow in North America.
+export const utcDay = (iso) => (/^\d{4}-\d\d-\d\d/.test(iso ?? '') ? `${iso.slice(0, 10)} UTC` : '—');
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 // A time for people, not the raw ISO text: "Dec 22, 2026 · 18:11 UTC". Anything that is not a date is shown as it is.
 export const stamp = (iso) => {
@@ -43,6 +45,7 @@ body { margin: 0; }
 .wrap { max-width: 1440px; margin: 0 auto; padding: 24px 24px 0; }
 a { color: var(--link); text-underline-offset: 2px; }
 a:hover { color: var(--text-primary); }
+td a, .dr-list a { text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); } td a:hover, td a:focus-visible, .dr-list a:hover, .dr-list a:focus-visible { text-decoration-color: currentColor; }
 @media (max-width: 520px) { .wrap, .topbar-in { padding-left: 16px; padding-right: 16px; } }
 h1 { font-size: 24px; margin: 0 0 4px; }
 .lede { color: var(--text-secondary); margin: 0 0 24px; }
@@ -354,7 +357,7 @@ export function renderHtml(metrics, { repo, generatedAt, reportsHref = null, tra
   const failing = overall.failingNow ?? 0;
   const lastRun = trend.at(-1) ?? null;
   const health = failing > 0 ? { cls: 'critical', icon: '✕', label: 'Needs attention' } : flaky > 0 || (lastRun && lastRun.conclusion !== 'success') ? { cls: 'warning', icon: '!', label: 'Watch' } : { cls: 'good', icon: '✓', label: 'Healthy' };
-  const banner = `<p class="banner ${health.cls}" role="status"><span class="icon" aria-hidden="true">${health.icon}</span><span><strong>${health.label}:</strong> ${failing > 0 ? `${failing} package${failing === 1 ? '' : 's'} failing now (${esc(failingNames.slice(0, 3).join(', '))}${failingNames.length > 3 ? ` and ${failingNames.length - 3} more` : ''})` : lastRun && lastRun.conclusion !== 'success' ? `no package failed its latest run, but the latest run (#${lastRun.number}) ${word(lastRun.conclusion)}` : 'every package passed its latest run'}; ${passed}/${trend.length} ${esc(overall.branch)} runs passed${failedRuns.length ? ` (${esc(failedRuns.map((t) => `#${t.number} ${t.event} ${word(t.conclusion).replace(/^was /, '')}`).join(', '))}${failing === 0 && lastRun?.conclusion === 'success' ? ', since recovered' : ''})` : ''}; ${flaky} flaky · ${overall.jobs} CI jobs${overall.distinctPackages != null ? ` across ${overall.distinctPackages} packages` : ''} · Updated ${esc(day(generatedAt))}</span></p>`;
+  const banner = `<p class="banner ${health.cls}" role="status"><span class="icon" aria-hidden="true">${health.icon}</span><span><strong>${health.label}:</strong> ${failing > 0 ? `${failing} package${failing === 1 ? '' : 's'} failing now (${esc(failingNames.slice(0, 3).join(', '))}${failingNames.length > 3 ? ` and ${failingNames.length - 3} more` : ''})` : lastRun && lastRun.conclusion !== 'success' ? `no package failed its latest run, but the latest run (#${lastRun.number}) ${word(lastRun.conclusion)}` : 'every package passed its latest run'}; ${passed}/${trend.length} ${esc(overall.branch)} runs passed${failedRuns.length ? ` (${esc(failedRuns.map((t) => `#${t.number} ${t.event} ${word(t.conclusion).replace(/^was /, '')}`).join(', '))}${failing === 0 && lastRun?.conclusion === 'success' ? ', since recovered' : ''})` : ''}; ${flaky} flaky · ${overall.jobs} CI jobs${overall.distinctPackages != null ? ` across ${overall.distinctPackages} packages` : ''} · Updated ${esc(utcDay(generatedAt))}</span></p>`;
   const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
   const dots = trend.map((t) => `<i class="${t.conclusion !== 'success' ? 'critical' : t.jobPassPct !== null && t.jobPassPct < 100 ? 'warning' : ''}" title="Run #${t.number} · ${esc(fmtPct(t.jobPassPct))} of jobs passed" data-run="#${t.number}" data-event="${esc(t.event)}" data-pct="${esc(fmtPct(t.jobPassPct))}" data-min="${t.minutes ?? '—'} min" data-date="${esc(day(t.createdAt))}"></i>`).join('');
   const passCard = `<section class="card passcard" aria-labelledby="pass-h">
@@ -430,7 +433,7 @@ ${topbar}
 <div class="wrap">
   <div class="titlebar"><h1>CI Dashboard</h1></div>
   ${banner}
-  <p class="lede">Results of the last ${overall.runs} CI runs on <code>${esc(overall.branch)}</code> of <strong>${esc(repo)}</strong>, across ${overall.distinctPackages != null ? `${overall.jobs} CI jobs from ${overall.distinctPackages} package${overall.distinctPackages === 1 ? '' : 's'}` : `${overall.jobs} CI jobs`}${overall.otherRuns ? `; ${overall.otherRuns} runs on other branches were checked for flaky jobs only` : ''}. Generated ${esc(day(generatedAt))}.</p>
+  <p class="lede">Results of the last ${overall.runs} CI runs on <code>${esc(overall.branch)}</code> of <strong>${esc(repo)}</strong>, across ${overall.distinctPackages != null ? `${overall.jobs} CI jobs from ${overall.distinctPackages} package${overall.distinctPackages === 1 ? '' : 's'}` : `${overall.jobs} CI jobs`}${overall.otherRuns ? `; ${overall.otherRuns} runs on other branches were checked for flaky jobs only` : ''}. Generated ${esc(utcDay(generatedAt))}.</p>
 
   <section class="tiles" aria-label="Summary">
     ${tiles.map(([l, v, c, b, tip]) => `<div class="tile ${c}"><div class="label">${tip ? `<span class="tip" tabindex="0" data-tip="${esc(tip)}">${esc(l)}</span>` : esc(l)}</div><div class="value">${esc(v)}</div><span class="badge">${esc(b)}</span></div>`).join('')}

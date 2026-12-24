@@ -31,3 +31,9 @@ test('both carry the same Top button behaviour', () => {
   assert.ok(tracesSource.includes(behaviour));
   assert.ok(fs.readFileSync(new URL('../packages/ci-dashboard/src/shell.js', import.meta.url), 'utf8').includes(behaviour));
 });
+
+test('both style table links the same way: faint underline, solid on hover or keyboard focus', () => {
+  const rule = 'td a, .dr-list a { text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); } td a:hover, td a:focus-visible, .dr-list a:hover, .dr-list a:focus-visible { text-decoration-color: currentColor; }';
+  assert.ok(norm(dashboardCss).includes(rule), 'the dashboard has the rule');
+  assert.ok(norm(tracesSource).includes(rule), 'the traces page has the same rule');
+});
