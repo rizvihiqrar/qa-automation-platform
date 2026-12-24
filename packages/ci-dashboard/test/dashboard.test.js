@@ -679,7 +679,7 @@ test('C: a made-up address is ignored, never trusted', () => {
 test('C: a package name opens a native dialog drawer with its numbers, and Escape or Close brings the focus back', () => {
   const html = page([steady(1), steady(2, 'failure')]);
   assert.match(html, /<dialog class="drawer" id="drawer" aria-labelledby="dr-h">/);
-  assert.match(html, /<dialog class="drawer"[^]*<\/dialog>\s*<\/div>\s*<button[^>]*id="totop"[^]*?<\/button>\s*<script>/, 'inside the page wrapper, so the colours follow the theme');
+  assert.match(html, /<dialog class="drawer"[^]*<\/dialog>\s*<button[^>]*id="totop"[^]*?<\/button>\s*<\/div>\s*<script>/, 'inside the page wrapper, so the colours follow the theme');
   assert.match(html, /b\.className = 'namebtn'/);
   assert.match(html, /drawer\.showModal\(\)/, 'a modal dialog: Escape closes it and focus stays inside');
   for (const [label, cell] of [['Status', 5], ['Pass rate', 1], ['Results', 2], ['Median job time', 3], ['p90', 4], ['Last failure', 6]]) assert.ok(html.includes(`['${label}', c[${cell}].`), `${label} comes from column ${cell}`);
@@ -913,4 +913,16 @@ test('G review fixes: no focus ring on the heading after Top, room under the las
   const shell = fs.readFileSync(new URL('../src/shell.js', import.meta.url), 'utf8');
   assert.doesNotMatch(shell, /from '\.\/render\.js'/, 'no import cycle between the shell and the page');
   assert.match(shell, /from '\.\/escape\.js'/);
+});
+
+test('G fix: the Top button sits inside the page wrapper on every page, so it gets the colours and the Roboto font', async () => {
+  const { renderReportsPage } = await import('../src/reports.js');
+  const pages = {
+    dashboard: renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' }),
+    reports: renderReportsPage([], { repo: 'o/r', run: null, generatedAt: '' }),
+  };
+  for (const [name, html] of Object.entries(pages)) {
+    assert.match(html, /<div class="viz-root">[^]*<button[^>]*id="totop"[^]*?<\/button>\s*<\/div>\s*<script>/, `${name}: the button is the last thing inside the wrapper, which defines the colours and the font`);
+    assert.match(html, /\.totop \{ position: fixed;/, `${name}: the button style is on the page`);
+  }
 });
