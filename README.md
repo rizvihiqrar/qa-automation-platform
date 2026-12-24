@@ -70,9 +70,9 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [ai-test-generator](packages/ai-test-generator) | AI-written browser tests, reviewed before they count: 42 of 43 passed first run. | 146 |
 | [hcm-conversion-validation](packages/hcm-conversion-validation) | HR and payroll conversion checks in Python: three mock cycles take 22 exceptions to 0. | 200 |
 | [k6-performance](packages/k6-performance) | Load and spike tests that found each login froze other requests for about 70 ms. | 8 |
-| [release-gate](packages/release-gate) | Reads smoke, contract and performance results and blocks a deployment with clear reasons. | 215 |
+| [release-gate](packages/release-gate) | Reads smoke, contract and performance results and blocks a deployment with reasons; its plan check caught all 23 seeded faults. | 215 |
 | [llm-judge-check](packages/llm-judge-check) | Checks an AI grader against a person’s answers; 900 of 900 AI tests traced. | 88 |
-| [flaky-test-analyzer](packages/flaky-test-analyzer) | Finds tests that only pass on a retry and keeps one GitHub issue per test. | 37 |
+| [flaky-test-analyzer](packages/flaky-test-analyzer) | Finds tests that only pass on a retry and keeps one GitHub issue per test; 37 tests cover it. | 37 |
 
 <details>
 <summary><b>The other 31 packages, by area</b></summary>
@@ -81,62 +81,62 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 
 | Package | What it does | Checks |
 |---|---|---:|
-| [multi-user-flow-patterns](packages/multi-user-flow-patterns) | Runs several users at once to catch bugs that only appear when people share a system. | 9 |
+| [multi-user-flow-patterns](packages/multi-user-flow-patterns) | Runs several users at once to catch bugs that only appear when people share a system; 9 tests. | 9 |
 | [visual-regression-demo](packages/visual-regression-demo) | Screenshot comparisons of the banking UI; catches 6 of 6 planted visual bugs. | 46 |
 | [selector-drill](packages/selector-drill) | Measures which of three selector styles still find 30 elements after four layout changes. | 11 |
 | [browser-matrix](packages/browser-matrix) | 11 probes of where Chromium, Firefox and WebKit differ, with no paid grid. | 39 |
-| [bdd-playwright-demo](packages/bdd-playwright-demo) | Plain-language scenarios a product owner can read. | 13 |
+| [bdd-playwright-demo](packages/bdd-playwright-demo) | Plain-language scenarios a product owner can read: 9 scenarios, 30 steps. | 13 |
 | [a11y-aoda-audit](packages/a11y-aoda-audit) | Audits a demo store against WCAG 2.0 AA, as Ontario’s AODA requires, before and after fixes. | 30 |
 
 ### API
 
 | Package | What it does | Checks |
 |---|---|---:|
-| [api-drift-checker](packages/api-drift-checker) | Checks a live API against its written contract; its first run found two real bugs. | 56 |
-| [api-pytest](packages/api-pytest) | The same designed API cases written again in Python with pytest, under the same case IDs. | 40 |
-| [repro-from-logs](packages/repro-from-logs) | Replays request logs to rebuild customer-style failures; five of six cases reproduce. | 48 |
-| [webhook-harness](packages/webhook-harness) | Proves a webhook receiver rejects forged or replayed messages and processes each one once. | 21 |
-| [graphql-test-suite](packages/graphql-test-suite) | Tests a GraphQL API: queries, errors and partial results. | 33 |
-| [postman-api-collection](packages/postman-api-collection) | API checks in Postman, runnable from the command line. | 25 |
-| [food-truck-postman](packages/food-truck-postman) | Payments and order flows tested from Postman and Newman; nine planted bugs must fail every run. | 305 |
-| [contract-testing-demo](packages/contract-testing-demo) | Checks that a live API still returns what the app using it expects. | 9 |
+| [api-drift-checker](packages/api-drift-checker) | Checks a live API against its written contract; its first run found 2 real bugs. | 56 |
+| [api-pytest](packages/api-pytest) | The same 40 designed API cases written again in Python with pytest, under the same case IDs. | 40 |
+| [repro-from-logs](packages/repro-from-logs) | Replays request logs to rebuild customer-style failures; 5 of 6 cases reproduce. | 48 |
+| [webhook-harness](packages/webhook-harness) | Proves a webhook receiver rejects forged or replayed messages and processes each once; 301 seconds old fails, 299 passes. | 21 |
+| [graphql-test-suite](packages/graphql-test-suite) | Tests a GraphQL API: queries, errors and partial results, in 33 tests. | 33 |
+| [postman-api-collection](packages/postman-api-collection) | API checks in Postman, runnable from the command line: 12 requests, 25 checks. | 25 |
+| [food-truck-postman](packages/food-truck-postman) | Payments and order flows tested from Postman and Newman; 9 planted bugs must fail every run. | 305 |
+| [contract-testing-demo](packages/contract-testing-demo) | Checks that a live API still returns what the app using it expects, across 3 consumer interactions. | 9 |
 | [sql-data-integrity](packages/sql-data-integrity) | 15 SQL rules over an orders database that list the exact rows breaking them. | 35 |
-| [test-data-factory](packages/test-data-factory) | Generates realistic, repeatable test data as JSON, CSV or SQL. | 36 |
+| [test-data-factory](packages/test-data-factory) | Generates realistic, repeatable test data as JSON, CSV or SQL, with 36 tests. | 36 |
 
 ### Performance
 
 | Package | What it does | Checks |
 |---|---|---:|
-| [supply-chain-api](packages/supply-chain-api) | Purchasing, inventory and shipping: four worked examples, each with a planted bug its test catches. | 52 |
-| [worker-scaling-benchmark](packages/worker-scaling-benchmark) | Measures whether running tests in parallel actually makes a suite faster. | 12 |
+| [supply-chain-api](packages/supply-chain-api) | Purchasing, inventory and shipping: 4 worked examples, each with a planted bug its test catches. | 52 |
+| [worker-scaling-benchmark](packages/worker-scaling-benchmark) | Measures whether parallel workers make a suite faster; on one real suite, 4 workers ran at 0.75x. | 12 |
 
 ### AI quality
 
 | Package | What it does | Checks |
 |---|---|---:|
-| [qa-for-ai-features](packages/qa-for-ai-features) | Tests an AI feature’s response format, response time and safety refusals. | 12 |
+| [qa-for-ai-features](packages/qa-for-ai-features) | Tests an AI feature’s response format, response time and safety refusals in 12 tests. | 12 |
 
 ### CI tooling and helpers
 
 | Package | What it does | Checks |
 |---|---|---:|
-| [ci-dashboard](packages/ci-dashboard) | Live page of CI health, published reports, traceability matrix and uptime of four sites. | 135 |
+| [ci-dashboard](packages/ci-dashboard) | Live page of CI health, published reports, traceability matrix and uptime of 4 sites. | 135 |
 | [synthetic-monitor](packages/synthetic-monitor) | A real browser checks four public sites every 30 minutes and files its own issues. | 56 |
-| [ci-and-flaky-tooling](packages/ci-and-flaky-tooling) | A manager’s quality report, a quality gate policy file and a CI cost audit. | 124 |
+| [ci-and-flaky-tooling](packages/ci-and-flaky-tooling) | A manager’s quality report, a quality gate policy file and a CI cost audit; the November report covers 124 runs. | 124 |
 | [mutation-testing-demo](packages/mutation-testing-demo) | Deliberately breaks code to prove the tests notice: 89.2% of changes caught. | 89 |
-| [pipeline-templates-demo](packages/pipeline-templates-demo) | One reusable pipeline written for GitHub Actions, GitLab CI and Azure DevOps. | 28 |
-| [matrix-build-demo](packages/matrix-build-demo) | Runs the same tests across several Node versions and operating systems. | 99 |
-| [defect-report-linter](packages/defect-report-linter) | Checks bug reports for missing steps, results, severity and evidence. | 20 |
-| [test-management-kit](packages/test-management-kit) | Test cases as plain data, sent to TestRail and Jira, each tested against a local mock. | 128 |
-| [log-signature-grouper](packages/log-signature-grouper) | Groups thousands of log errors into patterns and flags those new since last release. | 15 |
-| [exploratory-session-tracker](packages/exploratory-session-tracker) | Charters, timeboxes and tagged notes that turn exploratory sessions into a team debrief. | 14 |
-| [sentry-error-demo](packages/sentry-error-demo) | Reports a handled and an unhandled error to Sentry with the right release and no secrets, tested without sending. | 29 |
+| [pipeline-templates-demo](packages/pipeline-templates-demo) | One reusable pipeline written for 3 CI platforms: GitHub Actions, GitLab CI and Azure DevOps. | 28 |
+| [matrix-build-demo](packages/matrix-build-demo) | Runs the same 99 tests across several Node versions and operating systems. | 99 |
+| [defect-report-linter](packages/defect-report-linter) | Checks bug reports for missing steps, results, severity and evidence, with 20 tests. | 20 |
+| [test-management-kit](packages/test-management-kit) | 52 test cases as plain data, sent to TestRail and Jira, each tested against a local mock. | 128 |
+| [log-signature-grouper](packages/log-signature-grouper) | Groups thousands of log errors into patterns and flags those new since last release; 15 tests. | 15 |
+| [exploratory-session-tracker](packages/exploratory-session-tracker) | Charters, timeboxes and tagged notes that turn exploratory sessions into a team debrief; 14 tests. | 14 |
+| [sentry-error-demo](packages/sentry-error-demo) | Reports a handled and an unhandled error to Sentry with the right release and no secrets; 29 checks send nothing. | 29 |
 
 ### Learning
 
 | Package | What it does | Checks |
 |---|---|---:|
-| [money-course](packages/money-course) | A short course on testing money: six objectives, quizzes and six planted bugs. | 30 |
+| [money-course](packages/money-course) | A short course on testing money: 6 objectives, quizzes and 6 planted bugs. | 30 |
 
 </details>
 
