@@ -183,3 +183,8 @@ test('the Top button sits inside the page wrapper, so it gets the colours and th
   assert.match(html, /<div class="viz-root">[^]*<button[^>]*id="totop"[^]*?<\/button>\s*<\/div>\s*<script>/, 'the button is the last thing inside the wrapper');
   assert.match(html, /\.totop \{ position: fixed;/);
 });
+
+test('the generated date names the zone', () => {
+  const html = renderTraceabilityPage(buildMatrix(PLAN, null), { repo: 'o/r', run: null, generatedAt: '2026-12-24T02:50:03Z' });
+  assert.match(html, /Generated 2026-12-24 UTC\./);
+});

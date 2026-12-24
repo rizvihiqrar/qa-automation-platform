@@ -13,7 +13,7 @@
 import fs from 'fs';
 import path from 'path';
 import zlib from 'zlib';
-import { esc, day, pageStyle } from './render.js';
+import { esc, day, utcDay, pageStyle } from './render.js';
 import { renderTopbar, THEME_HEAD, SHELL_SCRIPT, TOP_BUTTON } from './shell.js';
 
 /** Strings that must never reach a public page. */
@@ -232,7 +232,7 @@ ${THEME_HEAD}
 ${topbar}
 <div class="wrap">
   <h1>Test Reports</h1>
-  <p class="lede">The HTML reports from ${runText} on main, one per suite. Generated ${esc(day(generatedAt))}.</p>
+  <p class="lede">The HTML reports from ${runText} on main, one per suite. Generated ${esc(utcDay(generatedAt))}.</p>
   ${traceabilityHref ? `<p class="lede">Requirement by requirement: the <a href="${esc(traceabilityHref)}">traceability matrix</a> shows each qa-practice-api requirement, the test cases that check it, and their results in this run.</p>` : ''}
   ${tracesEntry(rows) ? `<p class="lede">AI test by AI test: the <a href="${esc(encodeURI(tracesEntry(rows) ?? ''))}">LLM judge traces</a> link each of llm-judge-check's AI tests to its trace in a self-hosted Langfuse, as Langfuse stored it.</p>` : ''}
   <section class="card wide">

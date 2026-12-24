@@ -15,7 +15,7 @@
 import fs from 'fs';
 import path from 'path';
 import { pathToFileURL } from 'url';
-import { esc, day, pageStyle } from './render.js';
+import { esc, day, utcDay, pageStyle } from './render.js';
 import { renderTopbar, THEME_HEAD, SHELL_SCRIPT, TOP_BUTTON } from './shell.js';
 import { copyFonts } from './fonts.js';
 
@@ -239,7 +239,7 @@ ${THEME_HEAD}
 ${topbar}
 <div class="wrap">
   <h1>Traceability Matrix</h1>
-  <p class="lede">Each requirement of qa-practice-api, the designed test cases that check it, and their results in ${runText}. Requirements and cases come from the <a href="${docs}/test-plan.md">test plan</a>, risks from the <a href="${docs}/README.md">test strategy</a>. <a href="../">Back to the reports</a>. Generated ${esc(day(generatedAt))}.</p>
+  <p class="lede">Each requirement of qa-practice-api, the designed test cases that check it, and their results in ${runText}. Requirements and cases come from the <a href="${docs}/test-plan.md">test plan</a>, risks from the <a href="${docs}/README.md">test strategy</a>. <a href="../">Back to the reports</a>. Generated ${esc(utcDay(generatedAt))}.</p>
   <div class="tiles">
     <div class="tile"><div class="label">Requirements passing</div><div class="value">${t.passing} / ${t.requirements}</div></div>
     <div class="tile"><div class="label">Cases passed</div><div class="value">${t.passed} / ${t.cases}</div></div>
