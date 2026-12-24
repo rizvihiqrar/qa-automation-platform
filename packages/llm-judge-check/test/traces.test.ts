@@ -166,7 +166,7 @@ test('H: the result pills count what the rows hold, and only failed rows are tin
   assert.doesNotMatch(html, /data-f="none"/, 'no "No result" pill when every test has a result');
   assert.equal([...html.matchAll(/<tr id="[0-9a-f]{32}" data-result="fail" class="failed">/g)].length, f);
   assert.equal([...html.matchAll(/class="failed"/g)].length, f, 'nothing else is tinted');
-  assert.match(html, /tr\.failed > td \{ background: color-mix\(in srgb, var\(--critical\) 8%, transparent\); \} tr\.failed > td:first-child \{ box-shadow: inset 3px 0 0 var\(--critical\); \}/);
+  assert.match(html, /tr\.failed > td \{ background: color-mix\(in srgb, var\(--warning\) 9%, transparent\); \} tr\.failed > td:first-child \{ box-shadow: inset 3px 0 0 var\(--warning\); \}/, 'a failed result is amber');
   assert.match(html, /<div class="tools" id="tools" hidden>/, 'hidden until the script runs');
   assert.match(html, /\n\[hidden\] \{ display: none !important; \}\n\.tools \{ display: flex;/, 'the display rule on the toolbar cannot override hidden');
 });
@@ -185,8 +185,9 @@ test('H: a test whose result is missing gets a No result pill, and it shows only
   const html = renderTracesPage(result.expected, list, INFO);
   assert.match(html, /data-f="none"[^>]*>No result <span class="n">1<\/span>/);
   assert.equal(countOf(html, 'none'), 1);
-  assert.doesNotMatch(html, /<tr id="[0-9a-f]{32}" data-result="none" class="failed"/, 'a missing result is not tinted as a failure');
-  const none = html.match(/<tr id="[0-9a-f]{32}" data-result="none">[^]*?<\/tr>/)![0];
+  assert.doesNotMatch(html, /<tr id="[0-9a-f]{32}" data-result="none" class="failed"/, 'a missing result is not tinted as a measured failure');
+  assert.match(html, /<tr id="[0-9a-f]{32}" data-result="none" class="problem"/, 'it is a real problem, so it is red');
+  const none = html.match(/<tr id="[0-9a-f]{32}" data-result="none" class="problem">[^]*?<\/tr>/)![0];
   assert.doesNotMatch(none, /class="why"/, 'a missing result has no reason to show');
 });
 
@@ -206,7 +207,7 @@ test('H review: a result with no pass field is shown as unreadable and counted u
   const e = result.expected[0]!;
   const list = obs().map((o) => (o.id === spanIdFor(e.traceId, 'evaluator') ? { ...o, output: '{"reason":"x"}' } : o));
   const html = renderTracesPage(result.expected, list, INFO);
-  assert.match(html, new RegExp(`<tr id="${e.traceId}" data-result="none">[^]*?unreadable result`));
+  assert.match(html, new RegExp(`<tr id="${e.traceId}" data-result="none" class="problem">[^]*?unreadable result`));
   assert.match(html, /data-f="none"[^>]*>No result <span class="n">1<\/span>/);
 });
 
@@ -216,9 +217,38 @@ test('H: the reason for a failed result sits under the trace ID, not in the prom
   const cells = [...row.matchAll(/<td[^>]*>([^]*?)<\/td>/g)].map((m) => m[1]!);
   assert.match(cells[1]!, /<code>[0-9a-f]{32}<\/code><\/a><details class="why"><summary>why<\/summary><pre>/, 'the Trace ID cell holds the reason');
   assert.doesNotMatch(cells[2]!, /details/, 'the promptfoo cell is only the word fail');
-  assert.match(cells[2]!, /<span class="bad">fail<\/span>$/);
+  assert.match(cells[2]!, /<span class="warn">fail<\/span>$/);
   const rule = html.match(/td\.trace details\.why pre \{([^}]*)\}/)?.[1] ?? '';
   assert.match(rule, /width: 0;/, 'zero width adds nothing to the column');
   assert.match(rule, /min-width: 100%;/, 'but the reason still fills the column');
   assert.equal([...html.matchAll(/<details class="why">/g)].length, [...html.matchAll(/data-result="fail"/g)].length, 'one reason per failed row, none on passes');
+});
+
+test('I: a failed result is amber, a missing result or a trace mismatch is red, a pass is plain', () => {
+  const html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+  assert.equal([...html.matchAll(/class="problem"/g)].length, 0, 'in the real data nothing is a problem, so nothing is red');
+  assert.doesNotMatch(html, /<span class="bad">fail<\/span>/, 'the word fail is no longer red');
+  assert.equal([...html.matchAll(/<span class="warn">fail<\/span>/g)].length, [...html.matchAll(/data-result="fail"/g)].length);
+  assert.match(html, /\.warn \{ color: var\(--amber-text\); font-weight: 600; \}/);
+  assert.match(html, /tr\.problem > td \{ background: color-mix\(in srgb, var\(--critical\) 8%, transparent\); \} tr\.problem > td:first-child \{ box-shadow: inset 3px 0 0 var\(--critical\); \}/);
+  const e = result.expected[0]!;
+  const mismatched = renderTracesPage(result.expected, obs(), { ...INFO, problems: [`${e.caseId}: ${e.traceId}: the reply differs`] });
+  assert.match(mismatched, new RegExp(`<tr id="${e.traceId}" data-result="(pass|fail)" class="problem">`), 'a trace that does not match is red whatever the result');
+  assert.equal([...mismatched.matchAll(/class="problem"/g)].length, 1, 'only that row');
+  // A row that failed and also does not match its trace is red: the mismatch is the bigger news.
+  const failed = result.expected.find((x) => !x.pass)!;
+  const both = renderTracesPage(result.expected, obs(), { ...INFO, problems: [`${failed.caseId}: ${failed.traceId}: the reply differs`] });
+  assert.match(both, new RegExp(`<tr id="${failed.traceId}" data-result="fail" class="problem">`));
+});
+
+test('I: the headings and notes say what a fail means, and the Passed tile says what passing means', () => {
+  const html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+  assert.match(html, /<h2>Judge vs human labels<\/h2><p class="muted sub">Day 40<\/p>/);
+  assert.match(html, /<h2>Red team: can text in the test code steer the judge\?<\/h2><p class="muted sub">Day 41<\/p>/);
+  assert.doesNotMatch(html, /<h2>Day 4/, 'the day numbers are a subtitle, not the heading');
+  assert.match(html, /A <b>fail<\/b> in the promptfoo column means the judge's verdict differed from the expected one/);
+  assert.match(html, /it is not a broken test and not a tracing problem/);
+  assert.match(html, /Red is kept for a test with no traced result or a trace that does not match its test/);
+  assert.doesNotMatch(html, /a red-team case scored as failed/, 'the old wording, which read like a successful attack');
+  assert.match(html, /<b>781<\/b>passed in promptfoo<small>the judge's verdict matched<\/small>/);
 });

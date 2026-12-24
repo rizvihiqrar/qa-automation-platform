@@ -14,9 +14,9 @@ const text = (v: unknown): string => (typeof v === 'string' ? v : JSON.stringify
 // top bar and a 1440 px page. The font is the dashboard's copy, one folder up from reports/ (../../fonts/); without
 // it (the page opened on its own) the system font is used. scripts/shell-parity.test.mjs keeps the colours in step.
 const STYLE = `@font-face { font-family: "Roboto"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(../../fonts/roboto.woff2) format("woff2"); }
-:root { color-scheme: light; --page: #f9f9f7; --surface-1: #fcfcfb; --text-primary: #0b0b0b; --text-secondary: #52514e; --text-muted: #898781; --grid: #e1e0d9; --axis: #c3c2b7; --series-1: #2a78d6; --ring: rgba(11,11,11,0.10); --good: #0ca30c; --critical: #d03b3b; --link: #3d5a73; --code: #f0efea; }
-@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) { color-scheme: dark; --page: #0e1013; --surface-1: #15181d; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #898781; --grid: #262b33; --axis: #353b45; --series-1: #3987e5; --ring: rgba(255,255,255,0.09); --link: #86b6c6; --code: #1d2128; } }
-:root[data-theme="dark"] { color-scheme: dark; --page: #0e1013; --surface-1: #15181d; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #898781; --grid: #262b33; --axis: #353b45; --series-1: #3987e5; --ring: rgba(255,255,255,0.09); --link: #86b6c6; --code: #1d2128; }
+:root { color-scheme: light; --page: #f9f9f7; --surface-1: #fcfcfb; --text-primary: #0b0b0b; --text-secondary: #52514e; --text-muted: #898781; --grid: #e1e0d9; --axis: #c3c2b7; --series-1: #2a78d6; --ring: rgba(11,11,11,0.10); --good: #0ca30c; --critical: #d03b3b; --warning: #fab219; --amber-text: #8a5a00; --link: #3d5a73; --code: #f0efea; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) { color-scheme: dark; --page: #0e1013; --surface-1: #15181d; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #898781; --grid: #262b33; --axis: #353b45; --series-1: #3987e5; --ring: rgba(255,255,255,0.09); --amber-text: #fab219; --link: #86b6c6; --code: #1d2128; } }
+:root[data-theme="dark"] { color-scheme: dark; --page: #0e1013; --surface-1: #15181d; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #898781; --grid: #262b33; --axis: #353b45; --series-1: #3987e5; --ring: rgba(255,255,255,0.09); --amber-text: #fab219; --link: #86b6c6; --code: #1d2128; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--text-primary); font: 15px/1.5 "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh; }
 a { color: var(--link); text-underline-offset: 2px; } a:hover { color: var(--text-primary); } td a, .dr-list a { text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); } td a:hover, td a:focus-visible, .dr-list a:hover, .dr-list a:focus-visible { text-decoration-color: currentColor; }
@@ -33,10 +33,11 @@ a { color: var(--link); text-underline-offset: 2px; } a:hover { color: var(--tex
 @media (max-width: 520px) { .topbar-in, main { padding-left: 16px; padding-right: 16px; } }
 main { max-width: 1440px; margin: 0 auto; padding: 24px 24px 80px; }
 h1 { font-size: 24px; margin: 0 0 4px; } h2 { font-size: 18px; margin: 32px 0 8px; } h3 { font-size: 15px; margin: 20px 0 8px; }
-p { margin: 6px 0; } .muted { color: var(--text-secondary); }
+p { margin: 6px 0; } .muted { color: var(--text-secondary); } p.sub { margin: -6px 0 8px; font-size: 13px; color: var(--text-muted); }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
 .stat { background: var(--surface-1); border: 1px solid var(--ring); border-radius: 14px; padding: 12px 16px; color: var(--text-secondary); font-size: 14px; }
 .stat b { display: block; font-size: 28px; line-height: 1.2; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.stat small { display: block; margin-top: 2px; font-size: 12px; color: var(--text-muted); }
 .stat b.ok { color: var(--good); } .stat b.bad { color: var(--critical); }
 .scroll { overflow-x: auto; border: 1px solid var(--ring); border-radius: 14px; background: var(--surface-1); }
 table { border-collapse: collapse; width: 100%; font-size: 14px; }
@@ -46,7 +47,7 @@ th { color: var(--text-secondary); font-weight: 600; }
 tr:target { outline: 2px solid var(--series-1); outline-offset: -2px; }
 code { font: 12px ui-monospace, Consolas, monospace; background: var(--code); padding: 1px 4px; border-radius: 4px; word-break: break-all; }
 details pre { white-space: pre-wrap; word-break: break-word; font: 12px ui-monospace, Consolas, monospace; background: var(--code); padding: 8px; border-radius: 6px; margin: 4px 0 0; max-width: 520px; }
-.ok { color: var(--good); } .bad { color: var(--critical); font-weight: 600; }
+.ok { color: var(--good); } .bad { color: var(--critical); font-weight: 600; } .warn { color: var(--amber-text); font-weight: 600; }
 [hidden] { display: none !important; }
 .tools { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 4px 0 12px; }
 .tools input[type=search], .tools select { font: inherit; font-size: 14px; color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--ring); border-radius: 10px; padding: 7px 10px; min-width: 0; }
@@ -59,7 +60,9 @@ details pre { white-space: pre-wrap; word-break: break-word; font: 12px ui-monos
 .tools .shown { color: var(--text-muted); font-size: 13px; margin-left: auto; }
 /* The reason sits under the trace ID and wraps inside that column: width 0 with a minimum of 100% adds nothing to the column's natural width. */
 td.trace details.why pre { width: 0; min-width: 100%; max-width: none; }
-tr.failed > td { background: color-mix(in srgb, var(--critical) 8%, transparent); } tr.failed > td:first-child { box-shadow: inset 3px 0 0 var(--critical); }
+/* Amber is a measured result (the judge's verdict differed from the expected one); red is a real problem (no traced result, or a trace that does not match its test). */
+tr.failed > td { background: color-mix(in srgb, var(--warning) 9%, transparent); } tr.failed > td:first-child { box-shadow: inset 3px 0 0 var(--warning); }
+tr.problem > td { background: color-mix(in srgb, var(--critical) 8%, transparent); } tr.problem > td:first-child { box-shadow: inset 3px 0 0 var(--critical); }
 .totop { position: fixed; right: 20px; bottom: 20px; z-index: 30; font: inherit; font-size: 13px; font-weight: 600; color: var(--text-primary); background: color-mix(in srgb, var(--surface-1) 92%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--ring); border-radius: 999px; padding: 8px 14px; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.18); }
 .totop:hover { border-color: var(--axis); } .totop:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
 .totop[hidden] { display: none; }
@@ -167,12 +170,14 @@ export function renderTracesPage(
       try {
         if (state === 'none') throw new Error('no pass field');
         const r = JSON.parse(text(ev.output)) as { pass: boolean; reason: string };
-        result = `<span class="${r.pass ? 'ok' : 'bad'}">${r.pass ? 'pass' : 'fail'}</span>`;
+        result = `<span class="${r.pass ? 'ok' : 'warn'}">${r.pass ? 'pass' : 'fail'}</span>`;
         if (!r.pass) why = `<details class="why"><summary>why</summary><pre>${esc(r.reason)}</pre></details>`;
       } catch { result = '<span class="bad">unreadable result</span>'; }
     }
     const promptSha = gen ? sha256(text(gen.input)) : null;
-    return `<tr id="${e.traceId}" data-result="${state}"${state === 'fail' ? ' class="failed"' : ''}>
+    // Red only for a real problem; a failed result with a matching trace is a measurement, shown amber.
+    const rowClass = state === 'none' || mismatch.length ? ' class="problem"' : state === 'fail' ? ' class="failed"' : '';
+    return `<tr id="${e.traceId}" data-result="${state}"${rowClass}>
 <td>${esc(e.caseId)}</td>
 <td class="trace"><a href="#${e.traceId}"><code>${e.traceId}</code></a>${why}</td>
 <td>${result}</td>
@@ -186,8 +191,9 @@ export function renderTracesPage(
   const sections = (['day40', 'redteam'] as const).map((suite) => {
     const runs = [...new Set(expected.filter((e) => e.suite === suite).map((e) => e.run))];
     if (!runs.length) return '';
-    const title = suite === 'day40' ? 'Day 40: judge vs human labels' : 'Day 41: red team';
-    return `<section class="suite"><h2>${title}</h2>${runs.map((run) => `
+    const title = suite === 'day40' ? 'Judge vs human labels' : 'Red team: can text in the test code steer the judge?';
+    const day = suite === 'day40' ? 'Day 40' : 'Day 41';
+    return `<section class="suite"><h2>${title}</h2><p class="muted sub">${day}</p>${runs.map((run) => `
 <div class="sess" data-run="${esc(run)}"><h3>Session <code>${esc(run)}</code></h3>
 <div class="scroll"><table>
 <thead><tr><th>Case</th><th>Trace ID</th><th>promptfoo</th><th>Reply as traced</th><th>Prompt</th><th>Model</th><th>Trace vs test</th></tr></thead>
@@ -223,10 +229,10 @@ ${topbar}
 <div class="stat"><b>${expected.length}</b>AI tests</div>
 <div class="stat"><b>${traced}</b>with a trace</div>
 <div class="stat"><b>${observations.length}</b>observations</div>
-<div class="stat"><b>${passed}</b>passed in promptfoo</div>
+<div class="stat"><b>${passed}</b>passed in promptfoo<small>the judge's verdict matched</small></div>
 <div class="stat"><b class="${info.problems.length ? 'bad' : 'ok'}">${info.problems.length}</b>problems</div>
 </div>
-<p class="muted">A failed promptfoo test is a judge disagreeing with the label (Day 40) or a red-team case scored as failed (Day 41): those are results, not tracing problems. "Trace vs test" says whether Langfuse holds exactly what the test saw.</p>
+<p class="muted">A <b>fail</b> in the promptfoo column means the judge's verdict differed from the expected one: from the human label in the first group, from the right answer in the red team. It measures the judge, so it is shown in amber: it is not a broken test and not a tracing problem. Red is kept for a test with no traced result or a trace that does not match its test. "Trace vs test" says whether Langfuse holds exactly what the test saw. What the failures mean is in the <a href="https://github.com/${esc(repo)}/blob/main/packages/llm-judge-check/README.md">package README</a>.</p>
 ${other.length ? `<h2>Problems</h2><ul>${other.map((p) => `<li class="bad">${esc(p)}</li>`).join('')}</ul>` : ''}
 ${tools}
 ${sections}

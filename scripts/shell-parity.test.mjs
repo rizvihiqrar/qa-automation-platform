@@ -11,7 +11,7 @@ const norm = (s) => s.replace(/\s+/g, ' ').trim();
 
 test('the traces page uses the same palette as the dashboard, light and dark', () => {
   for (const token of ['--page: #f9f9f7', '--surface-1: #fcfcfb', '--text-primary: #0b0b0b', '--text-secondary: #52514e', '--grid: #e1e0d9', '--link: #3d5a73',
-    '--page: #0e1013', '--surface-1: #15181d', '--text-primary: #f0efec', '--text-secondary: #c3c2b7', '--grid: #262b33', '--link: #86b6c6', '--series-1: #3987e5']) {
+    '--page: #0e1013', '--surface-1: #15181d', '--text-primary: #f0efec', '--text-secondary: #c3c2b7', '--grid: #262b33', '--link: #86b6c6', '--series-1: #3987e5', '--warning: #fab219', '--amber-text: #8a5a00', '--amber-text: #fab219']) {
     assert.ok(dashboardCss.includes(token), `${token} is in the dashboard`);
     assert.ok(tracesSource.includes(token), `${token} is in the traces page`);
   }
