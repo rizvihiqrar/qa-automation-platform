@@ -483,8 +483,8 @@ ${topbar}
   <div id="dr-notes"></div>
   <p class="dr-actions"><button type="button" class="more" id="dr-show">Show in the table</button></p>
 </dialog>
-</div>
 ${TOP_BUTTON}
+</div>
 <script>
 (() => {
   const root = document.documentElement, btn = document.getElementById('theme');

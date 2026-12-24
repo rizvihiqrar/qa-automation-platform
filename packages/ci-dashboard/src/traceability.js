@@ -273,8 +273,8 @@ ${topbar}
   </section>
   <footer>Published by packages/ci-dashboard (src/traceability.js).</footer>
 </div>
-</div>
 ${TOP_BUTTON}
+</div>
 ${SHELL_SCRIPT}
 </body>
 </html>

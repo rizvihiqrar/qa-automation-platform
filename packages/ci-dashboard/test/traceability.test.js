@@ -177,3 +177,9 @@ test('the reports index links the matrix only when one was built', () => {
   assert.match(renderReportsPage([], { ...meta, traceabilityHref: 'traceability/' }), /<a href="traceability\/">traceability matrix<\/a>/);
   assert.doesNotMatch(renderReportsPage([], meta), /traceability/);
 });
+
+test('the Top button sits inside the page wrapper, so it gets the colours and the Roboto font', () => {
+  const html = renderTraceabilityPage(buildMatrix(PLAN, null), { repo: 'o/r', run: null, generatedAt: '' });
+  assert.match(html, /<div class="viz-root">[^]*<button[^>]*id="totop"[^]*?<\/button>\s*<\/div>\s*<script>/, 'the button is the last thing inside the wrapper');
+  assert.match(html, /\.totop \{ position: fixed;/);
+});
