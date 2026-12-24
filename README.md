@@ -120,7 +120,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 
 | Package | What it does | Checks |
 |---|---|---:|
-| [ci-dashboard](packages/ci-dashboard) | Live page of CI health, published reports, traceability matrix and uptime of four sites. | 128 |
+| [ci-dashboard](packages/ci-dashboard) | Live page of CI health, published reports, traceability matrix and uptime of four sites. | 135 |
 | [synthetic-monitor](packages/synthetic-monitor) | A real browser checks four public sites every 30 minutes and files its own issues. | 56 |
 | [ci-and-flaky-tooling](packages/ci-and-flaky-tooling) | A manager’s quality report, a quality gate policy file and a CI cost audit. | 124 |
 | [mutation-testing-demo](packages/mutation-testing-demo) | Deliberately breaks code to prove the tests notice: 89.2% of changes caught. | 89 |

@@ -190,7 +190,13 @@ const REQ_STYLE = /** @type {Record<RequirementStatus, { cls: string, icon: stri
 });
 
 const EXTRA_STYLE = `
-.cases { display: flex; flex-wrap: wrap; gap: 4px; }
+.cases { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.cases.collapsed .extra { display: none; }
+.searching .cases.collapsed .extra { display: inline-block; }
+.cases .morebtn { font: inherit; font-size: 12px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--ring); background: var(--surface-1); color: var(--link); cursor: pointer; }
+.cases .morebtn:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.searching .morebtn { display: none; }
+.ncases { display: block; font-family: inherit; font-size: 12px; color: var(--text-muted); }
 .case { position: relative; font: 12px ui-monospace, SFMono-Regular, Consolas, monospace; padding: 2px 6px; border-radius: 4px; box-shadow: 0 0 0 1px var(--ring); white-space: nowrap; }
 .case::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: 0; background: var(--text-muted); }
 .case.good::before { background: var(--good); } .case.warning::before { background: var(--warning); } .case.critical::before { background: var(--critical); }
@@ -199,6 +205,60 @@ const EXTRA_STYLE = `
 td.id { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; white-space: nowrap; }
 .problems { margin: 0; padding-left: 20px; }
 `;
+
+/** Chips shown before "+N more" when a requirement has many cases. */
+export const CHIPS_SHOWN = 12;
+
+/**
+ * The numbers for the filter pills on the Requirements table.
+ * @param {MatrixRow[]} rows
+ */
+export function requirementCounts(rows) {
+  const passing = rows.filter((r) => r.status === 'passing' || r.status === 'flaky').length;
+  return { all: rows.length, passing, notPassing: rows.length - passing };
+}
+
+// Search and filter pills. They stay hidden until this runs, so without scripts every row and chip shows.
+export const CONTROLS_SCRIPT = `<script>
+(() => {
+  const table = document.getElementById('req-table'), tools = document.getElementById('req-tools');
+  const none = document.getElementById('req-none'), cnone = document.getElementById('case-none');
+  const text = (el) => el.dataset.q;
+  const norm = (v) => v.trim().toLowerCase();
+  const reqRows = [...table.querySelectorAll('tbody tr')], pills = [...tools.querySelectorAll('.pill')];
+  const caseRows = [...document.querySelectorAll('#case-table tbody tr')];
+  const qReq = document.getElementById('req-q'), qCase = document.getElementById('case-q');
+  let f = 'all';
+  const applyReq = () => {
+    const q = norm(qReq.value); let shown = 0;
+    reqRows.forEach((r) => {
+      const ok = (f === 'all' || r.dataset.group === f) && (!q || text(r).includes(q));
+      r.hidden = !ok; if (ok) shown += 1;
+    });
+    table.classList.toggle('searching', q !== '');
+    pills.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.f === f)));
+    none.hidden = shown > 0;
+  };
+  const applyCase = () => {
+    const q = norm(qCase.value); let shown = 0;
+    caseRows.forEach((r) => { const ok = !q || text(r).includes(q); r.hidden = !ok; if (ok) shown += 1; });
+    cnone.hidden = shown > 0;
+  };
+  pills.forEach((p) => p.addEventListener('click', () => { f = p.dataset.f; applyReq(); }));
+  qReq.addEventListener('input', applyReq);
+  qCase.addEventListener('input', applyCase);
+  document.querySelectorAll('.cases[data-extra]').forEach((box) => {
+    const n = Number(box.dataset.extra);
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'morebtn'; b.setAttribute('aria-expanded', 'false');
+    const label = () => (box.classList.contains('collapsed') ? '+' + n + ' more' : 'Show fewer');
+    box.classList.add('collapsed'); b.textContent = label();
+    b.addEventListener('click', () => { box.classList.toggle('collapsed'); b.setAttribute('aria-expanded', String(!box.classList.contains('collapsed'))); b.textContent = label(); });
+    box.appendChild(b);
+  });
+  document.querySelectorAll('.req-tools-wrap').forEach((x) => { x.hidden = false; });
+})();
+</script>`;
 
 /**
  * @param {Matrix} m
@@ -214,6 +274,12 @@ export function renderTraceabilityPage(m, { repo, run, generatedAt, reportHref =
   const t = m.totals;
   const chip = (/** @type {MatrixCase} */ c) =>
     `<span class="case ${CASE_STYLE[c.result].cls}" title="${esc(`${c.input} → ${c.expected}: ${c.result}`)}">${esc(c.id)}<span class="visually-hidden"> ${esc(c.result)}</span></span>`;
+  const counts = requirementCounts(m.rows);
+  const chips = (/** @type {MatrixCase[]} */ list) => {
+    const extra = list.length - CHIPS_SHOWN;
+    const html = list.map((c, i) => (i < CHIPS_SHOWN ? chip(c) : chip(c).replace('<span class="case ', '<span class="case extra '))).join('');
+    return `<div class="cases"${extra > 0 ? ` data-extra="${extra}"` : ''}>${html}</div>`;
+  };
   const status = (/** @type {{ cls: string, icon: string }} */ s, /** @type {string} */ label) =>
     `<span class="status ${s.cls}"><span class="icon" aria-hidden="true">${s.icon}</span>${esc(label)}</span>`;
 
@@ -250,32 +316,42 @@ ${topbar}
   <section class="card wide">
     <h2>Requirements</h2>
     <p class="sub">A requirement passes only when every one of its cases passed. One failed case makes it failing; a case with no result makes it incomplete.</p>
+    <div class="tools req-tools-wrap" id="req-tools" hidden>
+      <input type="search" id="req-q" placeholder="Search requirements, risks or cases" aria-label="Search requirements, risks or cases" autocomplete="off">
+      <div class="pills" role="group" aria-label="Filter the requirements"><button type="button" class="pill" data-f="all" aria-pressed="true">All <span class="n">${counts.all}</span></button><button type="button" class="pill" data-f="passing" aria-pressed="false">Passing <span class="n">${counts.passing}</span></button><button type="button" class="pill" data-f="notpassing" aria-pressed="false">Not passing <span class="n">${counts.notPassing}</span></button></div>
+    </div>
     <div class="table-wrap">
-    <table>
+    <table id="req-table">
       <thead><tr><th>Requirement</th><th>What it says</th><th>Risks</th><th>Cases</th><th>Status</th></tr></thead>
       <tbody>
-      ${m.rows.map((r) => `<tr><td class="id">${esc(r.id)}</td><td>${inline(r.text)}</td><td class="id">${r.risks.map(esc).join(', ')}</td><td><div class="cases">${r.cases.map(chip).join('')}</div></td><td>${status(REQ_STYLE[r.status], REQ_STYLE[r.status].label)}</td></tr>`).join('\n      ')}
+      ${m.rows.map((r) => `<tr data-group="${r.status === 'passing' || r.status === 'flaky' ? 'passing' : 'notpassing'}" data-q="${esc([r.id, r.text.replace(/`/g, ''), ...r.risks, ...r.cases.map((c) => c.id)].join(' ').toLowerCase())}"><td class="id">${esc(r.id)}<span class="ncases">${r.cases.length} case${r.cases.length === 1 ? '' : 's'}</span></td><td>${inline(r.text)}</td><td class="id">${r.risks.map(esc).join(', ')}</td><td>${chips(r.cases)}</td><td>${status(REQ_STYLE[r.status], REQ_STYLE[r.status].label)}</td></tr>`).join('\n      ')}
       </tbody>
     </table>
     </div>
+    <p class="none" id="req-none" role="status" hidden>No requirements match this filter or search. Choose All or clear the search.</p>
   </section>
   <section class="card wide">
     <h2>All ${t.cases} cases</h2>
     <p class="sub">${reportHref ? `Failure details are in the <a href="${esc(reportHref)}">${TRACED_SUITE} report</a>. ` : ''}${m.untraced} other test${m.untraced === 1 ? '' : 's'} in the suite ${m.untraced === 1 ? 'is' : 'are'} route-level checks written before the plan and aren't tied to a requirement.</p>
+    <div class="tools req-tools-wrap" hidden>
+      <input type="search" id="case-q" placeholder="Search cases" aria-label="Search cases" autocomplete="off">
+    </div>
     <div class="table-wrap">
-    <table>
+    <table id="case-table">
       <thead><tr><th>Case</th><th>Technique</th><th>Requirement</th><th>Input</th><th>Expected</th><th>Result</th></tr></thead>
       <tbody>
-      ${m.cases.map((c) => `<tr><td class="id">${esc(c.id)}</td><td>${esc(c.technique ?? '')}</td><td class="id">${esc(c.req)}</td><td>${inline(c.input)}</td><td>${inline(c.expected)}</td><td>${status(CASE_STYLE[c.result], c.result)}</td></tr>`).join('\n      ')}
+      ${m.cases.map((c) => `<tr data-q="${esc([c.id, c.technique ?? '', c.req, c.input, c.expected, c.result].join(' ').toLowerCase())}"><td class="id">${esc(c.id)}</td><td>${esc(c.technique ?? '')}</td><td class="id">${esc(c.req)}</td><td>${inline(c.input)}</td><td>${inline(c.expected)}</td><td>${status(CASE_STYLE[c.result], c.result)}</td></tr>`).join('\n      ')}
       </tbody>
     </table>
     </div>
+    <p class="none" id="case-none" role="status" hidden>No cases match. Clear the search.</p>
   </section>
   <footer>Published by packages/ci-dashboard (src/traceability.js).</footer>
 </div>
 ${TOP_BUTTON}
 </div>
 ${SHELL_SCRIPT}
+${CONTROLS_SCRIPT}
 </body>
 </html>
 `;

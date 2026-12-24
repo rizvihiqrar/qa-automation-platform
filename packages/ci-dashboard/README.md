@@ -29,6 +29,7 @@ A dashboard of this repository's CI health: how often each package passes, how l
 | Top button | A round "↑ Top" button appears at the bottom right once you have scrolled about a screen down, on all four pages; one click scrolls up (instantly if you prefer reduced motion) and moves focus to the page heading |
 | Quiet table links, dates in UTC | Links inside tables use the muted link colour with a faint underline that turns solid on hover or keyboard focus (colour is never the only cue). Every Updated and Generated date says UTC, because the workflows run in UTC and it can already be tomorrow in North America. |
 | Test reports page controls | A summary strip (suites passed, reports published, suites without an HTML report), two link cards to the traceability matrix and the LLM judge traces, and filter pills All, With a report and No report; rows without a page are dimmed. Without scripts every row shows. |
+| Traceability matrix controls | A search box for requirements (matches the requirement ID, its words, risk IDs and case IDs), pills All, Passing and Not passing with counts, a case count under each requirement ID, and "+N more" on requirements with more than 12 cases (a search that matches a hidden case shows it). A second search box covers the all-cases table. Without scripts every row and chip shows. |
 | Run-by-run data | The same numbers as a table, behind "Show run-by-run data" with the run count beside it, and a Failures only toggle |
 | Light and dark | A button at the end of the top bar; it remembers the choice and starts from the system setting. The dark colours are the portfolio's. Links use a muted slate (light) or cyan (dark), never the browser blue |
 | Font | Roboto, the same font as the portfolio site, shipped as one 43 KB file next to the pages (`fonts/roboto.woff2`, with its SIL Open Font License), so there is no request to a font service. The report page finds it one folder up, and the traceability page carries its own copy, so it also works when built on its own |
@@ -113,8 +114,10 @@ Checked by putting two fixed bugs back into qa-practice-api (shipped orders coul
 ## Tests
 
 ```bash
-npm test   # 128 tests
+npm test   # 135 tests
 ```
+
+The Traceability matrix controls are covered by seven tests (pill counts, searchable text and groups, an attribute-injection check, the chip limit, the script rules, flaky grouping, search text and message), each put back once to show it fails: the chip limit off by one, the script never collapsing, search not expanding a collapsed row, a mangled search, a case-sensitive search, risks not searchable, a wrong singular, a flaky requirement grouped as not passing.
 
 The Test reports page controls are covered by three tests (the summary numbers, the strip, cards and pills, and the filter script). Each was put back once to show it fails: a withheld report counted as published, the passed tile always green, the filter inverted, no empty-result message, no dimming, a wrong passed count.
 
