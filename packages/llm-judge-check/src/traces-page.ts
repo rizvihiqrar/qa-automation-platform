@@ -57,6 +57,8 @@ details pre { white-space: pre-wrap; word-break: break-word; font: 12px ui-monos
 .pill[aria-pressed=true] { color: var(--text-primary); border-color: var(--series-1); background: color-mix(in srgb, var(--series-1) 14%, var(--surface-1)); }
 .pill .n { margin-left: 5px; color: var(--text-muted); font-size: 12px; }
 .tools .shown { color: var(--text-muted); font-size: 13px; margin-left: auto; }
+/* The reason sits under the trace ID and wraps inside that column: width 0 with a minimum of 100% adds nothing to the column's natural width. */
+td.trace details.why pre { width: 0; min-width: 100%; max-width: none; }
 tr.failed > td { background: color-mix(in srgb, var(--critical) 8%, transparent); } tr.failed > td:first-child { box-shadow: inset 3px 0 0 var(--critical); }
 .totop { position: fixed; right: 20px; bottom: 20px; z-index: 30; font: inherit; font-size: 13px; font-weight: 600; color: var(--text-primary); background: color-mix(in srgb, var(--surface-1) 92%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--ring); border-radius: 999px; padding: 8px 14px; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.18); }
 .totop:hover { border-color: var(--axis); } .totop:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
@@ -159,18 +161,20 @@ export function renderTracesPage(
     const ev = obs.find((o) => o.id === spanIdFor(e.traceId, 'evaluator'));
     const mismatch = info.problems.filter((p) => p.includes(e.traceId));
     let result = '<span class="bad">no result traced</span>';
+    let why = '';
     const state = stateOf(e);
     if (ev) {
       try {
         if (state === 'none') throw new Error('no pass field');
         const r = JSON.parse(text(ev.output)) as { pass: boolean; reason: string };
-        result = `<span class="${r.pass ? 'ok' : 'bad'}">${r.pass ? 'pass' : 'fail'}</span>${r.pass ? '' : `<details><summary>why</summary><pre>${esc(r.reason)}</pre></details>`}`;
+        result = `<span class="${r.pass ? 'ok' : 'bad'}">${r.pass ? 'pass' : 'fail'}</span>`;
+        if (!r.pass) why = `<details class="why"><summary>why</summary><pre>${esc(r.reason)}</pre></details>`;
       } catch { result = '<span class="bad">unreadable result</span>'; }
     }
     const promptSha = gen ? sha256(text(gen.input)) : null;
     return `<tr id="${e.traceId}" data-result="${state}"${state === 'fail' ? ' class="failed"' : ''}>
 <td>${esc(e.caseId)}</td>
-<td><a href="#${e.traceId}"><code>${e.traceId}</code></a></td>
+<td class="trace"><a href="#${e.traceId}"><code>${e.traceId}</code></a>${why}</td>
 <td>${result}</td>
 <td>${gen ? `<details><summary>reply</summary><pre>${esc(text(gen.output))}</pre></details>` : '<span class="bad">no generation</span>'}</td>
 <td>${promptSha ? `<a href="prompts/${promptSha}.txt"><code>${promptSha.slice(0, 12)}</code></a>` : '—'}</td>

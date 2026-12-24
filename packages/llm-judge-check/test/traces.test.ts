@@ -186,6 +186,8 @@ test('H: a test whose result is missing gets a No result pill, and it shows only
   assert.match(html, /data-f="none"[^>]*>No result <span class="n">1<\/span>/);
   assert.equal(countOf(html, 'none'), 1);
   assert.doesNotMatch(html, /<tr id="[0-9a-f]{32}" data-result="none" class="failed"/, 'a missing result is not tinted as a failure');
+  const none = html.match(/<tr id="[0-9a-f]{32}" data-result="none">[^]*?<\/tr>/)![0];
+  assert.doesNotMatch(none, /class="why"/, 'a missing result has no reason to show');
 });
 
 test('H: the filter script combines the pill and the session, hides empty tables, and says how many show', () => {
@@ -206,4 +208,17 @@ test('H review: a result with no pass field is shown as unreadable and counted u
   const html = renderTracesPage(result.expected, list, INFO);
   assert.match(html, new RegExp(`<tr id="${e.traceId}" data-result="none">[^]*?unreadable result`));
   assert.match(html, /data-f="none"[^>]*>No result <span class="n">1<\/span>/);
+});
+
+test('H: the reason for a failed result sits under the trace ID, not in the promptfoo column, and cannot widen the column', () => {
+  const html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+  const row = html.match(/<tr id="[0-9a-f]{32}" data-result="fail" class="failed">[^]*?<\/tr>/)![0];
+  const cells = [...row.matchAll(/<td[^>]*>([^]*?)<\/td>/g)].map((m) => m[1]!);
+  assert.match(cells[1]!, /<code>[0-9a-f]{32}<\/code><\/a><details class="why"><summary>why<\/summary><pre>/, 'the Trace ID cell holds the reason');
+  assert.doesNotMatch(cells[2]!, /details/, 'the promptfoo cell is only the word fail');
+  assert.match(cells[2]!, /<span class="bad">fail<\/span>$/);
+  const rule = html.match(/td\.trace details\.why pre \{([^}]*)\}/)?.[1] ?? '';
+  assert.match(rule, /width: 0;/, 'zero width adds nothing to the column');
+  assert.match(rule, /min-width: 100%;/, 'but the reason still fills the column');
+  assert.equal([...html.matchAll(/<details class="why">/g)].length, [...html.matchAll(/data-result="fail"/g)].length, 'one reason per failed row, none on passes');
 });
