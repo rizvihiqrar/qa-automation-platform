@@ -16,6 +16,7 @@ import fs from 'fs';
 import path from 'path';
 import { pathToFileURL } from 'url';
 import { esc, day, pageStyle } from './render.js';
+import { renderTopbar, THEME_HEAD, SHELL_SCRIPT, TOP_BUTTON } from './shell.js';
 import { copyFonts } from './fonts.js';
 
 /** The suite whose report holds the designed cases, and where its JSON results land. */
@@ -203,7 +204,8 @@ td.id { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; white-sp
  * @param {Matrix} m
  * @param {{ repo: string, run: { id: number, number: number, event: string, createdAt: string, sha?: string } | null, generatedAt: string, reportHref?: string | null }} meta
  */
-export function renderTraceabilityPage(m, { repo, run, generatedAt, reportHref = null }) {
+export function renderTraceabilityPage(m, { repo, run, generatedAt, reportHref = null, author = repo.split('/')[0] }) {
+  const topbar = renderTopbar({ author, repo, current: 'Traceability matrix', links: [{ href: '../../', label: 'CI Dashboard' }, { href: '../', label: 'Test reports' }, { href: `https://github.com/${repo}/actions`, label: 'GitHub Actions', external: true }] });
   const ref = run?.sha ?? 'main';
   const docs = `https://github.com/${esc(repo)}/blob/${esc(ref)}/docs/test-strategy`;
   const runText = run
@@ -228,11 +230,13 @@ export function renderTraceabilityPage(m, { repo, run, generatedAt, reportHref =
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Traceability Matrix</title>
+${THEME_HEAD}
 <style>${pageStyle()}${EXTRA_STYLE}
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }</style>
 </head>
 <body>
 <div class="viz-root">
+${topbar}
 <div class="wrap">
   <h1>Traceability Matrix</h1>
   <p class="lede">Each requirement of qa-practice-api, the designed test cases that check it, and their results in ${runText}. Requirements and cases come from the <a href="${docs}/test-plan.md">test plan</a>, risks from the <a href="${docs}/README.md">test strategy</a>. <a href="../">Back to the reports</a>. Generated ${esc(day(generatedAt))}.</p>
@@ -270,6 +274,8 @@ export function renderTraceabilityPage(m, { repo, run, generatedAt, reportHref =
   <footer>Published by packages/ci-dashboard (src/traceability.js).</footer>
 </div>
 </div>
+${TOP_BUTTON}
+${SHELL_SCRIPT}
 </body>
 </html>
 `;
@@ -281,7 +287,7 @@ export function renderTraceabilityPage(m, { repo, run, generatedAt, reportHref =
  * @param {{ planFile: string, resultsFile: string | null, outDir: string, repo: string, run?: any, generatedAt?: string, reportHref?: string | null }} options
  * @returns {Matrix}
  */
-export function writeTraceability({ planFile, resultsFile, outDir, repo, run = null, generatedAt = new Date().toISOString(), reportHref = null }) {
+export function writeTraceability({ planFile, resultsFile, outDir, repo, run = null, generatedAt = new Date().toISOString(), reportHref = null, author }) {
   let report = null;
   if (resultsFile && fs.existsSync(resultsFile)) {
     try { report = JSON.parse(fs.readFileSync(resultsFile, 'utf8')); } catch { report = null; }
@@ -289,7 +295,7 @@ export function writeTraceability({ planFile, resultsFile, outDir, repo, run = n
   const matrix = buildMatrix(fs.readFileSync(planFile, 'utf8'), report);
   fs.mkdirSync(outDir, { recursive: true });
   copyFonts(outDir); // beside the page, so it also works when built on its own (see the command in the README)
-  fs.writeFileSync(path.join(outDir, 'index.html'), renderTraceabilityPage(matrix, { repo, run, generatedAt, reportHref }));
+  fs.writeFileSync(path.join(outDir, 'index.html'), renderTraceabilityPage(matrix, { repo, run, generatedAt, reportHref, author }));
   fs.writeFileSync(path.join(outDir, 'matrix.json'), JSON.stringify(matrix, null, 2));
   return matrix;
 }

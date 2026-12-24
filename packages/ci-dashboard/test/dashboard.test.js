@@ -496,7 +496,7 @@ test('a point on Run duration to its run row', () => {
 
 test('review fixes: text columns carry sort values, hidden really hides, dates sort as numbers', () => {
   const html = page([steady(1), steady(2)]);
-  assert.match(html, /<td data-label="Trigger" data-v="push">push<\/td><td data-label="Result" data-v="success">/);
+  assert.match(html, /<td data-label="Trigger" data-v="push">push<\/td><td data-label="Result" data-v="success"><span class="status good">/);
   assert.match(html, /<th data-sort="num">Last failure<\/th>/);
   assert.match(html, /<tr data-name="api"[^>]*data-i|data-v="api"/);
   const full = renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' });
@@ -679,7 +679,7 @@ test('C: a made-up address is ignored, never trusted', () => {
 test('C: a package name opens a native dialog drawer with its numbers, and Escape or Close brings the focus back', () => {
   const html = page([steady(1), steady(2, 'failure')]);
   assert.match(html, /<dialog class="drawer" id="drawer" aria-labelledby="dr-h">/);
-  assert.match(html, /<dialog class="drawer"[^]*<\/dialog>\s*<\/div>\s*<script>/, 'inside the page wrapper, so the colours follow the theme');
+  assert.match(html, /<dialog class="drawer"[^]*<\/dialog>\s*<\/div>\s*<button[^>]*id="totop"[^]*?<\/button>\s*<script>/, 'inside the page wrapper, so the colours follow the theme');
   assert.match(html, /b\.className = 'namebtn'/);
   assert.match(html, /drawer\.showModal\(\)/, 'a modal dialog: Escape closes it and focus stays inside');
   for (const [label, cell] of [['Status', 5], ['Pass rate', 1], ['Results', 2], ['Median job time', 3], ['p90', 4], ['Last failure', 6]]) assert.ok(html.includes(`['${label}', c[${cell}].`), `${label} comes from column ${cell}`);
@@ -879,4 +879,38 @@ test('E review fixes: Show in the table keeps the page on the row, a tap opens t
   assert.match(html, /dd = lastDd;/);
   assert.match(html, /b\.querySelector\('\.n'\)\.textContent = bars\.filter\(\(r\) => barOk\(r, term\)\)\.length/, 'a pill count is what that pill would show for this search');
   assert.match(html, /runs with a recorded time; a red dot is a failed run/);
+});
+
+test('G: a run result is green, red or yellow, with an icon and words', () => {
+  const html = page([steady(1), steady(2, 'failure'), steady(3)]);
+  const cell = (n) => html.match(new RegExp(`<tr id="run-${n}">[^]*?<td data-label="Result"[^>]*>(.*?)</td>`))[1];
+  assert.equal(cell(1), '<span class="status good"><span class="icon" aria-hidden="true">✓</span>success</span>');
+  assert.equal(cell(2), '<span class="status critical"><span class="icon" aria-hidden="true">✕</span>failure</span>');
+  // Passed, but a job failed in it: yellow, and the words say so.
+  const m = computeMetrics([steady(1), steady(2)]);
+  m.trend[1].jobPassPct = 50;
+  const out = renderHtml(m, { repo: 'o/r', generatedAt: '' });
+  assert.match(out, /<tr id="run-2">[^]*?<span class="status warning"><span class="icon" aria-hidden="true">!<\/span>success, some jobs failed<\/span>/);
+  // Anything else (cancelled, timed out) is yellow too, not left plain.
+  m.trend[0].conclusion = 'cancelled';
+  assert.match(renderHtml(m, { repo: 'o/r', generatedAt: '' }), /<tr id="run-1">[^]*?<span class="status warning"><span class="icon" aria-hidden="true">!<\/span>cancelled<\/span>/);
+  assert.match(html, /<td data-label="Result" data-v="failure">/, 'sorting still uses the plain word');
+});
+
+test('G: the dashboard has a Top button that appears after scrolling and returns to the top', () => {
+  const full = renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' });
+  assert.match(full, /<button type="button" class="totop" id="totop" aria-label="Back to top" hidden><span aria-hidden="true">↑<\/span> Top<\/button>/);
+  assert.match(full, /\.totop \{ position: fixed; right: 20px; bottom: 20px;/);
+  assert.match(full, /\.totop\[hidden\] \{ display: none; \}/, 'hidden really hides: the rule above would otherwise win');
+  assert.match(full, /top\.hidden = scrollY < Math\.max\(400, innerHeight \* 0\.6\)/, 'shown a screen down, not at the top');
+  assert.match(full, /h\.focus\(\{ preventScroll: true \}\)/, 'focus follows to the heading, so a keyboard user is not left on a hidden button');
+});
+
+test('G review fixes: no focus ring on the heading after Top, room under the last row, shell does not import render', () => {
+  const full = renderHtml(computeMetrics(runs), { repo: 'o/r', generatedAt: '' });
+  assert.match(full, /h1\[tabindex="-1"\]:focus \{ outline: none; \}/);
+  assert.match(full, /min-height: 100vh; padding: 0 0 80px;/, 'the Top button never covers the last row');
+  const shell = fs.readFileSync(new URL('../src/shell.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(shell, /from '\.\/render\.js'/, 'no import cycle between the shell and the page');
+  assert.match(shell, /from '\.\/escape\.js'/);
 });

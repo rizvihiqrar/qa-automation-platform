@@ -1,7 +1,10 @@
 // Renders the metrics as one self-contained HTML page: inline SVG charts, no
 // external scripts or fonts, light and dark themes, tooltips and a table view.
 
-export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+import { esc } from './escape.js';
+import { TOP_BUTTON, TOP_SCRIPT } from './shell.js';
+
+export { esc };
 const fmtSec = (s) => (s === null ? '—' : s >= 60 ? `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, '0')}s` : `${s}s`);
 const fmtPct = (p) => (p === null ? '—' : `${p}%`);
 export const day = (iso) => (iso ? iso.slice(0, 10) : '—');
@@ -36,7 +39,7 @@ export const pageStyle = (fontBase = 'fonts/') => `@font-face { font-family: "Ro
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
-.viz-root { background: var(--page); color: var(--text-primary); font-family: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh; padding: 0 0 48px; }
+.viz-root { background: var(--page); color: var(--text-primary); font-family: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh; padding: 0 0 80px; }
 .wrap { max-width: 1440px; margin: 0 auto; padding: 24px 24px 0; }
 a { color: var(--link); text-underline-offset: 2px; }
 a:hover { color: var(--text-primary); }
@@ -174,6 +177,11 @@ tr.hl > td { background: color-mix(in srgb, var(--series-1) 14%, transparent); }
 .bar-row.hl .bar { outline: 2px solid var(--series-1); }
 .bar-row[data-name] { cursor: pointer; }
 .hit { cursor: pointer; }
+.totop { position: fixed; right: 20px; bottom: 20px; z-index: 30; font: inherit; font-size: 13px; font-weight: 600; color: var(--text-primary); background: color-mix(in srgb, var(--surface-1) 92%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--ring); border-radius: 999px; padding: 8px 14px; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.18); }
+.totop:hover { border-color: var(--axis); } .totop:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.totop[hidden] { display: none; }
+h1[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 520px) { .totop { right: 12px; bottom: 12px; } }
 .none { color: var(--text-muted); font-size: 14px; margin: 10px 0; }
 .topbar { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--page) 90%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--grid); }
 .topbar-in { max-width: 1440px; margin: 0 auto; padding: 0 24px; min-height: 52px; display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap; }
@@ -309,6 +317,15 @@ function barChart({ title, subtitle, rows, pills }) {
 // The status says how a package is now; the pass rate and last failure keep the
 // history. A single failure used to read "Has failures" for the whole window, long
 // after the package had passed run after run.
+// A run's result in colour, an icon and words (never colour alone): green passed, red failed, yellow for a run that
+// passed with some jobs failing, or that ended some other way (cancelled, timed out).
+export function runResult(t) {
+  const some = t.conclusion === 'success' && t.jobPassPct !== null && t.jobPassPct < 100;
+  const [cls, icon, label] = t.conclusion === 'success' ? (some ? ['warning', '!', 'success, some jobs failed'] : ['good', '✓', 'success'])
+    : t.conclusion === 'failure' ? ['critical', '✕', 'failure'] : ['warning', '!', t.conclusion ?? 'unknown'];
+  return `<span class="status ${cls}"><span class="icon" aria-hidden="true">${icon}</span>${esc(label)}</span>`;
+}
+
 export function statusOf(p) {
   if (p.latest === 'failure') return { cls: 'critical', icon: '✕', label: 'Failing' };
   if (p.flaky > 0) return { cls: 'warning', icon: '!', label: `Flaky (${p.flaky})` };
@@ -452,7 +469,7 @@ ${topbar}
       <label class="fonly" id="fonlyl" title="Every run that did not pass, cancelled ones included" hidden><input type="checkbox" id="fonly"> Failures only <span class="count">${failedRuns.length}</span></label>
       <div class="table-wrap"><table class="stack" id="runs">
         <thead><tr><th data-sort="num">Run</th><th data-sort="num">Date</th><th data-sort="text">Trigger</th><th data-sort="text">Result</th><th class="num" data-sort="num">Jobs passed</th><th class="num" data-sort="num">Minutes</th></tr></thead>
-        <tbody>${trend.map((t) => `<tr id="run-${t.number}"><td data-v="${t.number}">#${t.number}</td><td data-label="Date" data-v="${Date.parse(t.createdAt) || 0}">${esc(day(t.createdAt))}</td><td data-label="Trigger" data-v="${esc(t.event)}">${esc(t.event)}</td><td data-label="Result" data-v="${esc(t.conclusion)}">${esc(t.conclusion)}</td><td class="num" data-label="Jobs passed" data-v="${t.jobPassPct ?? -1}">${esc(fmtPct(t.jobPassPct))}</td><td class="num" data-label="Minutes" data-v="${t.minutes ?? -1}">${t.minutes ?? '—'}</td></tr>`).join('')}</tbody>
+        <tbody>${trend.map((t) => `<tr id="run-${t.number}"><td data-v="${t.number}">#${t.number}</td><td data-label="Date" data-v="${Date.parse(t.createdAt) || 0}">${esc(day(t.createdAt))}</td><td data-label="Trigger" data-v="${esc(t.event)}">${esc(t.event)}</td><td data-label="Result" data-v="${esc(t.conclusion)}">${runResult(t)}</td><td class="num" data-label="Jobs passed" data-v="${t.jobPassPct ?? -1}">${esc(fmtPct(t.jobPassPct))}</td><td class="num" data-label="Minutes" data-v="${t.minutes ?? -1}">${t.minutes ?? '—'}</td></tr>`).join('')}</tbody>
       </table></div>
     </details>
   </section>
@@ -467,6 +484,7 @@ ${topbar}
   <p class="dr-actions"><button type="button" class="more" id="dr-show">Show in the table</button></p>
 </dialog>
 </div>
+${TOP_BUTTON}
 <script>
 (() => {
   const root = document.documentElement, btn = document.getElementById('theme');
@@ -875,6 +893,7 @@ ${topbar}
   save();
 })();
 </script>
+<script>${TOP_SCRIPT}</script>
 </body>
 </html>
 `;

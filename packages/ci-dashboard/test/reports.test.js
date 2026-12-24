@@ -169,3 +169,30 @@ test('the Langfuse traces report gets its own link, but only once it is publishe
   assert.equal(tracesEntry([{ ...traces, name: 'llm-judge-check' }]), null);
   assert.doesNotMatch(renderReportsPage([{ ...traces, withheld: 'x' }], meta), /LLM judge traces/);
 });
+
+test('G: the reports and traceability pages share the dashboard shell: top bar, theme button, Top button', async () => {
+  const { renderTraceabilityPage, buildMatrix } = await import('../src/traceability.js');
+  const meta = { repo: 'o/r', run: null, generatedAt: '2026-10-17T00:00:00Z' };
+  const traces = { name: 'langfuse-traces', entry: 'index.html', result: 'success', redactions: 0, withheld: null };
+  const html = renderReportsPage([traces], { ...meta, traceabilityHref: 'traceability/', author: 'Iqrar Rizvi' });
+  assert.match(html, /<header class="topbar">[^]*<strong class="crumb-author">Iqrar Rizvi<\/strong>[^]*<span>r<\/span>[^]*<span aria-current="page">Test reports<\/span>/);
+  const bar = html.match(/<div class="toplinks">.*?<\/div>/)[0];
+  assert.match(bar, /<a href="\.\.\/">CI Dashboard<\/a>/);
+  assert.match(bar, /<a href="traceability\/">Traceability matrix<\/a>/);
+  assert.match(bar, /<a href="langfuse-traces\/index\.html">LLM judge traces<\/a>/);
+  assert.match(bar, /<a href="https:\/\/github\.com\/o\/r\/actions" target="_blank" rel="noopener">GitHub Actions/);
+  assert.doesNotMatch(html, /Back to the CI dashboard/, 'the way back lives in the bar now');
+  assert.match(html, /<button type="button" id="theme" class="theme-btn"/);
+  assert.match(html, /<button type="button" class="totop" id="totop" aria-label="Back to top" hidden>/);
+  assert.match(html, /localStorage\.getItem\('ci-theme'\)/, 'the same saved choice as the dashboard');
+  assert.match(html, /scrollTo\(\{ top: 0, behavior: matchMedia\('\(prefers-reduced-motion: reduce\)'\)\.matches \? 'auto' : 'smooth' \}\)/);
+  assert.match(html, /top\.hidden = scrollY < Math\.max\(400, innerHeight \* 0\.6\)/);
+  // The bar only lists a page that exists.
+  assert.doesNotMatch(renderReportsPage([], meta).match(/<div class="toplinks">.*?<\/div>/)[0], /Traceability|judge traces/);
+  // Without --author the repository owner is shown, never a hard-coded name.
+  assert.match(renderReportsPage([], meta), /crumb-author">o<\/strong>/);
+  const tr = renderTraceabilityPage(buildMatrix('', { suites: [] }), { ...meta, author: 'Iqrar Rizvi' });
+  assert.match(tr, /<span aria-current="page">Traceability matrix<\/span>/);
+  assert.match(tr, /<a href="\.\.\/\.\.\/">CI Dashboard<\/a><a href="\.\.\/">Test reports<\/a>/, 'two folders up to the dashboard');
+  assert.match(tr, /id="totop"/);
+});
