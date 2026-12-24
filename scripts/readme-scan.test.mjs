@@ -1,11 +1,11 @@
 // The 2-second scan rule for the root README (given 2026-12-21), checked instead of remembered.
 //
 // Each package row has one short sentence of "what it does" (about 20 words: what it tests plus the
-// best proof number; the proof number is not checked, see below); the detail lives in the package README. The rule also says one total per Checks
+// best proof number); the detail lives in the package README. The rule also says one total per Checks
 // cell, which scripts/readme-totals.test.mjs already checks ("every Checks cell is one plain number").
-// Not checked: that the cell holds a proof number. 26 of the 39 cells had none when this was written
-// (some say "five of six" in words), so enforcing it would mean rewriting most of the table.
-// What this file adds: the length and shape of the "what it does" cell, and the "as of" date of the
+// The proof number is checked too, as of 2026-12-24: 26 of the 39 cells had none (some said "five of six"
+// in words) and were rewritten, so a number in digits is now required in every cell.
+// What this file adds: the length, shape and number of the "what it does" cell, and the "as of" date of the
 // CI figures. The date is only checked for form (a real date, not in the future): the figures come
 // from the live dashboard, and a test that needed the network, or went red on the calendar alone,
 // would be worse than the drift it catches.
@@ -31,8 +31,15 @@ const wordCount = (cell) => cell.replace(/\[([^\]]*)\]\((?:[^()]|\([^()]*\))*\)/
 // backticks do not end a sentence.
 const isOneSentence = (cell) => !/[.!?]\s+[A-Z]/.test(cell.replace(/`[^`]*`/g, ''));
 
+// A number as a reader sees one: digits that are not part of a word (k6 and ES6 do not count), in the text
+// of the cell, not in a link address.
+// This asks for a number, not for the best one: a version (Node 24) or a test count passes, and review decides
+// whether the number is a real proof. Where a package has no better result than its test count, the cell says that.
+const hasProofNumber = (cell) => /(^|[^A-Za-z0-9])\d/.test(cell.replace(/\[([^\]]*)\]\((?:[^()]|\([^()]*\))*\)/g, '$1'));
+
 function problemsWithCell(cell) {
   const problems = [];
+  if (!hasProofNumber(cell)) problems.push('no proof number (write it in digits: a count of tests, cases, planted bugs or runs)');
   const words = wordCount(cell);
   if (words > MAX_WORDS) problems.push(`${words} words, over the limit of ${MAX_WORDS}`);
   if (!isOneSentence(cell)) problems.push('more than one sentence (a full stop or ? inside the cell)');
@@ -62,7 +69,7 @@ test('there is a "what it does" cell for every package row, and no row is skippe
   for (const { name, what } of rows) assert.ok(what.length > 0, `${name}: the "what it does" cell is empty`);
 });
 
-test('every "what it does" cell is one short sentence', () => {
+test('every "what it does" cell is one short sentence with a proof number', () => {
   for (const { name, what } of rows) {
     const problems = problemsWithCell(what);
     assert.deepEqual(problems, [], `${name}: "${what}" breaks the 2-second scan rule: ${problems.join('; ')}. Keep the detail in the package README.`);
@@ -71,6 +78,12 @@ test('every "what it does" cell is one short sentence', () => {
 
 test('the rule catches what it is meant to: a long cell and two sentences, and lets a normal cell through', () => {
   assert.deepEqual(problemsWithCell('Tests the money rules with 197 planted bugs caught of 197.'), []);
+  assert.match(problemsWithCell('Tests the money rules with every planted bug caught.').join(), /no proof number/);
+  assert.match(problemsWithCell('Replays logs; five of six cases reproduce.').join(), /no proof number/, 'a number in words is not a proof number');
+  assert.match(problemsWithCell('Finds flaky tests in k6 and ES6 style suites.').join(), /no proof number/, 'digits inside a word are not a number');
+  assert.deepEqual(problemsWithCell('Catches 100% of 12 planted bugs'), []);
+  assert.deepEqual(problemsWithCell('Found 2 bugs on the first run.'), [], 'a digit at the start or after a space counts');
+  assert.match(problemsWithCell('See [the plan](docs/plan-2026.md) for details.').join(), /no proof number/, 'a digit in a link address does not count');
   assert.deepEqual(problemsWithCell('Mutation testing: 89.2% of changes caught (k6.io style)'), [], 'a decimal or a dot inside a name is not a sentence end');
   const long = Array.from({ length: MAX_WORDS + 1 }, (_, i) => `word${i}`).join(' ') + ' 5';
   assert.match(problemsWithCell(long).join(), /words, over the limit/);
