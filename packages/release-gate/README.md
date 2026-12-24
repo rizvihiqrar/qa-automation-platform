@@ -1,6 +1,12 @@
 # release-gate
 
-Decides whether a release can go out. It reads the results of earlier checks (smoke tests, the API contract check, the k6 performance run), applies a policy, and returns **GO** or **NO-GO** with the reasons. The [Release workflow](../../.github/workflows/release.yml) only runs its deploy job on GO. It also writes a one-page [go / no-go memo](#the-go--no-go-memo) for a reader who does not read test reports, a [drift check](#the-release-drift-check) flags a release whose numbers moved more than normal noise, and [build promotion](#build-promotion-gated-on-smoke) only points the release tag at an image that passed smoke. A release can also carry an [ITIL change type](#itil-change-types) (standard, normal or emergency), a [readiness page](#the-release-readiness-page) shows the whole picture in one place, and a [plan check](#the-release-plan-check) finds the holes in the release plan.
+Decides whether a release can go out: it reads the results of earlier checks (smoke tests, the API contract check, the k6 performance run), applies a policy, and returns **GO** or **NO-GO** with the reasons. The [Release workflow](../../.github/workflows/release.yml) only runs its deploy job on GO.
+
+**213 tests · 23 plan faults found · 16 note faults found · 20-run drift baseline**
+
+[Gate](#the-gate) · [Memo and ITIL](#memo-and-itil-change-types) · [Readiness and Plan](#readiness-and-plan) · [Notes](#release-notes-for-users) · [Drift](#the-release-drift-check) · [Promotion](#build-promotion-gated-on-smoke) · [Tests](#tests)
+
+Committed examples: release 1.4.0, **NO-GO** ([memo](examples/memos/1.4.0.md), [page](examples/pages/1.4.0.html)) and release 1.4.1, **GO** ([memo](examples/memos/1.4.1.md), [page](examples/pages/1.4.1.html)).
 
 **[Technical guide →](TECHNICAL.md)**
 
@@ -8,7 +14,11 @@ Decides whether a release can go out. It reads the results of earlier checks (sm
 
 ---
 
-## Example
+## The Gate
+
+The policy, the inputs and the workflow that runs the decision.
+
+### Example
 
 ```
 ## Release gate for 1.4.0: ⛔ NO-GO
@@ -25,9 +35,7 @@ Decides whether a release can go out. It reads the results of earlier checks (sm
 
 In GitHub Actions the same table goes into the job summary.
 
----
-
-## Policy
+### Policy
 
 `gate.policy.json`:
 
@@ -50,9 +58,7 @@ In GitHub Actions the same table goes into the job summary.
 
 Test results are judged against the limits, not "any failure", so a team that allows one known failure can say so in the policy.
 
----
-
-## Inputs
+### Inputs
 
 | Flag | Reads |
 |---|---|
@@ -67,11 +73,15 @@ node src/cli.js --policy gate.policy.json --version 1.4.0 \
   --k6 performance=performance.json
 ```
 
-Exit code 0 on GO, 1 on NO-GO, 2 on bad arguments.
+**Exit codes**
 
----
+| Code | Meaning |
+|---|---|
+| 0 | GO |
+| 1 | NO-GO |
+| 2 | Bad arguments |
 
-## The Release Workflow
+### The Release Workflow
 
 `Release` (run it from the Actions tab with a version number):
 
@@ -80,7 +90,11 @@ Exit code 0 on GO, 1 on NO-GO, 2 on bad arguments.
 
 ---
 
-## The Go / No-Go Memo
+## Memo and ITIL Change Types
+
+The one-page sign-off memo, and the change type that adds its own rules.
+
+### The Go / No-Go Memo
 
 The gate answers for the pipeline. The memo answers for the person who signs off. It is one page: the decision, what changed, what was tested in plain words, why it is not ready (when it is not), the known risks and a sign-off table.
 
@@ -93,15 +107,17 @@ Two examples are committed, a release that was held back and the release that fi
 
 The decision, the checks and the reasons always come from the gate, never from the hand-written release file: a release file that tries to set a decision is refused.
 
+<details><summary>Command line</summary>
+
 ```bash
 node src/cli.js --policy gate.policy.json --version 1.4.0 \
   --playwright smoke-tests=smoke.json --check api-contract=contract.json --k6 performance=performance.json \
   --release examples/release-1.4.0.json --memo memo.md
 ```
 
----
+</details>
 
-## ITIL Change Types
+### ITIL Change Types
 
 ITIL sorts changes by how much care they need. The gate now knows three:
 
@@ -129,7 +145,11 @@ The memo gets a "Change type" section in plain words, with who approved and what
 
 ---
 
-## The Release Readiness Page
+## Readiness and Plan
+
+One page that shows the whole release, and a check that finds the holes in the plan.
+
+### The Release Readiness Page
 
 One generated page per release, built from files the repo already has, so it is a view and not another manual report. It shows the decision and the reasons, each check, every requirement with its tests, open defects by severity, quarantined tests, the dependency audit and ZAP results, and the change type with any review that is owed.
 
@@ -148,6 +168,8 @@ A readiness file that is missing or has a wrong field fails the gate with its ow
 | [1.4.0](examples/pages/1.4.0.html) | NO-GO | the contract check, a failing requirement and one open high defect |
 | [1.4.1](examples/pages/1.4.1.html) | GO | the same release after the fixes, as an emergency change with a review owed |
 
+<details><summary>Command line</summary>
+
 ```bash
 node src/cli.js --policy examples/policy-readiness.json --version 1.4.1 \
   --playwright smoke-tests=smoke.json --check api-contract=contract.json --k6 performance=performance.json \
@@ -155,11 +177,11 @@ node src/cli.js --policy examples/policy-readiness.json --version 1.4.1 \
   --readiness examples/readiness-1.4.1.json --page readiness.html
 ```
 
+</details>
+
 The page is one file with no scripts or outside links, readable on a phone, and every word from the input files is escaped. `--today 2026-11-22` makes it flag an owed review that is late; without it the page gives no verdict on that.
 
----
-
-## The Release Plan Check
+### The Release Plan Check
 
 A release needs a plan, and a plan can have holes that nobody sees until release day. One file per release holds the whole plan: the tasks and what each depends on (the dependency map), a RACI letter per role for each task, a risk register, the decision points with a success measure, and a change log that says which tests each change touches. The check reads it and names what is missing. It is one more check in the gate, called `release-plan`, so a plan with a hole blocks the release.
 
@@ -177,11 +199,15 @@ A **seeded set** measures it: 23 faults are put into a good plan one at a time (
 
 The status report is for a reader who has not seen the plan: what is late and what waits for it, the open risks worst first, the problems, the tests to rerun, and the dependency map as a diagram that GitHub draws. [The example](examples/plans/status-1.4.1.md) is the plan for release 1.4.1.
 
+<details><summary>Command line</summary>
+
 ```bash
 node src/cli.js --policy examples/policy-readiness.json --version 1.4.1 \
   --check api-contract=contract.json --plan examples/plan-1.4.1.json --status status.md \
   --readiness examples/readiness-1.4.1.json --today 2026-11-22
 ```
+
+</details>
 
 ---
 
@@ -203,12 +229,16 @@ A **seeded set** measures it: 16 faults are put into good notes one at a time (n
 
 [The example](examples/notes-1.4.1.json) is four notes for the banking API at release 1.4.1; its [criteria](examples/criteria-banking.md) are word for word from the banking API's rules.
 
+<details><summary>Command line</summary>
+
 ```bash
 node src/cli.js --policy examples/policy-notes.json --version 1.4.1 \
   --notes examples/notes-1.4.1.json --criteria examples/criteria-banking.md \
   --tap examples/results-api.tap --mocha examples/results-ui.json \
   --published whats-new.md --notes-report notes-check.md
 ```
+
+</details>
 
 ---
 
@@ -224,10 +254,14 @@ A release can pass every rule and still be slower or shakier than the last ones.
 
 Proof on real data: [drift/history.json](drift/history.json) holds 20 real smoke runs of qa-practice-api (11 tests each). Each run, checked against the other 19, raises no alert. A seeded slowdown (every time 5 times longer), a seeded failure, a lost test and a new flaky test raise an alert on all 20. The machine is noisy (a whole run took 5 to 16 seconds), so a slowdown of 2 times is caught in about a third of the runs and 3 times in about half: the check is for big moves and any change in counts, not small ones.
 
+<details><summary>Command line</summary>
+
 ```bash
 node src/drift-cli.js --history drift/history.json --playwright smoke.json --label 1.5.0 --json drift-result.json
 # then give the gate: --check drift=drift-result.json
 ```
+
+</details>
 
 ---
 
@@ -244,11 +278,15 @@ A release should be the exact thing that was tested, not a rebuild of it. The im
 
 The real proof is `npm run test:promotion`, which runs in CI as the `release-gate-promotion` job: a registry in Docker, the real qa-practice-api image and its real smoke tests. In the green run the `release` tag ends on the tested digest. In the red run the API container starts with a wrong admin password, the smoke run fails, and the `release` tag stays on the older image.
 
+<details><summary>Command line</summary>
+
 ```bash
 node src/promote-cli.js --registry localhost:5000 --repo qa-practice-api \
   --context ../qa-practice-api --smoke "npx playwright test --grep @smoke" --smoke-cwd ../qa-practice-api \
   --container-env ADMIN_EMAIL=admin@qa-practice.test --container-env ADMIN_PASSWORD=...
 ```
+
+</details>
 
 Exit 0 when promoted, 1 when smoke failed, 2 on bad arguments. The registry in CI is a throwaway container, so nothing is published; to use GitHub's container registry, point `--registry` at `ghcr.io/<owner>` and sign in first.
 
