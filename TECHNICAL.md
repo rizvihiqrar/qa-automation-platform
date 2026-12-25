@@ -172,13 +172,13 @@ One sentence per package, with its check count. A longer description, where ther
 | [api-pytest](packages/api-pytest) | The same 40 designed API cases written again in Python with pytest, under the same case IDs. | 40 |
 | [repro-from-logs](packages/repro-from-logs) | Replays request logs to rebuild customer-style failures; 5 of 6 cases reproduce. | 48 |
 | [k6-performance](packages/k6-performance) | Load and spike tests that found each login froze other requests for about 70 ms. | 8 |
-| [supply-chain-api](packages/supply-chain-api) | Purchasing, inventory and shipping: 4 worked examples, each with a planted bug its test catches. | 52 |
+| [supply-chain-api](packages/supply-chain-api) | Purchasing, inventory and shipping: 4 worked examples, each with a seeded bug its test catches. | 52 |
 | [contract-testing-demo](packages/contract-testing-demo) | Checks that a live API still returns what the app that uses it expects | 9 |
 | [qa-practice-api](packages/qa-practice-api) | A REST API built to be tested: 119 designed cases, in memory and on real Postgres. | 516 |
-| [banking-api](packages/banking-api) | Banking API and UI with exact money and safe retries; 197 of 197 planted bugs caught. | 594 |
+| [banking-api](packages/banking-api) | Banking API and UI with exact money and safe retries; 197 of 197 seeded bugs caught. | 594 |
 | [a11y-aoda-audit](packages/a11y-aoda-audit) | Audits a demo store against WCAG 2.0 AA, as Ontario’s AODA requires, before and after fixes. | 30 |
 | [multi-user-flow-patterns](packages/multi-user-flow-patterns) | Runs several users at once to catch bugs that only appear when people share a system | 9 |
-| [visual-regression-demo](packages/visual-regression-demo) | Compares screenshots of the banking UI with baselines in light, dark and phone width, in two browsers, and proves it by planting visual bugs | 46 |
+| [visual-regression-demo](packages/visual-regression-demo) | Compares screenshots of the banking UI with baselines in light, dark and phone width, in two browsers, and proves it by seeding visual bugs | 46 |
 | [selector-drill](packages/selector-drill) | Finds 30 elements three ways (a recorder's path, CSS, XPath), changes the page layout four ways and measures which selectors still find the right element | 11 |
 | [browser-matrix](packages/browser-matrix) | 11 probes of where Chromium, Firefox and WebKit differ, with no paid grid. | 39 |
 | [bdd-playwright-demo](packages/bdd-playwright-demo) | Tests written as plain-language scenarios that a product owner can read. Checks: 9 scenarios + 4. | 13 |
@@ -192,12 +192,12 @@ One sentence per package, with its check count. A longer description, where ther
 | [test-data-factory](packages/test-data-factory) | Generates realistic, repeatable test data as JSON, CSV, or SQL | 36 |
 | [mutation-testing-demo](packages/mutation-testing-demo) | Deliberately breaks the code to prove the tests would notice (89.2% caught) | 89 |
 | [postman-api-collection](packages/postman-api-collection) | API checks in Postman, runnable from the command line | 25 |
-| [food-truck-postman](packages/food-truck-postman) | Payments and order flows tested from Postman and Newman; 9 planted bugs must fail every run. | 305 |
+| [food-truck-postman](packages/food-truck-postman) | Payments and order flows tested from Postman and Newman; 9 seeded bugs must fail every run. | 305 |
 | [graphql-test-suite](packages/graphql-test-suite) | Tests a GraphQL API: queries, errors, and partial results | 33 |
 | [release-gate](packages/release-gate) | Reads smoke, contract and performance results and blocks a deployment with reasons; its plan check caught all 23 seeded faults. | 215 |
 | [pipeline-templates-demo](packages/pipeline-templates-demo) | One reusable CI/CD pipeline written for GitHub Actions, GitLab CI, and Azure DevOps | 28 |
 | [matrix-build-demo](packages/matrix-build-demo) | Runs the same tests across several Node versions and operating systems | 99 |
-| [money-course](packages/money-course) | A short course on testing money: 6 objectives, quizzes and 6 planted bugs. | 30 |
+| [money-course](packages/money-course) | A short course on testing money: 6 objectives, quizzes and 6 seeded bugs. | 30 |
 
 39 packages, about 3,390 automated tests and checks in total. Live CI health: **[CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/)**. Latest test reports: **[reports](https://rizvihiqrar.github.io/qa-automation-platform/reports/)**. Requirement by requirement: **[traceability matrix](https://rizvihiqrar.github.io/qa-automation-platform/reports/traceability/)**. AI test by AI test: **[Langfuse traces](https://rizvihiqrar.github.io/qa-automation-platform/reports/langfuse-traces/)**.
 

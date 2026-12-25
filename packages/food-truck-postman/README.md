@@ -2,7 +2,7 @@
 
 # food-truck-postman
 
-A food truck API and the Postman collection that tests it, in one package: menu, orders, card payments, kitchen and driver steps, tracking and refunds. It is built for a QA automation reader who wants to see Postman used as a real test tool: environments, a chained flow, data-driven runs, JSON schema checks, and Newman in CI with HTML and JUnit reports. The bugs that matter in a payment API are the point: a card declined but the order marked paid, a retry that charges twice, a refund bigger than the payment. Each one was planted on purpose, and a Postman test was seen to catch it.
+A food truck API and the Postman collection that tests it, in one package: menu, orders, card payments, kitchen and driver steps, tracking and refunds. It is built for a QA automation reader who wants to see Postman used as a real test tool: environments, a chained flow, data-driven runs, JSON schema checks, and Newman in CI with HTML and JUnit reports. The bugs that matter in a payment API are the point: a card declined but the order marked paid, a retry that charges twice, a refund bigger than the payment. Each one was seeded on purpose, and a Postman test was seen to catch it.
 
 **In plain English:** Postman is a popular tool for trying out an API by hand. Here, those tries are saved as tests, and Newman (Postman's command-line runner) replays them all on every change. The food truck is pretend, and so is its card company, so the tests can ask for a declined card or a timeout whenever they like, with no real money and no accounts.
 
@@ -43,7 +43,7 @@ To use it in Postman: run `npm start` (the API stays up on port 4400), import `p
 - **99 requests** in seven folders, **266 Postman tests** of their own, plus three that run on every response
 - **814 assertions** in a full run, across three Newman passes
 - **39 `node --test` tests** for what Postman can't see, such as the pretend card company's own books and requests that overlap
-- **9 planted bugs**, each put back by `npm run breaks` on every CI run, and each caught by the test named for it
+- **9 seeded bugs**, each put back by `npm run breaks` on every CI run, and each caught by the test named for it
 - **One chained flow**: login, menu, order, pay, prepare, ready, out for delivery, track, delivered, refund, with ids passed along in variables
 - **Data-driven runs**: 12 orders from a CSV file and 7 cards from a JSON file, each row with its expected result
 - **JSON schema checks** for menu items, orders and payments, which refuse any field they don't know
@@ -74,9 +74,9 @@ The Postman API Fundamentals badge is already earned, so this project covers wha
 | Newman, full run | 99 requests in the collection, 814 assertions, 0 failed | `npm test`, [CI](../../.github/workflows/ci.yml) |
 | Repeat runs | 5 rounds in a row, 814 of 814 each time, locally and in every CI run | `npm run burn-in` |
 | Node tests | 39 of 39 | `npm run test:unit` |
-| Planted bugs | 9 of 9 caught, 8 by Postman and 1 by the node tests | `npm run breaks` |
+| Seeded bugs | 9 of 9 caught, 8 by Postman and 1 by the node tests | `npm run breaks` |
 
-[![npm run breaks: nine planted bugs, each caught, with the number of failed checks and the test that caught it](docs/breaks.png)](docs/breaks.png)
+[![npm run breaks: nine seeded bugs, each caught, with the number of failed checks and the test that caught it](docs/breaks.png)](docs/breaks.png)
 
 *`npm run breaks`: each bug goes into a throwaway copy of the code, and the test named in brackets must go red. The last one is the case Postman can't see: the API says the right thing while the card company's books show two charges.*
 

@@ -12,7 +12,7 @@ One repository of test automation work, run by one CI pipeline: browser tests, A
 
 > **If you have five minutes**, open these three packages. Together they show the depth behind the list below:
 >
-> - [**banking-api**](packages/banking-api): exact money in whole minor units (cents, yen, fils), transfers that move money once even when sent twice, and 197 of 197 planted bugs caught
+> - [**banking-api**](packages/banking-api): exact money in whole minor units (cents, yen, fils), transfers that move money once even when sent twice, and 197 of 197 seeded bugs caught
 > - [**qa-practice-api**](packages/qa-practice-api): 119 cases designed from a written [test strategy](docs/test-strategy/README.md), run in memory and on a real Postgres
 > - [**ai-test-generator**](packages/ai-test-generator): AI-written browser tests, reviewed before they count: 42 of 43 passed on their first run, and the review caught one that checked nothing
 >
@@ -65,7 +65,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 
 | Package | What it does | Checks |
 |---|---|---:|
-| [banking-api](packages/banking-api) | Banking API and UI with exact money and safe retries; 197 of 197 planted bugs caught. | 594 |
+| [banking-api](packages/banking-api) | Banking API and UI with exact money and safe retries; 197 of 197 seeded bugs caught. | 594 |
 | [qa-practice-api](packages/qa-practice-api) | A REST API built to be tested: 119 designed cases, in memory and on real Postgres. | 516 |
 | [ai-test-generator](packages/ai-test-generator) | AI-written browser tests, reviewed before they count: 42 of 43 passed first run. | 146 |
 | [hcm-conversion-validation](packages/hcm-conversion-validation) | HR and payroll conversion checks in Python: three mock cycles take 22 exceptions to 0. | 200 |
@@ -82,7 +82,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | Package | What it does | Checks |
 |---|---|---:|
 | [multi-user-flow-patterns](packages/multi-user-flow-patterns) | Runs several users at once to catch bugs that only appear when people share a system; 9 tests. | 9 |
-| [visual-regression-demo](packages/visual-regression-demo) | Screenshot comparisons of the banking UI; catches 6 of 6 planted visual bugs. | 46 |
+| [visual-regression-demo](packages/visual-regression-demo) | Screenshot comparisons of the banking UI; catches 6 of 6 seeded visual bugs. | 46 |
 | [selector-drill](packages/selector-drill) | Measures which of three selector styles still find 30 elements after four layout changes. | 11 |
 | [browser-matrix](packages/browser-matrix) | 11 probes of where Chromium, Firefox and WebKit differ, with no paid grid. | 39 |
 | [bdd-playwright-demo](packages/bdd-playwright-demo) | Plain-language scenarios a product owner can read: 9 scenarios, 30 steps. | 13 |
@@ -98,7 +98,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [webhook-harness](packages/webhook-harness) | Proves a webhook receiver rejects forged or replayed messages and processes each once; 301 seconds old fails, 299 passes. | 21 |
 | [graphql-test-suite](packages/graphql-test-suite) | Tests a GraphQL API: queries, errors and partial results, in 33 tests. | 33 |
 | [postman-api-collection](packages/postman-api-collection) | API checks in Postman, runnable from the command line: 12 requests, 25 checks. | 25 |
-| [food-truck-postman](packages/food-truck-postman) | Payments and order flows tested from Postman and Newman; 9 planted bugs must fail every run. | 305 |
+| [food-truck-postman](packages/food-truck-postman) | Payments and order flows tested from Postman and Newman; 9 seeded bugs must fail every run. | 305 |
 | [contract-testing-demo](packages/contract-testing-demo) | Checks that a live API still returns what the app using it expects, across 3 consumer interactions. | 9 |
 | [sql-data-integrity](packages/sql-data-integrity) | 15 SQL rules over an orders database that list the exact rows breaking them. | 35 |
 | [test-data-factory](packages/test-data-factory) | Generates realistic, repeatable test data as JSON, CSV or SQL, with 36 tests. | 36 |
@@ -107,7 +107,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 
 | Package | What it does | Checks |
 |---|---|---:|
-| [supply-chain-api](packages/supply-chain-api) | Purchasing, inventory and shipping: 4 worked examples, each with a planted bug its test catches. | 52 |
+| [supply-chain-api](packages/supply-chain-api) | Purchasing, inventory and shipping: 4 worked examples, each with a seeded bug its test catches. | 52 |
 | [worker-scaling-benchmark](packages/worker-scaling-benchmark) | Measures whether parallel workers make a suite faster; on one real suite, 4 workers ran at 0.75x. | 12 |
 
 ### AI quality
@@ -136,7 +136,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 
 | Package | What it does | Checks |
 |---|---|---:|
-| [money-course](packages/money-course) | A short course on testing money: 6 objectives, quizzes and 6 planted bugs. | 30 |
+| [money-course](packages/money-course) | A short course on testing money: 6 objectives, quizzes and 6 seeded bugs. | 30 |
 
 </details>
 
@@ -159,8 +159,8 @@ Not code: the thinking around it. Each keeps its facts in a data file that a tes
 | [Process redesign](docs/program-management/process-redesign/README.md) | A refund process: four suspected causes tested against invented tickets, one rejected, and the redesign modelled on the same tickets |
 | [Change readiness](docs/program-management/change-readiness/README.md) | A survey scored by team (small teams not shown), a plan for the lowest team shown, a change plan and a thirty-day adoption check |
 | [Business case](docs/program-management/business-case/README.md) | Three options for password resets with payback, and the two assumptions out of ten that change the decision |
-| [Statement of work](docs/program-management/statement-of-work/README.md) | A statement of work and a change-request template, and a scope-change test that caught 5 of 5 planted unapproved changes in an invented work log |
-| [Document review](docs/program-management/document-review/README.md) | A ten-line checklist for a set of documents, with a script that caught 6 of 6 planted mismatches in figures, references and revisions |
+| [Statement of work](docs/program-management/statement-of-work/README.md) | A statement of work and a change-request template, and a scope-change test that caught 5 of 5 seeded unapproved changes in an invented work log |
+| [Document review](docs/program-management/document-review/README.md) | A ten-line checklist for a set of documents, with a script that caught 6 of 6 seeded mismatches in figures, references and revisions |
 | [Feedback synthesis](docs/program-management/feedback-synthesis/README.md) | Forty invented tickets and reviews grouped by an AI draft: 3 of 5 themes wrong on the check, and 36 of 40 items in the right one |
 
 </details>
@@ -206,8 +206,8 @@ Each number links to where it comes from. The CI figures are as of 2026-12-23; t
 | Mutation score, AI-written discount code | 93.9% of 412 changes caught by designed cases and properties together | [scoreboard](docs/ai-written-code/scoreboard.md#and-mutation-testing) |
 | Flaky-test tracking | Last 14 runs on main; catches a test failing 1 run in 5 about 96% of the time, 1 in 100 only 13% | [flaky-test-analyzer](packages/flaky-test-analyzer#how-sure-are-we-run-to-run-variance) |
 | Money, race, ledger-check and UI mistakes put back on purpose and caught, banking API | 197 of 197 | [banking-api](packages/banking-api/TECHNICAL.md#deliberate-breaks) |
-| Visual bugs planted in the banking UI and caught by the screenshot comparison (a button a few shades off, a 4 px shift, a missing button, a clipped amount, unreadable dark mode, a wrapped column) | 6 of 6 | [visual-regression-demo](packages/visual-regression-demo/TECHNICAL.md#planted-visual-bugs) |
-| Planted bugs in the course practical caught by the model answer, each by its own check only | 6 of 6 | [money-course](packages/money-course/TECHNICAL.md#the-model-answer-is-proven-against-each-bug) |
+| Visual bugs seeded in the banking UI and caught by the screenshot comparison (a button a few shades off, a 4 px shift, a missing button, a clipped amount, unreadable dark mode, a wrapped column) | 6 of 6 | [visual-regression-demo](packages/visual-regression-demo/TECHNICAL.md#seeded-visual-bugs) |
+| Seeded bugs in the course practical caught by the model answer, each by its own check only | 6 of 6 | [money-course](packages/money-course/TECHNICAL.md#the-model-answer-is-proven-against-each-bug) |
 | Requirements traced to passing tests | 18 of 18, 119 of 119 cases | [traceability matrix](https://rizvihiqrar.github.io/qa-automation-platform/reports/traceability/) |
 | AI tests with a matching trace | 900 of 900 | [Langfuse traces](https://rizvihiqrar.github.io/qa-automation-platform/reports/langfuse-traces/) |
 | Bugs found and fixed | Real ones, each with its fix | [full list](TECHNICAL.md#bugs-found-and-fixed-while-building-this) |

@@ -4,7 +4,7 @@
 
 - [How the Code Is Laid Out](#how-the-code-is-laid-out)
 - [The API](#the-api)
-- [The Rules and Their Planted Bugs](#the-rules-and-their-planted-bugs)
+- [The Rules and Their Seeded Bugs](#the-rules-and-their-seeded-bugs)
 - [The JMeter Plan](#the-jmeter-plan)
 - [Limits](#limits)
 - [CI Integration](#ci-integration)
@@ -16,7 +16,7 @@
 
 | File | What it holds |
 |---|---|
-| [src/stock.js](src/stock.js) | The warehouse rules, with no HTTP: purchase orders, receipts, stock, sales orders, shipments, and the four planted bugs |
+| [src/stock.js](src/stock.js) | The warehouse rules, with no HTTP: purchase orders, receipts, stock, sales orders, shipments, and the four seeded bugs |
 | [src/server.js](src/server.js) | A JSON API over the rules, using Node's own `http` module |
 | [src/seed.js](src/seed.js) | The invented starting data: five items, three example suppliers |
 | [src/examples.js](src/examples.js) | The four worked examples as stories run over HTTP, shared by the tests and the walkthrough |
@@ -44,7 +44,7 @@ Inventory has three numbers: **on hand** (on the shelf), **reserved** (promised 
 
 Errors are `{ error, message, ...details }`: 400 bad input (including a body that is not a JSON object, an item listed twice, or a broken `%` escape in the path), 404 unknown id or item, 405 wrong method, 409 a rule said no, 413 a body over 100 kb, 422 an item not on the order. Routes match the raw path and only the ids are decoded, so an encoded slash cannot reach another route.
 
-## The Rules and Their Planted Bugs
+## The Rules and Their Seeded Bugs
 
 Each rule can be switched off with `createStore({ bugs: ['name'] })`, `SUPPLY_BUGS=name` for the server and the JMeter run, or `--bug name` for the walkthrough. An unknown name is refused, so a typo cannot quietly test the correct API.
 
@@ -73,7 +73,7 @@ Shipping 6 of 10 leaves `partially_shipped`, 4 remaining, 4 still reserved. Ship
 | [test/stock.test.js](test/stock.test.js) | The edges: exactly at the tolerance, rounding down, a refused two-line receipt, a notice reused on another order, bad input |
 | [test/api.test.js](test/api.test.js) | Routes, status codes and error bodies |
 | [test/plan.test.js](test/plan.test.js) | Guards on the JMeter plan (below) |
-| [test/jtl.test.js](test/jtl.test.js) | The pass or fail limits, on results files recorded from real runs: the correct API and each of the four planted bugs |
+| [test/jtl.test.js](test/jtl.test.js) | The pass or fail limits, on results files recorded from real runs: the correct API and each of the four seeded bugs |
 
 ## The JMeter Plan
 
@@ -183,4 +183,4 @@ node ../../scripts/typecheck.mjs           # from the package, or npm run typech
 
 The platform's [technical guide](../../TECHNICAL.md#package-reference) now carries one sentence per package. This is the longer description that used to sit in that table row.
 
-Purchasing, inventory and shipping on invented data. Four worked examples run over HTTP: over-receipt (10% tolerance, then refused), a duplicate shipping notice (the notice number is the idempotency key), two orders for the last unit (20 at once, exactly one wins) and a partial shipment (stays open with the rest reserved). Each rule can be switched off, and CI checks that each planted bug fails its own example and no other. A JMeter 5.6.3 plan (CSV data, correlation, assertions, 20 buyers released together) drives the same flow with limits on errors, p95, sample count and missing requests; each planted bug turns it red. Checks: 52 + JMeter run.
+Purchasing, inventory and shipping on invented data. Four worked examples run over HTTP: over-receipt (10% tolerance, then refused), a duplicate shipping notice (the notice number is the idempotency key), two orders for the last unit (20 at once, exactly one wins) and a partial shipment (stays open with the rest reserved). Each rule can be switched off, and CI checks that each seeded bug fails its own example and no other. A JMeter 5.6.3 plan (CSV data, correlation, assertions, 20 buyers released together) drives the same flow with limits on errors, p95, sample count and missing requests; each seeded bug turns it red. Checks: 52 + JMeter run.

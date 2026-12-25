@@ -78,7 +78,7 @@ npm test           # unit tests, then the browser tests
 
 | Kind | Count | What they check |
 |---|---:|---|
-| Browser (Playwright) | 20 | Each "before" page reports **exactly** its planted defects; focus issue counts per page; axe misses placeholder-only fields and the extra check catches them; each "after" page is clean; the upload page: no keyboard path, status not announced, unnamed delete button (only after adding a file) and focus lost after delete in before, none in after, plus Tab and Enter opening the file chooser, and harder cases (a link or text in the drop zone is no keyboard path; a status role that arrives with the text is not announced). Chromium and Firefox both pass |
+| Browser (Playwright) | 20 | Each "before" page reports **exactly** its seeded defects; focus issue counts per page; axe misses placeholder-only fields and the extra check catches them; each "after" page is clean; the upload page: no keyboard path, status not announced, unnamed delete button (only after adding a file) and focus lost after delete in before, none in after, plus Tab and Enter opening the file chooser, and harder cases (a link or text in the drop zone is no keyboard path; a status role that arrives with the text is not announced). Chromium and Firefox both pass |
 | Unit | 10 | WCAG mapping from axe tags, grouping and sorting, the report, the AODA note, the upload findings |
 
 ---

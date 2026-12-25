@@ -54,10 +54,10 @@ And with the rule switched off (`--bug last-unit`):
 ## At a Glance
 
 - Four worked examples, each a short story run against the real API over HTTP
-- Each example has a planted bug. CI checks that each bug fails its own example and no other
+- Each example has a seeded bug. CI checks that each bug fails its own example and no other
 - One JMeter plan covers the same flow: purchase order, receipt, repeated notice, over-receipt, sales order, two shipments, and 20 buyers released at once for the last unit
 - The JMeter run fails the build on any failed assertion, a p95 over 1 second, too few samples, or a missing request
-- Each planted bug also turns the JMeter run red, with the failing request named
+- Each seeded bug also turns the JMeter run red, with the failing request named
 - Guard tests on the plan itself: nothing switched off, every request has an assertion, every variable is defined
 - JMeter's version and SHA-512 checksum are pinned in CI
 - Invented data only: five items, three example suppliers
@@ -76,9 +76,9 @@ And with the rule switched off (`--bug last-unit`):
 | 8 Order the last unit | 20 | `201` or `409`, all 20 released together |
 | 9 Read the last unit's stock | 1 | reserved 1, available 0 |
 
-A local run on the correct API: 162 samples, 0 failed, p95 30 ms. With each planted bug, the run fails:
+A local run on the correct API: 162 samples, 0 failed, p95 30 ms. With each seeded bug, the run fails:
 
-| Planted bug | JMeter result |
+| Seeded bug | JMeter result |
 |---|---|
 | over-receipt | 20 of 102 samples failed: "4 Over-receipt is refused" got 201 |
 | duplicate-notice | 20 of 82 failed: "3 Same notice again" got 409 instead of 200 |

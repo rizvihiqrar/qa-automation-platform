@@ -37,7 +37,7 @@ Strict TypeScript, run by Node 24 type stripping, so there is no build step and 
 | [`data/cases.json`](data/cases.json) | The suite name, the eight sections and the 52 cases. The single source of truth |
 | [`data/plan.json`](data/plan.json) | The runs that are chosen by a filter: smoke, integration and security |
 | [`examples/business-accounting-suite-testrail.csv`](examples/business-accounting-suite-testrail.csv) | The reviewed TestRail import file. A test checks that the exporter reproduces it byte for byte |
-| [`examples/broken-data/`](examples/broken-data) | A small data set with six planted problems, used for the validator screenshot and a test |
+| [`examples/broken-data/`](examples/broken-data) | A small data set with six seeded problems, used for the validator screenshot and a test |
 
 A case:
 

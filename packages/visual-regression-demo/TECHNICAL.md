@@ -7,7 +7,7 @@
 - [How it is built](#how-it-is-built)
 - [Why the pictures stay the same](#why-the-pictures-stay-the-same)
 - [Baselines](#baselines)
-- [Planted visual bugs](#planted-visual-bugs)
+- [Seeded visual bugs](#seeded-visual-bugs)
 - [Configuration](#configuration)
 - [CI integration](#ci-integration)
 - [Results](#results)
@@ -56,7 +56,7 @@ The path is `baselines/<platform>/<browser>/<name>.png` (`snapshotPathTemplate` 
 
 A baseline is the answer key. Review each one by eye before committing it, because a wrong baseline makes the suite agree with a bug.
 
-## Planted visual bugs
+## Seeded visual bugs
 
 Each test in [planted-bugs.spec.ts](tests/planted-bugs.spec.ts) loads a page that already has a baseline, injects one visual bug with a style tag, and expects `not.toHaveScreenshot`, which passes only when the picture differs. If the comparison ever goes blind, the test fails.
 
@@ -80,7 +80,7 @@ A seventh test states a fact about the tolerance: the same colour bug **passes**
 | `animations`, `caret` | `disabled`, `hide` | Nothing moves or blinks |
 | `snapshotPathTemplate` | `baselines/{platform}/{projectName}/{arg}` | One baseline set per system and browser |
 | `viewport` | 1100 x 800 | Desktop; two tests use 390 x 844 (a phone) |
-| `bypassCSP` | `true` | The page's own policy refuses an injected style tag, which the planted bugs use |
+| `bypassCSP` | `true` | The page's own policy refuses an injected style tag, which the seeded bugs use |
 | `retries` | `0`, with `failOnFlakyTests` in CI | A screenshot that matches only on a retry fails the job |
 
 ## CI integration
@@ -97,15 +97,15 @@ The [Visual baselines](../../.github/workflows/visual-baselines.yml) workflow is
 
 | Result | Number | Source |
 |---|---|---|
-| Visual bugs planted and caught | 6 of 6, in both browsers | [planted-bugs.spec.ts](tests/planted-bugs.spec.ts) |
-| Checks | 46: 16 page comparisons and 7 planted-bug tests, in each browser | CI job |
+| Visual bugs seeded and caught | 6 of 6, in both browsers | [planted-bugs.spec.ts](tests/planted-bugs.spec.ts) |
+| Checks | 46: 16 page comparisons and 7 seeded-bug tests, in each browser | CI job |
 
 ## Deliberate breaks
 
 | Change put in | What the suite did |
 |---|---|
 | Card padding 20 to 22 px and button colour `#111418` to `#1c2128` in the app's own `app.css` | 14 of 16 page comparisons failed in Chromium (the two not-found pages have no card or button); put back, 16 of 16 pass |
-| The six planted bugs, one at a time | Each is seen (the planted-bug tests pass) |
+| The six seeded bugs, one at a time | Each is seen (the seeded-bug tests pass) |
 
 The diff of the first row is on the [overview](README.md#what-a-failure-looks-like).
 
@@ -127,7 +127,7 @@ The diff of the first row is on the [overview](README.md#what-a-failure-looks-li
 | Every page differs in CI at once | The runner's fonts changed | Remake with the Visual baselines workflow and review the pictures |
 | A new test fails with "snapshot doesn't exist" in CI | Its Linux baseline is not committed | `npm run baselines -- <run id>`, review, commit |
 | `npm run baselines` says it cannot find the artifact | The run did not fail, or the artifact expired (7 days) | Remake with the manual workflow (`update`) |
-| A planted-bug test fails | The comparison no longer sees that bug | Look at the threshold and the baseline before anything else |
+| A seeded-bug test fails | The comparison no longer sees that bug | Look at the threshold and the baseline before anything else |
 
 ## Development
 

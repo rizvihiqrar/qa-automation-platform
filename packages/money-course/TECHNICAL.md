@@ -5,7 +5,7 @@
 ## Contents
 
 - [How it is built](#how-it-is-built)
-- [The objectives, the quiz and the planted bugs](#the-objectives-the-quiz-and-the-planted-bugs)
+- [The objectives, the quiz and the seeded bugs](#the-objectives-the-quiz-and-the-seeded-bugs)
 - [The model answer is proven against each bug](#the-model-answer-is-proven-against-each-bug)
 - [The quiz page](#the-quiz-page)
 - [The pilot and the retention check](#the-pilot-and-the-retention-check)
@@ -32,11 +32,11 @@ packages/money-course
 
 Everything runs on Node 24 with no runtime dependencies: the quiz is three static files, the practical server is the banking API itself, and Playwright is only used to test the quiz page.
 
-## The objectives, the quiz and the planted bugs
+## The objectives, the quiz and the seeded bugs
 
-One thread runs through the package: **objective, quiz questions, planted bug, checklist row, model-answer section.** [questions.json](quiz/questions.json) holds the objectives and every question, and [test/course.test.ts](test/course.test.ts) fails if any link in the thread is missing.
+One thread runs through the package: **objective, quiz questions, seeded bug, checklist row, model-answer section.** [questions.json](quiz/questions.json) holds the objectives and every question, and [test/course.test.ts](test/course.test.ts) fails if any link in the thread is missing.
 
-| # | The learner can | Quiz | Planted bug | Where it is planted |
+| # | The learner can | Quiz | Seeded bug | Where it is seeded |
 |---|---|---|---|---|
 | O1 | send an amount as a string, as a JSON number and with one decimal too many, and name the answer each must get | Q01 to Q03 | One decimal too many is accepted | `src/money.ts`, the decimals pattern |
 | O2 | list the decimals of CAD, USD, JPY and KWD, and write one deposit for each | Q04 to Q06 | Yen is given two decimals | `src/money.ts`, `JPY: 0` |
@@ -47,7 +47,7 @@ One thread runs through the package: **objective, quiz questions, planted bug, c
 
 The objectives are checked for the words that make them observable. A test fails unless each begins "The learner can" followed by one of `send, list, add, predict, write, show, run, compare, tell`, and fails on `know`, `understand`, `learn`, `appreciate` and the like, which no one can watch.
 
-### Planting the bugs
+### Seeding the bugs
 
 [src/plant.ts](src/plant.ts) copies the banking API's `src/`, `sql/` and `public/` into a temporary folder and changes one piece of text per bug. Nothing in `packages/banking-api` is touched. Each change must match **exactly once**, or the copy is refused:
 
@@ -63,20 +63,20 @@ So a later change to the banking API that moves one of these lines fails a test 
 
 ## The model answer is proven against each bug
 
-[practical/model-answer.md](practical/model-answer.md) tells the six checks in words. [src/model-answer.ts](src/model-answer.ts) is the same six checks as code: each sends real requests to a banking API and reports what it saw. The test starts the real API and then a copy with each bug planted alone, and asserts which checks fail. `npm run proof` prints it:
+[practical/model-answer.md](practical/model-answer.md) tells the six checks in words. [src/model-answer.ts](src/model-answer.ts) is the same six checks as code: each sends real requests to a banking API and reports what it saw. The test starts the real API and then a copy with each bug seeded alone, and asserts which checks fail. `npm run proof` prints it:
 
 | Banking API | O1 | O2 | O3 | O4 | O5 | O6 |
 |---|---|---|---|---|---|---|
 | unchanged | pass | pass | pass | pass | pass | pass |
-| bug O1 planted | **FAIL** | pass | pass | pass | pass | pass |
-| bug O2 planted | pass | **FAIL** | pass | pass | pass | pass |
-| bug O3 planted | pass | pass | **FAIL** | pass | pass | pass |
-| bug O4 planted | pass | pass | pass | **FAIL** | pass | pass |
-| bug O5 planted | pass | pass | pass | pass | **FAIL** | pass |
-| bug O6 planted | pass | pass | pass | pass | pass | **FAIL** |
-| all six planted | **FAIL** | **FAIL** | **FAIL** | **FAIL** | **FAIL** | **FAIL** |
+| bug O1 seeded | **FAIL** | pass | pass | pass | pass | pass |
+| bug O2 seeded | pass | **FAIL** | pass | pass | pass | pass |
+| bug O3 seeded | pass | pass | **FAIL** | pass | pass | pass |
+| bug O4 seeded | pass | pass | pass | **FAIL** | pass | pass |
+| bug O5 seeded | pass | pass | pass | pass | **FAIL** | pass |
+| bug O6 seeded | pass | pass | pass | pass | pass | **FAIL** |
+| all six seeded | **FAIL** | **FAIL** | **FAIL** | **FAIL** | **FAIL** | **FAIL** |
 
-What each check saw against its planted bug:
+What each check saw against its seeded bug:
 
 | Bug | What the API did |
 |---|---|
@@ -87,7 +87,7 @@ What each check saw against its planted bug:
 | O5 | 20 of 20 went through, sender balance `-100.00` |
 | O6 | A transfer to the same account answered `500 internal` |
 
-Making each check judge only its own bug took one fix: the first O5 check also failed when the O3 bug was planted, because the short debit leaves 0.10 behind. O5 now counts the transfers that went through (exactly 10 of 20) and tests that the balance is not negative, which the O3 bug does not change.
+Making each check judge only its own bug took one fix: the first O5 check also failed when the O3 bug was seeded, because the short debit leaves 0.10 behind. O5 now counts the transfers that went through (exactly 10 of 20) and tests that the balance is not negative, which the O3 bug does not change.
 
 ## The quiz page
 
@@ -132,7 +132,7 @@ One job, `money-course`, in [ci.yml](../../.github/workflows/ci.yml). It install
 - { package: money-course, browsers: true, browserList: chromium firefox, command: npm test }
 ```
 
-`npm test` runs the Node tests (the model answer against the real API and each planted copy, and the course rules) and then the quiz page in both browsers. Pull requests that change `tests/` also go through the burn-in job: three runs, no retries, in both browsers. The Dashboard workflow publishes the quiz at `/course/`.
+`npm test` runs the Node tests (the model answer against the real API and each seeded copy, and the course rules) and then the quiz page in both browsers. Pull requests that change `tests/` also go through the burn-in job: three runs, no retries, in both browsers. The Dashboard workflow publishes the quiz at `/course/`.
 
 ## Results
 
@@ -189,8 +189,8 @@ Each is a mistake this repository's banking API collected on the way to its 78 d
 |---|---|---|
 | The quiz says the questions could not be loaded | The page was opened as a file | Run `npm run quiz` and open http://127.0.0.1:4300/ |
 | `npm run practical`: address in use | Something is on port 4200 | Set `PORT` to another port |
-| A test says `expected exactly one match ... found 0` | The banking API changed a line a planted bug depends on | Update that bug's `find` text in `src/plant.ts` |
-| `npm run proof` prints a stack trace | The planted O6 bug makes the API log its 500 | Expected; the table is printed after it |
+| A test says `expected exactly one match ... found 0` | The banking API changed a line a seeded bug depends on | Update that bug's `find` text in `src/plant.ts` |
+| `npm run proof` prints a stack trace | The seeded O6 bug makes the API log its 500 | Expected; the table is printed after it |
 | Playwright: browser not found | The browsers are not installed | `npx playwright install chromium firefox` |
 
 ## Development
@@ -208,4 +208,4 @@ npm run screenshots    # redo docs/*.png (start npm run quiz first)
 
 The platform's [technical guide](../../TECHNICAL.md#package-reference) now carries one sentence per package. This is the longer description that used to sit in that table row.
 
-A short course, Testing money in software, built on the banking API: six objectives, a quiz for each, and an ungraded practical with six planted bugs and a model answer. Being run as a pilot
+A short course, Testing money in software, built on the banking API: six objectives, a quiz for each, and an ungraded practical with six seeded bugs and a model answer. Being run as a pilot

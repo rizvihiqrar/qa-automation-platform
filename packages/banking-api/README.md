@@ -65,7 +65,7 @@ curl -s -X POST localhost:4100/accounts/1/deposits -H 'Content-Type: application
 | The same on Postgres | 491 pass in about 40 seconds: the tests above (4 about SQLite itself skipped) and 34 Postgres-only | [The ledger on Postgres](TECHNICAL.md#the-ledger-on-postgres) | [Results](TECHNICAL.md#results) |
 | Wire tests (mitmproxy in Docker) | 30 in about five seconds: 16 on the wire, 14 checks of the wire checks | [Network inspection](TECHNICAL.md#network-inspection-with-a-proxy) |
 | UI tests (Cypress) | 69, in Chrome and in Firefox, about a minute each | [The banking UI](TECHNICAL.md#the-banking-ui-tested-with-cypress) |
-| SQL ledger checks | 14 of 14 pass on clean, raced, random and UI-made ledgers; each fires on its own planted defect | [SQL ledger checks](TECHNICAL.md#sql-ledger-checks) |
+| SQL ledger checks | 14 of 14 pass on clean, raced, random and UI-made ledgers; each fires on its own seeded defect | [SQL ledger checks](TECHNICAL.md#sql-ledger-checks) |
 | Races | 20 transfers of 10.00 at once from 100.00: 10 pass, balance 0.00 (without the fix: 20 pass, −100.00) | [Requests at the same time](TECHNICAL.md#requests-at-the-same-time) |
 | Deliberate mistakes caught | 197 of 197 | [Deliberate breaks](TECHNICAL.md#deliberate-breaks) |
 | Accessibility | 0 axe-core violations (WCAG 2.2 A and AA) on every screen and state | [a11y.cy.ts](cypress/e2e/a11y.cy.ts) |
