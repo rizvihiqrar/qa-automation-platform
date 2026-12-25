@@ -202,7 +202,7 @@ The qa-practice-api [Dockerfile](../qa-practice-api/Dockerfile) has production d
 
 ## CI integration
 
-The `release-gate` job runs `npm test` (213 tests) and the `release-gate-promotion` job runs `npm run test:promotion` (2 tests, about a minute and a half) in the [CI workflow](../../.github/workflows/ci.yml). The Release workflow still runs the gate on every manual release; it does not build images.
+The `release-gate` job runs `npm test` (233 tests) and the `release-gate-promotion` job runs `npm run test:promotion` (2 tests, about a minute and a half) in the [CI workflow](../../.github/workflows/ci.yml). The Release workflow still runs the gate on every manual release; it does not build images.
 
 ## FAQ
 
@@ -228,10 +228,14 @@ The portfolio has no product releases. The inputs are real (a Playwright smoke r
 | `release-plan: ... has nobody accountable` | A task has no A in its RACI row, or two | Give the task exactly one accountable role |
 | `change-control: a normal change waits 24 hours` | The release is planned too soon after the request | Move `plannedFor` later, or make it an emergency change with an approver and a reason |
 
+## The shared contract with the Workbench app
+
+The Workbench Release Gate app (a separate repository, iqrar-rizvi/workbench) says it follows these rules. [test/contract/gate-cases.json](test/contract/gate-cases.json) holds 18 cases, each a set of smoke, contract and performance results with the limits, the decision and the checks that block. [test/contract.test.js](test/contract.test.js) turns each case into real adapter output (`fromPlaywright`, `fromCheck`, `fromK6`) and runs `decide()`. The app runs the same file in its own tests, and its CI fetches this file from main and fails if its copy differs. This file is the source of truth: change a rule here, update the cases, then copy the file to the app. One more test checks that the usual policy in the file (none failed, one flaky) is the one `gate.policy.json` ships; the code default (`DEFAULT_POLICY`, none flaky) applies only when no policy file is given. The cases call the checks smoke, contract and perf, while the shipped policy names them smoke-tests, api-contract and performance, so renaming a required check is not covered by the contract.
+
 ## Development
 
 ```bash
-npm test                                 # 213 tests
+npm test                                 # 233 tests
 npm run test:promotion                   # 2 tests: real registry, image and smoke run
 node examples/build-memos.js             # rewrite the example memos, pages and plan report
 node src/drift-cli.js --history drift/history.json --playwright smoke.json --label run-21 --record

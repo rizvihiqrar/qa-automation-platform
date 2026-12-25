@@ -1,0 +1,26 @@
+{
+  "about": "Shared by the release-gate package here and by the Workbench Release Gate app (iqrar-rizvi/workbench, tests/contract/gate-cases.json). Both run every case and must give the same decision and block the same checks. Change a rule: change this file here first, then copy it to the Workbench repo. The Workbench CI compares its copy with this one.",
+  "usualPolicy": { "failed": 0, "flaky": 1 },
+  "checks": ["smoke", "contract", "perf"],
+  "smokeReasons": "failed = more failed tests than allowed; flaky = more passed-only-on-retry than allowed; zero = a run of zero tests; missing = the smoke tests did not run. A case lists exactly the reasons its smoke check must give.",
+  "cases": [
+    { "name": "everything passes", "limits": { "failed": 0, "flaky": 1 }, "smoke": { "ran": 24, "failed": 0, "flaky": 0 }, "contract": "pass", "perf": "pass", "smokeBecause": [], "go": true, "blocks": [] },
+    { "name": "flaky equal to the limit is fine", "limits": { "failed": 0, "flaky": 1 }, "smoke": { "ran": 24, "failed": 0, "flaky": 1 }, "contract": "pass", "perf": "pass", "smokeBecause": [], "go": true, "blocks": [] },
+    { "name": "one more flaky than the limit blocks", "limits": { "failed": 0, "flaky": 1 }, "smoke": { "ran": 24, "failed": 0, "flaky": 2 }, "contract": "pass", "perf": "pass", "smokeBecause": ["flaky"], "go": false, "blocks": ["smoke"] },
+    { "name": "any flaky test blocks when the limit is zero", "limits": { "failed": 0, "flaky": 0 }, "smoke": { "ran": 24, "failed": 0, "flaky": 1 }, "contract": "pass", "perf": "pass", "smokeBecause": ["flaky"], "go": false, "blocks": ["smoke"] },
+    { "name": "failed equal to the limit is fine", "limits": { "failed": 1, "flaky": 1 }, "smoke": { "ran": 24, "failed": 1, "flaky": 0 }, "contract": "pass", "perf": "pass", "smokeBecause": [], "go": true, "blocks": [] },
+    { "name": "one more failed than the limit blocks", "limits": { "failed": 1, "flaky": 1 }, "smoke": { "ran": 24, "failed": 2, "flaky": 0 }, "contract": "pass", "perf": "pass", "smokeBecause": ["failed"], "go": false, "blocks": ["smoke"] },
+    { "name": "one failed test blocks when the limit is zero", "limits": { "failed": 0, "flaky": 1 }, "smoke": { "ran": 24, "failed": 1, "flaky": 0 }, "contract": "pass", "perf": "pass", "smokeBecause": ["failed"], "go": false, "blocks": ["smoke"] },
+    { "name": "failed and flaky both at their limits together is fine", "limits": { "failed": 2, "flaky": 3 }, "smoke": { "ran": 24, "failed": 2, "flaky": 3 }, "contract": "pass", "perf": "pass", "smokeBecause": [], "go": true, "blocks": [] },
+    { "name": "failed and flaky both over block the one smoke check once", "limits": { "failed": 0, "flaky": 0 }, "smoke": { "ran": 24, "failed": 3, "flaky": 2 }, "contract": "pass", "perf": "pass", "smokeBecause": ["failed","flaky"], "go": false, "blocks": ["smoke"] },
+    { "name": "a run of zero tests blocks", "limits": { "failed": 0, "flaky": 1 }, "smoke": { "ran": 0, "failed": 0, "flaky": 0 }, "contract": "pass", "perf": "pass", "smokeBecause": ["zero"], "go": false, "blocks": ["smoke"] },
+    { "name": "smoke tests that did not run block", "limits": { "failed": 0, "flaky": 1 }, "smoke": null, "contract": "pass", "perf": "pass", "smokeBecause": ["missing"], "go": false, "blocks": ["smoke"] },
+    { "name": "a failed contract check blocks", "limits": { "failed": 0, "flaky": 1 }, "smoke": { "ran": 24, "failed": 0, "flaky": 0 }, "contract": "fail", "perf": "pass", "smokeBecause": [], "go": false, "blocks": ["contract"] },
+    { "name": "a contract check that did not run blocks", "limits": { "failed": 0, "flaky": 1 }, "smoke": { "ran": 24, "failed": 0, "flaky": 0 }, "contract": "none", "perf": "pass", "smokeBecause": [], "go": false, "blocks": ["contract"] },
+    { "name": "a missed performance threshold blocks", "limits": { "failed": 0, "flaky": 1 }, "smoke": { "ran": 24, "failed": 0, "flaky": 0 }, "contract": "pass", "perf": "fail", "smokeBecause": [], "go": false, "blocks": ["perf"] },
+    { "name": "a performance run that did not run blocks", "limits": { "failed": 0, "flaky": 1 }, "smoke": { "ran": 24, "failed": 0, "flaky": 0 }, "contract": "pass", "perf": "none", "smokeBecause": [], "go": false, "blocks": ["perf"] },
+    { "name": "several problems are all reported", "limits": { "failed": 0, "flaky": 1 }, "smoke": { "ran": 24, "failed": 1, "flaky": 0 }, "contract": "fail", "perf": "none", "smokeBecause": ["failed"], "go": false, "blocks": ["contract", "perf", "smoke"] },
+    { "name": "nothing ran at all", "limits": { "failed": 0, "flaky": 1 }, "smoke": null, "contract": "none", "perf": "none", "smokeBecause": ["missing"], "go": false, "blocks": ["contract", "perf", "smoke"] },
+    { "name": "a loose policy still needs the contract and performance checks", "limits": { "failed": 50, "flaky": 50 }, "smoke": { "ran": 100, "failed": 50, "flaky": 50 }, "contract": "none", "perf": "pass", "smokeBecause": [], "go": false, "blocks": ["contract"] }
+  ]
+}
