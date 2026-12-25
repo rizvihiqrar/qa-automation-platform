@@ -2,7 +2,7 @@
 
 Decides whether a release can go out: it reads the results of earlier checks (smoke tests, the API contract check, the k6 performance run), applies a policy, and returns **GO** or **NO-GO** with the reasons. The [Release workflow](../../.github/workflows/release.yml) only runs its deploy job on GO.
 
-**213 tests · 23 plan faults found · 16 note faults found · 20-run drift baseline**
+**233 tests · 23 plan faults found · 16 note faults found · 20-run drift baseline**
 
 [Gate](#the-gate) · [Memo and ITIL](#memo-and-itil-change-types) · [Readiness and Plan](#readiness-and-plan) · [Notes](#release-notes-for-users) · [Drift](#the-release-drift-check) · [Promotion](#build-promotion-gated-on-smoke) · [Tests](#tests)
 
@@ -295,8 +295,10 @@ Exit 0 when promoted, 1 when smoke failed, 2 on bad arguments. The registry in C
 ## Tests
 
 ```bash
-npm test                  # 213 tests, no Docker needed
+npm test                  # 233 tests, no Docker needed
 npm run test:promotion    # 2 tests with a real registry, image and smoke run (Docker must be running)
 ```
+
+A shared contract (`test/contract/gate-cases.json`, 18 cases) is run here and by the [Workbench Release Gate app](https://github.com/iqrar-rizvi/workbench), so the app's "same rules as this package" is checked: a rule changed on one side fails a test on the other (the app's CI compares its copy of the file with this one). Each side had a rule put back once to show the contract fails.
 
 The adapter tests use a real Playwright smoke report and a real k6 summary. Each policy rule is tested in both directions, including a policy that allows a failure. The memo and drift tests each had a deliberate break put back once to show a test fails; the change type, readiness page and plan code had 65, and the release notes check had 31 (for example a wait that is one hour short, an emergency that overrides a failed check, a page that ignores the gate, an unescaped title), and each failed a test.
