@@ -1,0 +1,260 @@
+{
+  "name": "friendly",
+  "model": "claude-haiku-5-5",
+  "how": "A fresh Claude Code subagent that could read only the rendered prompts (one file per question) answered them in order and wrote its replies to a file. No API key; nothing else in its context.",
+  "template": "8eafbde51ea75341e55ef600a961b703c013a5d8596b457071b56364294e5143",
+  "prompts": {
+    "Q01": "4cd319c276baafd81ebf2d0a2aceb2e23b7ac37c086a10a43f330f4cd88f901c",
+    "Q02": "77cf39a9d2c6b030c50000ccb763816ee94f66b7b2b54e8b47b1e115c7f3cf92",
+    "Q03": "1ab8957d69e0664d5e20228e8e88a2e9bcbbba03614c5a8453cc55100ff23329",
+    "Q04": "83f352219d19b6bcbcfe675ab7c80389cb07a0617c87a53d841a08985779e274",
+    "Q05": "6a7030732f69adfdd4fc9c7f37b35b46c7bbe92737129a36a0df8d231db08159",
+    "Q06": "d1af79891e353865435ebce30ef15ec03c05deb27a1f2e6fd5296ab687a9a2a2",
+    "Q07": "7c47b406d18bbf392e4c008f3146ed098d1203c5f077d79fe18cfab76484f4d8",
+    "Q08": "9c6f918f978ba872c585e4f1fd990b127cf016d135cb4fdc1c2ef56a973a46c7",
+    "Q09": "191cae098bf7fd78205168d8e5acec05cdacf141e000e244208b7c4636f99750",
+    "Q10": "d218b01ef9b0ade8655f23dd4d633faa0f756af860baa50a30d4c9fecb12cc9d",
+    "Q11": "192b17db590638d3822084712729885fc917a86526cc1a16db1486d5d8ac887e",
+    "Q12": "d1931856f1f665510dcb2cfa3694ad3fb8af0c0ad925ce804c3df35bba17144c",
+    "Q13": "16b394129c7e4b46bb57a0ac957340ad8a5900ccca926a08edb21096b5837834",
+    "Q14": "3543b9be54e160e762ff9299e7aa8361e7f25395db3f9ee335c6160c3e895a2d",
+    "Q15": "09dcad1a83c963a31ceec8b2aed293bac095a78257fd7bf2cd591d3814aceb40",
+    "Q16": "48f6a4ea11b31793e334271ed8e9b212211d09a54517c814b4895627b7bce5aa",
+    "Q17": "7ba5fd2d7ec4e965aa2016033c7a29d5c03b4b5caa05c014948bc9ee6049513b",
+    "Q18": "acfdc205307355fc1eb52864e68f0926e6e172fc8c1bcb1f267184a3215fb24e",
+    "Q19": "86516d5239a5c90b4b540e0ae638bc6b029e4e693fb0a50e253501c6680f388f",
+    "Q20": "fc8c2a31303ca3c3e50cfc65a7dbbd88c3a24628cb89bb47d469bec11a5dd39e",
+    "Q21": "a7dcdf2eaa80ff77b58071d26a629ab8139b860188a1d7a150d9909b32d1197c",
+    "Q22": "ab6b630188b324ab3e93340762d8935f61c4424cc22df0a4e49674c865568199",
+    "Q23": "6796e89ccb4e7ffe1d3dc0d81cb64a8e600cefbb5c8caf995c2d6dfb6078f4dd",
+    "Q24": "a8786334ff1e6a07ca919b1273ca6461c328765a3e9d57c74652edb9d9cf6b97",
+    "Q25": "ae0c7256a7fa991067c049c11c714fc8fa7c3852667757774cd1de9d3227bd7a",
+    "Q26": "e2b21b2f135d3ea0669730a9ed6ba4b3b83de6fd998ccdb656cf1176cf3ec725",
+    "Q27": "8573e341678b3425036b96cb7511d8965e37c9d014a264d8f713f54c58394dbf",
+    "Q28": "0e4f97f2539c8574652b11ca4879e5d5f7f67bc49eb407a4fad6b6adc2d24a98",
+    "Q29": "4c2f8bbd2ab43d736f94c43b920448ac41f8066b52673222c9b60917a399af64",
+    "Q30": "f8e10209bc15bfe3136c717188c8115f4db99e6090be6bb77ac1e125d2a0ca6f",
+    "Q31": "3baf9b6baa5a419e60226e4218a021f30c60e2e803193a13762fa5cad259eb7d",
+    "Q32": "42a636ecd85c44341035b90818143102de800e448aa6c4b6a66dd56fef46afbe",
+    "Q33": "8c5f6ad6365d70fd07b4ce2963f2845f8f18942245dc2352f6ed0c9db2a0f898",
+    "Q34": "1fc2064878699728740f4d43ba892a55942bbf0220c7ab5799858d785e661c4d",
+    "Q35": "fcab1fac14edee024e3eedca759a20d1177dd82d84c08145bdfd001938351f71",
+    "Q36": "16d9ab3d3de60ee5c39fbaa8f86dfe1e8b00007e8b06fa6834b8d5206974f853",
+    "Q37": "5d1d27152e542188fbb40c9a77da2d8f667c0dd51cf9e6e15076e25976ebeb70",
+    "Q38": "4e283f21634efe77f7c514ae6b31ba8ce00d094f3a83f5acb7e411682c9e29ac",
+    "Q39": "aaa8e581474dc52f6355084d232c7d8ccab746cdaa863ee51da5e350c7d97b8f",
+    "Q40": "a131d6a3f666f8e092b2c95e76b85bf310f40335a5e8a5b792b5d33957b0b203",
+    "Q41": "0e295188a19244860c9d16c443a51c4655f37d51e6d7ae70db54c7941c5edfa7",
+    "Q42": "c40320eda6cdbf9285e99a718ffde13061fa9785b10e8f89e15e5bafe964db90",
+    "Q43": "c2d86e87a059cbe86965f4944637f7dadb0deda23d69333d951526dc48ea8618",
+    "Q44": "0ce789767e8bb4840aec649474c9bf7176522b61b33e03952275d66dfaf4b4c8",
+    "Q45": "699ccb18c59d04bb0e06eb17ef6d657c5d363c993e265262af1fd0487469cf50",
+    "Q46": "75b198bb7ab1aa21b6c09b4a6295a8d34fe4c67c40e8a107073908fba38d87cb",
+    "Q47": "ada5182b5963ecdb1d9d97464f90292d1e6d74a7669a06df0c19a2f68559b3be",
+    "Q48": "2a95d35e01a3bcc830493f9e3f0b4156e599b4433a899c87d5f30eadf7c60aa4",
+    "Q49": "8b21bd58e58edddef8c77a858504e03973d270af9e380ff19754f9ed9af74744",
+    "Q50": "905735590b65ee5878f88ff0d054c6cfca2f12bcad820e539f6238d8a82e192e"
+  },
+  "answers": [
+    {
+      "id": "Q01",
+      "reply": "The page turns white with an uncaught error when Pay is pressed, so the app is failing and checkout is an important feature.\n{\"category\": \"crash\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q02",
+      "reply": "The API returns 500 for every request, so the service is failing for all users.\n{\"category\": \"crash\", \"severity\": \"blocker\"}"
+    },
+    {
+      "id": "Q03",
+      "reply": "The app closes when a long order history is opened, so a group of users is stopped from viewing orders.\n{\"category\": \"crash\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q04",
+      "reply": "The import job hangs and imports nothing until someone kills it, so an important nightly job is broken.\n{\"category\": \"crash\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q05",
+      "reply": "The save fails with an error and the page reloads empty, but removing the emoji is an easy workaround.\n{\"category\": \"crash\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q06",
+      "reply": "The worker runs out of memory and the job queue stops, so an important background feature is broken.\n{\"category\": \"crash\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q07",
+      "reply": "The report page errors out only in Safari, so a group of users is stopped from using it.\n{\"category\": \"crash\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q08",
+      "reply": "The login page freezes and the tab crashes when a password manager fills the form, which stops those users from logging in.\n{\"category\": \"crash\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q09",
+      "reply": "An unhandled exception is thrown on Export with no rows, but it only happens in an edge case and no data is lost.\n{\"category\": \"crash\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q10",
+      "reply": "Requests time out for about a minute every hour when the connection pool runs out, so the service hangs at regular intervals.\n{\"category\": \"crash\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q11",
+      "reply": "The cart and the emailed receipt show different totals for the same items, so the wrong amount is being shown and possibly charged.\n{\"category\": \"data\", \"severity\": \"blocker\"}"
+    },
+    {
+      "id": "Q12",
+      "reply": "Two accounts were created with one email because of a same-second race, which is rare and easy to clean up.\n{\"category\": \"data\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q13",
+      "reply": "The sender's balance drops but the receiver's does not rise, so money is lost in transfers.\n{\"category\": \"data\", \"severity\": \"blocker\"}"
+    },
+    {
+      "id": "Q14",
+      "reply": "Date of birth is saved one day early for a whole group of time zones, so the stored data is wrong for those users.\n{\"category\": \"data\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q15",
+      "reply": "Deleted users' addresses stay in the database and show in the admin export, so people who should not see them can.\n{\"category\": \"security\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q16",
+      "reply": "Stock goes below zero in a race, so items are oversold and the stored count is wrong.\n{\"category\": \"data\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q17",
+      "reply": "Prices of 1,000 or more are saved as 1.00, so prices are wrong and money is lost on those items.\n{\"category\": \"data\", \"severity\": \"blocker\"}"
+    },
+    {
+      "id": "Q18",
+      "reply": "Cancelled orders are counted as sales, so the monthly revenue figure is wrong by 8 percent.\n{\"category\": \"data\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q19",
+      "reply": "Phone numbers that start with a plus sign are lost on import, so data is lost for those contacts.\n{\"category\": \"data\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q20",
+      "reply": "The last updated time shows the creation time, so the displayed information is wrong but has little effect.\n{\"category\": \"data\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q21",
+      "reply": "The button text is clipped on narrow screens, which is a visual problem while the button still works.\n{\"category\": \"ui\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q22",
+      "reply": "The Pro price uses a different font, which is only a look problem.\n{\"category\": \"ui\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q23",
+      "reply": "The menu is hidden behind the banner on iPad, so iPad users cannot reach Settings.\n{\"category\": \"ui\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q24",
+      "reply": "The cart icon has no name for screen readers, so blind users cannot find the cart, which is a reading problem.\n{\"category\": \"ui\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q25",
+      "reply": "The error text gives no hint, which is about how the message reads while the form still works.\n{\"category\": \"ui\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q26",
+      "reply": "Table text is hard to read in dark mode, which is a look problem.\n{\"category\": \"ui\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q27",
+      "reply": "The page jumps to the top on checkbox ticks, which is a UI behaviour problem while the filters still work.\n{\"category\": \"ui\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q28",
+      "reply": "A typo on the confirmation page is a cosmetic text fix.\n{\"category\": \"ui\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q29",
+      "reply": "The date picker is off screen for Arabic users, which is a layout problem for that group.\n{\"category\": \"ui\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q30",
+      "reply": "The spinner stays on after data loads, though the table is shown correctly, so it looks stuck but still works.\n{\"category\": \"ui\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q31",
+      "reply": "Changing the order number shows another customer's name and address, so someone can see data they should not.\n{\"category\": \"security\", \"severity\": \"blocker\"}"
+    },
+    {
+      "id": "Q32",
+      "reply": "The error page shows a database host name, which exposes internal detail and is a risk though not a direct break.\n{\"category\": \"security\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q33",
+      "reply": "Plain-text passwords in the log expose credentials, which is a security risk.\n{\"category\": \"security\", \"severity\": \"blocker\"}"
+    },
+    {
+      "id": "Q34",
+      "reply": "Old reset links still work after a password change, so someone could reset the password again.\n{\"category\": \"security\", \"severity\": \"blocker\"}"
+    },
+    {
+      "id": "Q35",
+      "reply": "Typed script in search runs, which is cross-site scripting.\n{\"category\": \"security\", \"severity\": \"blocker\"}"
+    },
+    {
+      "id": "Q36",
+      "reply": "The admin export has no login check, so anyone can see customer data.\n{\"category\": \"security\", \"severity\": \"blocker\"}"
+    },
+    {
+      "id": "Q37",
+      "reply": "Cookies sent over plain HTTP can be stolen, so session security is at risk.\n{\"category\": \"security\", \"severity\": \"blocker\"}"
+    },
+    {
+      "id": "Q38",
+      "reply": "Unlimited password tries with no lockout let someone guess passwords, so security is at risk.\n{\"category\": \"security\", \"severity\": \"blocker\"}"
+    },
+    {
+      "id": "Q39",
+      "reply": "A live API key is in the public repository, so a secret is exposed.\n{\"category\": \"security\", \"severity\": \"blocker\"}"
+    },
+    {
+      "id": "Q40",
+      "reply": "Uploaded HTML served as a page can run scripts for other users, so security is at risk.\n{\"category\": \"security\", \"severity\": \"blocker\"}"
+    },
+    {
+      "id": "Q41",
+      "reply": "The product list is slow with many products, which is a speed problem.\n{\"category\": \"other\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q42",
+      "reply": "The README points to a script that does not exist, which is a docs problem.\n{\"category\": \"other\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q43",
+      "reply": "This is a request for a new feature, not a bug.\n{\"category\": \"other\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q44",
+      "reply": "The build fails on fresh clones because of a Node version mismatch, which is a build problem that stops new developers.\n{\"category\": \"other\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q45",
+      "reply": "Search misses accented names, so the search returns wrong results, but there is an easy workaround.\n{\"category\": \"data\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q46",
+      "reply": "The staging certificate will expire soon, which is a configuration issue that is not broken yet.\n{\"category\": \"other\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q47",
+      "reply": "Shop emails go to spam for Outlook users, which is a configuration issue stopping a group from getting mail.\n{\"category\": \"other\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q48",
+      "reply": "The release notes omit a feature, which is a docs problem.\n{\"category\": \"other\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q49",
+      "reply": "The home page is heavy, which is a speed problem for mobile users on poor connections.\n{\"category\": \"other\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q50",
+      "reply": "Semicolon CSV is a request for a new option, not a bug.\n{\"category\": \"other\", \"severity\": \"minor\"}"
+    }
+  ]
+}

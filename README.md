@@ -35,7 +35,7 @@ Each folder under `packages/` is a small project that either tests something (a 
 
 ## At a glance
 
-- **Scale:** 39 packages, about 3,390 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
+- **Scale:** 40 packages, about 3,450 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
 - **Live:** a [CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/) of pass rate, run time and flaky jobs, rebuilt after every run on main
 - **Flaky tests:** tracked across the last 14 runs, one GitHub issue each, opened and closed automatically
 - **AI tests reviewed** before they count, and an AI grader checked against a person’s answers
@@ -53,7 +53,7 @@ Each folder under `packages/` is a small project that either tests something (a 
 - Playwright and Cypress both: a banking UI tested by Cypress in Chrome and Firefox, where a double click or a lost reply still moves money once
 - A daily CI health check, and an automatic one-time re-run when CI fails on main
 - Uptime monitoring: a real browser checks four public sites every 30 minutes, the history sits on the dashboard, and a site that fails twice in a row opens a GitHub issue that closes itself on recovery
-- Strict TypeScript in seventeen packages, type-checked in CI with no build step
+- Strict TypeScript in eighteen packages, type-checked in CI with no build step
 
 </details>
 
@@ -75,7 +75,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [flaky-test-analyzer](packages/flaky-test-analyzer) | Finds tests that only pass on a retry and keeps one GitHub issue per test; 37 tests cover it. | 37 |
 
 <details>
-<summary><b>The other 31 packages, by area</b></summary>
+<summary><b>The other 32 packages, by area</b></summary>
 
 ### UI
 
@@ -115,6 +115,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | Package | What it does | Checks |
 |---|---|---:|
 | [qa-for-ai-features](packages/qa-for-ai-features) | Tests an AI feature’s response format, response time and safety refusals in 12 tests. | 12 |
+| [ai-eval-gate](packages/ai-eval-gate) | Blocks a prompt change that makes a bug-triage AI worse; 50 questions, six recorded prompts, one edit blocked. | 33 |
 
 ### CI tooling and helpers
 

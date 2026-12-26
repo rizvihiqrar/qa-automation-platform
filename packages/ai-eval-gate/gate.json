@@ -1,0 +1,8 @@
+{
+  "baseline": "baseline",
+  "categoryFloor": 0.8,
+  "categoryMaxDrop": 2,
+  "severityMaxDrop": 3,
+  "securityMaxNewMisses": 0,
+  "maxBadFormat": 0
+}

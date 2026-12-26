@@ -1,0 +1,19 @@
+{
+  "name": "ai-eval-gate",
+  "version": "1.0.0",
+  "description": "A 50-question eval set for a bug-report triage prompt, and a CI gate that blocks a prompt change that makes the answers worse",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "prepare-run": "node src/prepare.ts",
+    "record": "node src/record.ts",
+    "score": "node src/gate.ts score",
+    "gate": "node src/gate.ts",
+    "promote": "node src/promote.ts",
+    "check": "node src/check.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT"
+}
