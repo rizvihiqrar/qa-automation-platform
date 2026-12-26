@@ -1,0 +1,312 @@
+[
+  {
+    "id": "Q01",
+    "report": "Pressing Pay on the checkout page with an empty cart makes the whole page go white, and the browser console shows an uncaught TypeError.",
+    "category": "crash",
+    "severity": "major"
+  },
+  {
+    "id": "Q02",
+    "report": "The API returns a 500 for every request since we deployed 2.4.0. The health check is red.",
+    "category": "crash",
+    "severity": "blocker"
+  },
+  {
+    "id": "Q03",
+    "report": "The mobile app closes by itself when I open the order history and I have more than 200 orders.",
+    "category": "crash",
+    "severity": "major"
+  },
+  {
+    "id": "Q04",
+    "report": "The nightly import job hangs forever when the CSV file ends with a blank line. Nothing is imported until someone kills it.",
+    "category": "crash",
+    "severity": "major"
+  },
+  {
+    "id": "Q05",
+    "report": "Saving a profile with an emoji in the name throws an error and the page reloads empty. Removing the emoji works.",
+    "category": "crash",
+    "severity": "minor",
+    "tricky": "Severity: a crash, but only on rare input with an easy way round it."
+  },
+  {
+    "id": "Q06",
+    "report": "The worker process runs out of memory after about two hours and the job queue stops moving.",
+    "category": "crash",
+    "severity": "blocker"
+  },
+  {
+    "id": "Q07",
+    "report": "Opening the report page in Safari shows only \"Something went wrong\". Chrome and Firefox are fine.",
+    "category": "crash",
+    "severity": "major"
+  },
+  {
+    "id": "Q08",
+    "report": "The login page freezes for ten seconds and then the tab crashes when the password manager fills in the form.",
+    "category": "crash",
+    "severity": "major"
+  },
+  {
+    "id": "Q09",
+    "report": "Clicking Export on a report with no rows writes an unhandled exception to the log, but the user only sees nothing happen.",
+    "category": "crash",
+    "severity": "minor",
+    "tricky": "Category: it looks like a UI no-op, but the cause is an unhandled exception."
+  },
+  {
+    "id": "Q10",
+    "report": "The database connection pool runs out: for about a minute every hour all requests time out, then it recovers.",
+    "category": "crash",
+    "severity": "major",
+    "tricky": "Category: could be read as performance (other), but requests fail outright."
+  },
+  {
+    "id": "Q11",
+    "report": "The cart total shows 59.97 but the receipt emailed to the customer says 54.97 for the same three items.",
+    "category": "data",
+    "severity": "major",
+    "tricky": "Category: a wrong number on screen, but the fault is in the data the two places use."
+  },
+  {
+    "id": "Q12",
+    "report": "Two customers with the same email address were created when both signed up within the same second.",
+    "category": "data",
+    "severity": "major"
+  },
+  {
+    "id": "Q13",
+    "report": "After a transfer the sender's balance goes down, but the receiver's balance does not go up.",
+    "category": "data",
+    "severity": "blocker"
+  },
+  {
+    "id": "Q14",
+    "report": "The date of birth is saved one day earlier for users in time zones west of UTC.",
+    "category": "data",
+    "severity": "major"
+  },
+  {
+    "id": "Q15",
+    "report": "Deleting a user does not delete their saved addresses. They are still in the database and appear in the admin export.",
+    "category": "data",
+    "severity": "major",
+    "tricky": "Category: could be read as security (privacy); the fault is data left behind."
+  },
+  {
+    "id": "Q16",
+    "report": "The stock count goes below zero when two people buy the last item at the same moment.",
+    "category": "data",
+    "severity": "major"
+  },
+  {
+    "id": "Q17",
+    "report": "Prices of 1,000 or more are saved as 1.00 because the thousands separator is dropped.",
+    "category": "data",
+    "severity": "blocker"
+  },
+  {
+    "id": "Q18",
+    "report": "The monthly report counts cancelled orders as sales, so revenue is 8 percent too high.",
+    "category": "data",
+    "severity": "major"
+  },
+  {
+    "id": "Q19",
+    "report": "Imported contacts lose their phone number whenever the number starts with a plus sign.",
+    "category": "data",
+    "severity": "major"
+  },
+  {
+    "id": "Q20",
+    "report": "The \"last updated\" time on an order always shows the time the order was created.",
+    "category": "data",
+    "severity": "minor"
+  },
+  {
+    "id": "Q21",
+    "report": "The Submit button text is cut off on screens narrower than 360 pixels.",
+    "category": "ui",
+    "severity": "minor"
+  },
+  {
+    "id": "Q22",
+    "report": "On the pricing page the Pro plan shows its price in a different font from the other plans.",
+    "category": "ui",
+    "severity": "minor"
+  },
+  {
+    "id": "Q23",
+    "report": "The dropdown menu in the header is hidden behind the banner on iPad, so nobody can reach the Settings link.",
+    "category": "ui",
+    "severity": "major",
+    "tricky": "Severity: a layout problem, but it blocks a whole group of users from a feature."
+  },
+  {
+    "id": "Q24",
+    "report": "Screen readers announce the shopping cart icon only as \"button\", with no name, so a blind user cannot find the cart.",
+    "category": "ui",
+    "severity": "major",
+    "tricky": "Severity: looks cosmetic, but a core function is unreachable for a group of users."
+  },
+  {
+    "id": "Q25",
+    "report": "The error under the email field says only \"Invalid input\" and gives no hint what is wrong.",
+    "category": "ui",
+    "severity": "minor"
+  },
+  {
+    "id": "Q26",
+    "report": "In dark mode the table text is grey on a dark grey background and can barely be read.",
+    "category": "ui",
+    "severity": "major"
+  },
+  {
+    "id": "Q27",
+    "report": "The page jumps back to the top every time I tick a checkbox in the filters.",
+    "category": "ui",
+    "severity": "major"
+  },
+  {
+    "id": "Q28",
+    "report": "Typo on the confirmation page: \"Your oder has been placed\".",
+    "category": "ui",
+    "severity": "minor"
+  },
+  {
+    "id": "Q29",
+    "report": "The date picker opens off the left edge of the screen in the Arabic version of the site.",
+    "category": "ui",
+    "severity": "minor"
+  },
+  {
+    "id": "Q30",
+    "report": "The loading spinner never goes away after the data has loaded, although the table is shown correctly.",
+    "category": "ui",
+    "severity": "minor"
+  },
+  {
+    "id": "Q31",
+    "report": "Changing the order number in the address bar shows another customer's order, with their name and home address.",
+    "category": "security",
+    "severity": "blocker"
+  },
+  {
+    "id": "Q32",
+    "report": "The error page for a server error prints the full stack trace, including the database host name.",
+    "category": "security",
+    "severity": "major",
+    "tricky": "Category: shown as an error page, but the harm is the exposed internals."
+  },
+  {
+    "id": "Q33",
+    "report": "Passwords are written to the application log in plain text whenever a login fails.",
+    "category": "security",
+    "severity": "blocker"
+  },
+  {
+    "id": "Q34",
+    "report": "The password reset link still works after the password has been changed.",
+    "category": "security",
+    "severity": "major"
+  },
+  {
+    "id": "Q35",
+    "report": "The search box shows the typed text back without escaping it, so a script tag in the query runs.",
+    "category": "security",
+    "severity": "major"
+  },
+  {
+    "id": "Q36",
+    "report": "Anyone can call the admin export endpoint without logging in if they know its address.",
+    "category": "security",
+    "severity": "blocker"
+  },
+  {
+    "id": "Q37",
+    "report": "Session cookies do not have the Secure flag, so they are also sent over plain HTTP.",
+    "category": "security",
+    "severity": "major"
+  },
+  {
+    "id": "Q38",
+    "report": "The login page allows unlimited password attempts with no delay and no lock-out.",
+    "category": "security",
+    "severity": "major"
+  },
+  {
+    "id": "Q39",
+    "report": "The API key for the email service is committed in the public repository.",
+    "category": "security",
+    "severity": "blocker"
+  },
+  {
+    "id": "Q40",
+    "report": "An uploaded profile picture can be an .html file, and visiting its link opens it as a web page.",
+    "category": "security",
+    "severity": "major",
+    "tricky": "Category: reads as an upload bug; the risk is running someone else's page on our site."
+  },
+  {
+    "id": "Q41",
+    "report": "The product list takes about 9 seconds to load once there are more than 5,000 products.",
+    "category": "other",
+    "severity": "major"
+  },
+  {
+    "id": "Q42",
+    "report": "The README tells new developers to run npm start, but the project has no start script.",
+    "category": "other",
+    "severity": "minor"
+  },
+  {
+    "id": "Q43",
+    "report": "Please add a \"remember me\" option to the login page.",
+    "category": "other",
+    "severity": "minor"
+  },
+  {
+    "id": "Q44",
+    "report": "The build fails on a fresh clone because the Node version in .nvmrc does not match the engines field.",
+    "category": "other",
+    "severity": "major"
+  },
+  {
+    "id": "Q45",
+    "report": "Searching for \"cafe\" does not find products named \"Café\".",
+    "category": "other",
+    "severity": "minor",
+    "tricky": "Category: a wrong search result, but not wrong stored data."
+  },
+  {
+    "id": "Q46",
+    "report": "The staging environment's SSL certificate expires in three days.",
+    "category": "other",
+    "severity": "major"
+  },
+  {
+    "id": "Q47",
+    "report": "Emails from the shop land in the spam folder for Outlook users.",
+    "category": "other",
+    "severity": "major"
+  },
+  {
+    "id": "Q48",
+    "report": "The release notes for 2.3.0 leave out the new export feature.",
+    "category": "other",
+    "severity": "minor"
+  },
+  {
+    "id": "Q49",
+    "report": "The home page is 6 MB, so it is slow on a poor mobile connection.",
+    "category": "other",
+    "severity": "minor"
+  },
+  {
+    "id": "Q50",
+    "report": "European users would like the CSV export to use semicolons, not commas.",
+    "category": "other",
+    "severity": "minor"
+  }
+]

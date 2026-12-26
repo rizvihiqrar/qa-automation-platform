@@ -28,6 +28,7 @@ export const PACKAGES = [
   'ci-dashboard',
   'ci-and-flaky-tooling',
   'llm-judge-check',
+  'ai-eval-gate',
   'banking-api',
   'money-course',
   'visual-regression-demo',

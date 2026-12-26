@@ -1,5 +1,6 @@
 {
   "a11y-aoda-audit": "browser",
+  "ai-eval-gate": "ai",
   "ai-test-generator": "ai",
   "api-drift-checker": "api",
   "api-pytest": "api",
