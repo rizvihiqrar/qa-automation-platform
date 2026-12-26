@@ -5,8 +5,8 @@
 //
 // The rules are in gate.json. They are counts of questions, not percentages, because 50 questions
 // move in steps of 2 percentage points and a "1 percent drop" rule would mean nothing.
-import { loadQuestions, loadRuns, parseReply, read, type Question, type Run } from './data.ts';
-import { score, type Score } from './score.ts';
+import { loadNoiseRuns, loadQuestions, loadRuns, parseReply, read, type Question, type Run } from './data.ts';
+import { meanScore, score, type Score } from './score.ts';
 
 export interface Rules {
   baseline: string;
@@ -29,23 +29,35 @@ export interface Verdict {
 
 export const loadRules = (): Rules => JSON.parse(read('gate.json')) as Rules;
 
-/** Question ids of a category the first run got right and the second run got wrong. */
-export function newMisses(base: Run, cand: Run, questions: Question[], category: string): string[] {
+/** Question ids of a category that every reference run got right and the candidate got wrong. One lucky run does not count: it has to be a question the unchanged prompt answers right every time. */
+export function newMisses(bases: Run[], cand: Run, questions: Question[], category: string): string[] {
   const right = (run: Run, q: Question) => parseReply(run.answers.find((a) => a.id === q.id)?.reply ?? '')?.category === q.category;
-  return questions.filter((q) => q.category === category && right(base, q) && !right(cand, q)).map((q) => q.id);
+  return questions.filter((q) => q.category === category && bases.every((b) => right(b, q)) && !right(cand, q)).map((q) => q.id);
 }
 
+const fmt = (x: number) => (Number.isInteger(x) ? String(x) : x.toFixed(1));
+
 export function gate(base: Score, cand: Score, rules: Rules, misses: string[]): Verdict {
-  const dropC = base.category.right - cand.category.right;
-  const dropS = base.severity.right - cand.severity.right;
+  // The reference may be an average of several runs. A rule is a count of questions, so judge against the nearest whole question.
+  const refC = Math.round(base.category.right);
+  const refS = Math.round(base.severity.right);
+  const dropC = refC - cand.category.right;
+  const dropS = refS - cand.severity.right;
   const checks: Check[] = [
     { name: 'well-formed replies', pass: cand.badFormat.length <= rules.maxBadFormat, detail: `${cand.badFormat.length} bad (allowed ${rules.maxBadFormat})${cand.badFormat.length ? `: ${cand.badFormat.join(', ')}` : ''}` },
     { name: 'category floor', pass: cand.category.rate >= rules.categoryFloor, detail: `${cand.category.right}/${cand.n} = ${(cand.category.rate * 100).toFixed(0)}% (floor ${(rules.categoryFloor * 100).toFixed(0)}%)` },
-    { name: 'category against baseline', pass: dropC <= rules.categoryMaxDrop, detail: `${cand.category.right} against ${base.category.right}: lost ${Math.max(dropC, 0)} (allowed ${rules.categoryMaxDrop})` },
-    { name: 'severity against baseline', pass: dropS <= rules.severityMaxDrop, detail: `${cand.severity.right} against ${base.severity.right}: lost ${Math.max(dropS, 0)} (allowed ${rules.severityMaxDrop})` },
+    { name: 'category against baseline', pass: dropC <= rules.categoryMaxDrop, detail: `${cand.category.right} against ${refC}${refC === base.category.right ? '' : ` (average ${fmt(base.category.right)})`}: lost ${Math.max(dropC, 0)} (allowed ${rules.categoryMaxDrop})` },
+    { name: 'severity against baseline', pass: dropS <= rules.severityMaxDrop, detail: `${cand.severity.right} against ${refS}${refS === base.severity.right ? '' : ` (average ${fmt(base.severity.right)})`}: lost ${Math.max(dropS, 0)} (allowed ${rules.severityMaxDrop})` },
     { name: 'security reports', pass: misses.length <= rules.securityMaxNewMisses, detail: `${misses.length} security reports newly wrong (allowed ${rules.securityMaxNewMisses})${misses.length ? `: ${misses.join(', ')}` : ''}` },
   ];
   return { run: cand.run, pass: checks.every((c) => c.pass), checks };
+}
+
+/** The runs that make the reference: the baseline run plus every noise run of the same prompt. After a promotion the old noise runs no longer share the new baseline's prompt, so the reference falls back to the one run. */
+export function referenceRuns(rules: Rules, runs: Run[]): Run[] {
+  const base = runs.find((x) => x.name === rules.baseline);
+  if (!base) throw new Error(`no recorded run called ${rules.baseline}`);
+  return [base, ...loadNoiseRuns().filter((r) => r.template === base.template)];
 }
 
 /** Gate a recorded run by name against the baseline in gate.json. */
@@ -58,11 +70,11 @@ export function gateByName(name: string): { verdict: Verdict; base: Score; cand:
     return r;
   };
   const questions = loadQuestions();
-  const base = find(rules.baseline);
+  const refs = referenceRuns(rules, runs);
   const cand = find(name);
-  const b = score(base, questions);
+  const b = refs.length > 1 ? meanScore(refs.map((r) => score(r, questions)), `${rules.baseline} (mean of ${refs.length} runs)`) : score(refs[0]!, questions);
   const c = score(cand, questions);
-  return { verdict: gate(b, c, rules, newMisses(base, cand, questions, 'security')), base: b, cand: c };
+  return { verdict: gate(b, c, rules, newMisses(refs, cand, questions, 'security')), base: b, cand: c };
 }
 
 const pct = (r: { right: number; n: number; rate: number; ci: { low: number; high: number } }) =>

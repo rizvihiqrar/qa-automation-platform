@@ -8,6 +8,8 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { loadQuestions, render } from '../src/data.ts';
 
+// A Windows checkout may turn line endings into CRLF, and promote writes them as LF: compare the text, not the bytes.
+const lf = (file: string) => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 const REAL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 function copy(): string {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'eval-gate-'));
@@ -20,13 +22,13 @@ const run = (dir: string, script: string, ...args: string[]) =>
 
 test('promoting a passing change makes it the live prompt and CI still passes with no new answers', () => {
   const dir = copy();
-  const before = fs.readFileSync(path.join(dir, 'feature/prompt.md'), 'utf8');
+  const before = lf(path.join(dir, 'feature/prompt.md'));
   const out = run(dir, 'promote.ts', 'trimmed');
   assert.equal(out.status, 0, out.stderr);
-  assert.equal(fs.readFileSync(path.join(dir, 'feature/prompt.md'), 'utf8'), fs.readFileSync(path.join(REAL, 'candidates/trimmed.md'), 'utf8'));
-  assert.equal(fs.readFileSync(path.join(dir, 'candidates/before-trimmed.md'), 'utf8'), before);
+  assert.equal(lf(path.join(dir, 'feature/prompt.md')), lf(path.join(REAL, 'candidates/trimmed.md')));
+  assert.equal(lf(path.join(dir, 'candidates/before-trimmed.md')), before);
   assert.ok(!fs.existsSync(path.join(dir, 'candidates/trimmed.md')));
-  assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'gate.json'), 'utf8')).baseline, 'trimmed');
+  assert.equal(JSON.parse(lf(path.join(dir, 'gate.json'))).baseline, 'trimmed');
   const check = run(dir, 'check.ts');
   assert.equal(check.status, 0, check.stdout + check.stderr);
 });
@@ -34,7 +36,7 @@ test('promoting a passing change makes it the live prompt and CI still passes wi
 test('after promotion the old prompt is judged against the new baseline: it lost 8 severity answers, so it is blocked', () => {
   const dir = copy();
   run(dir, 'promote.ts', 'trimmed');
-  assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'candidates/expected.json'), 'utf8'))['before-trimmed'], 'block');
+  assert.equal(JSON.parse(lf(path.join(dir, 'candidates/expected.json')))['before-trimmed'], 'block');
 });
 
 test('a blocked change cannot be promoted, and neither can a change that does not exist', () => {
@@ -43,12 +45,12 @@ test('a blocked change cannot be promoted, and neither can a change that does no
   assert.notEqual(blocked.status, 0);
   assert.match(blocked.stderr, /blocked by the gate/);
   assert.match(run(dir, 'promote.ts', 'nope').stderr, /no proposed change called nope/);
-  assert.match(fs.readFileSync(path.join(dir, 'feature/prompt.md'), 'utf8'), /You triage bug reports/);
+  assert.match(lf(path.join(dir, 'feature/prompt.md')), /You triage bug reports/);
 });
 
 test('two runs for the same prompt fail the check, so the gate cannot pick a different one by accident', () => {
   const dir = copy();
-  const baseline = JSON.parse(fs.readFileSync(path.join(dir, 'runs/baseline.json'), 'utf8'));
+  const baseline = JSON.parse(lf(path.join(dir, 'runs/baseline.json')));
   fs.writeFileSync(path.join(dir, 'runs/baseline-again.json'), JSON.stringify({ ...baseline, name: 'baseline-again' }));
   const check = run(dir, 'check.ts');
   assert.notEqual(check.status, 0);

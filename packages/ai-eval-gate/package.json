@@ -10,7 +10,8 @@
     "score": "node src/gate.ts score",
     "gate": "node src/gate.ts",
     "promote": "node src/promote.ts",
-    "check": "node src/check.ts"
+    "check": "node src/check.ts",
+    "noise": "node src/noise.ts"
   },
   "engines": {
     "node": ">=24"

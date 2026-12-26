@@ -1,5 +1,6 @@
 // Records one session's answers as runs/<name>.json.
-//   node src/record.ts <answers.json> <name> <model id> <live|reworded|trimmed>
+//   node src/record.ts <answers.json> <name> <model id> <prompt name> [--noise]
+// With --noise the run goes to noise/ (another run of the baseline prompt, to measure run-to-run noise).
 // The answers file is an array of {id, reply}, one per question, where reply is the exact text the model wrote.
 // Recording refuses a missing, duplicate or unknown question. It does not judge the replies: a badly formed reply is
 // kept as written, and the score counts it against the prompt. It stores the SHA-256 of every rendered prompt, so a
@@ -25,9 +26,14 @@ export function validate(raw: unknown, ids: string[]): Answer[] {
 }
 
 if (process.argv[1]?.endsWith('record.ts')) {
-  const [file, name, model, promptName] = process.argv.slice(2);
+  const flags = process.argv.slice(2).filter((a) => a.startsWith('--'));
+  const [file, name, model, promptName] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+  const unknown = flags.filter((f) => f !== '--noise');
+  if (unknown.length) throw new Error(`unknown option ${unknown.join(', ')} (the only option is --noise)`);
+  const dir = flags.includes('--noise') ? 'noise' : 'runs';
   const p = promptFiles().find((x) => x.name === promptName);
-  if (!file || !name || !model || !p) throw new Error('usage: node src/record.ts <answers.json> <name> <model id> <prompt name>');
+  if (!file || !name || !model || !p) throw new Error('usage: node src/record.ts <answers.json> <name> <model id> <prompt name> [--noise]');
+  if (fs.existsSync(path.join(PKG, dir, `${name}.json`))) throw new Error(`${dir}/${name}.json already exists: pick another name, not an overwrite`);
   const questions = loadQuestions();
   const run: Run = {
     name, model,
@@ -36,6 +42,7 @@ if (process.argv[1]?.endsWith('record.ts')) {
     prompts: Object.fromEntries(questions.map((q) => [q.id, sha256(render(p.text, q))])),
     answers: validate(JSON.parse(fs.readFileSync(file, 'utf8')), questions.map((q) => q.id)),
   };
-  fs.writeFileSync(path.join(PKG, 'runs', `${name}.json`), JSON.stringify(run, null, 2) + '\n');
-  console.log(`recorded runs/${name}.json: ${run.answers.length} answers for the ${promptName} prompt`);
+  fs.mkdirSync(path.join(PKG, dir), { recursive: true });
+  fs.writeFileSync(path.join(PKG, dir, `${name}.json`), JSON.stringify(run, null, 2) + '\n');
+  console.log(`recorded ${dir}/${name}.json: ${run.answers.length} answers for the ${promptName} prompt`);
 }
