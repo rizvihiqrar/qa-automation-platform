@@ -21,6 +21,15 @@ export interface Score {
 
 const rate = (right: number, n: number): Rate => ({ right, n, rate: n ? right / n : 0, ci: wilson(right, n) });
 
+/** The reference: the average of several runs of one prompt, so one lucky or unlucky run does not set the bar. Counts may be fractions. */
+export function meanScore(scores: Score[], label: string): Score {
+  const first = scores[0]!;
+  const mean = (pick: (s: Score) => number) => scores.reduce((t, s) => t + pick(s), 0) / scores.length;
+  const r = (right: number): Rate => ({ right, n: first.n, rate: right / first.n, ci: wilson(Math.round(right), first.n) });
+  const perCategory = Object.fromEntries(Object.keys(first.perCategory).map((c) => [c, ((m, n) => ({ right: m, n, rate: n ? m / n : 0, ci: wilson(Math.round(m), n) }))(mean((s) => s.perCategory[c as Category].right), first.perCategory[c as Category].n)])) as Score['perCategory'];
+  return { ...first, run: label, category: r(mean((s) => s.category.right)), severity: r(mean((s) => s.severity.right)), perCategory, badFormat: [], wrongCategory: [], wrongSeverity: [] };
+}
+
 export function score(run: Run, questions: Question[]): Score {
   const byId = new Map(run.answers.map((a) => [a.id, a]));
   const badFormat: string[] = [];

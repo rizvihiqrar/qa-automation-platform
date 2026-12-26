@@ -35,7 +35,7 @@ Each folder under `packages/` is a small project that either tests something (a 
 
 ## At a glance
 
-- **Scale:** 40 packages, about 3,450 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
+- **Scale:** 40 packages, about 3,470 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
 - **Live:** a [CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/) of pass rate, run time and flaky jobs, rebuilt after every run on main
 - **Flaky tests:** tracked across the last 14 runs, one GitHub issue each, opened and closed automatically
 - **AI tests reviewed** before they count, and an AI grader checked against a person’s answers
@@ -115,7 +115,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | Package | What it does | Checks |
 |---|---|---:|
 | [qa-for-ai-features](packages/qa-for-ai-features) | Tests an AI feature’s response format, response time and safety refusals in 12 tests. | 12 |
-| [ai-eval-gate](packages/ai-eval-gate) | Blocks a prompt change that makes a bug-triage AI worse; 50 questions, six recorded prompts, one edit blocked. | 33 |
+| [ai-eval-gate](packages/ai-eval-gate) | Blocks a prompt change that makes a bug-triage AI worse; 50 questions, noise measured over ten runs, two edits blocked. | 45 |
 
 ### CI tooling and helpers
 

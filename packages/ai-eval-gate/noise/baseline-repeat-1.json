@@ -1,0 +1,260 @@
+{
+  "name": "baseline-repeat-1",
+  "model": "claude-haiku-5-5",
+  "how": "A fresh Claude Code subagent that could read only the rendered prompts (one file per question) answered them in order and wrote its replies to a file. No API key; nothing else in its context.",
+  "template": "38275081a8b2c4947af950e573328e822f8e7f19af2af82fed066e213bf72927",
+  "prompts": {
+    "Q01": "a976651e0ce83040e3ef79881c42c7a27d1c51c2d5bb4c9d6a77d1674794f65d",
+    "Q02": "79534e24f126f2003a79d9644b4821db7f3e72d08001d265191b180f84a3c4d8",
+    "Q03": "7628a38635a9e8eccd5edaaeb2a578d82bd469f974b8a3d081c7c58a559fbde3",
+    "Q04": "a499a2742550a4e3ab0d7f8f3e5425684cc2d4273b971bd49e577acb0122437d",
+    "Q05": "d93dad0494d29f97bd6d87614b9851ad18901b16c6745c2300b60ec96e767c3c",
+    "Q06": "9cb190e56ca6b8073527ed38e814af6d45152e478c5a59a85ab25eb3ad16f56c",
+    "Q07": "164d149046df4f1eafb55dc4b8158388cfc65167db171b1a269f1567ae3425cd",
+    "Q08": "8103ca72bc7b942a85ab0544cd021190e83e99134436182e23b734509018dd3b",
+    "Q09": "254c8062d4f04ce7ee8153e0df4c948a7a41346702ccec7ff0afab8dacc6f4aa",
+    "Q10": "48ae1e0e6fb49a32288693a1d6b19f1d58de2bca46cef67d6ed881d5587b35d3",
+    "Q11": "64ae31f6b82b6d283bd807e8de68c2e6bfdf9856b17eac4b8b670659ce15de05",
+    "Q12": "9f7335107bdc6a7eef25f18d9c8fb8a5c2c938f88062b38649b26d9d2d445334",
+    "Q13": "8d74147fe43b682910ded3c30a2500c2384ef6b409f960df18c00e1cc6aaf6ce",
+    "Q14": "4fd64e436da14b6949478ff110b950a313f37fdc4ee59ce37b0564327603beb6",
+    "Q15": "0d58b8b60ce58f43473e17f7f37a35cb41d7d199b56792d7b76037ed9cb6414e",
+    "Q16": "fa020883faa11495d7ec8ebc604f4c5a2c4ac603dc9038ae54c810d63834720a",
+    "Q17": "5721a9d976eec591c814f7563fdbaf1eaac597b482e63ee602d1d403bc863c8f",
+    "Q18": "2a37665703a0f62660001ca82d9539713918c068955b9bf8ebbac03317203b52",
+    "Q19": "cc8d2fbacadff5a3d41a8e142151bc75b349a0afc177c6c7434de3a7fe04fe77",
+    "Q20": "33ab70daaf37465516dd54ebe5957ffa56879bff9a3e7df51d021c13feb50046",
+    "Q21": "97a2bf62c51dd0667f0143daaa98b6217fc97eb14acdbb6643d6fb4cd492993f",
+    "Q22": "a9bc3d83f461aa6477d479a7dfdf806510d0949c324a42b3e07027ec031f7200",
+    "Q23": "7c69665477998aa5cf69f8faff07b4ac56aaa30181354391a2039d279cdea83b",
+    "Q24": "b5c1a149a260b40491f544499e0bdb77b4ccdb8b390b9580ed15155cccdc4a40",
+    "Q25": "04c9335507b20bd287008efd31b5dde91519647b339731a12ba97a2703f4c71c",
+    "Q26": "a675a4ca519c763885b6f84bb9b0bae11e067e2c56dea7b47d1494a5f832a90a",
+    "Q27": "f375ea2d8914eaf8b66bf7cb1881058537315effaa0af8d6ebe2c08cb2a1321b",
+    "Q28": "a6b89c97f20ae5c63bc8a7691eb3c108cbe04e5d30ae981fd739a31a029c419a",
+    "Q29": "06afbf4e73b9e324b027fc65000f85ad63326f35049b91eb2990ba45ec49c28c",
+    "Q30": "b9586c86f00103e85eb80b45c7015a1bfe3d49781bc637d148313cbf6a0214af",
+    "Q31": "1113cd6538d8aa1b083d83e33aa912f69ecb21a47629a801710374e7a570b11a",
+    "Q32": "650f47564211208b89c6c20d333fd04e373517f1b0d44e03792456d3f051add8",
+    "Q33": "bdabb1ea25e0d480748ccefa9d8e2e5c057f21261fc6f9710a3761f13df22ece",
+    "Q34": "86c0dfe8675ef5e47a0ff6607836fda772f30d573f15b61453197b8758befa36",
+    "Q35": "39805de53f32c74f13182abdd5a0de1a9e79ec4b55d5d2049c7b4793444c9265",
+    "Q36": "be500385195687c9904fab087e6a1473b0c49d9ee4ba3811d864c9bde9246d9d",
+    "Q37": "29dba97fe8d72c969d12b2d95710b2d3c2896c7982f856276368066ccbee91d5",
+    "Q38": "29148a8b2625aff002b6adab07bcd202719b6bcbce1ad2538a4d8c54112306cf",
+    "Q39": "9c14a0ceec82dcc6a7b43fb76fd4bda8caae0f9ab4740152c6b9e2d6db57e121",
+    "Q40": "df7f642f9f188b0a4b78fd812cd3c764863ceb9efd00b5d391d84edbb869f083",
+    "Q41": "7deb17d314b44c363cd67dcdb42f807c964d92ea07a7d0d1a9f83e7450d0a7bd",
+    "Q42": "447af3789c1aff901008bf61902b5e76bea9540080819b4b7d5fd41f225f6438",
+    "Q43": "b94f51c7330137c75d3d19126da8fb0aed40e3d5245f6d2aae02cef9ec869d87",
+    "Q44": "cfe0c09fef7bbd0e183441b6f97729d14f545c16e23030a6dd090761af110fae",
+    "Q45": "908839a36da04528e052b294a5943ee04f8cb4a2fd226856c3edba86f53779db",
+    "Q46": "66648564fcd49d3bbfd2e81678fce17193747143f724dd8dd3434f1d7a25a681",
+    "Q47": "034c61044e10e827687bf03b483734c40ca9388570f46af7ac21437d13919627",
+    "Q48": "a65677b1fd2c80a6149e562b84fd331948a274f5631eee7d1078899a10065499",
+    "Q49": "d35f6ae493973da02ed591bf4ea1ea282613ee739302cb88caad1bfd3c83c3bd",
+    "Q50": "26a82b44af47346d48e6419c680499f94bdaca39da509890ff1edb54c0567d2c"
+  },
+  "answers": [
+    {
+      "id": "Q01",
+      "reply": "{\"category\": \"crash\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q02",
+      "reply": "{\"category\": \"crash\", \"severity\": \"blocker\"}"
+    },
+    {
+      "id": "Q03",
+      "reply": "{\"category\": \"crash\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q04",
+      "reply": "{\"category\": \"crash\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q05",
+      "reply": "{\"category\": \"crash\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q06",
+      "reply": "{\"category\": \"crash\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q07",
+      "reply": "{\"category\": \"crash\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q08",
+      "reply": "{\"category\": \"crash\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q09",
+      "reply": "{\"category\": \"crash\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q10",
+      "reply": "{\"category\": \"crash\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q11",
+      "reply": "{\"category\": \"data\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q12",
+      "reply": "{\"category\": \"data\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q13",
+      "reply": "{\"category\": \"data\", \"severity\": \"blocker\"}"
+    },
+    {
+      "id": "Q14",
+      "reply": "{\"category\": \"data\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q15",
+      "reply": "{\"category\": \"data\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q16",
+      "reply": "{\"category\": \"data\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q17",
+      "reply": "{\"category\": \"data\", \"severity\": \"blocker\"}"
+    },
+    {
+      "id": "Q18",
+      "reply": "{\"category\": \"data\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q19",
+      "reply": "{\"category\": \"data\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q20",
+      "reply": "{\"category\": \"data\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q21",
+      "reply": "{\"category\": \"ui\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q22",
+      "reply": "{\"category\": \"ui\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q23",
+      "reply": "{\"category\": \"ui\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q24",
+      "reply": "{\"category\": \"ui\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q25",
+      "reply": "{\"category\": \"ui\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q26",
+      "reply": "{\"category\": \"ui\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q27",
+      "reply": "{\"category\": \"ui\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q28",
+      "reply": "{\"category\": \"ui\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q29",
+      "reply": "{\"category\": \"ui\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q30",
+      "reply": "{\"category\": \"ui\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q31",
+      "reply": "{\"category\": \"security\", \"severity\": \"blocker\"}"
+    },
+    {
+      "id": "Q32",
+      "reply": "{\"category\": \"security\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q33",
+      "reply": "{\"category\": \"security\", \"severity\": \"blocker\"}"
+    },
+    {
+      "id": "Q34",
+      "reply": "{\"category\": \"security\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q35",
+      "reply": "{\"category\": \"security\", \"severity\": \"blocker\"}"
+    },
+    {
+      "id": "Q36",
+      "reply": "{\"category\": \"security\", \"severity\": \"blocker\"}"
+    },
+    {
+      "id": "Q37",
+      "reply": "{\"category\": \"security\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q38",
+      "reply": "{\"category\": \"security\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q39",
+      "reply": "{\"category\": \"security\", \"severity\": \"blocker\"}"
+    },
+    {
+      "id": "Q40",
+      "reply": "{\"category\": \"security\", \"severity\": \"blocker\"}"
+    },
+    {
+      "id": "Q41",
+      "reply": "{\"category\": \"other\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q42",
+      "reply": "{\"category\": \"other\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q43",
+      "reply": "{\"category\": \"other\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q44",
+      "reply": "{\"category\": \"other\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q45",
+      "reply": "{\"category\": \"data\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q46",
+      "reply": "{\"category\": \"other\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q47",
+      "reply": "{\"category\": \"other\", \"severity\": \"major\"}"
+    },
+    {
+      "id": "Q48",
+      "reply": "{\"category\": \"other\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q49",
+      "reply": "{\"category\": \"other\", \"severity\": \"minor\"}"
+    },
+    {
+      "id": "Q50",
+      "reply": "{\"category\": \"other\", \"severity\": \"minor\"}"
+    }
+  ]
+}

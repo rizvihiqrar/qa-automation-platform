@@ -2,6 +2,6 @@
   "reworded": "pass",
   "trimmed": "pass",
   "narrow-security": "pass",
-  "cautious": "pass",
+  "cautious": "block",
   "friendly": "block"
 }

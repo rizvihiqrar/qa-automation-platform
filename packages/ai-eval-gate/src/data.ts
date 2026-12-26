@@ -51,6 +51,12 @@ export function promptFiles(): { file: string; name: string; text: string }[] {
 export const loadRuns = (): Run[] =>
   fs.readdirSync(path.join(PKG, 'runs')).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(read(`runs/${f}`)) as Run);
 
+/** Extra runs of the baseline prompt, kept apart from runs/ so they never count as a second run for one prompt. They measure run-to-run noise. */
+export const loadNoiseRuns = (): Run[] =>
+  fs.existsSync(path.join(PKG, 'noise'))
+    ? fs.readdirSync(path.join(PKG, 'noise')).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(read(`noise/${f}`)) as Run)
+    : [];
+
 /** The reply must be one JSON object with a known category and severity. Anything else is null. */
 export function parseReply(reply: string): { category: Category; severity: Severity } | null {
   let o: unknown;

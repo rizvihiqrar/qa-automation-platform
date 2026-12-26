@@ -3,11 +3,14 @@
 //  1. Every recorded run answered exactly the prompts in this repository (the SHA-256 of every rendered prompt matches).
 //  2. The live prompt, feature/prompt.md, has a recorded run. Edit the prompt without recording a new run and this fails.
 //  3. That run passes the gate against the baseline.
-//  4. Every proposed change in candidates/ gets the verdict candidates/expected.json says it should (so the gate is
+//  4. Noise runs (more answers to the baseline prompt, in noise/) answered a prompt that is in this repository, and the gate
+//     does not block an unchanged prompt: each noise run, as a candidate, passes against the average of the others.
+//  5. Every proposed change in candidates/ gets the verdict candidates/expected.json says it should (so the gate is
 //     itself tested: a harmless rewording passes and a change that makes the answers worse is blocked).
 import fs from 'node:fs';
-import { loadQuestions, loadRuns, promptFiles, PKG, read, render, sha256 } from './data.ts';
-import { gateByName } from './gate.ts';
+import { loadNoiseRuns, loadQuestions, loadRuns, promptFiles, PKG, read, render, sha256 } from './data.ts';
+import { gateByName, loadRules } from './gate.ts';
+import { measureNoise, noiseRuns } from './noise.ts';
 import path from 'node:path';
 
 const problems: string[] = [];
@@ -29,6 +32,23 @@ for (const run of runs) {
   for (const q of questions) {
     if (run.prompts[q.id] !== sha256(render(f.text, q))) problems.push(`${run.name}: ${q.id} was answered under a different prompt`);
   }
+}
+
+for (const run of loadNoiseRuns()) {
+  const f = byTemplate.get(run.template);
+  if (!f) {
+    problems.push(`noise/${run.name}: it answered a prompt that is not in this repository`);
+    continue;
+  }
+  for (const q of questions) {
+    if (run.prompts[q.id] !== sha256(render(f.text, q))) problems.push(`noise/${run.name}: ${q.id} was answered under a different prompt`);
+  }
+}
+const pool = noiseRuns();
+if (pool) {
+  const n = measureNoise(pool, questions, loadRules());
+  console.log(`noise: ${pool.length} runs of the baseline prompt, severity spread ${n.severitySpread}, gate blocks ${n.falseAlarms.length} of ${n.comparisons} unchanged runs`);
+  for (const a of n.falseAlarms) problems.push(`the gate blocks an unchanged prompt (${a.candidate}): ${a.why.join('; ')}. The rules are tighter than the noise.`);
 }
 
 const live = files[0]!;
