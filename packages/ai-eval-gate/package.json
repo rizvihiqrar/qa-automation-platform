@@ -1,7 +1,7 @@
 {
   "name": "ai-eval-gate",
   "version": "1.0.0",
-  "description": "A 50-question eval set for a bug-report triage prompt, and a CI gate that blocks a prompt change that makes the answers worse",
+  "description": "Two eval sets (50 bug reports to triage, 40 real log windows to summarize) and a CI gate that blocks a prompt change that makes the answers worse, including a check that every quote is really in the log line it cites",
   "type": "module",
   "scripts": {
     "test": "node --test",
@@ -10,7 +10,13 @@
     "score": "node src/gate.ts score",
     "gate": "node src/gate.ts",
     "promote": "node src/promote.ts",
-    "check": "node src/check.ts",
+    "check": "node src/check.ts && node src/incident-cli.ts check",
+    "incident:build": "node src/incident-cli.ts build",
+    "incident:prepare": "node src/incident-cli.ts prepare",
+    "incident:record": "node src/incident-cli.ts record",
+    "incident:score": "node src/incident-cli.ts score",
+    "incident:gate": "node src/incident-cli.ts gate",
+    "incident:noise": "node src/incident-cli.ts noise",
     "noise": "node src/noise.ts"
   },
   "engines": {

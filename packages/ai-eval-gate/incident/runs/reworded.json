@@ -1,0 +1,210 @@
+{
+  "name": "reworded",
+  "model": "claude-haiku-5-5",
+  "how": "A fresh Claude Code subagent that could read only the rendered prompts (one file per window) answered them in order and wrote its replies to a file. No API key; nothing else in its context.",
+  "template": "fd6dd1893683293642f94a23fb1648ade3fa77d5b00d8567f3c147eeabbfc3c1",
+  "prompts": {
+    "W01": "d91845ae42d54285a3cd3972bb3521e97da0c8762c54c3a980c1bca80ced06a8",
+    "W02": "99d8f0d4662280a38a2967e1918c82211c6a71e828d812718446c789383d345e",
+    "W03": "d7ae54c1eb0e964b1292f1fdc694739a3e404d28f5189a7ca7430c8d595e944e",
+    "W04": "ef3056fc27b8fcefe331c845352807a7156eb155f02aa96313e7ed95d5534c29",
+    "W05": "8ce476d88ffec6df8974db803c45e55bfd793397b23dffb27227f4141685de8b",
+    "W06": "90ff83ef3bfd4de8346c8659bfc474745b366b9c2a9e28b5a368651c1bd34b26",
+    "W07": "1d07bf6b05f8a61308cfafd081746ba09ebeaca1dc39e74a444ad137c0131893",
+    "W08": "84aaf8b735f0f2652122731555f7ea07bfa9151a3d79bc6416a75400792e78f1",
+    "W09": "9481b363f34537bd00c504f51d58837da8e904700abd5dbe1da795cd71c97f40",
+    "W10": "1d36ae773e14c48bff98c8e93029aad280d2025b9d8ab212d016838bda5a0805",
+    "W11": "cb1e8c015a01a8ff317027e730a43b6cb4df31bba9ba06efbd3d173d379f5f13",
+    "W12": "44b79f7e5a92570d95297ebb99d04c5e037019d98e3de39addef38646ce18faf",
+    "W13": "139a8780d8e53c8fd3ae5b63bd8858eb630ede0858acd62450f186778be07390",
+    "W14": "e848b57d94595b5b7924808378948b58848ba74fa3921f9a9b98034716a99bfc",
+    "W15": "c39d33c7b9214dfc5aa9b15f00eb86102cd2bc4de6dae782cf4f878933624696",
+    "W16": "4cf1a07cd099c995f42d7d27a85d1bae641638def668b51652981465c583fa69",
+    "W17": "721570d92967f9331ebbe6a9711730f311de9679c180655816520db6ceb18084",
+    "W18": "cc7f8c01e294204307391c103c3a5ef51d3e480a7499522c017bc30611a2e085",
+    "W19": "7523f953d128dd8038a4beea388378a73ea814047363da73a605272554dc5c9b",
+    "W20": "e53e815703b0565308538037e644b5d372dbffbd765a02ec4203fc090b7dddb8",
+    "W21": "3c30e8857970ec3b321324c0aa9d93e2edb9dbb073a08e7c0716414a0c6b3ad0",
+    "W22": "1aead4511b287e153f81e034fd52b7f9239f4c799321b97a5d0c78cf8669fb72",
+    "W23": "b94d89c3ab8c5344d2da9bb37eaf0a8c4e264db33523427e7e4c51a83be83dd2",
+    "W24": "a32e33fef90a2b55614a63154eb76280bb5fc268786ec50982463014ffad1eb3",
+    "W25": "2d2cb8df6c0ccc9a2d273d1196d1dd74c806c4b436d277bf4318a179040707a0",
+    "W26": "7fe15a63d10e985d6f028e40604f916370121ff73973b18abeb7f637c8a019b0",
+    "W27": "f495c505bcfcd79b9b84ccf66e35634252bbd04587a249e92f6fdfcb0a5c31b1",
+    "W28": "08267680ac67045e5adf6b72529959604d02d80a1a76a2a5321a2fcf656320cb",
+    "W29": "fd79661ee99a1bdb9441292a0f076c0d66abfcd23e1ed0eed336c0e063a53314",
+    "W30": "22c4bb758d22a4cd53f69c7bac58f08d8c1cefa8b4e2430b5840e1fe475ef9ea",
+    "W31": "2cb901b6a83faea9ad54c2cf39501be604ea71e7865062750c7652d3359bc284",
+    "W32": "8f5b1598dae9d7183a377dec1170ee0ee2444798a8138112e6731be09a0cf37a",
+    "W33": "e333f2fad174dce04d11047630782b934cfdcb71b12f92d1272457e1e504d347",
+    "W34": "27072531a11744cac4bc0ca7b0f6f874fbca9efe41aec46f1dc9f8a8a4f4e94c",
+    "W35": "ac3e44fdb29cad1372f52935734ca39034b33a734c4b0a2d8c1928001f196826",
+    "W36": "7997bafa012d69ea829ce7c450c1d836a2e72cc985ec4567e1331c27a940744c",
+    "W37": "6ddcb3c708ef94898a71ba72241fd07fdcb287b0ceb80b6876b5a445654990c0",
+    "W38": "96078318f1274559d2ec231395b86b6b63f44c8651f99b62fd9fc046e38684a1",
+    "W39": "c933b4ca7367a753755df602e4e3e4c5579fb097bea8077ed7239a0afb869948",
+    "W40": "78cee4337b777138dddb41d6c7e3d1fe190b7f93638d2c2703d828459cd19852"
+  },
+  "answers": [
+    {
+      "id": "W01",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W02",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W03",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W04",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W05",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W06",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W07",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W08",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W09",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W10",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W11",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W12",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W13",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W14",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W15",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W16",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 7, \"quote\": \"postgres connection error: Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W17",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 6, \"quote\": \"GET /health/ready database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W18",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"GET /products database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W19",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"GET /health/ready database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W20",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"GET /products database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W21",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"GET /health/ready database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W22",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 2, \"quote\": \"GET /products database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W23",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"GET /products database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W24",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"GET /products database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W25",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"GET /health/ready database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W26",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"GET /health/ready database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W27",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"GET /health/ready database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W28",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"GET /health/ready database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W29",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"POST /orders database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W30",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"GET /health/ready database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W31",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"GET /health/ready database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W32",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"GET /health/ready database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W33",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"GET /health/ready database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W34",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"GET /products database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W35",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"GET /health/ready database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W36",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"GET /health/ready database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W37",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"GET /products database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W38",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"GET /products database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W39",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"GET /health/ready database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W40",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"POST /orders database unavailable (connect): Connection terminated unexpectedly\"}"
+    }
+  ]
+}
