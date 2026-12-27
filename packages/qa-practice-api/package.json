@@ -15,6 +15,7 @@
     "test:sampling": "node scripts/with-sampling.ts npx playwright test tests/sampling/",
     "test:postgres": "node scripts/with-postgres.ts npx playwright test",
     "game-day": "node scripts/game-day.ts",
+    "slo": "node scripts/slo.ts",
     "test:properties": "node --test \"tests/properties/*.property.ts\"",
     "test:mutation": "stryker run",
     "scoreboard": "node scoreboard/run.mjs",

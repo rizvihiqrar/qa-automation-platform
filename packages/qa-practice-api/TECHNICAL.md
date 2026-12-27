@@ -353,6 +353,40 @@ Each was put in, shown to fail, and taken out:
 | The 401 sent before the upload body is read (the bug above) | UP-10: 7 of 20 runs failed with `write ECONNABORTED` |
 | Six of the certificate checks, listed under [HTTPS and certificate tests](#https-and-certificate-tests) | TLS-01, TLS-10, TLS-11, TLS-30 and TLS-32 |
 
+## OWASP API Security Top 10 tests
+
+[`tests/owasp-api/api-top10.spec.ts`](tests/owasp-api/api-top10.spec.ts): 21 tests for API1, API2, API4, API5 and API8, described by risk in the [README](README.md#owasp-api-security-top-10). Points that shaped it:
+
+- **Only the gaps.** The web Top 10 sets and the access-control matrix already test the web-shaped risks, so these tests are the API-shaped ones they leave open: id probing (the same answer for an object that exists and one that does not), identity taken from somewhere other than the token, size and depth of what a client may send, and the guard on every admin-only route under every spelling of its path.
+- **Two known gaps as expected failures.** OW-API2-01 (one client, many emails, never limited) and OW-API4-02 (no cap on order lines) use `test.fail()` with the reason in the call. The run stays green while the gap is open and fails on the day it is fixed, which is the signal to remove the mark. A third probe, 4,000 lines, is refused by the app-wide 100 kb limit and has its own passing test (OW-API4-02b), so the limit that does hold is pinned too.
+- **A test that cannot fail proves nothing.** The page-size test first passed with the cap removed, because the catalogue held fewer than 50 products. It now creates 55 first and expects exactly 50 back. `limit=1e9` is read as 1 by `parseInt`, which is smaller than asked and therefore safe, and the test says so.
+- **A public read is not a guarded call.** `GET /products/./1` is a valid public read (200); the guarded call on that path is the delete, so the spelling test sends the delete there.
+- **No server of its own.** The tests use the suite's server and the seeded admin; every account and order is created fresh with an email nobody else uses.
+
+## Error budget check
+
+[`scripts/slo.ts`](scripts/slo.ts) reads the game day's traffic log (three answers a line) and slides a window of 1,000 requests along it. A request is bad on a 5xx or no answer at all (status 0, a timeout). The budget is `floor(window * (1 - target))` with a small allowance for floating point (`0.995 * 1000` is `4.999…` in floating point and must still give 5). With fewer requests than the window the whole log is the window and the budget shrinks with it, so a short log cannot hide a failure. Spent means more bad requests than the budget, not equal to it (SLO-04 pins 5 of 1,000 as fine and 6 as spent). The burn rate is the worst window's share of bad requests divided by the share the target allows; 1 means spending exactly the budget.
+
+[`tests/slo.spec.ts`](tests/slo.spec.ts) needs no server (17 tests). SLO-17 reads `scripts/game-day.ts` and builds a sample from the line it logs, so a change to the traffic line there fails this test, not the next game day. The worked example is the real log of 2026-12-26 in [`tests/slo`](tests/slo/game-day-traffic.txt), saved as `.txt` because the repository ignores `*.log`.
+
+## Deliberate breaks, OWASP API and error budget
+
+Each was put in, shown to fail, and taken out.
+
+| Break | What failed |
+|---|---|
+| `visibleOrder` returns any order to any customer | OW-API1-01 and OW-API1-04 |
+| `GET /users/:id` looks the user up before the 403 | OW-API1-03 (an account that exists answered differently) |
+| `requireAuth` also reads `?token=` | OW-API2-02 |
+| `requireAuth` takes the user from an `X-User-Id` header | OW-API2-03 |
+| Page size cap raised from 50 to 5,000,000 | OW-API4-01, but only after the test created 55 products (it passed before) |
+| Discount routes open to any signed-in customer | OW-API5-01 and OW-API5-02 |
+| `express.urlencoded` added to the app | OW-API8-01 (a form body made an account) |
+| A 4xx counted as a bad request | SLO-01, SLO-05, SLO-10 |
+| Spent at the budget, not over it | SLO-04, SLO-06, SLO-07, SLO-10 |
+| The window never drops the oldest request | SLO-06, SLO-10, SLO-11, SLO-13 |
+| Budget rounded up, not down | SLO-02, SLO-09, SLO-10 |
+
 ## Known limits
 
 - `POST /uploads` keeps a file of up to 256 KB in memory while it checks it, and a refused body of up to 8 MB is read and thrown away. Fine here; a real upload service streams to disk or a bucket and scans the file.
