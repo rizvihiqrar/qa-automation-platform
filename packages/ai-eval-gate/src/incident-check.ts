@@ -1,6 +1,6 @@
 // The CI check for the incident eval set (node src/incident-cli.ts check).
 //
-//  1. incident/merged.log and incident/windows.json are exactly what the raw logs in incident/raw/ produce. The labels are
+//  1. incident/merged.txt and incident/windows.json are exactly what the raw logs in incident/raw/ produce. The labels are
 //     mechanical, so nobody can have edited an answer by hand.
 //  2. Every recorded run, and every noise run, answered the exact prompts in this repository.
 //  3. The live prompt has a recorded run and the gate passes it.
@@ -19,7 +19,7 @@ const byTemplate = new Map(files.map((f) => [sha256(f.text), f]));
 if (byTemplate.size !== files.length) problems.push('two prompt files have identical text, so a run cannot tell them apart');
 
 const fresh = rebuilt();
-if (fresh.merged !== rd('merged.log').replace(/\r\n/g, '\n')) problems.push('incident/merged.log is not what incident/raw/ produces: run node src/incident-cli.ts build');
+if (fresh.merged !== rd('merged.txt').replace(/\r\n/g, '\n')) problems.push('incident/merged.txt is not what incident/raw/ produces: run node src/incident-cli.ts build');
 if (fresh.windows !== rd('windows.json').replace(/\r\n/g, '\n')) problems.push('incident/windows.json is not what incident/raw/ produces: run node src/incident-cli.ts build');
 
 for (const [hash, n] of Object.entries(runs.reduce<Record<string, number>>((m, r) => ({ ...m, [r.template]: (m[r.template] ?? 0) + 1 }), {}))) {

@@ -2,7 +2,7 @@
 
 Two eval sets for two tiny AI features, and a CI gate that blocks a prompt change that makes the answers worse. The second set is built from real logs and checks that every quote the AI gives is really in the log line it points to. The feature is a prompt that sorts a bug report into a category (crash, data, ui, security, other) and a severity (blocker, major, minor). The answers are real ones from Claude Haiku 5.5, recorded once and replayed in CI, so the gate needs no API key and makes no model calls.
 
-**66 tests · 90 questions in two sets · 25 recorded runs, 1,150 recorded answers · 6 prompt changes blocked, 4 allowed**
+**67 tests · 90 questions in two sets · 25 recorded runs, 1,150 recorded answers · 6 prompt changes blocked, 4 allowed**
 
 **[Technical guide →](TECHNICAL.md)**
 
@@ -86,7 +86,7 @@ The check that matters is plain code, not a model. A quote is **grounded** only 
 ### Limits of this set
 
 - **One outage, one cause.** All 25 incident windows come from one database loss, so they look alike. 23 of the 25 are made only of failure lines, which means the check "cited a line that shows the incident" can fail in only 2 windows. It is a weak check. The strong ones are the bad-quote check and the well-formed check.
-- **Cause accuracy is not a real test.** There is one cause in the data, so every prompt scores 40 of 40 on it, and the gate has no rule for it. The labels come from the logs alone (a line is evidence when it shows a failure); the commander's `ground-truth.log` is used only by a test that checks the labels fall between the cut and the restore.
+- **Cause accuracy is not a real test.** There is one cause in the data, so every prompt scores 40 of 40 on it, and the gate has no rule for it. The labels come from the logs alone (a line is evidence when it shows a failure); the commander's `ground-truth.txt` is used only by a test that checks the labels fall between the cut and the restore.
 - **The calm windows are all healthy traffic.** The API log only wrote lines during the outage, so there is no calm window with a harmless warning in it. A model that treats any warning as an incident would not be caught, and that is why `eager`, which was meant to push the AI into false alarms, passed. Harder calm windows (the all-clear page, a single 503) would need the recorded runs redone.
 - **The line-number slips may come from batching.** The recording sessions answered 40 windows in a row, and several said afterwards they had not re-checked their line numbers. A real service would answer one window per call. This shows the gate catches the slip, not how often a deployed model makes it.
 - **Haiku 5.5 only, five repeats, one run per edit.** A single run of an edit carries the same noise as one baseline run.
@@ -108,7 +108,7 @@ The check that matters is plain code, not a model. A quote is **grounded** only 
 ## Development
 
 ```bash
-npm test          # 66 tests, no dependencies, no network
+npm test          # 67 tests, no dependencies, no network
 npm run noise     # how far the unchanged prompt moves on its own (10 recorded runs)
 npm run check     # the CI check, both sets: runs match prompts, live prompt passes, verdicts as expected
 npm run incident:build   # rebuild the log windows and labels from incident/raw/

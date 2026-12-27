@@ -75,7 +75,7 @@ npm run gate -- reworded
 
 ## The tests
 
-66 tests with the Node test runner, no dependencies and no network (45 for the bug-triage set, 21 for the incident set).
+67 tests with the Node test runner, no dependencies and no network (45 for the bug-triage set, 22 for the incident set).
 
 | File | Tests | What it covers |
 |---|---:|---|
@@ -85,7 +85,7 @@ npm run gate -- reworded
 | `noise.test.ts` | 11 | identical runs show no spread; a changed answer is listed; a rule tighter than the noise is caught; the reference is the average; a security miss counts only when every reference run was right; the recorded runs are real answers to the live prompt; the gate blocks none of them; the severity rule is at least the measured drop and within 2 of it; promotion keeps `check` green; a repeat under an edited prompt is refused |
 | `record.test.ts` | 3 | a complete set is kept and sorted; every refusal; prose kept as written |
 | `promote.test.ts` | 6 | accepting a change (live prompt, baseline and verdicts all move and CI still passes), a blocked or unknown change refused, two runs or two identical prompt files refused, a `$` in a report kept as written |
-| `incident.test.ts` | 16 | see [The incident set](#the-incident-set) |
+| `incident.test.ts` | 17 | see [The incident set](#the-incident-set) |
 | `incident-recorded.test.ts` | 5 | one run per prompt, every run (and repeat) matches its prompts window by window, the repeats are runs of the live prompt, the baseline passes against its repeats, each edit gets its expected verdict for the reason the README gives |
 | `recorded.test.ts` | 6 | one run per prompt, every run matches its prompts question by question, a one-character edit breaks the link, the baseline passes itself, each edit gets its expected verdict, the scores add up |
 
@@ -132,9 +132,9 @@ One job, `ai-eval-gate`, in the platform matrix: `npm test && npm run check`. No
 
 A second eval set in the same package, so the same gate idea covers a second kind of AI feature: one that must show its evidence. Everything is in [`incident/`](incident/) and [`src/incident.ts`](src/incident.ts); the bug-triage set is not touched.
 
-**Input.** `incident/raw/` holds the four logs of a live game day (qa-practice-api, 2026-12-26: database cut at 14:29:58.416 UTC, restored at 14:30:45.651, 38 health checks answered 503). `merge()` in `src/incident.ts` puts the traffic, API and pager logs in time order, drops lines with no time, and keeps the source of each line. `ground-truth.log` is the commander's note of the cut and the restore. It is never merged or shown to the model; a test checks the word COMMANDER appears in nothing the model sees, and another checks every failure line falls between the cut and the restore.
+**Input.** `incident/raw/` holds the four logs of a live game day (qa-practice-api, 2026-12-26: database cut at 14:29:58.416 UTC, restored at 14:30:45.651, 38 health checks answered 503). `merge()` in `src/incident.ts` puts the traffic, API and pager logs in time order, drops lines with no time, and keeps the source of each line. `ground-truth.txt` is the commander's note of the cut and the restore. It is never merged or shown to the model; a test checks the word COMMANDER appears in nothing the model sees, and another checks every failure line falls between the cut and the restore.
 
-**Windows and labels.** `build()` takes 25 windows of 12 lines evenly across the outage and 15 across the quiet time before and after it. A calm window may hold no failure line and no pager line. A line is evidence when the API said the database was unavailable or a connection or pool error, a health or product check returned 503, or the pager paged. A window is an incident when it holds at least one evidence line, and its cause is then `database-unavailable`. `incident/merged.log` and `incident/windows.json` are generated, and `check` rebuilds them from `raw/` and fails if either differs.
+**Windows and labels.** `build()` takes 25 windows of 12 lines evenly across the outage and 15 across the quiet time before and after it. A calm window may hold no failure line and no pager line. A line is evidence when the API said the database was unavailable or a connection or pool error, a health or product check returned 503, or the pager paged. A window is an incident when it holds at least one evidence line, and its cause is then `database-unavailable`. `incident/merged.txt` and `incident/windows.json` are generated, and `check` rebuilds them from `raw/` and fails if either differs.
 
 **Reply.** One JSON object with exactly `incident`, `what`, `line` and `quote`. `"no"` needs `what: "none"` and both `line` and `quote` null. `"yes"` needs a whole-number line and a text quote. Anything else, including a reply that leaves out the line and quote, is a bad reply and is kept as written.
 
@@ -144,11 +144,11 @@ A second eval set in the same package, so the same gate idea covers a second kin
 
 **Recording and commands.** `npm run incident:build`, `incident:prepare -- <prompt>`, `incident:record -- <answers.json> <name> <model> <prompt> [--noise]`, `incident:score -- <run>`, `incident:gate -- <run>` and `incident:noise`. `npm run check` runs the bug-triage check and then `node src/incident-cli.ts check`. The 10 runs (baseline, four repeats in `incident/noise/`, five edits) were recorded by Haiku 5.5 sessions that read only the rendered prompt files.
 
-**The tests** (`incident.test.ts`, 16):
+**The tests** (`incident.test.ts`, 17):
 
 | Group | Tests | What it covers |
 |---|---:|---|
-| Windows | 7 | rebuilt exactly from raw, 25 and 15, labels agree with the ground truth, the answer key is never shown, calm windows hold no failure, merge order and source, build refuses logs it cannot cut honestly (no failure, too few quiet slices), build is deterministic |
+| Windows | 8 | rebuilt exactly from raw, 25 and 15, labels agree with the ground truth, the answer key is never shown, a test that no incident file is hidden by `.gitignore`, calm windows hold no failure, merge order and source, build refuses logs it cannot cut honestly (no failure, too few quiet slices), build is deterministic |
 | Reply and quote | 2 | one object with exactly four keys, yes carries a line and quote, no carries neither (eleven bad replies refused, including a cause of none with an incident); a quote must sit in its own line (a paraphrase, an over-long quote, a quote under 8 characters, a missing line, a real quote from another line) |
 | Scoring and gate | 6 | a perfect run passes; paraphrased quotes blocked by the groundedness check alone; the bad-quote limit is a plain count; false alarms blocked; missed incidents, a wrong cited line and a missing citation blocked; a small loss inside the noise passes |
 | Recording | 1 | a missing, repeated or unknown window refused |

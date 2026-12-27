@@ -65,7 +65,7 @@ interface Raw {
   order: number;
 }
 
-/** Merge the three logs the model may see. ground-truth.log is the answer key and is never shown. Lines with no time are dropped. */
+/** Merge the three logs the model may see. ground-truth.txt is the answer key and is never shown. Lines with no time are dropped. */
 export function merge(traffic: string, api: string, pager: string): string[] {
   const rows: Raw[] = [];
   let order = 0;
@@ -116,7 +116,7 @@ export function build(merged: string[], incident = 25, calm = 15): Window[] {
 
 /** The merged log and the windows, rebuilt from the raw logs. check() compares this with what is committed. */
 export function rebuilt(): { merged: string; windows: string } {
-  const lines = merge(rd('raw/traffic.log').replace(/\r/g, ''), rd('raw/api.log').replace(/\r/g, ''), rd('raw/pager.log').replace(/\r/g, ''));
+  const lines = merge(rd('raw/traffic.txt').replace(/\r/g, ''), rd('raw/api.txt').replace(/\r/g, ''), rd('raw/pager.txt').replace(/\r/g, ''));
   return { merged: lines.join('\n') + '\n', windows: JSON.stringify(build(lines), null, 2) + '\n' };
 }
 

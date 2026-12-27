@@ -1,0 +1,2 @@
+14:30:01.785 PAGE  /health/ready failed 3 checks in a row
+14:30:48.439 RESOLVED  /health/ready answered 3 checks in a row

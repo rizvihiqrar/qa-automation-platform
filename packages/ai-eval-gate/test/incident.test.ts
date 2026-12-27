@@ -1,5 +1,8 @@
 // The incident eval set: windows built from real logs, mechanical labels, the groundedness check and the gate.
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
 import { test } from 'node:test';
 import { build, gate, grounded, isEvidence, loadRules, loadWindows, merge, parseReply, rd, rebuilt, score, WINDOW, type Run, type Rules, type Window } from '../src/incident.ts';
 import { validate } from '../src/incident.ts';
@@ -19,14 +22,14 @@ const rules: Rules = loadRules();
 test('the windows are exactly what the raw logs produce, and they are 25 incident and 15 calm', () => {
   const fresh = rebuilt();
   assert.equal(fresh.windows, rd('windows.json').replace(/\r\n/g, '\n'));
-  assert.equal(fresh.merged, rd('merged.log').replace(/\r\n/g, '\n'));
+  assert.equal(fresh.merged, rd('merged.txt').replace(/\r\n/g, '\n'));
   assert.equal(windows.length, 40);
   assert.equal(windows.filter((w) => w.incident).length, 25);
   for (const w of windows) assert.equal(w.lines.length, WINDOW);
 });
 
 test('the labels agree with the ground truth the commander wrote down: every evidence line falls between the cut and the restore', () => {
-  const truth = rd('raw/ground-truth.log');
+  const truth = rd('raw/ground-truth.txt');
   const cut = /^(\d\d:\d\d:\d\d\.\d{3}) COMMANDER cut/m.exec(truth)![1]!;
   const restore = /^(\d\d:\d\d:\d\d\.\d{3}) COMMANDER restore/m.exec(truth)![1]!;
   for (const w of windows) {
@@ -42,8 +45,17 @@ test('the labels agree with the ground truth the commander wrote down: every evi
   }
 });
 
+test('no file the incident set needs is hidden by .gitignore (the raw logs once were, as *.log, and CI found it)', { skip: spawnSync('git', ['--version']).status !== 0 }, () => {
+  const root = path.resolve(import.meta.dirname, '..', 'incident');
+  const files: string[] = [];
+  const walk = (d: string) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : files.push(path.join(d, e.name))));
+  walk(root);
+  assert.ok(files.length > 20);
+  for (const f of files) assert.equal(spawnSync('git', ['check-ignore', '-q', f], { cwd: root }).status, 1, `${path.relative(root, f)} is ignored by git, so it would be missing in CI`);
+});
+
 test('the answer key is never shown to the model', () => {
-  const text = JSON.stringify(windows) + rd('merged.log');
+  const text = JSON.stringify(windows) + rd('merged.txt');
   assert.doesNotMatch(text, /COMMANDER/);
   assert.doesNotMatch(text, /ground-truth/);
 });
@@ -60,14 +72,14 @@ test('merge puts lines in time order, drops lines with no time and the answer ke
 });
 
 test('build refuses logs it cannot cut honestly', () => {
-  const lines = rd('merged.log').trim().split('\n');
+  const lines = rd('merged.txt').trim().split('\n');
   assert.throws(() => build(lines.filter((l) => !isEvidence(l))), /no failure line/);
   assert.throws(() => build(lines, 25, 1), /at least 2/);
   assert.throws(() => build(lines.slice(0, 60).concat(lines.filter(isEvidence)), 25, 15), /quiet windows/);
 });
 
 test('build is deterministic', () => {
-  const lines = rd('merged.log').trim().split('\n');
+  const lines = rd('merged.txt').trim().split('\n');
   assert.deepEqual(build(lines), build(lines));
 });
 

@@ -1,5 +1,5 @@
 // Commands for the incident eval set. Run from the package folder:
-//   node src/incident-cli.ts build                          rebuild incident/merged.log and incident/windows.json from incident/raw/
+//   node src/incident-cli.ts build                          rebuild incident/merged.txt and incident/windows.json from incident/raw/
 //   node src/incident-cli.ts prepare <prompt>               write one prompt file per window into work/incident-<prompt>/
 //   node src/incident-cli.ts record <answers.json> <name> <model> <prompt> [--noise]
 //   node src/incident-cli.ts score <run>                    print one run's scores
@@ -20,10 +20,10 @@ const pct = (s: Score) =>
 if (process.argv[1]?.endsWith('incident-cli.ts')) {
   if (cmd === 'build') {
     const r = rebuilt();
-    fs.writeFileSync(abs('merged.log'), r.merged);
+    fs.writeFileSync(abs('merged.txt'), r.merged);
     fs.writeFileSync(abs('windows.json'), r.windows);
     const w = JSON.parse(r.windows) as Window[];
-    console.log(`merged.log ${r.merged.split('\n').length - 1} lines, windows.json ${w.length} windows (${w.filter((x) => x.incident).length} incident, ${w.filter((x) => !x.incident).length} calm)`);
+    console.log(`merged.txt ${r.merged.split('\n').length - 1} lines, windows.json ${w.length} windows (${w.filter((x) => x.incident).length} incident, ${w.filter((x) => !x.incident).length} calm)`);
   } else if (cmd === 'prepare') {
     const p = promptFiles().find((x) => x.name === process.argv[3]);
     if (!p) throw new Error(`which prompt? one of: ${promptFiles().map((x) => x.name).join(', ')}`);

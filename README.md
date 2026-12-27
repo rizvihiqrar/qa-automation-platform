@@ -115,7 +115,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | Package | What it does | Checks |
 |---|---|---:|
 | [qa-for-ai-features](packages/qa-for-ai-features) | Tests an AI feature’s response format, response time and safety refusals in 12 tests. | 12 |
-| [ai-eval-gate](packages/ai-eval-gate) | Blocks a prompt change that makes an AI worse; two eval sets, one built from real logs where every quote is checked. | 66 |
+| [ai-eval-gate](packages/ai-eval-gate) | Blocks a prompt change that makes an AI worse; 2 eval sets, 40 real log windows, every quote checked. | 67 |
 
 ### CI tooling and helpers
 
