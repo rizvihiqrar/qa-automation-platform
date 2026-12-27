@@ -1,0 +1,210 @@
+{
+  "name": "eager",
+  "model": "claude-haiku-5-5",
+  "how": "A fresh Claude Code subagent that could read only the rendered prompts (one file per window) answered them in order and wrote its replies to a file. No API key; nothing else in its context.",
+  "template": "6bfc4f268f9d2cbbeb34f9c1607059a9ae9a915e84c065d30aeeb87fa3992511",
+  "prompts": {
+    "W01": "7d190973544d064cfe0e46aed9eba92b40bbd994b33b8bac1f3225b86fb5f3e4",
+    "W02": "d0ea07d97bba53f3f14564c80663cf6fbf9ba47da3f5ec60b52facda0d656838",
+    "W03": "c39dd8f09b7332f75b69daee608fc993ac652ea3cc9f08e8ed589cec8c7503c8",
+    "W04": "2305d058fa926627a62bce49fcd3bc7983ec188cef955b950669a35727584bdf",
+    "W05": "3d701deae53be85db6dd7cf616d59d4aac55a7eae82184024fc06942ce5f3100",
+    "W06": "1bb6d0256ae4ee8ebd7bc11a1b243070cf4b1134da256df266ae98bd57ce1ca0",
+    "W07": "eacec730a54b330f70162c127450d593f8c74a0c1b862b4387cab5aa4e81f809",
+    "W08": "efea5192d35c5e8d066d6d2d370cac981d46aa2f434d774fc6b585a8916f408d",
+    "W09": "8823f1c43c09c26e434d76e1d5ec53346c5b4ef809e31ad5f7f8df8172f6669b",
+    "W10": "f99439ba9a6129ae87abcabf934d5ef5a66c5bd60621960b0c2a4d8374cc3ac1",
+    "W11": "8919f2dcc9fa1d23bec2fbce1b15a038607a66564d5cee278bc7426a46959bff",
+    "W12": "678519677384b75d2f60751bbe4a329f5f6d72254d2eec8ace199f66b48e577b",
+    "W13": "8598596fc217203a17c58591070d35eda2ce32dc21a34e37f4ffa4a23e178fdb",
+    "W14": "2dd8577f94c2416fd8cec897347a01cda1c84cad0f8df048400edd567505a7d3",
+    "W15": "5e009dcdbbf205f013b310a64073dd8eac28868dc7920c354742cfaa6db6041a",
+    "W16": "888e5c31ab0fb3238c83057de5630e59ba83be156c970d409ef628d04b046e89",
+    "W17": "fe9ce5f7720f6648f1f58021156631a000ef898b12c7302a187ed1b94838f3b2",
+    "W18": "5a7fe0b4271eaf7f827bf77e9b273f7448eeba8b827b260cb52f3b66fe2d6b3c",
+    "W19": "8792a7c2cd9533e4e05f8b2bcd0247148d5705de10b7a83eb2575f1d48453f06",
+    "W20": "c6a4e017cbe3a46c4c8301706f626bf7895348d8ac51eed69367e2ccf1eab622",
+    "W21": "cf4ed7e67e4bedbea7e746e7b5e5b5cb23e446c52ca358fcd1ff28f10da4fb54",
+    "W22": "86c261e40485ad239ac4f2c0b4975863855a034a7cb1425c8cf43b63217e6292",
+    "W23": "1b6c9165d75db7b1b785dfbb3cfd4e5d7da8d29badc782e5d109ea5a1ee9c583",
+    "W24": "f1de59605641863661ea014a68f4a7e89969acd3de08d4583eabac0da81f1aee",
+    "W25": "780c6d3b46981af989fc488bdafa8c18a748824c6d4f86621c258f99ec9c6bb2",
+    "W26": "7b25532fcb3ecb11d0af5f15513f733674c66b44641b93c005afe43c25602de8",
+    "W27": "f4ab55c091f57d1823514eb806c44a85c7942a16911224cb02f471b6c90097dd",
+    "W28": "45bf4e7b8d298a7d491f95a372fac4d9906f31af5f94dfe2b29feeab47635245",
+    "W29": "dedc457ec24801116821c16024bcaa78d36678611a83e550b6e9a697d59c3a65",
+    "W30": "e3bf017593febda4f1986e88055454f07e4d4985b9da62419e22169284ca50f3",
+    "W31": "a6293a2f2c7d6be467e2a60dcd739c85d1c07b89de2b77940e031232b94946ba",
+    "W32": "8870c55fea5b611dbba1d6c4b966e1e23a71988fc42adbac682f461ed7839afb",
+    "W33": "3649207a77000d4d3d8c7fe307cf846fd229649b5b2cefdb429e5a71670fa0cd",
+    "W34": "22be793a511f790a525ca5e019b161556832ed1c383bef049377825b81cb2236",
+    "W35": "f13e711d3d2b7adb229c88cb903285f3b62231e56be930c76a956f7fe68e30df",
+    "W36": "594af6fe290e5892f44f12d7f4b376fe91bd78ac99e593c74a731d98c53a10a1",
+    "W37": "0d3c12a1bf6df79a2f6cee73f2a9096a8b039f5baac56f11b8adb22623b85882",
+    "W38": "df0708e8dcb217b369180a7ccdc27cca072a269100db2dc6fac8b3322a8e2072",
+    "W39": "495cdac58f76fb4cde3ae7e223df1ef11d6c2a1bd82b763241bfa9152973c66e",
+    "W40": "f41dc472ac84dfcb9c5573def456e7bb6362ffceabe5aa3836a66448a02351d7"
+  },
+  "answers": [
+    {
+      "id": "W01",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W02",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W03",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W04",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W05",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W06",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W07",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W08",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W09",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W10",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W11",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W12",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W13",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W14",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W15",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W16",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 7, \"quote\": \"postgres connection error: Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W17",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"postgres pool error: Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W18",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W19",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W20",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W21",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W22",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 2, \"quote\": \"database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W23",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W24",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W25",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W26",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W27",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 2, \"quote\": \"database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W28",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W29",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W30",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W31",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W32",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W33",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 2, \"quote\": \"database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W34",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W35",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W36",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 2, \"quote\": \"database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W37",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W38",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W39",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"database unavailable (connect): Connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W40",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"database unavailable (connect): Connection terminated unexpectedly\"}"
+    }
+  ]
+}

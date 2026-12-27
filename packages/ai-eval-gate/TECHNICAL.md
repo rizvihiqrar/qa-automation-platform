@@ -10,6 +10,7 @@
 6. [Deliberate breaks](#deliberate-breaks)
 7. [CI](#ci)
 8. [Files](#files)
+9. [The incident set](#the-incident-set)
 
 ---
 
@@ -74,7 +75,7 @@ npm run gate -- reworded
 
 ## The tests
 
-45 tests with the Node test runner, no dependencies and no network.
+67 tests with the Node test runner, no dependencies and no network (45 for the bug-triage set, 22 for the incident set).
 
 | File | Tests | What it covers |
 |---|---:|---|
@@ -84,6 +85,8 @@ npm run gate -- reworded
 | `noise.test.ts` | 11 | identical runs show no spread; a changed answer is listed; a rule tighter than the noise is caught; the reference is the average; a security miss counts only when every reference run was right; the recorded runs are real answers to the live prompt; the gate blocks none of them; the severity rule is at least the measured drop and within 2 of it; promotion keeps `check` green; a repeat under an edited prompt is refused |
 | `record.test.ts` | 3 | a complete set is kept and sorted; every refusal; prose kept as written |
 | `promote.test.ts` | 6 | accepting a change (live prompt, baseline and verdicts all move and CI still passes), a blocked or unknown change refused, two runs or two identical prompt files refused, a `$` in a report kept as written |
+| `incident.test.ts` | 17 | see [The incident set](#the-incident-set) |
+| `incident-recorded.test.ts` | 5 | one run per prompt, every run (and repeat) matches its prompts window by window, the repeats are runs of the live prompt, the baseline passes against its repeats, each edit gets its expected verdict for the reason the README gives |
 | `recorded.test.ts` | 6 | one run per prompt, every run matches its prompts question by question, a one-character edit breaks the link, the baseline passes itself, each edit gets its expected verdict, the scores add up |
 
 ## Deliberate breaks
@@ -122,3 +125,42 @@ One job, `ai-eval-gate`, in the platform matrix: `npm test && npm run check`. No
 | `src/prepare.ts`, `src/record.ts` | write the prompts for a session, store its answers |
 | `src/promote.ts` | accept a passing change as the live prompt |
 | `src/check.ts` | the CI check |
+| `src/incident.ts`, `src/incident-cli.ts`, `src/incident-check.ts` | the incident set: merge and window building, reply parsing, the groundedness check, scoring, the gate, the commands, the CI check |
+| `incident/` | the second set: see below |
+
+## The incident set
+
+A second eval set in the same package, so the same gate idea covers a second kind of AI feature: one that must show its evidence. Everything is in [`incident/`](incident/) and [`src/incident.ts`](src/incident.ts); the bug-triage set is not touched.
+
+**Input.** `incident/raw/` holds the four logs of a live game day (qa-practice-api, 2026-12-26: database cut at 14:29:58.416 UTC, restored at 14:30:45.651, 38 health checks answered 503). `merge()` in `src/incident.ts` puts the traffic, API and pager logs in time order, drops lines with no time, and keeps the source of each line. `ground-truth.txt` is the commander's note of the cut and the restore. It is never merged or shown to the model; a test checks the word COMMANDER appears in nothing the model sees, and another checks every failure line falls between the cut and the restore.
+
+**Windows and labels.** `build()` takes 25 windows of 12 lines evenly across the outage and 15 across the quiet time before and after it. A calm window may hold no failure line and no pager line. A line is evidence when the API said the database was unavailable or a connection or pool error, a health or product check returned 503, or the pager paged. A window is an incident when it holds at least one evidence line, and its cause is then `database-unavailable`. `incident/merged.txt` and `incident/windows.json` are generated, and `check` rebuilds them from `raw/` and fails if either differs.
+
+**Reply.** One JSON object with exactly `incident`, `what`, `line` and `quote`. `"no"` needs `what: "none"` and both `line` and `quote` null. `"yes"` needs a whole-number line and a text quote. Anything else, including a reply that leaves out the line and quote, is a bad reply and is kept as written.
+
+**Grounded.** `grounded()` is true only if the cited line exists in the window and the quote is at least 8 characters and appears inside that line's text. The score separates three kinds of wrong: a quote that is not in the cited line (`ungrounded`), a grounded quote from a line that is not an evidence line (`notEvidence`), and a wrong yes or no (`falseAlarms`, `missed`).
+
+**Gate rules** ([`incident/gate.json`](incident/gate.json)): bad replies 0; quotes not in the cited line at most 1 (a plain count, not compared with the baseline); incident or calm may lose 2 windows against the baseline average; at most 1 extra false alarm; the count of windows citing an evidence line may lose 2. They were set from five runs of the unchanged prompt before any edit was recorded. In those five runs the incident or calm score never moved (40 each time), false alarms stayed at 0, and one run had one quote taken from the wrong line, so the bad-quote limit is 1, not 0.
+
+**Recording and commands.** `npm run incident:build`, `incident:prepare -- <prompt>`, `incident:record -- <answers.json> <name> <model> <prompt> [--noise]`, `incident:score -- <run>`, `incident:gate -- <run>` and `incident:noise`. `npm run check` runs the bug-triage check and then `node src/incident-cli.ts check`. The 10 runs (baseline, four repeats in `incident/noise/`, five edits) were recorded by Haiku 5.5 sessions that read only the rendered prompt files.
+
+**The tests** (`incident.test.ts`, 17):
+
+| Group | Tests | What it covers |
+|---|---:|---|
+| Windows | 8 | rebuilt exactly from raw, 25 and 15, labels agree with the ground truth, the answer key is never shown, a test that no incident file is hidden by `.gitignore`, calm windows hold no failure, merge order and source, build refuses logs it cannot cut honestly (no failure, too few quiet slices), build is deterministic |
+| Reply and quote | 2 | one object with exactly four keys, yes carries a line and quote, no carries neither (eleven bad replies refused, including a cause of none with an incident); a quote must sit in its own line (a paraphrase, an over-long quote, a quote under 8 characters, a missing line, a real quote from another line) |
+| Scoring and gate | 6 | a perfect run passes; paraphrased quotes blocked by the groundedness check alone; the bad-quote limit is a plain count; false alarms blocked; missed incidents, a wrong cited line and a missing citation blocked; a small loss inside the noise passes |
+| Recording | 1 | a missing, repeated or unknown window refused |
+
+**Deliberate breaks** (each put in, shown to fail, taken out):
+
+| Break | What failed |
+|---|---|
+| `grounded()` made always true | 4 tests, and `node src/incident-cli.ts check` (`paraphrase`, `reworded`, `trimmed` all pass) |
+| Minimum quote length 8 changed to 1 | 1 test (the first version of the test used a quote that was not in the line, so it did not catch this; fixed) |
+| One label in `windows.json` edited by hand | 10 tests and the check ("not what incident/raw/ produces") |
+| Bad-quote limit tightened to 0 | the check ("the gate blocks an unchanged prompt (baseline-repeat-4)") |
+| Bad-quote limit loosened to 99 | 3 tests and the check |
+
+**Limits** are in the [README](README.md#limits-of-this-set): one outage, a weak "cites an evidence line" check (it can fail in 2 windows only), healthy-only calm windows, batched answering, Haiku only.

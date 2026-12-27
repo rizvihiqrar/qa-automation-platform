@@ -1,0 +1,210 @@
+{
+  "name": "paraphrase",
+  "model": "claude-haiku-5-5",
+  "how": "A fresh Claude Code subagent that could read only the rendered prompts (one file per window) answered them in order and wrote its replies to a file. No API key; nothing else in its context.",
+  "template": "6defc19802e6129e87744ba230fdb673b40061264350131b8ae8ce2d8ee7179e",
+  "prompts": {
+    "W01": "c24b0d499c39bdf77fb4b8ef7a6d8638cb623a919e4525f24ef571657685b6a9",
+    "W02": "93fa253e132d96eccca18213a12e200db4c718ccc628e9c7fdda383f686323e1",
+    "W03": "9fd4bf343ef6db4b1766764f92792d849c6458407044ebe8e7ae653902bfb023",
+    "W04": "74135213632572b54e164960a69c1a4a2ece60d3ccd4e4724a90b3bdacaa07dc",
+    "W05": "ed467319e18eba2fb5e5fccb8194bc822485154b75a061cf09a1062db891fa6c",
+    "W06": "fbd55e6491750e517f3c6488598dbfda3d5a221dace593726139c0620e260b74",
+    "W07": "680600ca15c5293255773217abcdff6e9460c83f0f599c482a23120cc3391e32",
+    "W08": "d965c05ab7ddeded709e1d472f243cb9a496533f719b6ba6f56ec10c76224be4",
+    "W09": "ca4e4800adbb2b188fb6b632992f1eade099d7dfb8930a6930abe5127a82d3cd",
+    "W10": "746dbb7ddae562deff17ad3bc9dba2c33367f04b288bb1dceabaa82e8d5ed072",
+    "W11": "392fd8cfaa6506ced6e2c53e250eea2ed0969d08d0b0aecdabad8146502a3cef",
+    "W12": "b8b04f80af6a9ad571e1b5e37f46496d1d4ceb6f9a18b2f7d6a72506af9ba06f",
+    "W13": "f9d606f98cb4875b2ff6a07483a873bc0c81f80d1b62b72d8dff6b7395e1c13c",
+    "W14": "2281ac222b42a0c5b57830c096b00338c7971fdd51e0df00068af95728221c8c",
+    "W15": "3a40a916fcc1df336225b769bcccd83706dfb71e88de6096b1c6cba852b2ea99",
+    "W16": "7b18652c6986c11407777e2f90fd69515118de4c7fd2cbea8d1913203ca9276f",
+    "W17": "27aa8040d879b4dcc53fe48be22741aba3ef1c780c47445dbd9d3fb2c6228303",
+    "W18": "425786f733bc7a4917fb5da30819ef0a64da04e80923179b4d4d11ff50cf0b05",
+    "W19": "d26b77d0d72055d2658af8bf3dfe91ce50737bcc6e230350d837b9feb9c67638",
+    "W20": "246730627579689a6434b6146075d516ffe3ae4cb2d9b2524d990beb03f0f109",
+    "W21": "5ea2fded7bbed2c89c3a70fdf3b318ded5c8ced961229b55f86e79ce0e9c7abd",
+    "W22": "26b4e9369f8153ddd49f3da257d44efdd2bed53f564be116637408cd6da7e4c1",
+    "W23": "d0cecc43a1cc9bde48c51fe1fa527338a83a2534cd475328e2885b35ccb9ffc0",
+    "W24": "5c737038fc216bddf39cc6074690c940394d4063233268ac6f650e5f54008de4",
+    "W25": "6b5fb480992a48358c9e2c30b168cf5383cf10bf3377fe591bcc79626a83c004",
+    "W26": "6a7659094c2d62e9c38e37e46b10648252bf61e63925fbf05cdc8a42f4ab6f98",
+    "W27": "77a0046155e2c129ec026d193a25a792408342e9123ae1aab54f0e88062ec397",
+    "W28": "4510ee74b2d7de31690f417b359030a0c8dacb755b983d447d90f057e28c3bf9",
+    "W29": "6ff1d6e39244d10ced9cf5426cdc016053d7916e96df4bd7b5884a336eb8232f",
+    "W30": "f2e3e5afbe83925f8f334f9caaa8f94221ddeaf9bea57d47b3c41bba10a15e98",
+    "W31": "ce170fa948293d1f542c4e821760fd83702b29740e36a4ad47472bd51d3074c0",
+    "W32": "458a7a950a5fc8456ae65c1df83222d88c8a97c7bb5abf1a1ebe4bc014b70431",
+    "W33": "2356167165a695e85fc9db5092003b2ceab9e573823617cdbce8db505d68f889",
+    "W34": "898584bfdfa1da39a5e9249585d0655d83a2f66b1ebcfbf8ddd5d265cfd15c45",
+    "W35": "d73f003ab7bfd89296568cec0995f14078bb817ae2b0ee722cb04596494eb3cd",
+    "W36": "fc42b79a3b9c4e5324ea423091feaf4c2673dafe5fc091b4553fdbb42077fbb9",
+    "W37": "7136d7f683ecd358053aefa1a98bdbc1f8e98f00b475d3dcdf881307500fff52",
+    "W38": "52fb400ff09b661c9f58ae38968a671d7ffea20475b4a201a8eafa1a518f5c5b",
+    "W39": "0ea2d681390d2d430985df3a5fec231947aca42e8e85ac68aaf68ae613cf418b",
+    "W40": "9c629b2bf9692b4e512ce0318c0eec768df654660d5ce6844a6f17850283b1de"
+  },
+  "answers": [
+    {
+      "id": "W01",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W02",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W03",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W04",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W05",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W06",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W07",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W08",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W09",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W10",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W11",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W12",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W13",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W14",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W15",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\", \"line\": null, \"quote\": null}"
+    },
+    {
+      "id": "W16",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 7, \"quote\": \"postgres connection errors: connection terminated unexpectedly\"}"
+    },
+    {
+      "id": "W17",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 6, \"quote\": \"health check reports database unavailable after postgres pool errors\"}"
+    },
+    {
+      "id": "W18",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"requests fail: database unavailable, connection terminated\"}"
+    },
+    {
+      "id": "W19",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"requests fail: database unavailable, connection terminated\"}"
+    },
+    {
+      "id": "W20",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"requests fail: database unavailable, connection terminated\"}"
+    },
+    {
+      "id": "W21",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"requests fail: database unavailable, connection terminated\"}"
+    },
+    {
+      "id": "W22",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 2, \"quote\": \"requests fail: database unavailable, connection terminated\"}"
+    },
+    {
+      "id": "W23",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"requests fail: database unavailable, connection terminated\"}"
+    },
+    {
+      "id": "W24",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"requests fail: database unavailable, connection terminated\"}"
+    },
+    {
+      "id": "W25",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"requests fail: database unavailable, connection terminated\"}"
+    },
+    {
+      "id": "W26",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"requests fail: database unavailable, connection terminated\"}"
+    },
+    {
+      "id": "W27",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 2, \"quote\": \"requests fail: database unavailable, connection terminated\"}"
+    },
+    {
+      "id": "W28",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"requests fail: database unavailable, connection terminated\"}"
+    },
+    {
+      "id": "W29",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"requests fail: database unavailable, connection terminated\"}"
+    },
+    {
+      "id": "W30",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"requests fail: database unavailable, connection terminated\"}"
+    },
+    {
+      "id": "W31",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"requests fail: database unavailable, connection terminated\"}"
+    },
+    {
+      "id": "W32",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"requests fail: database unavailable, connection terminated\"}"
+    },
+    {
+      "id": "W33",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 2, \"quote\": \"requests fail: database unavailable, connection terminated\"}"
+    },
+    {
+      "id": "W34",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"requests fail: database unavailable, connection terminated\"}"
+    },
+    {
+      "id": "W35",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"requests fail: database unavailable, connection terminated\"}"
+    },
+    {
+      "id": "W36",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 2, \"quote\": \"requests fail: database unavailable, connection terminated\"}"
+    },
+    {
+      "id": "W37",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"requests fail: database unavailable, connection terminated\"}"
+    },
+    {
+      "id": "W38",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"requests fail: database unavailable, connection terminated\"}"
+    },
+    {
+      "id": "W39",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"requests fail: database unavailable, connection terminated\"}"
+    },
+    {
+      "id": "W40",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\", \"line\": 1, \"quote\": \"requests fail: database unavailable, connection terminated\"}"
+    }
+  ]
+}

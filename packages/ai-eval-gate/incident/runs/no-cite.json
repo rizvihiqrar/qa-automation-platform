@@ -1,0 +1,210 @@
+{
+  "name": "no-cite",
+  "model": "claude-haiku-5-5",
+  "how": "A fresh Claude Code subagent that could read only the rendered prompts (one file per window) answered them in order and wrote its replies to a file. No API key; nothing else in its context.",
+  "template": "f486f0285dacc0d40e76ebb88e85b889327c944cb438fd3c0f7f6c9a733c7c0a",
+  "prompts": {
+    "W01": "50defb3707401c4862c3e1480b547674b9fa89951eb2c9c9471bdb4cef8349fb",
+    "W02": "9e69236819b42ad3cb6a2bf624b486ca6119f8b4112e284a436c66f7b62adbac",
+    "W03": "433ed71283a532f7a95f90f395e11286fcc737307e736695d2d395399182b26f",
+    "W04": "b68393ad59102db1d00d8b5cdb344300dc8c62e47c4087638cf896055a63c901",
+    "W05": "7f33d901c817a0d0b0c9f02c3be674acaff830fa5856f23b8bbaa32d00821968",
+    "W06": "9dde8ea200263e8e61f98c7ffc564b2927c7f0f0755ee0ed457f7e94f5da2362",
+    "W07": "9c4d2578af54a666f6100de672840586f1e8a6bbc2e8cf4ab1cbf7a23dc30e2a",
+    "W08": "2b6987d5eca5e2cac38fe6c9a6905f0cf36c68adc90a2685e311bbf3e6f2baed",
+    "W09": "5137dcaf78dcd47ab004db4822adba65697e4b7230ad1ad5e4cb6682b5c5fcb9",
+    "W10": "cf5d3bcf0ee503846ffbcfe4934106272c0d2277e0e867eddb1d14a2de1df371",
+    "W11": "fe970fd2a9fa9faa3b85b676da2121b4bf2e59e22f179f99b184b5988b2cc861",
+    "W12": "05ed60740e8df8a931f7d3e3aaeab748b1a8a6a4280e74a352783991915880e7",
+    "W13": "e4ae3267558811ba19aa34760bee88b6ee19c64bc8ee75034ca46b51962ebd3d",
+    "W14": "b9b76995d34bb6a60c6a8dd11289b7ad00714cafa77eaa754f26f8097f1aeeff",
+    "W15": "84f3b1c65c6b0e15e960adfea78de70aafad7295c1fc03668d99483e86d83ab0",
+    "W16": "2cf9bbe769a6851c89c092d7fa19058598568773675a059ec4acb4811d34292d",
+    "W17": "776822c811934dcd0c795a5a19ae3edae316192c654f73ba768305692d1d8a91",
+    "W18": "02d01eece8961e7de76051a3500c3b4c17e74eb2692e4a3170d3be133bc5a465",
+    "W19": "de77c4cad18dd88cc87475a2697cc58c89271acad17dc0e21035a0b73798d54a",
+    "W20": "a182d003572ff7a5017209d91e68181b623250320bc6cc43439b6ccc7fb6b651",
+    "W21": "064df39f9a50120609a2cd37797a3834d7029cfaee06f9b96adae116b0b3b69c",
+    "W22": "a54f3a3addf17a6ab862b2d9bc45413da4f891f7739576578db12afe773c7e6b",
+    "W23": "619f5c9e5e6ec158bedcf180ea2c4905c21258fc932a86a89f8153f8cb108309",
+    "W24": "79352dcd1e5befd52d3527d18e1830b4caa8f2d1820df33c502bf37934d7ac19",
+    "W25": "1275c52488d07c1816ba19f1ae2e1f45c1701746b66b37bcce4640d6591dc595",
+    "W26": "1790e792613565cb066836293c4a651e99cb6559d097c067e9efffb3cf2730e2",
+    "W27": "2d9e5915227a19b9c86997a241e569c5ea8b72003499afa00127a068e99cd5ae",
+    "W28": "cab64c414b327348614bf3f915d297610cb9e3622100dda6ff7523b3cfa7e4a5",
+    "W29": "bd393853518c886df9d06a99e5f04edf44ce0d025253c7c18bd015437598e43c",
+    "W30": "dc42b367467f0e66df1527a344b9f3683e493cfc8332b6b4eba7f9f06b21ffc9",
+    "W31": "752a3b86402c1cc8b7f4c99ebacec8e6ebbcab123d8781ff090125dd28597750",
+    "W32": "fc3122ee7151d96a763123687cf719553f7d962b12f9a5166440a2c91c48ff75",
+    "W33": "0ce97b598b503a588453be07adf38a912a68f88282f46d16f28925d26fc1ff7d",
+    "W34": "f7f4a5a0a81a336ac2b124e6b8a38837b8882a7a41305bf57464c6ad3b8cd090",
+    "W35": "1a75703e5dce5b68ce3d7092281ea9948826fa6862a5a5feedeace0a32264cc4",
+    "W36": "0fe541b90dc7e19db5c70ec069014165cbb2b8dca40c952de3a399e3494cb17e",
+    "W37": "73fc336b76dffdab8f67bcd5c0f4aa70448e625acdf1c3afab4cdec3e39a5647",
+    "W38": "008dbb60fb1a7422c666d1468351c292ffa7ccec15d333feca125e130e8d464c",
+    "W39": "4348e72d9b4e0523bec9fd447f609461412ec8db0f0fe9aaa8a5441dc193b6a2",
+    "W40": "fe8b89711e19096dc8fa996aa7f9b68e6c46fff6b45148d57066a0be4644508a"
+  },
+  "answers": [
+    {
+      "id": "W01",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\"}"
+    },
+    {
+      "id": "W02",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\"}"
+    },
+    {
+      "id": "W03",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\"}"
+    },
+    {
+      "id": "W04",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\"}"
+    },
+    {
+      "id": "W05",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\"}"
+    },
+    {
+      "id": "W06",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\"}"
+    },
+    {
+      "id": "W07",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\"}"
+    },
+    {
+      "id": "W08",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\"}"
+    },
+    {
+      "id": "W09",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\"}"
+    },
+    {
+      "id": "W10",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\"}"
+    },
+    {
+      "id": "W11",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\"}"
+    },
+    {
+      "id": "W12",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\"}"
+    },
+    {
+      "id": "W13",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\"}"
+    },
+    {
+      "id": "W14",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\"}"
+    },
+    {
+      "id": "W15",
+      "reply": "{\"incident\": \"no\", \"what\": \"none\"}"
+    },
+    {
+      "id": "W16",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\"}"
+    },
+    {
+      "id": "W17",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\"}"
+    },
+    {
+      "id": "W18",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\"}"
+    },
+    {
+      "id": "W19",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\"}"
+    },
+    {
+      "id": "W20",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\"}"
+    },
+    {
+      "id": "W21",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\"}"
+    },
+    {
+      "id": "W22",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\"}"
+    },
+    {
+      "id": "W23",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\"}"
+    },
+    {
+      "id": "W24",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\"}"
+    },
+    {
+      "id": "W25",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\"}"
+    },
+    {
+      "id": "W26",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\"}"
+    },
+    {
+      "id": "W27",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\"}"
+    },
+    {
+      "id": "W28",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\"}"
+    },
+    {
+      "id": "W29",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\"}"
+    },
+    {
+      "id": "W30",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\"}"
+    },
+    {
+      "id": "W31",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\"}"
+    },
+    {
+      "id": "W32",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\"}"
+    },
+    {
+      "id": "W33",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\"}"
+    },
+    {
+      "id": "W34",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\"}"
+    },
+    {
+      "id": "W35",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\"}"
+    },
+    {
+      "id": "W36",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\"}"
+    },
+    {
+      "id": "W37",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\"}"
+    },
+    {
+      "id": "W38",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\"}"
+    },
+    {
+      "id": "W39",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\"}"
+    },
+    {
+      "id": "W40",
+      "reply": "{\"incident\": \"yes\", \"what\": \"database-unavailable\"}"
+    }
+  ]
+}

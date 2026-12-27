@@ -1,0 +1,8 @@
+{
+  "baseline": "baseline",
+  "maxBadFormat": 0,
+  "maxUngrounded": 1,
+  "incidentMaxDrop": 2,
+  "falseAlarmMaxExtra": 1,
+  "citedEvidenceMaxDrop": 2
+}
