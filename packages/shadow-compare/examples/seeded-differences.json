@@ -1,0 +1,10 @@
+[
+  { "request": "GET /quotes/q-1001", "kind": "changed", "where": "$.total", "what": "a number changed (v2 rounds the total down, v1 to the nearest cent)" },
+  { "request": "GET /customers/c-17", "kind": "missing", "where": "$.phone", "what": "a field is missing in v2" },
+  { "request": "GET /prices/W-100", "kind": "extra", "where": "$.currency", "what": "v2 adds a field" },
+  { "request": "GET /prices/G-200", "kind": "type", "where": "$.price", "what": "the price is text in v2 and a number in v1" },
+  { "request": "GET /quotes/q-9999", "kind": "status", "where": "status", "what": "v1 answers 404, v2 answers 410" },
+  { "request": "GET /quotes?customer=c-17", "kind": "order", "where": "$.items", "what": "the list comes in the opposite order" },
+  { "request": "GET /quotes/q-1003", "kind": "header", "where": "header cache-control", "what": "v2 sends no-store instead of max-age=60" },
+  { "request": "GET /prices/W-400", "kind": "slower", "where": "time", "what": "v2 answers 400 ms later; the limit is 250 ms" }
+]

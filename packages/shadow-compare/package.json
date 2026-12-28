@@ -1,0 +1,22 @@
+{
+  "name": "shadow-compare",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Replays the same requests against a live service and its candidate replacement and reports only the differences, ignoring the noise a rules file names",
+  "bin": {
+    "shadow-compare": "src/cli.ts",
+    "shadow-demo": "src/demo.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=60000 \"test/*.test.ts\"",
+    "compare": "node src/cli.ts",
+    "demo": "node src/demo.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}

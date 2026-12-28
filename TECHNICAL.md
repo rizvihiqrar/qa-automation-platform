@@ -5,7 +5,7 @@
 How the platform is built and run: the CI design, every workflow, how to run a package locally, the configuration that exists, and the problems seen so far. For what it is and what it has found, start with the [overview](README.md).
 
 > **In 30 seconds**
-> - **What:** 41 packages of QA work in one repo (API, browser, performance, accessibility, CI tooling), each runnable on its own.
+> - **What:** 42 packages of QA work in one repo (API, browser, performance, accessibility, CI tooling), each runnable on its own.
 > - **CI shape:** one job per package. A pull request runs 16 of the 65 live-site browser tests; main, nightly and manual runs run all of them ([`scripts/test-scope.mjs`](scripts/test-scope.mjs)).
 > - **Flaky rule:** in CI a test that passes only on a retry fails the job, and new specs run 3 times before merge.
 > - **After main:** the Dashboard publishes reports, Flaky tests keeps one issue per flaky test, CI health keeps one `ci-health` issue while anything is red.
@@ -187,6 +187,7 @@ One sentence per package, with its check count. A longer description, where ther
 | [hcm-conversion-validation](packages/hcm-conversion-validation) | HR and payroll conversion checks in Python: three mock cycles take 22 exceptions to 0. | 200 |
 | [exploratory-session-tracker](packages/exploratory-session-tracker) | Structures exploratory testing (charters, timeboxes, tagged notes) and turns sessions into a team debrief | 14 |
 | [sentry-error-demo](packages/sentry-error-demo) | Reports a handled and an unhandled error to Sentry with the right release and no secrets; 29 checks send nothing. | 29 |
+| [shadow-compare](packages/shadow-compare) | Replays the same requests against a live service and its replacement and reports only the differences, ignoring noise such as timestamps and ids | 233 |
 | [import-checks](packages/import-checks) | Checks bulk-upload files (tab or CSV) against a YAML or JSON column spec, generates the column docs from the same spec, and fails CI when they are out of date | 261 |
 | [log-signature-grouper](packages/log-signature-grouper) | Groups thousands of log errors into a few patterns and flags error patterns that are new since the last release | 15 |
 | [defect-report-linter](packages/defect-report-linter) | Checks bug reports for missing steps, results, severity and evidence, and scores whether a developer could act on them | 20 |
@@ -201,7 +202,7 @@ One sentence per package, with its check count. A longer description, where ther
 | [matrix-build-demo](packages/matrix-build-demo) | Runs the same tests across several Node versions and operating systems | 99 |
 | [money-course](packages/money-course) | A short course on testing money: 6 objectives, quizzes and 6 seeded bugs. | 30 |
 
-41 packages, about 3,790 automated tests and checks in total. Live CI health: **[CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/)**. Latest test reports: **[reports](https://rizvihiqrar.github.io/qa-automation-platform/reports/)**. Requirement by requirement: **[traceability matrix](https://rizvihiqrar.github.io/qa-automation-platform/reports/traceability/)**. AI test by AI test: **[Langfuse traces](https://rizvihiqrar.github.io/qa-automation-platform/reports/langfuse-traces/)**.
+42 packages, about 4,020 automated tests and checks in total. Live CI health: **[CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/)**. Latest test reports: **[reports](https://rizvihiqrar.github.io/qa-automation-platform/reports/)**. Requirement by requirement: **[traceability matrix](https://rizvihiqrar.github.io/qa-automation-platform/reports/traceability/)**. AI test by AI test: **[Langfuse traces](https://rizvihiqrar.github.io/qa-automation-platform/reports/langfuse-traces/)**.
 
 ## Running locally
 
@@ -315,7 +316,7 @@ Re-running until green would hide real failures. A pass on the re-run is counted
 
 ### The dashboard counts more packages than the repo has. Which is right?
 
-Both. There are 41 packages. The dashboard counts CI jobs, which also include the type-check, the ZAP scan, the Langfuse traces job, the regression report and similar.
+Both. There are 42 packages. The dashboard counts CI jobs, which also include the type-check, the ZAP scan, the Langfuse traces job, the regression report and similar.
 
 ### Does running the tests call a paid AI service?
 
