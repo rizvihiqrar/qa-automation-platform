@@ -39,6 +39,7 @@ export const PACKAGES = [
   'food-truck-postman',
   'import-checks',
   'shadow-compare',
+  'upload-audit',
   // CI demos: plain JavaScript checked with checkJs (they exist to show CI patterns)
   'contract-testing-demo',
   'mutation-testing-demo',
