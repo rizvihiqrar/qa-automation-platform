@@ -30,6 +30,7 @@
   "upload-audit": "tools",
   "rollout-gate": "tools",
   "ap-controls": "tools",
+  "enablement-trackers": "tools",
   "log-signature-grouper": "tools",
   "matrix-build-demo": "tools",
   "money-course": "browser",

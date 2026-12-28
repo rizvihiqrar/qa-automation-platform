@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process Health Check</title>
+<style>:root{--bg:#f7f8fa;--fg:#1b1f27;--muted:#4a5160;--card:#fff;--line:#c4c9d4;--accent:#1d4ed8;--bad:#9b1c1c;--badbg:#fdecec;--ok:#14633a;--okbg:#e6f4ea;--warn:#7a4b00;--warnbg:#fff3d6;--focus:#1d4ed8}
+@media (prefers-color-scheme:dark){:root{--bg:#121316;--fg:#ececf1;--muted:#b4b7c4;--card:#1d1f26;--line:#3b3e4a;--accent:#8ab4f8;--bad:#f2b8b5;--badbg:#3a1f1f;--ok:#7fd99a;--okbg:#17301f;--warn:#f5d58a;--warnbg:#3a2f12;--focus:#8ab4f8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,Segoe UI,Helvetica,Arial,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px}h1{font-size:1.7rem;margin:.4em 0 .1em}h2{font-size:1.25rem;margin:1.6em 0 .5em}h3{font-size:1.05rem;margin:1em 0 .3em}
+.sub{color:var(--muted);margin:0 0 .8em}nav{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+a{color:var(--accent)}nav a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:8px 14px;border:2px solid var(--accent);border-radius:8px;text-decoration:none;font-weight:600}nav a[aria-current=page]{background:var(--accent);color:var(--bg)}
+a:focus-visible,button:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.status{padding:10px 14px;border-radius:8px;border:2px solid var(--line);background:var(--card);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}.card b{display:block;font-size:1.6rem}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--bg)}
+.tag{display:inline-block;padding:1px 8px;border-radius:6px;border:1px solid currentColor;font-weight:600;white-space:nowrap}.tag.bad{color:var(--bad);background:var(--badbg)}.tag.ok{color:var(--ok);background:var(--okbg)}.tag.warn{color:var(--warn);background:var(--warnbg)}.tag.plain{color:var(--muted)}
+.bar{display:inline-block;width:120px;height:10px;border:1px solid var(--line);border-radius:5px;vertical-align:middle;margin-right:8px;overflow:hidden}.bar span{display:block;height:100%;background:var(--accent)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.filters button{min-height:44px;min-width:44px;padding:8px 14px;border:2px solid var(--accent);border-radius:8px;background:transparent;color:var(--fg);font:inherit;font-weight:600;cursor:pointer}.filters button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+details{margin:8px 0}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+ol.chain li{margin:.4em 0}.banner{padding:12px 14px;border-radius:8px;border:2px solid currentColor;font-weight:700}.banner.bad{color:var(--bad);background:var(--badbg)}.banner.ok{color:var(--ok);background:var(--okbg)}
+.card h2 a{display:inline-flex;align-items:center;min-height:44px}
+footer{margin:2em 0 1em;color:var(--muted);font-size:.9rem}</style>
+</head>
+<body>
+<main>
+<h1>Process Health Check</h1>
+<p class="sub">Returns Handling, answered by Callum Reid</p>
+<nav aria-label="Pages"><a href="index.html">Overview</a><a href="onboarding.html">Onboarding Tracker</a><a href="close.html">Month-End Close</a><a href="health.html" aria-current="page">Process Health Check</a></nav>
+<p class="status" id="status" role="status">Returns Handling: 8 of 16 points, 3 no answers. Flagged: 3 or more no answers.</p>
+<div class="banner bad">Flagged: 3 no answers</div>
+<div class="cards"><div class="card"><b>8 of 16</b>Score</div><div class="card"><b>3</b>No Answers</div><div class="card"><b>2</b>Sometimes Answers</div><div class="card"><b>3</b>Yes Answers</div></div>
+<h2>Results</h2>
+<div class="scroll" role="region" aria-label="Results" tabindex="0"><table><thead><tr><th scope="col">Question</th><th scope="col">Text</th><th scope="col">Answer</th><th scope="col">Points</th><th scope="col">What It Means</th></tr></thead><tbody>
+<tr><th scope="row">Q-1</th><td>Is every step of the process written down where the team can find it?</td><td><span class="tag ok">Yes</span></td><td>2</td><td>Nothing to do.</td></tr>
+<tr><th scope="row">Q-2</th><td>Does one named person own the process?</td><td><span class="tag bad">No</span></td><td>0</td><td>Nobody decides when the process changes, so problems wait.<br><b>Next step:</b> Name one owner and write the name at the top of the process page.</td></tr>
+<tr><th scope="row">Q-3</th><td>Can a new person do the process within their first month?</td><td><span class="tag warn">Sometimes</span></td><td>1</td><td>Worth watching. It is not a no yet.</td></tr>
+<tr><th scope="row">Q-4</th><td>Do you measure how long the process takes?</td><td><span class="tag bad">No</span></td><td>0</td><td>Nobody can say whether it is getting better or worse.<br><b>Next step:</b> Write down the start and end time of the next 10 runs.</td></tr>
+<tr><th scope="row">Q-5</th><td>Do mistakes get written down with their cause?</td><td><span class="tag ok">Yes</span></td><td>2</td><td>Nothing to do.</td></tr>
+<tr><th scope="row">Q-6</th><td>Is there a backup person for each step?</td><td><span class="tag bad">No</span></td><td>0</td><td>One absence stops the process.<br><b>Next step:</b> Name a backup for the step with the fewest people who can do it.</td></tr>
+<tr><th scope="row">Q-7</th><td>Do you review the process at least once a year?</td><td><span class="tag warn">Sometimes</span></td><td>1</td><td>Worth watching. It is not a no yet.</td></tr>
+<tr><th scope="row">Q-8</th><td>Do the people who use the output say it is useful?</td><td><span class="tag ok">Yes</span></td><td>2</td><td>Nothing to do.</td></tr>
+</tbody></table></div>
+<h2>Findings</h2><div class="scroll" role="region" aria-label="Findings" tabindex="0"><table><thead><tr><th scope="col">Rule</th><th scope="col">Where</th><th scope="col">What Is Wrong</th></tr></thead><tbody>
+<tr><th scope="row">too-many-no</th><td>Returns Handling</td><td>Returns Handling has 3 no answers; 3 or more flag a process.</td></tr>
+</tbody></table></div>
+<h2>How It Is Scored</h2><p>Yes is 2 points, sometimes is 1 and no is 0. 3 or more no answers flag the process; 2 do not.</p>
+<footer>Made-up data. Generated by enablement-trackers. This page loads nothing from the network.</footer>
+</main>
+</body>
+</html>

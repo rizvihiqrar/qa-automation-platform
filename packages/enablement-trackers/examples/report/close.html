@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Month-End Close Checklist</title>
+<style>:root{--bg:#f7f8fa;--fg:#1b1f27;--muted:#4a5160;--card:#fff;--line:#c4c9d4;--accent:#1d4ed8;--bad:#9b1c1c;--badbg:#fdecec;--ok:#14633a;--okbg:#e6f4ea;--warn:#7a4b00;--warnbg:#fff3d6;--focus:#1d4ed8}
+@media (prefers-color-scheme:dark){:root{--bg:#121316;--fg:#ececf1;--muted:#b4b7c4;--card:#1d1f26;--line:#3b3e4a;--accent:#8ab4f8;--bad:#f2b8b5;--badbg:#3a1f1f;--ok:#7fd99a;--okbg:#17301f;--warn:#f5d58a;--warnbg:#3a2f12;--focus:#8ab4f8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,Segoe UI,Helvetica,Arial,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px}h1{font-size:1.7rem;margin:.4em 0 .1em}h2{font-size:1.25rem;margin:1.6em 0 .5em}h3{font-size:1.05rem;margin:1em 0 .3em}
+.sub{color:var(--muted);margin:0 0 .8em}nav{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+a{color:var(--accent)}nav a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:8px 14px;border:2px solid var(--accent);border-radius:8px;text-decoration:none;font-weight:600}nav a[aria-current=page]{background:var(--accent);color:var(--bg)}
+a:focus-visible,button:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.status{padding:10px 14px;border-radius:8px;border:2px solid var(--line);background:var(--card);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}.card b{display:block;font-size:1.6rem}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--bg)}
+.tag{display:inline-block;padding:1px 8px;border-radius:6px;border:1px solid currentColor;font-weight:600;white-space:nowrap}.tag.bad{color:var(--bad);background:var(--badbg)}.tag.ok{color:var(--ok);background:var(--okbg)}.tag.warn{color:var(--warn);background:var(--warnbg)}.tag.plain{color:var(--muted)}
+.bar{display:inline-block;width:120px;height:10px;border:1px solid var(--line);border-radius:5px;vertical-align:middle;margin-right:8px;overflow:hidden}.bar span{display:block;height:100%;background:var(--accent)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.filters button{min-height:44px;min-width:44px;padding:8px 14px;border:2px solid var(--accent);border-radius:8px;background:transparent;color:var(--fg);font:inherit;font-weight:600;cursor:pointer}.filters button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+details{margin:8px 0}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+ol.chain li{margin:.4em 0}.banner{padding:12px 14px;border-radius:8px;border:2px solid currentColor;font-weight:700}.banner.bad{color:var(--bad);background:var(--badbg)}.banner.ok{color:var(--ok);background:var(--okbg)}
+.card h2 a{display:inline-flex;align-items:center;min-height:44px}
+footer{margin:2em 0 1em;color:var(--muted);font-size:.9rem}</style>
+</head>
+<body>
+<main>
+<h1>Month-End Close Checklist</h1>
+<p class="sub">Tamarack Row Goods, as of 2027-01-08</p>
+<nav aria-label="Pages"><a href="index.html">Overview</a><a href="onboarding.html">Onboarding Tracker</a><a href="close.html" aria-current="page">Month-End Close</a><a href="health.html">Process Health Check</a></nav>
+<p class="status" id="status" role="status">As of 2027-01-08, business day 7 of the close: 4 of 20 tasks done, 2 tasks overdue, 7 findings.</p>
+<div class="filters" id="filters" role="group" aria-label="Filter rows"><button type="button" data-filter="all" aria-pressed="true">All Tasks</button><button type="button" data-filter="open" aria-pressed="false">Unfinished Tasks</button><button type="button" data-filter="overdue" aria-pressed="false">Overdue Tasks</button></div>
+<div class="cards"><div class="card"><b>20</b>Tasks</div><div class="card"><b>4</b>Done</div><div class="card"><b>2</b>Overdue</div><div class="card"><b>12</b>Tasks Blocking Sign-Off</div></div>
+<h2>What Blocks The Close</h2><div class="banner bad">12 unfinished tasks hold up the sign-off, C-20 Controller Sign-Off.</div><p>The longest chain is C-07 Accrue Utilities (Zara Whitfield, due business day 6, 2027-01-07, doing), then C-11 Reconcile Receivables (Dana Okafor, due business day 10, 2027-01-13, todo), then C-12 Review Receivables Aging (Isla Brennan, due business day 9, 2027-01-12, todo), then C-17 Draft Management Report (Callum Reid, due business day 10, 2027-01-13, todo), then C-19 Hold Close Review Meeting (Isla Brennan, due business day 11, 2027-01-14, todo), then C-20 Controller Sign-Off (Callum Reid, due business day 12, 2027-01-15, todo).</p><p>Can start now: C-05, C-07, C-15.</p><p>Waiting for tasks that are not in the file: C-99.</p><h3>The Longest Chain</h3><ol class="chain"><li><b>C-07</b> Accrue Utilities: Zara Whitfield, due 2027-01-07, In Progress</li><li><b>C-11</b> Reconcile Receivables: Dana Okafor, due 2027-01-13, To Do</li><li><b>C-12</b> Review Receivables Aging: Isla Brennan, due 2027-01-12, To Do</li><li><b>C-17</b> Draft Management Report: Callum Reid, due 2027-01-13, To Do</li><li><b>C-19</b> Hold Close Review Meeting: Isla Brennan, due 2027-01-14, To Do</li><li><b>C-20</b> Controller Sign-Off: Callum Reid, due 2027-01-15, To Do</li></ol>
+<h2>Tasks</h2>
+<div class="scroll" role="region" aria-label="Tasks" tabindex="0"><table><thead><tr><th scope="col">Task</th><th scope="col">Name</th><th scope="col">Owner</th><th scope="col">Due</th><th scope="col">Waits For</th><th scope="col">Status</th></tr></thead><tbody>
+<tr data-tags="done"><th scope="row">C-01</th><td>Cut Off Sales Ledger</td><td>Callum Reid</td><td>Day 1, 2026-12-29</td><td>None</td><td><span class="tag ok">Done</span></td></tr>
+<tr data-tags="done"><th scope="row">C-02</th><td>Cut Off Purchases Ledger</td><td>Omar Haddad</td><td>Day 1, 2026-12-29</td><td>None</td><td><span class="tag ok">Done</span></td></tr>
+<tr data-tags="done"><th scope="row">C-03</th><td>Post Payroll Journal</td><td>Isla Brennan</td><td>Day 2, 2026-12-30</td><td>C-01</td><td><span class="tag ok">Done</span></td></tr>
+<tr data-tags="done"><th scope="row">C-04</th><td>Post Depreciation</td><td>Zara Whitfield</td><td>Day 2, 2026-12-30</td><td>C-02</td><td><span class="tag ok">Done</span></td></tr>
+<tr data-tags="open overdue"><th scope="row">C-05</th><td>Reconcile Bank Accounts</td><td>Dana Okafor</td><td>Day 4, 2027-01-05</td><td>C-03</td><td><span class="tag plain">To Do</span> <span class="tag bad">Overdue</span></td></tr>
+<tr data-tags="open overdue"><th scope="row">C-07</th><td>Accrue Utilities</td><td>Zara Whitfield</td><td>Day 6, 2027-01-07</td><td>C-04</td><td><span class="tag warn">In Progress</span> <span class="tag bad">Overdue</span></td></tr>
+<tr data-tags="open"><th scope="row">C-08</th><td>Review Intercompany A</td><td>Callum Reid</td><td>Day 7, 2027-01-08</td><td>C-09</td><td><span class="tag plain">To Do</span></td></tr>
+<tr data-tags="open"><th scope="row">C-09</th><td>Review Intercompany B</td><td>Callum Reid</td><td>Day 7, 2027-01-08</td><td>C-08</td><td><span class="tag plain">To Do</span></td></tr>
+<tr data-tags="open"><th scope="row">C-10</th><td>Review Prepaid Schedule</td><td>Omar Haddad</td><td>Day 7, 2027-01-08</td><td>C-03</td><td><span class="tag plain">To Do</span></td></tr>
+<tr data-tags="open"><th scope="row">C-06</th><td>Reconcile Inventory Count</td><td><span class="tag bad">No Owner</span></td><td>Day 8, 2027-01-11</td><td>C-04</td><td><span class="tag plain">To Do</span></td></tr>
+<tr data-tags="open"><th scope="row">C-16</th><td>Check Expense Accruals</td><td>Omar Haddad</td><td>Day 8, 2027-01-11</td><td>C-15</td><td><span class="tag plain">To Do</span></td></tr>
+<tr data-tags="open"><th scope="row">C-12</th><td>Review Receivables Aging</td><td>Isla Brennan</td><td>Day 9, 2027-01-12</td><td>C-11</td><td><span class="tag plain">To Do</span></td></tr>
+<tr data-tags="open"><th scope="row">C-13</th><td>Prepare Tax Provisions</td><td>Isla Brennan</td><td>Day 9, 2027-01-12</td><td>C-05</td><td><span class="tag plain">To Do</span></td></tr>
+<tr data-tags="open"><th scope="row">C-14</th><td>Prepare Fixed Asset Roll</td><td>Zara Whitfield</td><td>Day 9, 2027-01-12</td><td>C-99</td><td><span class="tag plain">To Do</span></td></tr>
+<tr data-tags="open"><th scope="row">C-15</th><td>Review Payables Aging</td><td>Dana Okafor</td><td>Day 9, 2027-01-12</td><td>None</td><td><span class="tag plain">To Do</span></td></tr>
+<tr data-tags="open"><th scope="row">C-11</th><td>Reconcile Receivables</td><td>Dana Okafor</td><td>Day 10, 2027-01-13</td><td>C-07</td><td><span class="tag plain">To Do</span></td></tr>
+<tr data-tags="open"><th scope="row">C-17</th><td>Draft Management Report</td><td>Callum Reid</td><td>Day 10, 2027-01-13</td><td>C-12</td><td><span class="tag plain">To Do</span></td></tr>
+<tr data-tags="open"><th scope="row">C-18</th><td>Write Variance Commentary</td><td>Omar Haddad</td><td>Day 10, 2027-01-13</td><td>C-13, C-14</td><td><span class="tag plain">To Do</span></td></tr>
+<tr data-tags="open"><th scope="row">C-19</th><td>Hold Close Review Meeting</td><td>Isla Brennan</td><td>Day 11, 2027-01-14</td><td>C-17, C-18, C-16</td><td><span class="tag plain">To Do</span></td></tr>
+<tr data-tags="open"><th scope="row">C-20</th><td>Controller Sign-Off</td><td>Callum Reid</td><td>Day 12, 2027-01-15</td><td>C-19</td><td><span class="tag plain">To Do</span></td></tr>
+</tbody></table></div>
+<h2>Findings</h2><div class="scroll" role="region" aria-label="Findings" tabindex="0"><table><thead><tr><th scope="col">Rule</th><th scope="col">Where</th><th scope="col">What Is Wrong</th></tr></thead><tbody>
+<tr><th scope="row">due-before-dependency</th><td>C-12 C-11</td><td>Task C-12 is due on business day 9, before C-11, which it waits for, is due on business day 10.</td></tr>
+<tr><th scope="row">missing-dependency</th><td>C-14 C-99</td><td>Task C-14 waits for C-99, which is not in the file.</td></tr>
+<tr><th scope="row">due-before-dependency</th><td>C-16 C-15</td><td>Task C-16 is due on business day 8, before C-15, which it waits for, is due on business day 9.</td></tr>
+<tr><th scope="row">missing-owner</th><td>C-06</td><td>Task C-06 &quot;Reconcile Inventory Count&quot; has no owner.</td></tr>
+<tr><th scope="row">circular-dependency</th><td>C-08 C-09</td><td>Tasks C-08, C-09 wait for each other, so none of them can start.</td></tr>
+<tr><th scope="row">overdue</th><td>C-07</td><td>Task C-07 &quot;Accrue Utilities&quot; was due on business day 6 (2027-01-07) and is still in progress on 2027-01-08.</td></tr>
+<tr><th scope="row">overdue</th><td>C-05</td><td>Task C-05 &quot;Reconcile Bank Accounts&quot; was due on business day 4 (2027-01-05) and is not started on 2027-01-08.</td></tr>
+</tbody></table></div>
+<h2>Calendar</h2><p>The close starts on 2026-12-29. Business day 1 is the first weekday that is not a holiday on or after that date. Weekends and these holidays are skipped.</p><div class="scroll" role="region" aria-label="Holidays" tabindex="0"><table><thead><tr><th scope="col">Date</th><th scope="col">Holiday</th></tr></thead><tbody>
+<tr><th scope="row">2026-12-31</th><td>Lantern Eve</td></tr>
+<tr><th scope="row">2027-01-01</th><td>Founders Day</td></tr>
+</tbody></table></div>
+<footer>Made-up data. Generated by enablement-trackers. This page loads nothing from the network.</footer>
+</main>
+<script>(function(){var g=document.getElementById('filters');if(!g)return;var rows=[].slice.call(document.querySelectorAll('[data-tags]'));var s=document.getElementById('status');var base=s.textContent;var btns=[].slice.call(g.querySelectorAll('button'));
+function show(f,b){var n=0;rows.forEach(function(r){var ok=f==='all'||(' '+r.getAttribute('data-tags')+' ').indexOf(' '+f+' ')>=0;r.hidden=!ok;if(ok)n++});btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});s.textContent=f==='all'?base:'Showing '+n+' of '+rows.length+' rows: '+b.textContent+'.'}
+btns.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-filter'),b)})})})();</script>
+</body>
+</html>

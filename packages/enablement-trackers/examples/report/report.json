@@ -1,0 +1,580 @@
+{
+  "onboarding": {
+    "summary": {
+      "roles": 3,
+      "people": 7,
+      "steps": 17,
+      "findings": 8
+    },
+    "findings": [
+      {
+        "rule": "missing-owner",
+        "key": "S-SUP-04",
+        "message": "Step S-SUP-04 \"Triage Practice Queue\" on the support-agent path has no owner."
+      },
+      {
+        "rule": "due-out-of-order",
+        "key": "S-SUP-07",
+        "message": "Step S-SUP-07 is due on day 5, but the step before it on the support-agent path, S-SUP-06, is due on day 30."
+      },
+      {
+        "rule": "due-out-of-order",
+        "key": "S-WH-04",
+        "message": "Step S-WH-04 is due on day 5, but the step before it on the warehouse-associate path, S-WH-03, is due on day 7."
+      },
+      {
+        "rule": "duplicate-step-id",
+        "key": "S-WH-02",
+        "message": "The step id S-WH-02 is used 2 times (warehouse-associate)."
+      },
+      {
+        "rule": "missing-checkin",
+        "key": "warehouse-associate 90",
+        "message": "The warehouse-associate path has no check-in on day 90."
+      },
+      {
+        "rule": "missing-checkin",
+        "key": "billing-clerk 60",
+        "message": "The billing-clerk path has no check-in on day 60."
+      },
+      {
+        "rule": "skill-gap",
+        "key": "P-03 ticket-triage",
+        "message": "Dana Okafor (P-03) is at level 1 for ticket-triage; the support-agent target is 2."
+      },
+      {
+        "rule": "skill-gap",
+        "key": "P-05 refund-policy",
+        "message": "Isla Brennan (P-05) is at level 0 (not rated) for refund-policy; the support-agent target is 2."
+      }
+    ],
+    "people": [
+      {
+        "id": "P-01",
+        "name": "Callum Reid",
+        "role": "support-agent",
+        "steps_total": 7,
+        "steps_done": 4,
+        "steps_doing": 1,
+        "percent_done": 57,
+        "gaps": []
+      },
+      {
+        "id": "P-02",
+        "name": "Omar Haddad",
+        "role": "support-agent",
+        "steps_total": 7,
+        "steps_done": 2,
+        "steps_doing": 1,
+        "percent_done": 29,
+        "gaps": []
+      },
+      {
+        "id": "P-03",
+        "name": "Dana Okafor",
+        "role": "support-agent",
+        "steps_total": 7,
+        "steps_done": 2,
+        "steps_doing": 0,
+        "percent_done": 29,
+        "gaps": [
+          {
+            "skill": "ticket-triage",
+            "level": 1,
+            "target": 2,
+            "rated": true
+          }
+        ]
+      },
+      {
+        "id": "P-04",
+        "name": "Zara Whitfield",
+        "role": "warehouse-associate",
+        "steps_total": 5,
+        "steps_done": 2,
+        "steps_doing": 1,
+        "percent_done": 40,
+        "gaps": []
+      },
+      {
+        "id": "P-05",
+        "name": "Isla Brennan",
+        "role": "support-agent",
+        "steps_total": 7,
+        "steps_done": 1,
+        "steps_doing": 0,
+        "percent_done": 14,
+        "gaps": [
+          {
+            "skill": "refund-policy",
+            "level": 0,
+            "target": 2,
+            "rated": false
+          }
+        ]
+      },
+      {
+        "id": "P-06",
+        "name": "Sofia Lindqvist",
+        "role": "billing-clerk",
+        "steps_total": 4,
+        "steps_done": 2,
+        "steps_doing": 1,
+        "percent_done": 50,
+        "gaps": []
+      },
+      {
+        "id": "P-07",
+        "name": "Kenji Aoki",
+        "role": "warehouse-associate",
+        "steps_total": 5,
+        "steps_done": 1,
+        "steps_doing": 0,
+        "percent_done": 20,
+        "gaps": []
+      }
+    ],
+    "check_in_plan": [
+      {
+        "role": "support-agent",
+        "day": 1,
+        "planned": true
+      },
+      {
+        "role": "support-agent",
+        "day": 7,
+        "planned": true
+      },
+      {
+        "role": "support-agent",
+        "day": 30,
+        "planned": true
+      },
+      {
+        "role": "support-agent",
+        "day": 60,
+        "planned": true
+      },
+      {
+        "role": "support-agent",
+        "day": 90,
+        "planned": true
+      },
+      {
+        "role": "warehouse-associate",
+        "day": 1,
+        "planned": true
+      },
+      {
+        "role": "warehouse-associate",
+        "day": 7,
+        "planned": true
+      },
+      {
+        "role": "warehouse-associate",
+        "day": 30,
+        "planned": true
+      },
+      {
+        "role": "warehouse-associate",
+        "day": 60,
+        "planned": true
+      },
+      {
+        "role": "warehouse-associate",
+        "day": 90,
+        "planned": false
+      },
+      {
+        "role": "billing-clerk",
+        "day": 1,
+        "planned": true
+      },
+      {
+        "role": "billing-clerk",
+        "day": 7,
+        "planned": true
+      },
+      {
+        "role": "billing-clerk",
+        "day": 30,
+        "planned": true
+      },
+      {
+        "role": "billing-clerk",
+        "day": 60,
+        "planned": false
+      },
+      {
+        "role": "billing-clerk",
+        "day": 90,
+        "planned": true
+      }
+    ]
+  },
+  "close": {
+    "as_of": "2027-01-08",
+    "business_day_of_close": 7,
+    "summary": {
+      "tasks": 20,
+      "done": 4,
+      "findings": 7
+    },
+    "findings": [
+      {
+        "rule": "due-before-dependency",
+        "key": "C-12 C-11",
+        "message": "Task C-12 is due on business day 9, before C-11, which it waits for, is due on business day 10."
+      },
+      {
+        "rule": "missing-dependency",
+        "key": "C-14 C-99",
+        "message": "Task C-14 waits for C-99, which is not in the file."
+      },
+      {
+        "rule": "due-before-dependency",
+        "key": "C-16 C-15",
+        "message": "Task C-16 is due on business day 8, before C-15, which it waits for, is due on business day 9."
+      },
+      {
+        "rule": "missing-owner",
+        "key": "C-06",
+        "message": "Task C-06 \"Reconcile Inventory Count\" has no owner."
+      },
+      {
+        "rule": "circular-dependency",
+        "key": "C-08 C-09",
+        "message": "Tasks C-08, C-09 wait for each other, so none of them can start."
+      },
+      {
+        "rule": "overdue",
+        "key": "C-07",
+        "message": "Task C-07 \"Accrue Utilities\" was due on business day 6 (2027-01-07) and is still in progress on 2027-01-08."
+      },
+      {
+        "rule": "overdue",
+        "key": "C-05",
+        "message": "Task C-05 \"Reconcile Bank Accounts\" was due on business day 4 (2027-01-05) and is not started on 2027-01-08."
+      }
+    ],
+    "blocking": {
+      "signoff": "C-20",
+      "clear": false,
+      "blockers": [
+        "C-05",
+        "C-07",
+        "C-16",
+        "C-12",
+        "C-13",
+        "C-14",
+        "C-15",
+        "C-11",
+        "C-17",
+        "C-18",
+        "C-19",
+        "C-20"
+      ],
+      "ready": [
+        "C-05",
+        "C-07",
+        "C-15"
+      ],
+      "chain": [
+        {
+          "id": "C-07",
+          "name": "Accrue Utilities",
+          "owner": "Zara Whitfield",
+          "due_day": 6,
+          "due_date": "2027-01-07",
+          "status": "doing"
+        },
+        {
+          "id": "C-11",
+          "name": "Reconcile Receivables",
+          "owner": "Dana Okafor",
+          "due_day": 10,
+          "due_date": "2027-01-13",
+          "status": "todo"
+        },
+        {
+          "id": "C-12",
+          "name": "Review Receivables Aging",
+          "owner": "Isla Brennan",
+          "due_day": 9,
+          "due_date": "2027-01-12",
+          "status": "todo"
+        },
+        {
+          "id": "C-17",
+          "name": "Draft Management Report",
+          "owner": "Callum Reid",
+          "due_day": 10,
+          "due_date": "2027-01-13",
+          "status": "todo"
+        },
+        {
+          "id": "C-19",
+          "name": "Hold Close Review Meeting",
+          "owner": "Isla Brennan",
+          "due_day": 11,
+          "due_date": "2027-01-14",
+          "status": "todo"
+        },
+        {
+          "id": "C-20",
+          "name": "Controller Sign-Off",
+          "owner": "Callum Reid",
+          "due_day": 12,
+          "due_date": "2027-01-15",
+          "status": "todo"
+        }
+      ],
+      "circular": false,
+      "missing_dependencies": [
+        "C-99"
+      ],
+      "in_words": [
+        "12 unfinished tasks hold up the sign-off, C-20 Controller Sign-Off.",
+        "The longest chain is C-07 Accrue Utilities (Zara Whitfield, due business day 6, 2027-01-07, doing), then C-11 Reconcile Receivables (Dana Okafor, due business day 10, 2027-01-13, todo), then C-12 Review Receivables Aging (Isla Brennan, due business day 9, 2027-01-12, todo), then C-17 Draft Management Report (Callum Reid, due business day 10, 2027-01-13, todo), then C-19 Hold Close Review Meeting (Isla Brennan, due business day 11, 2027-01-14, todo), then C-20 Controller Sign-Off (Callum Reid, due business day 12, 2027-01-15, todo).",
+        "Can start now: C-05, C-07, C-15.",
+        "Waiting for tasks that are not in the file: C-99."
+      ]
+    },
+    "tasks": [
+      {
+        "id": "C-01",
+        "name": "Cut Off Sales Ledger",
+        "owner": "Callum Reid",
+        "due_day": 1,
+        "due_date": "2026-12-29",
+        "status": "done"
+      },
+      {
+        "id": "C-02",
+        "name": "Cut Off Purchases Ledger",
+        "owner": "Omar Haddad",
+        "due_day": 1,
+        "due_date": "2026-12-29",
+        "status": "done"
+      },
+      {
+        "id": "C-03",
+        "name": "Post Payroll Journal",
+        "owner": "Isla Brennan",
+        "due_day": 2,
+        "due_date": "2026-12-30",
+        "status": "done"
+      },
+      {
+        "id": "C-04",
+        "name": "Post Depreciation",
+        "owner": "Zara Whitfield",
+        "due_day": 2,
+        "due_date": "2026-12-30",
+        "status": "done"
+      },
+      {
+        "id": "C-05",
+        "name": "Reconcile Bank Accounts",
+        "owner": "Dana Okafor",
+        "due_day": 4,
+        "due_date": "2027-01-05",
+        "status": "todo"
+      },
+      {
+        "id": "C-07",
+        "name": "Accrue Utilities",
+        "owner": "Zara Whitfield",
+        "due_day": 6,
+        "due_date": "2027-01-07",
+        "status": "doing"
+      },
+      {
+        "id": "C-08",
+        "name": "Review Intercompany A",
+        "owner": "Callum Reid",
+        "due_day": 7,
+        "due_date": "2027-01-08",
+        "status": "todo"
+      },
+      {
+        "id": "C-09",
+        "name": "Review Intercompany B",
+        "owner": "Callum Reid",
+        "due_day": 7,
+        "due_date": "2027-01-08",
+        "status": "todo"
+      },
+      {
+        "id": "C-10",
+        "name": "Review Prepaid Schedule",
+        "owner": "Omar Haddad",
+        "due_day": 7,
+        "due_date": "2027-01-08",
+        "status": "todo"
+      },
+      {
+        "id": "C-06",
+        "name": "Reconcile Inventory Count",
+        "owner": "",
+        "due_day": 8,
+        "due_date": "2027-01-11",
+        "status": "todo"
+      },
+      {
+        "id": "C-16",
+        "name": "Check Expense Accruals",
+        "owner": "Omar Haddad",
+        "due_day": 8,
+        "due_date": "2027-01-11",
+        "status": "todo"
+      },
+      {
+        "id": "C-12",
+        "name": "Review Receivables Aging",
+        "owner": "Isla Brennan",
+        "due_day": 9,
+        "due_date": "2027-01-12",
+        "status": "todo"
+      },
+      {
+        "id": "C-13",
+        "name": "Prepare Tax Provisions",
+        "owner": "Isla Brennan",
+        "due_day": 9,
+        "due_date": "2027-01-12",
+        "status": "todo"
+      },
+      {
+        "id": "C-14",
+        "name": "Prepare Fixed Asset Roll",
+        "owner": "Zara Whitfield",
+        "due_day": 9,
+        "due_date": "2027-01-12",
+        "status": "todo"
+      },
+      {
+        "id": "C-15",
+        "name": "Review Payables Aging",
+        "owner": "Dana Okafor",
+        "due_day": 9,
+        "due_date": "2027-01-12",
+        "status": "todo"
+      },
+      {
+        "id": "C-11",
+        "name": "Reconcile Receivables",
+        "owner": "Dana Okafor",
+        "due_day": 10,
+        "due_date": "2027-01-13",
+        "status": "todo"
+      },
+      {
+        "id": "C-17",
+        "name": "Draft Management Report",
+        "owner": "Callum Reid",
+        "due_day": 10,
+        "due_date": "2027-01-13",
+        "status": "todo"
+      },
+      {
+        "id": "C-18",
+        "name": "Write Variance Commentary",
+        "owner": "Omar Haddad",
+        "due_day": 10,
+        "due_date": "2027-01-13",
+        "status": "todo"
+      },
+      {
+        "id": "C-19",
+        "name": "Hold Close Review Meeting",
+        "owner": "Isla Brennan",
+        "due_day": 11,
+        "due_date": "2027-01-14",
+        "status": "todo"
+      },
+      {
+        "id": "C-20",
+        "name": "Controller Sign-Off",
+        "owner": "Callum Reid",
+        "due_day": 12,
+        "due_date": "2027-01-15",
+        "status": "todo"
+      }
+    ]
+  },
+  "health": {
+    "process": "Returns Handling",
+    "answered_by": "Callum Reid",
+    "score": 8,
+    "max_score": 16,
+    "no_count": 3,
+    "sometimes_count": 2,
+    "flagged": true,
+    "flag_at": 3,
+    "findings": [
+      {
+        "rule": "too-many-no",
+        "key": "Returns Handling",
+        "message": "Returns Handling has 3 no answers; 3 or more flag a process."
+      }
+    ],
+    "questions": [
+      {
+        "id": "Q-1",
+        "text": "Is every step of the process written down where the team can find it?",
+        "answer": "yes",
+        "points": 2
+      },
+      {
+        "id": "Q-2",
+        "text": "Does one named person own the process?",
+        "answer": "no",
+        "points": 0,
+        "means": "Nobody decides when the process changes, so problems wait.",
+        "next_step": "Name one owner and write the name at the top of the process page."
+      },
+      {
+        "id": "Q-3",
+        "text": "Can a new person do the process within their first month?",
+        "answer": "sometimes",
+        "points": 1
+      },
+      {
+        "id": "Q-4",
+        "text": "Do you measure how long the process takes?",
+        "answer": "no",
+        "points": 0,
+        "means": "Nobody can say whether it is getting better or worse.",
+        "next_step": "Write down the start and end time of the next 10 runs."
+      },
+      {
+        "id": "Q-5",
+        "text": "Do mistakes get written down with their cause?",
+        "answer": "yes",
+        "points": 2
+      },
+      {
+        "id": "Q-6",
+        "text": "Is there a backup person for each step?",
+        "answer": "no",
+        "points": 0,
+        "means": "One absence stops the process.",
+        "next_step": "Name a backup for the step with the fewest people who can do it."
+      },
+      {
+        "id": "Q-7",
+        "text": "Do you review the process at least once a year?",
+        "answer": "sometimes",
+        "points": 1
+      },
+      {
+        "id": "Q-8",
+        "text": "Do the people who use the output say it is useful?",
+        "answer": "yes",
+        "points": 2
+      }
+    ]
+  },
+  "total_problems": 16
+}

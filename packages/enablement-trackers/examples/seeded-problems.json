@@ -1,0 +1,142 @@
+[
+  {
+    "tracker": "onboarding",
+    "kind": "problem",
+    "key": "S-SUP-04",
+    "expect": "missing-owner",
+    "what": "a support step with no owner"
+  },
+  {
+    "tracker": "onboarding",
+    "kind": "problem",
+    "key": "S-SUP-07",
+    "expect": "due-out-of-order",
+    "what": "due on day 5, after a step due on day 30"
+  },
+  {
+    "tracker": "onboarding",
+    "kind": "problem",
+    "key": "S-WH-04",
+    "expect": "due-out-of-order",
+    "what": "due on day 5, after a step due on day 7"
+  },
+  {
+    "tracker": "onboarding",
+    "kind": "problem",
+    "key": "S-WH-02",
+    "expect": "duplicate-step-id",
+    "what": "the same step id on two warehouse steps"
+  },
+  {
+    "tracker": "onboarding",
+    "kind": "problem",
+    "key": "billing-clerk 60",
+    "expect": "missing-checkin",
+    "what": "the billing path has no day 60 check-in"
+  },
+  {
+    "tracker": "onboarding",
+    "kind": "problem",
+    "key": "warehouse-associate 90",
+    "expect": "missing-checkin",
+    "what": "the warehouse path has no day 90 check-in"
+  },
+  {
+    "tracker": "onboarding",
+    "kind": "problem",
+    "key": "P-03 ticket-triage",
+    "expect": "skill-gap",
+    "what": "level 1 against a target of 2"
+  },
+  {
+    "tracker": "onboarding",
+    "kind": "problem",
+    "key": "P-05 refund-policy",
+    "expect": "skill-gap",
+    "what": "refund policy never rated, so level 0 against a target of 2"
+  },
+  {
+    "tracker": "onboarding",
+    "kind": "boundary",
+    "key": "S-SUP-03",
+    "expect": "due-out-of-order",
+    "what": "due on the same day as the step before it, which is in order"
+  },
+  {
+    "tracker": "onboarding",
+    "kind": "boundary",
+    "key": "P-02 ticket-triage",
+    "expect": "skill-gap",
+    "what": "level 2 against a target of 2, exactly at target"
+  },
+  {
+    "tracker": "close",
+    "kind": "problem",
+    "key": "C-14 C-99",
+    "expect": "missing-dependency",
+    "what": "waits for a task that is not in the file"
+  },
+  {
+    "tracker": "close",
+    "kind": "problem",
+    "key": "C-08 C-09",
+    "expect": "circular-dependency",
+    "what": "two review tasks wait for each other"
+  },
+  {
+    "tracker": "close",
+    "kind": "problem",
+    "key": "C-12 C-11",
+    "expect": "due-before-dependency",
+    "what": "due on business day 9, before the task it waits for, due on day 10"
+  },
+  {
+    "tracker": "close",
+    "kind": "problem",
+    "key": "C-16 C-15",
+    "expect": "due-before-dependency",
+    "what": "due on business day 8, before the task it waits for, due on day 9"
+  },
+  {
+    "tracker": "close",
+    "kind": "problem",
+    "key": "C-06",
+    "expect": "missing-owner",
+    "what": "a close task with no owner"
+  },
+  {
+    "tracker": "close",
+    "kind": "problem",
+    "key": "C-05",
+    "expect": "overdue",
+    "what": "due on business day 4 (2027-01-05), not started on 2027-01-08"
+  },
+  {
+    "tracker": "close",
+    "kind": "problem",
+    "key": "C-07",
+    "expect": "overdue",
+    "what": "due on business day 6 (2027-01-07), still in progress on 2027-01-08"
+  },
+  {
+    "tracker": "close",
+    "kind": "boundary",
+    "key": "C-10",
+    "expect": "overdue",
+    "what": "due on business day 7, which is 2027-01-08, the as-of date, so not yet overdue"
+  },
+  {
+    "tracker": "health",
+    "kind": "problem",
+    "key": "Returns Handling",
+    "expect": "too-many-no",
+    "what": "exactly 3 no answers flags the process"
+  },
+  {
+    "tracker": "health",
+    "kind": "boundary",
+    "key": "Dispatch Planning",
+    "expect": "too-many-no",
+    "what": "exactly 2 no answers does not flag the process"
+  }
+]

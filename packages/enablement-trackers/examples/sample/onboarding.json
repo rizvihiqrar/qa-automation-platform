@@ -1,0 +1,278 @@
+{
+  "company": "Tamarack Row Goods",
+  "skills": [
+    {
+      "id": "ticket-triage",
+      "name": "Ticket Triage"
+    },
+    {
+      "id": "refund-policy",
+      "name": "Refund Policy"
+    },
+    {
+      "id": "pick-and-pack",
+      "name": "Pick And Pack"
+    },
+    {
+      "id": "label-printing",
+      "name": "Label Printing"
+    },
+    {
+      "id": "invoice-entry",
+      "name": "Invoice Entry"
+    },
+    {
+      "id": "month-end-basics",
+      "name": "Month-End Basics"
+    }
+  ],
+  "roles": [
+    {
+      "id": "support-agent",
+      "name": "Support Agent",
+      "checkins": [
+        1,
+        7,
+        30,
+        60,
+        90
+      ],
+      "steps": [
+        {
+          "id": "S-SUP-01",
+          "title": "Welcome And Accounts Setup",
+          "owner": "Liam Castellano",
+          "due_day": 1
+        },
+        {
+          "id": "S-SUP-02",
+          "title": "Read The Support Handbook",
+          "owner": "Liam Castellano",
+          "due_day": 3
+        },
+        {
+          "id": "S-SUP-03",
+          "title": "Shadow Three Live Chats",
+          "owner": "Elena Voss",
+          "due_day": 3
+        },
+        {
+          "id": "S-SUP-04",
+          "title": "Triage Practice Queue",
+          "owner": "",
+          "due_day": 7
+        },
+        {
+          "id": "S-SUP-05",
+          "title": "Refund Policy Quiz",
+          "owner": "Liam Castellano",
+          "due_day": 10
+        },
+        {
+          "id": "S-SUP-06",
+          "title": "Handle Tickets With Review",
+          "owner": "Elena Voss",
+          "due_day": 30
+        },
+        {
+          "id": "S-SUP-07",
+          "title": "Escalation Walkthrough",
+          "owner": "Liam Castellano",
+          "due_day": 5
+        }
+      ],
+      "targets": {
+        "ticket-triage": 2,
+        "refund-policy": 2
+      }
+    },
+    {
+      "id": "warehouse-associate",
+      "name": "Warehouse Associate",
+      "checkins": [
+        1,
+        7,
+        30,
+        60
+      ],
+      "steps": [
+        {
+          "id": "S-WH-01",
+          "title": "Safety Induction",
+          "owner": "Amara Osei",
+          "due_day": 1
+        },
+        {
+          "id": "S-WH-02",
+          "title": "Scanner Training",
+          "owner": "Amara Osei",
+          "due_day": 2
+        },
+        {
+          "id": "S-WH-02",
+          "title": "Label Printer Training",
+          "owner": "Elena Voss",
+          "due_day": 3
+        },
+        {
+          "id": "S-WH-03",
+          "title": "Pick And Pack Shadowing",
+          "owner": "Elena Voss",
+          "due_day": 7
+        },
+        {
+          "id": "S-WH-04",
+          "title": "Solo Pick Shift",
+          "owner": "Amara Osei",
+          "due_day": 5
+        },
+        {
+          "id": "S-WH-05",
+          "title": "Cycle Count Practice",
+          "owner": "Elena Voss",
+          "due_day": 30
+        }
+      ],
+      "targets": {
+        "pick-and-pack": 2,
+        "label-printing": 1
+      }
+    },
+    {
+      "id": "billing-clerk",
+      "name": "Billing Clerk",
+      "checkins": [
+        1,
+        7,
+        30,
+        90
+      ],
+      "steps": [
+        {
+          "id": "S-BIL-01",
+          "title": "Finance Systems Access",
+          "owner": "Amara Osei",
+          "due_day": 1
+        },
+        {
+          "id": "S-BIL-02",
+          "title": "Invoice Entry Practice",
+          "owner": "Liam Castellano",
+          "due_day": 5
+        },
+        {
+          "id": "S-BIL-03",
+          "title": "Credit Note Walkthrough",
+          "owner": "Liam Castellano",
+          "due_day": 14
+        },
+        {
+          "id": "S-BIL-04",
+          "title": "Month-End Shadowing",
+          "owner": "Amara Osei",
+          "due_day": 30
+        }
+      ],
+      "targets": {
+        "invoice-entry": 2,
+        "month-end-basics": 1
+      }
+    }
+  ],
+  "people": [
+    {
+      "id": "P-01",
+      "name": "Callum Reid",
+      "role": "support-agent",
+      "steps": {
+        "S-SUP-01": "done",
+        "S-SUP-02": "done",
+        "S-SUP-03": "done",
+        "S-SUP-04": "done",
+        "S-SUP-05": "doing"
+      },
+      "skills": {
+        "ticket-triage": 2,
+        "refund-policy": 2
+      }
+    },
+    {
+      "id": "P-02",
+      "name": "Omar Haddad",
+      "role": "support-agent",
+      "steps": {
+        "S-SUP-01": "done",
+        "S-SUP-02": "done",
+        "S-SUP-03": "doing"
+      },
+      "skills": {
+        "ticket-triage": 2,
+        "refund-policy": 3
+      }
+    },
+    {
+      "id": "P-03",
+      "name": "Dana Okafor",
+      "role": "support-agent",
+      "steps": {
+        "S-SUP-01": "done",
+        "S-SUP-02": "done"
+      },
+      "skills": {
+        "ticket-triage": 1,
+        "refund-policy": 2
+      }
+    },
+    {
+      "id": "P-04",
+      "name": "Zara Whitfield",
+      "role": "warehouse-associate",
+      "steps": {
+        "S-WH-01": "done",
+        "S-WH-02": "done",
+        "S-WH-03": "doing"
+      },
+      "skills": {
+        "pick-and-pack": 3,
+        "label-printing": 2
+      }
+    },
+    {
+      "id": "P-05",
+      "name": "Isla Brennan",
+      "role": "support-agent",
+      "steps": {
+        "S-SUP-01": "done"
+      },
+      "skills": {
+        "ticket-triage": 3
+      }
+    },
+    {
+      "id": "P-06",
+      "name": "Sofia Lindqvist",
+      "role": "billing-clerk",
+      "steps": {
+        "S-BIL-01": "done",
+        "S-BIL-02": "done",
+        "S-BIL-03": "doing"
+      },
+      "skills": {
+        "invoice-entry": 2,
+        "month-end-basics": 1
+      }
+    },
+    {
+      "id": "P-07",
+      "name": "Kenji Aoki",
+      "role": "warehouse-associate",
+      "steps": {
+        "S-WH-01": "done"
+      },
+      "skills": {
+        "pick-and-pack": 2,
+        "label-printing": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import { describe, test } from 'node:test';
+import { asArray, asId, asObject, asText, asWhole, esc, InputError, onlyKeys, own, parseJson, plural } from '../src/validate.ts';
+
+describe('validate', () => {
+  test('asObject accepts an object', () => assert.deepEqual(asObject({ a: 1 }, 'x'), { a: 1 }));
+  for (const bad of [null, [], 'text', 5, undefined]) test(`asObject refuses ${JSON.stringify(bad)}`, () => assert.throws(() => asObject(bad, 'x'), InputError));
+  test('asArray accepts a list', () => assert.deepEqual(asArray([1], 'x'), [1]));
+  test('asArray refuses a non-list', () => assert.throws(() => asArray({}, 'x'), /must be a list/));
+  test('asArray refuses a list over the limit', () => assert.throws(() => asArray([1, 2, 3], 'x', 2), /limit is 2/));
+  test('asText trims', () => assert.equal(asText('  hi ', 'x'), 'hi'));
+  test('asText refuses a missing required value', () => assert.throws(() => asText(undefined, 'x'), /missing/));
+  test('asText refuses blank when required', () => assert.throws(() => asText('   ', 'x'), /blank/));
+  test('asText returns blank when optional', () => assert.equal(asText(undefined, 'x', { required: false }), ''));
+  test('asText refuses a number', () => assert.throws(() => asText(5, 'x'), /must be text/));
+  test('asText refuses text over the limit', () => assert.throws(() => asText('a'.repeat(201), 'x'), /longer than 200/));
+  test('asText allows text at the limit', () => assert.equal(asText('a'.repeat(200), 'x').length, 200));
+  for (const ok of ['A1', 'S-SUP-01', 'p.1_x', '9']) test(`asId accepts ${ok}`, () => assert.equal(asId(ok, 'x'), ok));
+  for (const bad of ['', '-a', '_a', '__proto__', 'a b', 'a;b', 'a'.repeat(41), '<b>']) test(`asId refuses "${bad}"`, () => assert.throws(() => asId(bad, 'x'), InputError));
+  test('asWhole accepts the ends of its range', () => { assert.equal(asWhole(0, 'x', 0, 3), 0); assert.equal(asWhole(3, 'x', 0, 3), 3); });
+  for (const bad of [-1, 4, 1.5, '2', null, NaN]) test(`asWhole refuses ${String(bad)}`, () => assert.throws(() => asWhole(bad, 'x', 0, 3), InputError));
+  test('own reads an own property', () => assert.equal(own({ a: 1 }, 'a'), 1));
+  test('own never reads constructor from the prototype', () => assert.equal(own({}, 'constructor'), undefined));
+  test('own never reads toString from the prototype', () => assert.equal(own({}, 'toString'), undefined));
+  test('own reads an own __proto__ key made by JSON.parse', () => assert.equal(own(JSON.parse('{"__proto__":5}') as Record<string, unknown>, '__proto__'), 5));
+  test('parseJson refuses broken JSON', () => assert.throws(() => parseJson('{', 'f'), /not valid JSON/));
+  test('parseJson drops a byte order mark', () => assert.deepEqual(parseJson('\ufeff{"a":1}', 'f'), { a: 1 }));
+  test('onlyKeys refuses an unknown field', () => assert.throws(() => onlyKeys({ a: 1, b: 2 }, ['a'], 'x'), /unknown field "b"/));
+  test('onlyKeys accepts known fields', () => onlyKeys({ a: 1 }, ['a', 'b'], 'x'));
+  test('esc escapes the five characters', () => assert.equal(esc(`<a href="x">&'</a>`), '&lt;a href=&quot;x&quot;&gt;&amp;&#39;&lt;/a&gt;'));
+  test('esc leaves plain text alone', () => assert.equal(esc('plain text 1.2'), 'plain text 1.2'));
+  test('plural: one and many', () => { assert.equal(plural(1, 'task'), '1 task'); assert.equal(plural(2, 'task'), '2 tasks'); assert.equal(plural(0, 'task'), '0 tasks'); assert.equal(plural(2, 'person', 'people'), '2 people'); });
+});
