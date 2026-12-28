@@ -28,6 +28,7 @@
   "import-checks": "tools",
   "shadow-compare": "tools",
   "upload-audit": "tools",
+  "rollout-gate": "tools",
   "log-signature-grouper": "tools",
   "matrix-build-demo": "tools",
   "money-course": "browser",

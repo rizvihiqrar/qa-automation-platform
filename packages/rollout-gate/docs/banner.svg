@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240" role="img" aria-labelledby="t d">
+  <title id="t">rollout-gate</title>
+  <desc id="d">Checks each stage of a progressive rollout against quality gates and rolls back by itself when a gate is breached.</desc>
+  <rect width="1280" height="240" rx="12" fill="#0f172a"/>
+  <rect x="0" y="228" width="1280" height="12" fill="#2563eb"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 160h40v-30h40v-30h40v-30h40"/>
+    <path d="M230 70v90" stroke="#f8fafc" stroke-opacity="0.55"/>
+    <path d="M200 120l-30 30m0-22v22h22" stroke="#f59e0b"/>
+  </g>
+  <text x="300" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#f8fafc">rollout-gate</text>
+  <text x="302" y="162" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#cbd5e1">Roll out in steps. Roll back by itself when a gate fails.</text>
+</svg>

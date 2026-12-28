@@ -40,6 +40,7 @@ export const PACKAGES = [
   'import-checks',
   'shadow-compare',
   'upload-audit',
+  'rollout-gate',
   // CI demos: plain JavaScript checked with checkJs (they exist to show CI patterns)
   'contract-testing-demo',
   'mutation-testing-demo',

@@ -1,0 +1,22 @@
+{
+  "name": "rollout-gate",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Checks each stage of a progressive rollout against quality gates and decides continue, hold or automatic rollback, with a seeded simulator for practice",
+  "bin": {
+    "rollout-gate": "src/cli.ts",
+    "rollout-demo": "src/demo.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=60000 \"test/*.test.ts\"",
+    "check": "node src/cli.ts",
+    "demo": "node src/demo.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}

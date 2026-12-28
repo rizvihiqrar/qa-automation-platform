@@ -1,0 +1,98 @@
+{
+  "config": {
+    "service": "Lantern Freight Tracking API",
+    "release": "2.8.0",
+    "defaults": {
+      "maxErrorRate": 0.02,
+      "maxSlowShare": 0.05,
+      "maxP95Ms": 800,
+      "holdMargin": 0.1,
+      "custom": [{ "metric": "timeouts", "max": 10 }]
+    },
+    "stages": [
+      { "percent": 5, "gates": { "minRequests": 150 } },
+      { "percent": 25, "gates": { "minRequests": 500 } },
+      { "percent": 50, "gates": { "minRequests": 1000 } },
+      { "percent": 100, "gates": { "minRequests": 2000 } }
+    ]
+  },
+  "scenarios": [
+    {
+      "name": "clean-rollout",
+      "description": "Every stage stays well inside every gate, so the release reaches 100%.",
+      "seed": 11,
+      "simulate": { "baseRequests": 4000, "defaults": { "extras": { "timeouts": 2 } } },
+      "expected": {
+        "outcome": "completed",
+        "decisions": { "5%": "CONTINUE", "25%": "CONTINUE", "50%": "CONTINUE", "100%": "CONTINUE" }
+      }
+    },
+    {
+      "name": "error-spike-at-25",
+      "description": "Errors jump to about 6% once a quarter of the traffic arrives. Rolled back at 25%.",
+      "seed": 12,
+      "simulate": { "baseRequests": 4000, "defaults": { "extras": { "timeouts": 2 } }, "stages": { "25%": { "errorRate": 0.06 } } },
+      "expected": {
+        "outcome": "rolled-back",
+        "rollbackStage": "25%",
+        "rollbackGate": "maxErrorRate",
+        "decisions": { "5%": "CONTINUE", "25%": "ROLLBACK", "50%": "NOT REACHED", "100%": "NOT REACHED" }
+      }
+    },
+    {
+      "name": "slow-requests-at-50",
+      "description": "Nine requests in a hundred turn slow at half the traffic, against a limit of five. Rolled back at 50%.",
+      "seed": 13,
+      "simulate": { "baseRequests": 4000, "defaults": { "extras": { "timeouts": 2 } }, "stages": { "50%": { "slowRate": 0.09 } } },
+      "expected": {
+        "outcome": "rolled-back",
+        "rollbackStage": "50%",
+        "rollbackGate": "maxSlowShare",
+        "decisions": { "5%": "CONTINUE", "25%": "CONTINUE", "50%": "ROLLBACK", "100%": "NOT REACHED" }
+      }
+    },
+    {
+      "name": "too-little-traffic-at-5",
+      "description": "Only 80 requests reach the 5% stage, 150 are needed. Not enough data, so HOLD, not pass.",
+      "seed": 14,
+      "simulate": { "baseRequests": 4000, "defaults": { "extras": { "timeouts": 2 } }, "stages": { "5%": { "volumeFactor": 0.4 } } },
+      "expected": {
+        "outcome": "held",
+        "decisions": { "5%": "HOLD", "25%": "NOT REACHED", "50%": "NOT REACHED", "100%": "NOT REACHED" }
+      }
+    },
+    {
+      "name": "exactly-at-limit-then-one-over",
+      "description": "Errors exactly at the limit (4 of 200) and slow requests exactly at the limit (50 of 1000) are not breaches. 41 errors in 2000 is one over, so it rolls back.",
+      "defaults": { "holdMargin": 0 },
+      "observations": [
+        { "stage": "5%", "requests": 200, "errors": 4, "slow": 2, "p95Ms": 400, "extras": { "timeouts": 1 } },
+        { "stage": "25%", "requests": 1000, "errors": 5, "slow": 50, "p95Ms": 410, "extras": { "timeouts": 2 } },
+        { "stage": "50%", "requests": 2000, "errors": 41, "slow": 20, "p95Ms": 420, "extras": { "timeouts": 3 } },
+        { "stage": "100%", "requests": 4000, "errors": 8, "slow": 40, "p95Ms": 400, "extras": { "timeouts": 2 } }
+      ],
+      "expected": {
+        "outcome": "rolled-back",
+        "rollbackStage": "50%",
+        "rollbackGate": "maxErrorRate",
+        "decisions": { "5%": "CONTINUE", "25%": "CONTINUE", "50%": "ROLLBACK", "100%": "NOT REACHED" }
+      }
+    },
+    {
+      "name": "recovery-does-not-undo-rollback",
+      "description": "Errors reach 3% at 25% and the rollout rolls back. The 50% and 100% numbers look clean, but a rollback is final, so they are ignored.",
+      "observations": [
+        { "stage": "5%", "requests": 200, "errors": 1, "slow": 2, "p95Ms": 400, "extras": { "timeouts": 1 } },
+        { "stage": "25%", "requests": 1000, "errors": 30, "slow": 10, "p95Ms": 420, "extras": { "timeouts": 2 } },
+        { "stage": "50%", "requests": 2000, "errors": 4, "slow": 20, "p95Ms": 400, "extras": { "timeouts": 2 } },
+        { "stage": "100%", "requests": 4000, "errors": 8, "slow": 40, "p95Ms": 400, "extras": { "timeouts": 2 } }
+      ],
+      "expected": {
+        "outcome": "rolled-back",
+        "rollbackStage": "25%",
+        "rollbackGate": "maxErrorRate",
+        "decisions": { "5%": "CONTINUE", "25%": "ROLLBACK", "50%": "NOT REACHED", "100%": "NOT REACHED" }
+      }
+    }
+  ]
+}
