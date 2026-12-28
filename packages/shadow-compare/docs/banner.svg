@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240" role="img" aria-labelledby="t d">
+  <title id="t">shadow-compare</title>
+  <desc id="d">Replays the same requests against a live service and its candidate replacement and reports only the differences.</desc>
+  <rect width="1280" height="240" rx="12" fill="#0f172a"/>
+  <rect x="0" y="228" width="1280" height="12" fill="#2563eb"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="86" y="60" width="64" height="100" rx="8"/>
+    <rect x="150" y="60" width="64" height="100" rx="8" stroke="#f8fafc" stroke-opacity="0.55"/>
+    <path d="M104 100h28M104 124h28M168 100h28"/>
+    <path d="M168 124l8 8 18-22" stroke="#f59e0b"/>
+  </g>
+  <text x="250" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#f8fafc">shadow-compare</text>
+  <text x="252" y="162" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#cbd5e1">Run the new version beside the old one. See only the differences.</text>
+</svg>

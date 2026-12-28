@@ -1,0 +1,7 @@
+{
+  "ignoreFields": ["$.requestId", "$.generatedAt", "$.items[*].fetchedAt"],
+  "ignoreHeaders": ["x-request-id", "x-trace-id"],
+  "orderInsensitiveArrays": ["$.tags"],
+  "numberTolerance": { "default": 0.001 },
+  "maxSlowerMs": 250
+}

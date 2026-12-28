@@ -1,0 +1,16 @@
+[
+  { "method": "GET", "path": "/health" },
+  { "method": "GET", "path": "/quotes/q-1001" },
+  { "method": "GET", "path": "/quotes/q-1002" },
+  { "method": "GET", "path": "/quotes/q-1003" },
+  { "method": "GET", "path": "/quotes/q-9999" },
+  { "method": "GET", "path": "/quotes?customer=c-17" },
+  { "method": "GET", "path": "/quotes?customer=c-18" },
+  { "method": "GET", "path": "/customers/c-17" },
+  { "method": "GET", "path": "/customers/c-18" },
+  { "method": "GET", "path": "/prices/W-100" },
+  { "method": "GET", "path": "/prices/G-200" },
+  { "method": "GET", "path": "/prices/W-300" },
+  { "method": "GET", "path": "/prices/W-400" },
+  { "method": "POST", "path": "/quotes", "name": "POST /quotes (new quote)", "body": { "customer": "c-18", "lines": [{ "sku": "W-300", "qty": 2 }] } }
+]
