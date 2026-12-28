@@ -13,7 +13,7 @@ One repository of test automation work, run by one CI pipeline: browser tests, A
 
 ## Start here
 
-- **What it is:** One repository of 40 test projects run by one CI pipeline, with a live page of the results.
+- **What it is:** One repository of 41 test projects run by one CI pipeline, with a live page of the results.
 - **Open first:** [the live CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/)
 - **Run it:** `npm ci`, then `cd packages/qa-practice-api && npm ci && npm test`
 
@@ -42,7 +42,7 @@ Each folder under `packages/` is a small project that either tests something (a 
 
 ## At a glance
 
-- **Scale:** 40 packages, about 3,520 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
+- **Scale:** 41 packages, about 3,790 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
 - **Live:** a [CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/) of pass rate, run time and flaky jobs, rebuilt after every run on main
 - **Flaky tests:** tracked across the last 14 runs, one GitHub issue each, opened and closed automatically
 - **AI tests reviewed** before they count, and an AI grader checked against a person’s answers
@@ -60,7 +60,7 @@ Each folder under `packages/` is a small project that either tests something (a 
 - Playwright and Cypress both: a banking UI tested by Cypress in Chrome and Firefox, where a double click or a lost reply still moves money once
 - A daily CI health check, and an automatic one-time re-run when CI fails on main
 - Uptime monitoring: a real browser checks four public sites every 30 minutes, the history sits on the dashboard, and a site that fails twice in a row opens a GitHub issue that closes itself on recovery
-- Strict TypeScript in eighteen packages, type-checked in CI with no build step
+- Strict TypeScript in nineteen packages, type-checked in CI with no build step
 
 </details>
 
@@ -136,6 +136,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [matrix-build-demo](packages/matrix-build-demo) | Runs the same 99 tests across several Node versions and operating systems. | 99 |
 | [defect-report-linter](packages/defect-report-linter) | Checks bug reports for missing steps, results, severity and evidence, with 20 tests. | 20 |
 | [test-management-kit](packages/test-management-kit) | 52 test cases as plain data, sent to TestRail and Jira, each tested against a local mock. | 128 |
+| [import-checks](packages/import-checks) | Checks bulk-upload files against a column spec and writes the column docs from it; finds all 15 seeded problems. | 261 |
 | [log-signature-grouper](packages/log-signature-grouper) | Groups thousands of log errors into patterns and flags those new since last release; 15 tests. | 15 |
 | [exploratory-session-tracker](packages/exploratory-session-tracker) | Charters, timeboxes and tagged notes that turn exploratory sessions into a team debrief; 14 tests. | 14 |
 | [sentry-error-demo](packages/sentry-error-demo) | Reports a handled and an unhandled error to Sentry with the right release and no secrets; 29 checks send nothing. | 29 |

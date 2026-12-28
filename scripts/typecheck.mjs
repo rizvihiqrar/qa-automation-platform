@@ -37,6 +37,7 @@ export const PACKAGES = [
   'synthetic-monitor',
   'test-management-kit',
   'food-truck-postman',
+  'import-checks',
   // CI demos: plain JavaScript checked with checkJs (they exist to show CI patterns)
   'contract-testing-demo',
   'mutation-testing-demo',

@@ -1,0 +1,27 @@
+{
+  "name": "import-checks",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Checks bulk-upload files row by row against a column spec, writes a Row, Data and Problem table, and generates the column pages and keeps them in step with the specs",
+  "bin": {
+    "import-check": "src/cli.ts",
+    "import-docs": "src/docs-cli.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=60000 \"test/*.test.ts\"",
+    "check": "node src/cli.ts",
+    "demo": "node src/cli.ts examples/data/parts-charged.problems.tsv --spec examples/specs/parts-charged.yaml --scan-only",
+    "docs": "node src/docs-cli.ts examples/specs --out docs/columns",
+    "docs:check": "node src/docs-cli.ts examples/specs --out docs/columns --check"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "yaml": "2.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}

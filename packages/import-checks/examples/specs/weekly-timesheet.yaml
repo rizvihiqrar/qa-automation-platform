@@ -1,0 +1,30 @@
+# A made-up business: the weekly timesheet upload. All names and values are invented.
+name: Weekly Timesheet Upload
+description: One line for each block of hours worked. The file is comma-delimited with a header line.
+delimiter: comma
+columns:
+  - name: employee
+    required: true
+    maxLength: 8
+    example: E1001
+  - name: date
+    required: true
+    type: date
+    dateFormat: YYYY-MM-DD
+    example: 2026-03-02
+  - name: hours
+    description: Hours worked, in quarters of an hour if you like. Between 0.25 and 24.
+    required: true
+    type: number
+    min: 0.25
+    max: 24
+    example: 7.5
+  - name: pay code
+    description: Must be one of the codes in the pay code list.
+    required: true
+    lookup: { file: ../lookups/pay-codes.csv, column: code }
+    example: REG
+  - name: job
+    required: true
+    maxLength: 8
+    example: J-310

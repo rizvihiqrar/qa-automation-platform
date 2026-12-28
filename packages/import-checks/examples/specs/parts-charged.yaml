@@ -1,0 +1,73 @@
+# A made-up business: parts charged to a work order. All names and values are invented.
+name: Parts Charged To A Work Order
+description: One line for each part used on a work order. The file is tab-delimited with a header line.
+delimiter: tab
+columns:
+  - name: location
+    description: Four-character code of the stockroom the part came from.
+    required: true
+    maxLength: 4
+    example: A100
+  - name: type
+    label: J or W
+    description: J for a job charge, W for a warranty charge.
+    required: true
+    oneOf: [J, W]
+    example: J
+  - name: order number
+    required: true
+    type: integer
+    min: 1
+    max: 999999
+    example: 100245
+  - name: part
+    required: true
+    maxLength: 12
+    example: P-1001
+  - name: description
+    maxLength: 30
+    example: Door hinge, left
+  - name: cost
+    description: Unit cost in dollars, no currency sign.
+    required: true
+    type: number
+    min: 0
+    max: 99999.99
+    example: 12.5
+  - name: cost code
+    description: Must be one of the codes in the cost code list.
+    required: true
+    lookup: { file: ../lookups/cost-codes.csv, column: code }
+    example: C10
+  - name: cost type
+    description: L for labour, M for material, O for other.
+    oneOf: [L, M, O]
+    example: M
+  - name: quantity
+    description: Negative for a return. Never zero.
+    required: true
+    type: number
+    min: -999
+    max: 999
+    notZero: true
+    example: 2
+  - name: serial
+    description: Each serial may appear once in the file.
+    maxLength: 15
+    unique: true
+    example: SN-000101
+  - name: comment
+    maxLength: 40
+    example: Replaced on site
+  - name: install date
+    type: date
+    dateFormat: YYYYMMDD
+    example: "20260115"
+  - name: non-sale
+    label: Y or N
+    required: true
+    oneOf: [Y, N]
+    example: N
+  - name: reference
+    maxLength: 12
+    example: REF-2201
