@@ -1,0 +1,21 @@
+{
+  "name": "ap-controls",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Two read-only accounts payable checks on made-up files: a three-way match of purchase orders, receipts and invoices, and a vendor compliance gate that says who must be held from payment",
+  "bin": {
+    "ap-controls": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=60000 \"test/*.test.ts\"",
+    "check": "node src/cli.ts check --po examples/sample/purchase-orders.csv --receipts examples/sample/receipts.csv --invoices examples/sample/invoices.csv --vendors examples/sample/vendors.csv --config examples/sample/ap-config.json --as-of 2026-03-31",
+    "demo": "node src/demo.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "quantity_tolerance": 1,
+  "price_tolerance_cents": 2,
+  "expiry_warning_days": 30
+}

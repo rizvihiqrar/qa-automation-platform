@@ -147,6 +147,7 @@ jobs:
           - { package: shadow-compare,           browsers: false, command: npm test }
           - { package: upload-audit,             browsers: false, command: npm test }
           - { package: rollout-gate,             browsers: false, command: npm test }
+          - { package: ap-controls,              browsers: false, command: npm test }
           - { package: api-drift-checker,        browsers: false, command: npm ci --prefix ../qa-practice-api && npm test && npm run check:live }
           - { package: exploratory-session-tracker, browsers: false, command: npm test && npm run debrief }
           - { package: k6-performance,           browsers: false, k6: true, command: npm ci --prefix ../qa-practice-api && npm test && npm run perf:ci }

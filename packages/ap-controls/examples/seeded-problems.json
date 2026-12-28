@@ -1,0 +1,142 @@
+[
+  {
+    "check": "match",
+    "kind": "problem",
+    "key": "INV-20017 PO-5101-1",
+    "expect": "EXCEPTION",
+    "what": "invoiced but nothing received"
+  },
+  {
+    "check": "match",
+    "kind": "problem",
+    "key": "INV-20018 PO-5102-1",
+    "expect": "EXCEPTION",
+    "what": "price one cent over the 2 cent tolerance"
+  },
+  {
+    "check": "match",
+    "kind": "problem",
+    "key": "INV-20019 PO-5103-1",
+    "expect": "EXCEPTION",
+    "what": "invoiced 2 more than ordered, 1 over the tolerance"
+  },
+  {
+    "check": "match",
+    "kind": "problem",
+    "key": "INV-20020 PO-5104-1",
+    "expect": "EXCEPTION",
+    "what": "the same invoice number listed twice for the same PO line"
+  },
+  {
+    "check": "match",
+    "kind": "problem",
+    "key": "INV-20021 PO-9999-1",
+    "expect": "EXCEPTION",
+    "what": "invoice for a PO line that does not exist"
+  },
+  {
+    "check": "match",
+    "kind": "problem",
+    "key": "INV-20022 PO-5106-1",
+    "expect": "EXCEPTION",
+    "what": "invoiced in each, ordered in boxes"
+  },
+  {
+    "check": "match",
+    "kind": "problem",
+    "key": "INV-20023 PO-5107-1",
+    "expect": "EXCEPTION",
+    "what": "invoice against a closed PO line"
+  },
+  {
+    "check": "match",
+    "kind": "problem",
+    "key": "INV-20024 PO-5108-1",
+    "expect": "PARTIAL",
+    "what": "25 of 40 received and the invoice covers only those 25"
+  },
+  {
+    "check": "match",
+    "kind": "problem",
+    "key": "PO-5109-1",
+    "expect": "PARTIAL",
+    "what": "fully received and never invoiced"
+  },
+  {
+    "check": "match",
+    "kind": "boundary",
+    "key": "INV-20025 PO-5111-1",
+    "expect": "MATCHED",
+    "what": "price exactly 2 cents over, which is the tolerance"
+  },
+  {
+    "check": "match",
+    "kind": "boundary",
+    "key": "INV-20026 PO-5112-1",
+    "expect": "MATCHED",
+    "what": "invoiced 1 more than ordered, which is the tolerance"
+  },
+  {
+    "check": "vendors",
+    "kind": "problem",
+    "key": "V106",
+    "expect": "HELD",
+    "what": "insurance expired 12 days ago and no waiver"
+  },
+  {
+    "check": "vendors",
+    "kind": "problem",
+    "key": "V107",
+    "expect": "HELD",
+    "what": "insurance expires on the as-of date"
+  },
+  {
+    "check": "vendors",
+    "kind": "problem",
+    "key": "V108",
+    "expect": "HELD",
+    "what": "insurance expiry date is blank"
+  },
+  {
+    "check": "vendors",
+    "kind": "problem",
+    "key": "V109",
+    "expect": "HELD",
+    "what": "insurance expired and the waiver is only pending"
+  },
+  {
+    "check": "vendors",
+    "kind": "problem",
+    "key": "V110",
+    "expect": "HELD",
+    "what": "already flagged on hold"
+  },
+  {
+    "check": "vendors",
+    "kind": "problem",
+    "key": "V111",
+    "expect": "HELD",
+    "what": "insurance expires in exactly 30 days, the warning window"
+  },
+  {
+    "check": "vendors",
+    "kind": "boundary",
+    "key": "V104",
+    "expect": "CLEAR",
+    "what": "insurance expires in 31 days, one day outside the warning window"
+  },
+  {
+    "check": "vendors",
+    "kind": "boundary",
+    "key": "V105",
+    "expect": "CLEAR",
+    "what": "insurance expired but an approved waiver covers it"
+  },
+  {
+    "check": "held-payment",
+    "kind": "problem",
+    "key": "INV-20027 PO-5110-1",
+    "expect": "HELD-PAYMENT",
+    "what": "a clean three-way match whose vendor is held for expired insurance"
+  }
+]
