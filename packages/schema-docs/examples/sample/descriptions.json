@@ -1,0 +1,118 @@
+{
+  "audit_log": {
+    "description": "A running log of who changed what in the shop system.",
+    "columns": {
+      "at": "When it happened, as a local date and time.",
+      "actor": "The person who did it.",
+      "action": "What they did, in a few words."
+    }
+  },
+  "bikes": {
+    "description": "A bike a customer has brought to the shop.",
+    "columns": {
+      "id": "The bike number.",
+      "customer_id": "The customer who owns it.",
+      "make": "The maker.",
+      "model": "The model name, when known.",
+      "colour_code": "The paint colour code."
+    }
+  },
+  "customers": {
+    "description": "A person or household who uses the shop.",
+    "columns": {
+      "id": "The customer number.",
+      "full_name": "The name as it appears on the receipt.",
+      "email": "The address used for repair-ready messages.",
+      "phone": "The best number to call.",
+      "postal_code": "The home postal code.",
+      "joined_on": "The date the customer first came in."
+    }
+  },
+  "loyalty_cards": {
+    "columns": {
+      "card_no": "The number printed on the card.",
+      "customer_id": "The customer who holds it.",
+      "tier_id": "The loyalty tier, when the card has one."
+    }
+  },
+  "mechanics": {
+    "description": "A member of the repair team.",
+    "columns": {
+      "id": "The mechanic number.",
+      "name": "The full name.",
+      "birthday": "The date of birth, used for the team calendar.",
+      "mentor_id": "The mechanic who trains this one, if any."
+    }
+  },
+  "open_orders": {
+    "description": "Repair orders that are still open, with the customer and bike.",
+    "columns": {
+      "order_id": "The repair order number.",
+      "customer": "The customer name.",
+      "bike_make": "The maker of the bike.",
+      "opened_on": "The date the order was opened."
+    }
+  },
+  "order_line_notes": {
+    "description": "A free-text note about one line of a repair order.",
+    "columns": {
+      "id": "The note number.",
+      "order_id": "The repair order the line belongs to.",
+      "line_no": "The line the note is about.",
+      "note": "The note text."
+    }
+  },
+  "order_lines": {
+    "description": "One part used on one repair order.",
+    "columns": {
+      "order_id": "The repair order.",
+      "line_no": "The line number within the order.",
+      "sku": "The part used.",
+      "qty": "How many were used."
+    }
+  },
+  "part_suppliers": {
+    "description": "Which supplier sells which part, and at what price.",
+    "columns": {
+      "sku": "The part.",
+      "supplier_id": "The supplier.",
+      "price": "The price per unit in dollars."
+    }
+  },
+  "parts": {
+    "description": "A part the shop stocks.",
+    "columns": {
+      "sku": "The stock code.",
+      "name": "What the part is.",
+      "unit_cost": "What the shop pays for one, in dollars.",
+      "active": "1 when the part is still sold, 0 when it is retired."
+    }
+  },
+  "repair_orders": {
+    "description": "A job to repair one bike.",
+    "columns": {
+      "id": "The repair order number.",
+      "bike_id": "The bike being repaired.",
+      "mechanic_id": "The mechanic assigned, if any.",
+      "opened_on": "The date the order was opened.",
+      "status": "open, waiting or done.",
+      "odometer_km": "The distance the bike has gone, in kilometres, when the customer knows it.",
+      "notes": "Anything the mechanic wants to remember."
+    }
+  },
+  "shop_settings": {
+    "description": "A few shop-wide settings, one per key.",
+    "columns": {
+      "key": "The name of the setting.",
+      "value": "Its value, as text."
+    }
+  },
+  "suppliers": {
+    "description": "A company the shop buys parts from.",
+    "columns": {
+      "id": "The supplier number.",
+      "name": "The company name.",
+      "lead_days": "The usual days from order to delivery."
+    }
+  }
+}

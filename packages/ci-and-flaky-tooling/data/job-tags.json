@@ -31,6 +31,7 @@
   "rollout-gate": "tools",
   "ap-controls": "tools",
   "enablement-trackers": "tools",
+  "schema-docs": "tools",
   "log-signature-grouper": "tools",
   "matrix-build-demo": "tools",
   "money-course": "browser",

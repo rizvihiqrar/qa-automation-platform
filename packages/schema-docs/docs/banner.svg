@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240" role="img" aria-labelledby="t d">
+  <title id="t">schema-docs</title>
+  <desc id="d">Reads a database read-only and writes a data dictionary with relationships and sample rows, then checks that the checked-in copy is still up to date.</desc>
+  <rect width="1280" height="240" rx="12" fill="#0f172a"/>
+  <rect x="0" y="228" width="1280" height="12" fill="#2563eb"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="80" y="50" width="70" height="40" rx="6"/>
+    <rect x="190" y="50" width="70" height="40" rx="6"/>
+    <rect x="135" y="140" width="70" height="40" rx="6"/>
+    <path d="M150 70h40M115 90l35 50M225 90l-35 50" stroke="#64748b"/>
+    <path d="M168 160l12 12 26-30" stroke="#f59e0b"/>
+  </g>
+  <text x="300" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#f8fafc">schema-docs</text>
+  <text x="302" y="162" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#cbd5e1">Write the data dictionary. Fail the build when it goes stale.</text>
+</svg>
