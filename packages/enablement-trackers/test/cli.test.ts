@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, test } from 'node:test';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execute, fsGuard, isEntryPoint, parseFlags, UsageError } from '../src/cli.ts';
 import { InputError } from '../src/validate.ts';
 import { aJson, CLI, j, ob, qJson, s, tempDir } from './helpers.ts';
@@ -129,21 +129,21 @@ describe('a stray quote in a CSV file', () => {
 });
 
 describe('started through a link', () => {
-  const link = (kind: 'file' | 'junction'): string | null => {
-    const d = tempDir();
-    const target = kind === 'file' ? CLI : path.dirname(CLI);
-    const at = path.join(d, kind === 'file' ? 'cli-link.ts' : 'src-link');
-    try { fs.symlinkSync(target, at, kind === 'file' ? 'file' : 'junction'); } catch { return null; }
-    return kind === 'file' ? at : path.join(at, 'cli.ts');
-  };
-  for (const kind of ['file', 'junction'] as const) {
-    test(`a ${kind} link to the command line still runs it (skipped if this machine will not create one)`, (t) => {
-      const at = link(kind);
-      if (at === null) { t.skip(`creating a ${kind} link is not permitted on this machine`); return; }
-      const r = spawnSync(process.execPath, [at, 'health', ...HEALTH], { encoding: 'utf8', cwd: tempDir() });
-      assert.equal(r.status, 1); assert.match(r.stdout, /FLAGGED/);
-    });
-  }
+  test('a directory link to the command line still runs it', () => {
+    const at = path.join(tempDir(), 'src-link');
+    // A junction needs no special rights on Windows, and an ordinary directory link works everywhere else. If even that is refused, say so instead of failing.
+    try { fs.symlinkSync(path.dirname(CLI), at, 'junction'); } catch (e) { assert.fail(`this machine refuses to make a directory link (${(e as NodeJS.ErrnoException).code}); the entry-point check cannot be tried through a link here`); }
+    const r = spawnSync(process.execPath, [path.join(at, 'cli.ts'), 'health', ...HEALTH], { encoding: 'utf8', cwd: tempDir() });
+    assert.equal(r.status, 1); assert.match(r.stdout, /FLAGGED/);
+  });
+  test('isEntryPoint: two different path strings that resolve to the same real file are the entry point', () => {
+    const url = pathToFileURL(path.resolve('real', 'cli.ts')).href;
+    const real = fileURLToPath(url);
+    const resolver = (p: string): string => { if (p === 'alias/cli.ts' || p === real) return 'REAL'; if (p === 'other/cli.ts') return 'OTHER'; throw new Error(`unexpected path ${p}`); };
+    assert.ok(isEntryPoint('alias/cli.ts', url, resolver));
+    assert.ok(!isEntryPoint('other/cli.ts', url, resolver), 'a different real file is not the entry point');
+    assert.ok(!isEntryPoint('missing/cli.ts', url, resolver), 'a path that cannot be resolved is not the entry point');
+  });
   test('isEntryPoint: the same file is the entry point', () => assert.ok(isEntryPoint(CLI, pathToFileURL(CLI).href)));
   test('isEntryPoint: a different file is not', () => assert.ok(!isEntryPoint(path.join(path.dirname(CLI), 'csv.ts'), pathToFileURL(CLI).href)));
   test('isEntryPoint: no argument or a missing file is not', () => { assert.ok(!isEntryPoint(undefined, pathToFileURL(CLI).href)); assert.ok(!isEntryPoint('no-such-file.ts', pathToFileURL(CLI).href)); });
