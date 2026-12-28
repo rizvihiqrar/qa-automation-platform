@@ -136,7 +136,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [matrix-build-demo](packages/matrix-build-demo) | Runs the same 99 tests across several Node versions and operating systems. | 99 |
 | [defect-report-linter](packages/defect-report-linter) | Checks bug reports for missing steps, results, severity and evidence, with 20 tests. | 20 |
 | [test-management-kit](packages/test-management-kit) | 52 test cases as plain data, sent to TestRail and Jira, each tested against a local mock. | 128 |
-| [import-checks](packages/import-checks) | Checks bulk-upload files against a column spec, writes the column docs and keeps them current; seeded problems found exactly. | 261 |
+| [import-checks](packages/import-checks) | Checks bulk-upload files against a column spec and writes the column docs from it; finds all 15 seeded problems. | 261 |
 | [log-signature-grouper](packages/log-signature-grouper) | Groups thousands of log errors into patterns and flags those new since last release; 15 tests. | 15 |
 | [exploratory-session-tracker](packages/exploratory-session-tracker) | Charters, timeboxes and tagged notes that turn exploratory sessions into a team debrief; 14 tests. | 14 |
 | [sentry-error-demo](packages/sentry-error-demo) | Reports a handled and an unhandled error to Sentry with the right release and no secrets; 29 checks send nothing. | 29 |
