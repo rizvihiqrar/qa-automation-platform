@@ -1,0 +1,21 @@
+{
+  "parts-charged.problems.tsv": [
+    { "row": 4, "column": "part", "rule": "required" },
+    { "row": 6, "column": "description", "rule": "maxLength" },
+    { "row": 8, "column": "cost", "rule": "number" },
+    { "row": 10, "column": "install date", "rule": "date" },
+    { "row": 12, "column": "cost code", "rule": "lookup" },
+    { "row": 14, "column": "quantity", "rule": "notZero" },
+    { "row": 16, "column": "serial", "rule": "unique" },
+    { "row": 18, "column": "type", "rule": "oneOf" },
+    { "row": 20, "column": "", "rule": "columns" },
+    { "row": 24, "column": "order number", "rule": "integer" }
+  ],
+  "weekly-timesheet.problems.csv": [
+    { "row": 4, "column": "hours", "rule": "max" },
+    { "row": 7, "column": "hours", "rule": "min" },
+    { "row": 10, "column": "date", "rule": "date" },
+    { "row": 12, "column": "pay code", "rule": "lookup" },
+    { "row": 14, "column": "job", "rule": "required" }
+  ]
+}
