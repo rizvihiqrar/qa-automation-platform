@@ -27,6 +27,7 @@
   "llm-judge-check": "ai",
   "import-checks": "tools",
   "shadow-compare": "tools",
+  "upload-audit": "tools",
   "log-signature-grouper": "tools",
   "matrix-build-demo": "tools",
   "money-course": "browser",

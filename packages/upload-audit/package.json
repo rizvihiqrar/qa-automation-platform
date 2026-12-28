@@ -1,0 +1,23 @@
+{
+  "name": "upload-audit",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A pack of read-only SQL checks that audits a made-up service company's uploaded work lines for gaps, late entries, duplicates, cost drift and charges on closed orders, plus a static usage dashboard",
+  "bin": {
+    "upload-audit": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=60000 \"test/*.test.ts\"",
+    "generate": "node src/cli.ts generate --db output/tasklane.db --force",
+    "audit": "node src/cli.ts run --db output/tasklane.db --out output",
+    "dashboard": "node src/cli.ts dashboard --in output",
+    "demo": "node src/demo.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}

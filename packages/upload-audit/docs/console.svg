@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="893" height="654" viewBox="0 0 893 654" role="img" aria-labelledby="t">
+  <title id="t">Console output of the demo: the Late Entries table with 5 rows, the Upload Gaps table with 3 days, then the summary of 20 problems in 6 checks.</title>
+  <rect width="893" height="654" rx="10" fill="#0f172a"/>
+  <rect width="893" height="26" rx="10" fill="#1e293b"/>
+  <g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14">
+  <text x="24" y="54" xml:space="preserve" fill="#94a3b8">$ npm run demo</text>
+  <text x="24" y="76" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="98" xml:space="preserve" fill="#f8fafc">Late Entries: 5 found. Lines typed in more than 5 days after their work order's work date.</text>
+  <text x="24" y="120" xml:space="preserve" fill="#38bdf8">line_id  work_order_id  work_date   entered_on  days_late  part_code  amount_cents</text>
+  <text x="24" y="142" xml:space="preserve" fill="#64748b">-------  -------------  ----------  ----------  ---------  ---------  ------------</text>
+  <text x="24" y="164" xml:space="preserve" fill="#e2e8f0">126      WO-1027        2026-01-12  2026-01-21  9          TST-24     9660</text>
+  <text x="24" y="186" xml:space="preserve" fill="#e2e8f0">211      WO-1047        2026-01-16  2026-02-04  19         IGN-HS     7560</text>
+  <text x="24" y="208" xml:space="preserve" fill="#e2e8f0">296      WO-1087        2026-01-29  2026-02-18  20         PMP-CD     10920</text>
+  <text x="24" y="230" xml:space="preserve" fill="#e2e8f0">304      WO-1127        2026-02-10  2026-02-19  9          CON-30     5040</text>
+  <text x="24" y="252" xml:space="preserve" fill="#e2e8f0">436      WO-1167        2026-02-25  2026-03-16  19         TST-24     9660</text>
+  <text x="24" y="274" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="296" xml:space="preserve" fill="#f8fafc">Upload Gaps: 3 found. Working days between the first and the last upload that have no upload at all.</text>
+  <text x="24" y="318" xml:space="preserve" fill="#38bdf8">day         weekday</text>
+  <text x="24" y="340" xml:space="preserve" fill="#64748b">----------  --------</text>
+  <text x="24" y="362" xml:space="preserve" fill="#e2e8f0">2026-01-22  Thursday</text>
+  <text x="24" y="384" xml:space="preserve" fill="#e2e8f0">2026-02-26  Thursday</text>
+  <text x="24" y="406" xml:space="preserve" fill="#e2e8f0">2026-03-19  Thursday</text>
+  <text x="24" y="428" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="450" xml:space="preserve" fill="#94a3b8">(the other four problem tables are left out of this picture)</text>
+  <text x="24" y="472" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="494" xml:space="preserve" fill="#f8fafc">Ran 8 queries: 20 problems in 6 of 6 problem checks.</text>
+  <text x="24" y="516" xml:space="preserve" fill="#cbd5e1">  closed-order-charges: 4</text>
+  <text x="24" y="538" xml:space="preserve" fill="#cbd5e1">  cost-drift: 2</text>
+  <text x="24" y="560" xml:space="preserve" fill="#cbd5e1">  duplicate-lines: 4</text>
+  <text x="24" y="582" xml:space="preserve" fill="#cbd5e1">  late-entries: 5</text>
+  <text x="24" y="604" xml:space="preserve" fill="#cbd5e1">  row-count-mismatch: 2</text>
+  <text x="24" y="626" xml:space="preserve" fill="#cbd5e1">  upload-gaps: 3</text>
+  </g>
+</svg>

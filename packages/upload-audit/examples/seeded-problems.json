@@ -1,0 +1,102 @@
+[
+  {
+    "query": "closed-order-charges",
+    "key": "105",
+    "what": "a line entered after its work order was closed"
+  },
+  {
+    "query": "closed-order-charges",
+    "key": "132",
+    "what": "a line entered after its work order was closed"
+  },
+  {
+    "query": "closed-order-charges",
+    "key": "225",
+    "what": "a line entered after its work order was closed"
+  },
+  {
+    "query": "closed-order-charges",
+    "key": "363",
+    "what": "a line entered after its work order was closed"
+  },
+  {
+    "query": "cost-drift",
+    "key": "CAP-45 2026-03",
+    "what": "CAP-45 costs about 25 percent over its baseline for all of March"
+  },
+  {
+    "query": "cost-drift",
+    "key": "REF-R4 2026-03",
+    "what": "REF-R4 costs about 25 percent over its baseline for all of March"
+  },
+  {
+    "query": "duplicate-lines",
+    "key": "116,117",
+    "what": "the same line twice in one upload"
+  },
+  {
+    "query": "duplicate-lines",
+    "key": "184,186",
+    "what": "the same line sent again in the next upload"
+  },
+  {
+    "query": "duplicate-lines",
+    "key": "286,288",
+    "what": "the same line sent again in the next upload"
+  },
+  {
+    "query": "duplicate-lines",
+    "key": "72,73",
+    "what": "the same line twice in one upload"
+  },
+  {
+    "query": "late-entries",
+    "key": "126",
+    "what": "a line entered 9 days after the work date"
+  },
+  {
+    "query": "late-entries",
+    "key": "211",
+    "what": "a line entered 19 days after the work date"
+  },
+  {
+    "query": "late-entries",
+    "key": "296",
+    "what": "a line entered 20 days after the work date"
+  },
+  {
+    "query": "late-entries",
+    "key": "304",
+    "what": "a line entered 9 days after the work date"
+  },
+  {
+    "query": "late-entries",
+    "key": "436",
+    "what": "a line entered 19 days after the work date"
+  },
+  {
+    "query": "row-count-mismatch",
+    "key": "lines-20260218.csv",
+    "what": "the file says 2 more rows than it holds"
+  },
+  {
+    "query": "row-count-mismatch",
+    "key": "lines-20260224.csv",
+    "what": "the file says 1 row fewer than it holds"
+  },
+  {
+    "query": "upload-gaps",
+    "key": "2026-01-22",
+    "what": "a working day with no upload (the lines for that day never arrived)"
+  },
+  {
+    "query": "upload-gaps",
+    "key": "2026-02-26",
+    "what": "a working day with no upload (the lines for that day never arrived)"
+  },
+  {
+    "query": "upload-gaps",
+    "key": "2026-03-19",
+    "what": "a working day with no upload (the lines for that day never arrived)"
+  }
+]
