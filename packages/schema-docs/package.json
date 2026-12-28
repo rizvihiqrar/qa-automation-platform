@@ -1,0 +1,20 @@
+{
+  "name": "schema-docs",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Reads a SQLite database read-only and writes a data dictionary (Markdown and one static page), lints the schema, and checks that the checked-in dictionary is still up to date",
+  "bin": {
+    "schema-docs": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=60000 \"test/*.test.ts\"",
+    "demo": "node src/demo.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}

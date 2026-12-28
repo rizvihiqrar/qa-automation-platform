@@ -43,6 +43,7 @@ export const PACKAGES = [
   'rollout-gate',
   'ap-controls',
   'enablement-trackers',
+  'schema-docs',
   // CI demos: plain JavaScript checked with checkJs (they exist to show CI patterns)
   'contract-testing-demo',
   'mutation-testing-demo',

@@ -1,0 +1,8 @@
+{
+  "mask": [
+    "email",
+    "customers.postal_code"
+  ],
+  "sample_rows": 3,
+  "max_cell_length": 40
+}

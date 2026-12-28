@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Data Dictionary: Spokeline Cycle Works</title>
+<style>
+:root{color-scheme:light dark;--bg:#f8fafc;--fg:#0f172a;--muted:#475569;--card:#ffffff;--line:#94a3b8;--accent:#1d4ed8;--flag-bg:#fef3c7;--flag-fg:#78350f}
+@media (prefers-color-scheme:dark){:root{--bg:#0f172a;--fg:#f1f5f9;--muted:#cbd5e1;--card:#1e293b;--line:#64748b;--accent:#7dd3fc;--flag-bg:#451a03;--flag-fg:#fde68a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:1.75rem;margin:16px 0 8px}h2{font-size:1.35rem;margin:32px 0 8px}h3{font-size:1.15rem;margin:0 0 8px;overflow-wrap:anywhere}h4{font-size:1rem;margin:16px 0 4px}
+a{color:var(--accent);text-decoration:underline}
+a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.status{padding:12px 16px;border:2px solid var(--line);border-radius:8px;background:var(--card)}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+nav a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+section.table{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin:16px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:var(--bg)}
+.flag{display:inline-block;padding:2px 8px;border:2px dashed var(--flag-fg);border-radius:6px;background:var(--flag-bg);color:var(--flag-fg);font-weight:600}
+.null{font-style:italic;color:var(--muted)}
+pre{overflow-x:auto;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+code{font-family:Consolas,Menlo,"DejaVu Sans Mono",monospace}
+ul.facts{padding-left:20px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Data Dictionary: Spokeline Cycle Works</h1>
+<p class="status" role="status">12 tables, 1 view, 55 columns, 11 foreign keys and 15 indexes. 51 of 55 columns have a description. Needs A Description: 4 columns and 1 table or view.</p>
+<h2>Overview</h2>
+<div class="scroll" role="region" aria-label="Tables and views" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">Columns</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><td><a href="#t0">audit_log</a></td><td>Table</td><td>4</td><td>A running log of who changed what in the shop system.</td></tr>
+<tr><td><a href="#t1">bikes</a></td><td>Table</td><td>5</td><td>A bike a customer has brought to the shop.</td></tr>
+<tr><td><a href="#t2">customers</a></td><td>Table</td><td>6</td><td>A person or household who uses the shop.</td></tr>
+<tr><td><a href="#t3">loyalty_cards</a></td><td>Table</td><td>3</td><td><span class="flag">Needs A Description</span></td></tr>
+<tr><td><a href="#t4">mechanics</a></td><td>Table</td><td>5</td><td>A member of the repair team.</td></tr>
+<tr><td><a href="#t5">open_orders</a></td><td>View</td><td>4</td><td>Repair orders that are still open, with the customer and bike.</td></tr>
+<tr><td><a href="#t6">order_line_notes</a></td><td>Table</td><td>4</td><td>A free-text note about one line of a repair order.</td></tr>
+<tr><td><a href="#t7">order_lines</a></td><td>Table</td><td>4</td><td>One part used on one repair order.</td></tr>
+<tr><td><a href="#t8">part_suppliers</a></td><td>Table</td><td>3</td><td>Which supplier sells which part, and at what price.</td></tr>
+<tr><td><a href="#t9">parts</a></td><td>Table</td><td>5</td><td>A part the shop stocks.</td></tr>
+<tr><td><a href="#t10">repair_orders</a></td><td>Table</td><td>7</td><td>A job to repair one bike.</td></tr>
+<tr><td><a href="#t11">shop_settings</a></td><td>Table</td><td>2</td><td>A few shop-wide settings, one per key.</td></tr>
+<tr><td><a href="#t12">suppliers</a></td><td>Table</td><td>3</td><td>A company the shop buys parts from.</td></tr>
+</tbody></table></div>
+<h2>Relationships</h2>
+<p>11 foreign keys, each shown as the child columns pointing at the parent columns.</p>
+<ul>
+<li>bikes (customer_id) -&gt; customers (id)</li>
+<li>loyalty_cards (customer_id) -&gt; customers (id)</li>
+<li>loyalty_cards (tier_id) -&gt; loyalty_tiers (id) (table is missing)</li>
+<li>mechanics (mentor_id) -&gt; mechanics (id)</li>
+<li>order_line_notes (order_id, line_no) -&gt; order_lines (order_id, line_no)</li>
+<li>order_lines (sku) -&gt; parts (sku)</li>
+<li>order_lines (order_id) -&gt; repair_orders (id)</li>
+<li>part_suppliers (sku) -&gt; parts (sku)</li>
+<li>part_suppliers (supplier_id) -&gt; suppliers (id)</li>
+<li>repair_orders (bike_id) -&gt; bikes (id)</li>
+<li>repair_orders (mechanic_id) -&gt; mechanics (id)</li>
+</ul>
+<p>The same relationships as a plain-text diagram, child to parent:</p>
+<pre><code>bikes -&gt; customers&#92;nloyalty_cards -&gt; customers&#92;nloyalty_cards -&gt; loyalty_tiers (table is missing)&#92;nmechanics -&gt; mechanics&#92;norder_line_notes -&gt; order_lines&#92;norder_lines -&gt; parts&#92;norder_lines -&gt; repair_orders&#92;npart_suppliers -&gt; parts&#92;npart_suppliers -&gt; suppliers&#92;nrepair_orders -&gt; bikes&#92;nrepair_orders -&gt; mechanics</code></pre>
+<h2>Tables</h2>
+<nav aria-label="Jump to a table"><ul>
+<li><a href="#t0">audit_log</a></li>
+<li><a href="#t1">bikes</a></li>
+<li><a href="#t2">customers</a></li>
+<li><a href="#t3">loyalty_cards</a></li>
+<li><a href="#t4">mechanics</a></li>
+<li><a href="#t5">open_orders</a></li>
+<li><a href="#t6">order_line_notes</a></li>
+<li><a href="#t7">order_lines</a></li>
+<li><a href="#t8">part_suppliers</a></li>
+<li><a href="#t9">parts</a></li>
+<li><a href="#t10">repair_orders</a></li>
+<li><a href="#t11">shop_settings</a></li>
+<li><a href="#t12">suppliers</a></li>
+</ul></nav>
+<section class="table" id="t0" aria-labelledby="t0-h">
+<h3 id="t0-h">audit_log</h3>
+<ul class="facts">
+<li>Description: A running log of who changed what in the shop system.</li>
+<li>Kind: Table</li>
+<li>Primary Key: (none)</li>
+</ul>
+<h4>Columns</h4>
+<div class="scroll" role="region" aria-label="Columns of audit_log" tabindex="0"><table><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Key</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><td>at</td><td>TEXT</td><td>Yes</td><td></td><td></td><td>When it happened, as a local date and time.</td></tr>
+<tr><td>actor</td><td>TEXT</td><td>Yes</td><td></td><td></td><td>The person who did it.</td></tr>
+<tr><td>action</td><td>TEXT</td><td>Yes</td><td></td><td></td><td>What they did, in a few words.</td></tr>
+<tr><td>note</td><td>TEXT</td><td>No</td><td></td><td></td><td><span class="flag">Needs A Description</span></td></tr>
+</tbody></table></div>
+<h4>Sample Rows</h4>
+<div class="scroll" role="region" aria-label="Sample rows of audit_log" tabindex="0"><table><thead><tr><th scope="col">at</th><th scope="col">actor</th><th scope="col">action</th><th scope="col">note</th></tr></thead><tbody>
+<tr><td>2026-12-10T09:15:00</td><td>Uma Reyes</td><td>price change</td><td>Checked with the owner.</td></tr>
+<tr><td>2026-12-11T09:46:00</td><td>Sasha Lund</td><td>close order</td><td><span class="null">NULL</span></td></tr>
+<tr><td>2026-12-12T09:25:00</td><td>Rowan Pike</td><td>price change</td><td><span class="null">NULL</span></td></tr>
+</tbody></table></div>
+<p>The first 3 rows. Text over 40 characters is cut and ends with an ellipsis. Masked columns show ***.</p>
+</section>
+<section class="table" id="t1" aria-labelledby="t1-h">
+<h3 id="t1-h">bikes</h3>
+<ul class="facts">
+<li>Description: A bike a customer has brought to the shop.</li>
+<li>Kind: Table</li>
+<li>Primary Key: id</li>
+</ul>
+<h4>Columns</h4>
+<div class="scroll" role="region" aria-label="Columns of bikes" tabindex="0"><table><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Key</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><td>id</td><td>INTEGER</td><td>No</td><td></td><td>Primary Key</td><td>The bike number.</td></tr>
+<tr><td>customer_id</td><td>INTEGER</td><td>Yes</td><td></td><td>Foreign Key</td><td>The customer who owns it.</td></tr>
+<tr><td>make</td><td>TEXT</td><td>Yes</td><td></td><td></td><td>The maker.</td></tr>
+<tr><td>model</td><td>TEXT</td><td>No</td><td></td><td></td><td>The model name, when known.</td></tr>
+<tr><td>frame_size</td><td>TEXT</td><td>No</td><td></td><td></td><td><span class="flag">Needs A Description</span></td></tr>
+</tbody></table></div>
+<h4>Foreign Keys</h4>
+<div class="scroll" role="region" aria-label="Foreign keys of bikes" tabindex="0"><table><thead><tr><th scope="col">Columns</th><th scope="col">References</th><th scope="col">On Update</th><th scope="col">On Delete</th></tr></thead><tbody>
+<tr><td>customer_id</td><td>customers (id)</td><td>NO ACTION</td><td>NO ACTION</td></tr>
+</tbody></table></div>
+<h4>Indexes</h4>
+<div class="scroll" role="region" aria-label="Indexes of bikes" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">Unique</th><th scope="col">Columns</th><th scope="col">Partial</th></tr></thead><tbody>
+<tr><td>idx_bikes_customer</td><td>index</td><td>No</td><td>customer_id</td><td>No</td></tr>
+</tbody></table></div>
+<h4>Sample Rows</h4>
+<div class="scroll" role="region" aria-label="Sample rows of bikes" tabindex="0"><table><thead><tr><th scope="col">id</th><th scope="col">customer_id</th><th scope="col">make</th><th scope="col">model</th><th scope="col">frame_size</th></tr></thead><tbody>
+<tr><td>1</td><td>5</td><td>Hartley</td><td><span class="null">NULL</span></td><td>L</td></tr>
+<tr><td>2</td><td>1</td><td>Quillon</td><td><span class="null">NULL</span></td><td>M</td></tr>
+<tr><td>3</td><td>17</td><td>Quillon</td><td>Gravel One</td><td>M</td></tr>
+</tbody></table></div>
+<p>The first 3 rows. Text over 40 characters is cut and ends with an ellipsis. Masked columns show ***.</p>
+</section>
+<section class="table" id="t2" aria-labelledby="t2-h">
+<h3 id="t2-h">customers</h3>
+<ul class="facts">
+<li>Description: A person or household who uses the shop.</li>
+<li>Kind: Table</li>
+<li>Primary Key: id</li>
+<li>Masked In Samples: email, postal_code</li>
+</ul>
+<h4>Columns</h4>
+<div class="scroll" role="region" aria-label="Columns of customers" tabindex="0"><table><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Key</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><td>id</td><td>INTEGER</td><td>No</td><td></td><td>Primary Key</td><td>The customer number.</td></tr>
+<tr><td>full_name</td><td>TEXT</td><td>Yes</td><td></td><td></td><td>The name as it appears on the receipt.</td></tr>
+<tr><td>email</td><td>TEXT</td><td>No</td><td></td><td></td><td>The address used for repair-ready messages.</td></tr>
+<tr><td>phone</td><td>TEXT</td><td>No</td><td></td><td></td><td>The best number to call.</td></tr>
+<tr><td>postal_code</td><td>TEXT</td><td>No</td><td></td><td></td><td>The home postal code.</td></tr>
+<tr><td>joined_on</td><td>TEXT</td><td>Yes</td><td>&#39;2024-01-01&#39;</td><td></td><td>The date the customer first came in.</td></tr>
+</tbody></table></div>
+<h4>Indexes</h4>
+<div class="scroll" role="region" aria-label="Indexes of customers" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">Unique</th><th scope="col">Columns</th><th scope="col">Partial</th></tr></thead><tbody>
+<tr><td>idx_customers_email</td><td>index</td><td>Yes</td><td>email</td><td>No</td></tr>
+</tbody></table></div>
+<h4>Sample Rows</h4>
+<div class="scroll" role="region" aria-label="Sample rows of customers" tabindex="0"><table><thead><tr><th scope="col">id</th><th scope="col">full_name</th><th scope="col">email</th><th scope="col">phone</th><th scope="col">postal_code</th><th scope="col">joined_on</th></tr></thead><tbody>
+<tr><td>1</td><td>Kit Everly</td><td>***</td><td>555-0114</td><td>***</td><td>2025-05-10</td></tr>
+<tr><td>2</td><td>Faye Garrow</td><td>***</td><td>555-0168</td><td>***</td><td>2025-02-16</td></tr>
+<tr><td>3</td><td>Ivo Holloway</td><td>***</td><td>555-0106</td><td>***</td><td>2025-02-10</td></tr>
+</tbody></table></div>
+<p>The first 3 rows. Text over 40 characters is cut and ends with an ellipsis. Masked columns show ***.</p>
+</section>
+<section class="table" id="t3" aria-labelledby="t3-h">
+<h3 id="t3-h">loyalty_cards</h3>
+<ul class="facts">
+<li>Description: <span class="flag">Needs A Description</span></li>
+<li>Kind: Table</li>
+<li>Primary Key: card_no</li>
+</ul>
+<h4>Columns</h4>
+<div class="scroll" role="region" aria-label="Columns of loyalty_cards" tabindex="0"><table><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Key</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><td>card_no</td><td>TEXT</td><td>No</td><td></td><td>Primary Key</td><td>The number printed on the card.</td></tr>
+<tr><td>customer_id</td><td>INTEGER</td><td>Yes</td><td></td><td>Foreign Key</td><td>The customer who holds it.</td></tr>
+<tr><td>tier_id</td><td>INTEGER</td><td>No</td><td></td><td>Foreign Key</td><td>The loyalty tier, when the card has one.</td></tr>
+</tbody></table></div>
+<h4>Foreign Keys</h4>
+<div class="scroll" role="region" aria-label="Foreign keys of loyalty_cards" tabindex="0"><table><thead><tr><th scope="col">Columns</th><th scope="col">References</th><th scope="col">On Update</th><th scope="col">On Delete</th></tr></thead><tbody>
+<tr><td>tier_id</td><td>loyalty_tiers (id) (table is missing)</td><td>NO ACTION</td><td>NO ACTION</td></tr>
+<tr><td>customer_id</td><td>customers (id)</td><td>NO ACTION</td><td>NO ACTION</td></tr>
+</tbody></table></div>
+<h4>Indexes</h4>
+<div class="scroll" role="region" aria-label="Indexes of loyalty_cards" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">Unique</th><th scope="col">Columns</th><th scope="col">Partial</th></tr></thead><tbody>
+<tr><td>idx_loyalty_cards_tier</td><td>index</td><td>No</td><td>tier_id</td><td>No</td></tr>
+<tr><td>idx_loyalty_cards_customer</td><td>index</td><td>No</td><td>customer_id</td><td>No</td></tr>
+<tr><td>sqlite_autoindex_loyalty_cards_1</td><td>primary key</td><td>Yes</td><td>card_no</td><td>No</td></tr>
+</tbody></table></div>
+<h4>Sample Rows</h4>
+<div class="scroll" role="region" aria-label="Sample rows of loyalty_cards" tabindex="0"><table><thead><tr><th scope="col">card_no</th><th scope="col">customer_id</th><th scope="col">tier_id</th></tr></thead><tbody>
+<tr><td>LC-1001</td><td>1</td><td>1</td></tr>
+<tr><td>LC-1002</td><td>2</td><td><span class="null">NULL</span></td></tr>
+<tr><td>LC-1003</td><td>3</td><td>2</td></tr>
+</tbody></table></div>
+<p>The first 3 rows. Text over 40 characters is cut and ends with an ellipsis. Masked columns show ***.</p>
+</section>
+<section class="table" id="t4" aria-labelledby="t4-h">
+<h3 id="t4-h">mechanics</h3>
+<ul class="facts">
+<li>Description: A member of the repair team.</li>
+<li>Kind: Table</li>
+<li>Primary Key: id</li>
+</ul>
+<h4>Columns</h4>
+<div class="scroll" role="region" aria-label="Columns of mechanics" tabindex="0"><table><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Key</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><td>id</td><td>INTEGER</td><td>No</td><td></td><td>Primary Key</td><td>The mechanic number.</td></tr>
+<tr><td>name</td><td>TEXT</td><td>Yes</td><td></td><td></td><td>The full name.</td></tr>
+<tr><td>nickname</td><td>TEXT</td><td>No</td><td></td><td></td><td><span class="flag">Needs A Description</span></td></tr>
+<tr><td>birthday</td><td>TEXT</td><td>No</td><td></td><td></td><td>The date of birth, used for the team calendar.</td></tr>
+<tr><td>mentor_id</td><td>INTEGER</td><td>No</td><td></td><td>Foreign Key</td><td>The mechanic who trains this one, if any.</td></tr>
+</tbody></table></div>
+<h4>Foreign Keys</h4>
+<div class="scroll" role="region" aria-label="Foreign keys of mechanics" tabindex="0"><table><thead><tr><th scope="col">Columns</th><th scope="col">References</th><th scope="col">On Update</th><th scope="col">On Delete</th></tr></thead><tbody>
+<tr><td>mentor_id</td><td>mechanics (id)</td><td>NO ACTION</td><td>NO ACTION</td></tr>
+</tbody></table></div>
+<h4>Indexes</h4>
+<div class="scroll" role="region" aria-label="Indexes of mechanics" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">Unique</th><th scope="col">Columns</th><th scope="col">Partial</th></tr></thead><tbody>
+<tr><td>idx_mechanics_mentor</td><td>index</td><td>No</td><td>mentor_id</td><td>No</td></tr>
+<tr><td>sqlite_autoindex_mechanics_1</td><td>unique constraint</td><td>Yes</td><td>name</td><td>No</td></tr>
+</tbody></table></div>
+<h4>Sample Rows</h4>
+<div class="scroll" role="region" aria-label="Sample rows of mechanics" tabindex="0"><table><thead><tr><th scope="col">id</th><th scope="col">name</th><th scope="col">nickname</th><th scope="col">birthday</th><th scope="col">mentor_id</th></tr></thead><tbody>
+<tr><td>1</td><td>Rowan Pike</td><td><span class="null">NULL</span></td><td>1985-03-12</td><td><span class="null">NULL</span></td></tr>
+<tr><td>2</td><td>Sasha Lund</td><td>sasha</td><td>1995-08-17</td><td>1</td></tr>
+<tr><td>3</td><td>Tomas Vale</td><td>tomas</td><td>1999-09-14</td><td>1</td></tr>
+</tbody></table></div>
+<p>The first 3 rows. Text over 40 characters is cut and ends with an ellipsis. Masked columns show ***.</p>
+</section>
+<section class="table" id="t5" aria-labelledby="t5-h">
+<h3 id="t5-h">open_orders</h3>
+<ul class="facts">
+<li>Description: Repair orders that are still open, with the customer and bike.</li>
+<li>Kind: View</li>
+</ul>
+<h4>Columns</h4>
+<div class="scroll" role="region" aria-label="Columns of open_orders" tabindex="0"><table><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Key</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><td>order_id</td><td>INTEGER</td><td>No</td><td></td><td></td><td>The repair order number.</td></tr>
+<tr><td>customer</td><td>TEXT</td><td>No</td><td></td><td></td><td>The customer name.</td></tr>
+<tr><td>bike_make</td><td>TEXT</td><td>No</td><td></td><td></td><td>The maker of the bike.</td></tr>
+<tr><td>opened_on</td><td>TEXT</td><td>No</td><td></td><td></td><td>The date the order was opened.</td></tr>
+</tbody></table></div>
+<h4>Sample Rows</h4>
+<div class="scroll" role="region" aria-label="Sample rows of open_orders" tabindex="0"><table><thead><tr><th scope="col">order_id</th><th scope="col">customer</th><th scope="col">bike_make</th><th scope="col">opened_on</th></tr></thead><tbody>
+<tr><td>5</td><td>Nia Holloway</td><td>Quillon</td><td>2026-11-22</td></tr>
+<tr><td>9</td><td>Elio Fenwick</td><td>Quillon</td><td>2026-10-12</td></tr>
+<tr><td>10</td><td>Nia Fenwick</td><td>Marlowe</td><td>2026-11-28</td></tr>
+</tbody></table></div>
+<p>The first 3 rows. Text over 40 characters is cut and ends with an ellipsis. Masked columns show ***.</p>
+</section>
+<section class="table" id="t6" aria-labelledby="t6-h">
+<h3 id="t6-h">order_line_notes</h3>
+<ul class="facts">
+<li>Description: A free-text note about one line of a repair order.</li>
+<li>Kind: Table</li>
+<li>Primary Key: id</li>
+</ul>
+<h4>Columns</h4>
+<div class="scroll" role="region" aria-label="Columns of order_line_notes" tabindex="0"><table><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Key</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><td>id</td><td>INTEGER</td><td>No</td><td></td><td>Primary Key</td><td>The note number.</td></tr>
+<tr><td>order_id</td><td>INTEGER</td><td>Yes</td><td></td><td>Foreign Key</td><td>The repair order the line belongs to.</td></tr>
+<tr><td>line_no</td><td>INTEGER</td><td>Yes</td><td></td><td>Foreign Key</td><td>The line the note is about.</td></tr>
+<tr><td>note</td><td>TEXT</td><td>Yes</td><td></td><td></td><td>The note text.</td></tr>
+</tbody></table></div>
+<h4>Foreign Keys</h4>
+<div class="scroll" role="region" aria-label="Foreign keys of order_line_notes" tabindex="0"><table><thead><tr><th scope="col">Columns</th><th scope="col">References</th><th scope="col">On Update</th><th scope="col">On Delete</th></tr></thead><tbody>
+<tr><td>order_id, line_no</td><td>order_lines (order_id, line_no)</td><td>NO ACTION</td><td>NO ACTION</td></tr>
+</tbody></table></div>
+<h4>Indexes</h4>
+<div class="scroll" role="region" aria-label="Indexes of order_line_notes" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">Unique</th><th scope="col">Columns</th><th scope="col">Partial</th></tr></thead><tbody>
+<tr><td>idx_order_line_notes_line</td><td>index</td><td>No</td><td>order_id, line_no</td><td>No</td></tr>
+</tbody></table></div>
+<h4>Sample Rows</h4>
+<div class="scroll" role="region" aria-label="Sample rows of order_line_notes" tabindex="0"><table><thead><tr><th scope="col">id</th><th scope="col">order_id</th><th scope="col">line_no</th><th scope="col">note</th></tr></thead><tbody>
+<tr><td>1</td><td>5</td><td>1</td><td>Customer supplied this part.</td></tr>
+<tr><td>2</td><td>10</td><td>1</td><td>Customer supplied this part.</td></tr>
+<tr><td>3</td><td>15</td><td>1</td><td>Customer supplied this part.</td></tr>
+</tbody></table></div>
+<p>The first 3 rows. Text over 40 characters is cut and ends with an ellipsis. Masked columns show ***.</p>
+</section>
+<section class="table" id="t7" aria-labelledby="t7-h">
+<h3 id="t7-h">order_lines</h3>
+<ul class="facts">
+<li>Description: One part used on one repair order.</li>
+<li>Kind: Table</li>
+<li>Primary Key: order_id, line_no</li>
+</ul>
+<h4>Columns</h4>
+<div class="scroll" role="region" aria-label="Columns of order_lines" tabindex="0"><table><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Key</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><td>order_id</td><td>INTEGER</td><td>Yes</td><td></td><td>Primary Key (1 of 2), Foreign Key</td><td>The repair order.</td></tr>
+<tr><td>line_no</td><td>INTEGER</td><td>Yes</td><td></td><td>Primary Key (2 of 2)</td><td>The line number within the order.</td></tr>
+<tr><td>sku</td><td>TEXT</td><td>Yes</td><td></td><td>Foreign Key</td><td>The part used.</td></tr>
+<tr><td>qty</td><td>INTEGER</td><td>Yes</td><td>1</td><td></td><td>How many were used.</td></tr>
+</tbody></table></div>
+<h4>Foreign Keys</h4>
+<div class="scroll" role="region" aria-label="Foreign keys of order_lines" tabindex="0"><table><thead><tr><th scope="col">Columns</th><th scope="col">References</th><th scope="col">On Update</th><th scope="col">On Delete</th></tr></thead><tbody>
+<tr><td>sku</td><td>parts (sku)</td><td>NO ACTION</td><td>NO ACTION</td></tr>
+<tr><td>order_id</td><td>repair_orders (id)</td><td>NO ACTION</td><td>NO ACTION</td></tr>
+</tbody></table></div>
+<h4>Indexes</h4>
+<div class="scroll" role="region" aria-label="Indexes of order_lines" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">Unique</th><th scope="col">Columns</th><th scope="col">Partial</th></tr></thead><tbody>
+<tr><td>idx_order_lines_sku</td><td>index</td><td>No</td><td>sku</td><td>No</td></tr>
+<tr><td>sqlite_autoindex_order_lines_1</td><td>primary key</td><td>Yes</td><td>order_id, line_no</td><td>No</td></tr>
+</tbody></table></div>
+<h4>Sample Rows</h4>
+<div class="scroll" role="region" aria-label="Sample rows of order_lines" tabindex="0"><table><thead><tr><th scope="col">order_id</th><th scope="col">line_no</th><th scope="col">sku</th><th scope="col">qty</th></tr></thead><tbody>
+<tr><td>1</td><td>1</td><td>P-108</td><td>1</td></tr>
+<tr><td>1</td><td>2</td><td>P-101</td><td>3</td></tr>
+<tr><td>2</td><td>1</td><td>P-111</td><td>3</td></tr>
+</tbody></table></div>
+<p>The first 3 rows. Text over 40 characters is cut and ends with an ellipsis. Masked columns show ***.</p>
+</section>
+<section class="table" id="t8" aria-labelledby="t8-h">
+<h3 id="t8-h">part_suppliers</h3>
+<ul class="facts">
+<li>Description: Which supplier sells which part, and at what price.</li>
+<li>Kind: Table</li>
+<li>Primary Key: sku, supplier_id</li>
+</ul>
+<h4>Columns</h4>
+<div class="scroll" role="region" aria-label="Columns of part_suppliers" tabindex="0"><table><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Key</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><td>sku</td><td>TEXT</td><td>Yes</td><td></td><td>Primary Key (1 of 2), Foreign Key</td><td>The part.</td></tr>
+<tr><td>supplier_id</td><td>INTEGER</td><td>Yes</td><td></td><td>Primary Key (2 of 2), Foreign Key</td><td>The supplier.</td></tr>
+<tr><td>price</td><td>REAL</td><td>No</td><td></td><td></td><td>The price per unit in dollars.</td></tr>
+</tbody></table></div>
+<h4>Foreign Keys</h4>
+<div class="scroll" role="region" aria-label="Foreign keys of part_suppliers" tabindex="0"><table><thead><tr><th scope="col">Columns</th><th scope="col">References</th><th scope="col">On Update</th><th scope="col">On Delete</th></tr></thead><tbody>
+<tr><td>supplier_id</td><td>suppliers (id)</td><td>NO ACTION</td><td>NO ACTION</td></tr>
+<tr><td>sku</td><td>parts (sku)</td><td>NO ACTION</td><td>NO ACTION</td></tr>
+</tbody></table></div>
+<h4>Indexes</h4>
+<div class="scroll" role="region" aria-label="Indexes of part_suppliers" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">Unique</th><th scope="col">Columns</th><th scope="col">Partial</th></tr></thead><tbody>
+<tr><td>idx_part_suppliers_supplier</td><td>index</td><td>No</td><td>supplier_id</td><td>No</td></tr>
+<tr><td>sqlite_autoindex_part_suppliers_1</td><td>primary key</td><td>Yes</td><td>sku, supplier_id</td><td>No</td></tr>
+</tbody></table></div>
+<h4>Sample Rows</h4>
+<div class="scroll" role="region" aria-label="Sample rows of part_suppliers" tabindex="0"><table><thead><tr><th scope="col">sku</th><th scope="col">supplier_id</th><th scope="col">price</th></tr></thead><tbody>
+<tr><td>P-100</td><td>1</td><td>38.92</td></tr>
+<tr><td>P-100</td><td>2</td><td>34.36</td></tr>
+<tr><td>P-101</td><td>1</td><td>4.07</td></tr>
+</tbody></table></div>
+<p>The first 3 rows. Text over 40 characters is cut and ends with an ellipsis. Masked columns show ***.</p>
+</section>
+<section class="table" id="t9" aria-labelledby="t9-h">
+<h3 id="t9-h">parts</h3>
+<ul class="facts">
+<li>Description: A part the shop stocks.</li>
+<li>Kind: Table</li>
+<li>Primary Key: sku</li>
+</ul>
+<h4>Columns</h4>
+<div class="scroll" role="region" aria-label="Columns of parts" tabindex="0"><table><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Key</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><td>sku</td><td>TEXT</td><td>No</td><td></td><td>Primary Key</td><td>The stock code.</td></tr>
+<tr><td>name</td><td>TEXT</td><td>Yes</td><td></td><td></td><td>What the part is.</td></tr>
+<tr><td>unit_cost</td><td>REAL</td><td>Yes</td><td></td><td></td><td>What the shop pays for one, in dollars.</td></tr>
+<tr><td>bin_location</td><td>TEXT</td><td>No</td><td></td><td></td><td><span class="flag">Needs A Description</span></td></tr>
+<tr><td>active</td><td>INTEGER</td><td>Yes</td><td>1</td><td></td><td>1 when the part is still sold, 0 when it is retired.</td></tr>
+</tbody></table></div>
+<h4>Indexes</h4>
+<div class="scroll" role="region" aria-label="Indexes of parts" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">Unique</th><th scope="col">Columns</th><th scope="col">Partial</th></tr></thead><tbody>
+<tr><td>sqlite_autoindex_parts_1</td><td>primary key</td><td>Yes</td><td>sku</td><td>No</td></tr>
+</tbody></table></div>
+<h4>Sample Rows</h4>
+<div class="scroll" role="region" aria-label="Sample rows of parts" tabindex="0"><table><thead><tr><th scope="col">sku</th><th scope="col">name</th><th scope="col">unit_cost</th><th scope="col">bin_location</th><th scope="col">active</th></tr></thead><tbody>
+<tr><td>P-100</td><td>Inner tube</td><td>77.22</td><td><span class="null">NULL</span></td><td>1</td></tr>
+<tr><td>P-101</td><td>Brake pad set</td><td>18.31</td><td>B4</td><td>1</td></tr>
+<tr><td>P-102</td><td>Chain</td><td>59.59</td><td>B1</td><td>1</td></tr>
+</tbody></table></div>
+<p>The first 3 rows. Text over 40 characters is cut and ends with an ellipsis. Masked columns show ***.</p>
+</section>
+<section class="table" id="t10" aria-labelledby="t10-h">
+<h3 id="t10-h">repair_orders</h3>
+<ul class="facts">
+<li>Description: A job to repair one bike.</li>
+<li>Kind: Table</li>
+<li>Primary Key: id</li>
+</ul>
+<h4>Columns</h4>
+<div class="scroll" role="region" aria-label="Columns of repair_orders" tabindex="0"><table><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Key</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><td>id</td><td>INTEGER</td><td>No</td><td></td><td>Primary Key</td><td>The repair order number.</td></tr>
+<tr><td>bike_id</td><td>INTEGER</td><td>Yes</td><td></td><td>Foreign Key</td><td>The bike being repaired.</td></tr>
+<tr><td>mechanic_id</td><td>INTEGER</td><td>No</td><td></td><td>Foreign Key</td><td>The mechanic assigned, if any.</td></tr>
+<tr><td>opened_on</td><td>TEXT</td><td>Yes</td><td></td><td></td><td>The date the order was opened.</td></tr>
+<tr><td>status</td><td>TEXT</td><td>Yes</td><td>&#39;open&#39;</td><td></td><td>open, waiting or done.</td></tr>
+<tr><td>odometer_km</td><td>INTEGER</td><td>No</td><td></td><td></td><td>The distance the bike has gone, in kilometres, when the customer knows it.</td></tr>
+<tr><td>notes</td><td>TEXT</td><td>No</td><td></td><td></td><td>Anything the mechanic wants to remember.</td></tr>
+</tbody></table></div>
+<h4>Foreign Keys</h4>
+<div class="scroll" role="region" aria-label="Foreign keys of repair_orders" tabindex="0"><table><thead><tr><th scope="col">Columns</th><th scope="col">References</th><th scope="col">On Update</th><th scope="col">On Delete</th></tr></thead><tbody>
+<tr><td>mechanic_id</td><td>mechanics (id)</td><td>NO ACTION</td><td>NO ACTION</td></tr>
+<tr><td>bike_id</td><td>bikes (id)</td><td>NO ACTION</td><td>NO ACTION</td></tr>
+</tbody></table></div>
+<h4>Indexes</h4>
+<div class="scroll" role="region" aria-label="Indexes of repair_orders" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">Unique</th><th scope="col">Columns</th><th scope="col">Partial</th></tr></thead><tbody>
+<tr><td>idx_repair_orders_mechanic</td><td>index</td><td>No</td><td>mechanic_id</td><td>No</td></tr>
+</tbody></table></div>
+<h4>Sample Rows</h4>
+<div class="scroll" role="region" aria-label="Sample rows of repair_orders" tabindex="0"><table><thead><tr><th scope="col">id</th><th scope="col">bike_id</th><th scope="col">mechanic_id</th><th scope="col">opened_on</th><th scope="col">status</th><th scope="col">odometer_km</th><th scope="col">notes</th></tr></thead><tbody>
+<tr><td>1</td><td>26</td><td>1</td><td>2026-10-26</td><td>done</td><td>5025</td><td><span class="null">NULL</span></td></tr>
+<tr><td>2</td><td>4</td><td>3</td><td>2026-12-26</td><td>done</td><td>4462</td><td>Rear brake rubbing; pads replaced and ca…</td></tr>
+<tr><td>3</td><td>10</td><td>1</td><td>2026-11-15</td><td>waiting</td><td>7994</td><td>Customer reports a creak under load.</td></tr>
+</tbody></table></div>
+<p>The first 3 rows. Text over 40 characters is cut and ends with an ellipsis. Masked columns show ***.</p>
+</section>
+<section class="table" id="t11" aria-labelledby="t11-h">
+<h3 id="t11-h">shop_settings</h3>
+<ul class="facts">
+<li>Description: A few shop-wide settings, one per key.</li>
+<li>Kind: Table, Without Rowid, Strict</li>
+<li>Primary Key: key</li>
+</ul>
+<h4>Columns</h4>
+<div class="scroll" role="region" aria-label="Columns of shop_settings" tabindex="0"><table><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Key</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><td>key</td><td>TEXT</td><td>Yes</td><td></td><td>Primary Key</td><td>The name of the setting.</td></tr>
+<tr><td>value</td><td>TEXT</td><td>Yes</td><td></td><td></td><td>Its value, as text.</td></tr>
+</tbody></table></div>
+<h4>Indexes</h4>
+<div class="scroll" role="region" aria-label="Indexes of shop_settings" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">Unique</th><th scope="col">Columns</th><th scope="col">Partial</th></tr></thead><tbody>
+<tr><td>sqlite_autoindex_shop_settings_1</td><td>primary key</td><td>Yes</td><td>key</td><td>No</td></tr>
+</tbody></table></div>
+<h4>Sample Rows</h4>
+<div class="scroll" role="region" aria-label="Sample rows of shop_settings" tabindex="0"><table><thead><tr><th scope="col">key</th><th scope="col">value</th></tr></thead><tbody>
+<tr><td>currency</td><td>CAD</td></tr>
+<tr><td>opening_hours</td><td>09:00-18:00</td></tr>
+<tr><td>tax_rate</td><td>0.13</td></tr>
+</tbody></table></div>
+<p>The first 3 rows. Text over 40 characters is cut and ends with an ellipsis. Masked columns show ***.</p>
+</section>
+<section class="table" id="t12" aria-labelledby="t12-h">
+<h3 id="t12-h">suppliers</h3>
+<ul class="facts">
+<li>Description: A company the shop buys parts from.</li>
+<li>Kind: Table</li>
+<li>Primary Key: id</li>
+</ul>
+<h4>Columns</h4>
+<div class="scroll" role="region" aria-label="Columns of suppliers" tabindex="0"><table><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Key</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><td>id</td><td>INTEGER</td><td>No</td><td></td><td>Primary Key</td><td>The supplier number.</td></tr>
+<tr><td>name</td><td>TEXT</td><td>Yes</td><td></td><td></td><td>The company name.</td></tr>
+<tr><td>lead_days</td><td>INTEGER</td><td>Yes</td><td>7</td><td></td><td>The usual days from order to delivery.</td></tr>
+</tbody></table></div>
+<h4>Sample Rows</h4>
+<div class="scroll" role="region" aria-label="Sample rows of suppliers" tabindex="0"><table><thead><tr><th scope="col">id</th><th scope="col">name</th><th scope="col">lead_days</th></tr></thead><tbody>
+<tr><td>1</td><td>Northgate Cycle Supply</td><td>13</td></tr>
+<tr><td>2</td><td>Riverbend Components</td><td>13</td></tr>
+<tr><td>3</td><td>Oakhill Wholesale</td><td>9</td></tr>
+</tbody></table></div>
+<p>The first 3 rows. Text over 40 characters is cut and ends with an ellipsis. Masked columns show ***.</p>
+</section>
+</main>
+</body>
+</html>

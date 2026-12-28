@@ -1,0 +1,163 @@
+[
+  {
+    "command": "lint",
+    "kind": "problem",
+    "rule": "no-primary-key",
+    "key": "audit_log",
+    "what": "a log table with no primary key"
+  },
+  {
+    "command": "lint",
+    "kind": "problem",
+    "rule": "foreign-key-without-index",
+    "key": "repair_orders.bike_id",
+    "what": "a foreign key whose column has no index"
+  },
+  {
+    "command": "lint",
+    "kind": "problem",
+    "rule": "foreign-key-to-missing-table",
+    "key": "loyalty_cards.tier_id",
+    "what": "a foreign key to loyalty_tiers, which does not exist"
+  },
+  {
+    "command": "lint",
+    "kind": "problem",
+    "rule": "undocumented-table",
+    "key": "loyalty_cards",
+    "what": "a table with no description"
+  },
+  {
+    "command": "lint",
+    "kind": "problem",
+    "rule": "undocumented-column",
+    "key": "audit_log.note",
+    "what": "a column with no description"
+  },
+  {
+    "command": "lint",
+    "kind": "problem",
+    "rule": "undocumented-column",
+    "key": "bikes.frame_size",
+    "what": "a column with no description"
+  },
+  {
+    "command": "lint",
+    "kind": "problem",
+    "rule": "undocumented-column",
+    "key": "mechanics.nickname",
+    "what": "a column with no description"
+  },
+  {
+    "command": "lint",
+    "kind": "problem",
+    "rule": "undocumented-column",
+    "key": "parts.bin_location",
+    "what": "a column with no description"
+  },
+  {
+    "command": "lint",
+    "kind": "problem",
+    "rule": "unmasked-sensitive-column",
+    "key": "customers.phone",
+    "what": "a phone number the mask list forgot, so it shows in sample rows"
+  },
+  {
+    "command": "lint",
+    "kind": "problem",
+    "rule": "unmasked-sensitive-column",
+    "key": "mechanics.birthday",
+    "what": "a date of birth the mask list forgot"
+  },
+  {
+    "command": "lint",
+    "kind": "problem",
+    "rule": "stale-description",
+    "key": "bikes.colour_code",
+    "what": "a description for a column that was dropped"
+  },
+  {
+    "command": "lint",
+    "kind": "boundary",
+    "rule": "foreign-key-without-index",
+    "key": "order_lines.order_id",
+    "what": "covered by the first column of the primary key, so it needs no index of its own"
+  },
+  {
+    "command": "lint",
+    "kind": "boundary",
+    "rule": "foreign-key-without-index",
+    "key": "order_line_notes.order_id,line_no",
+    "what": "a two-column foreign key covered by a two-column index"
+  },
+  {
+    "command": "lint",
+    "kind": "boundary",
+    "rule": "foreign-key-without-index",
+    "key": "mechanics.mentor_id",
+    "what": "a foreign key to its own table, indexed"
+  },
+  {
+    "command": "lint",
+    "kind": "boundary",
+    "rule": "no-primary-key",
+    "key": "part_suppliers",
+    "what": "a composite primary key counts as a primary key"
+  },
+  {
+    "command": "lint",
+    "kind": "boundary",
+    "rule": "no-primary-key",
+    "key": "open_orders",
+    "what": "a view has no primary key and is not asked for one"
+  },
+  {
+    "command": "lint",
+    "kind": "boundary",
+    "rule": "unmasked-sensitive-column",
+    "key": "customers.email",
+    "what": "on the mask list, so not reported"
+  },
+  {
+    "command": "lint",
+    "kind": "boundary",
+    "rule": "no-primary-key",
+    "key": "shop_settings",
+    "what": "a WITHOUT ROWID table always has a primary key"
+  },
+  {
+    "command": "check",
+    "kind": "problem",
+    "rule": "table-added",
+    "key": "loyalty_cards",
+    "what": "a table in the database that the checked-in dictionary does not have"
+  },
+  {
+    "command": "check",
+    "kind": "problem",
+    "rule": "column-renamed",
+    "key": "repair_orders / Columns / odometer_km",
+    "what": "the checked-in dictionary still calls this column odometer"
+  },
+  {
+    "command": "check",
+    "kind": "problem",
+    "rule": "column-changed",
+    "key": "parts / Columns / unit_cost",
+    "what": "the checked-in dictionary says the type is TEXT; it is REAL"
+  },
+  {
+    "command": "check",
+    "kind": "problem",
+    "rule": "index-removed",
+    "key": "parts / Indexes / idx_parts_bin",
+    "what": "the checked-in dictionary lists an index that was dropped"
+  },
+  {
+    "command": "check",
+    "kind": "problem",
+    "rule": "description-now-missing",
+    "key": "mechanics / Columns / nickname",
+    "what": "the checked-in dictionary has a description that the descriptions file no longer has"
+  }
+]
