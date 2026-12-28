@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1026" height="538" viewBox="0 0 1026 538" role="img" aria-labelledby="t">
+  <title id="t">Console output of the demo: six seeded scenarios with their outcomes, then the table for the error spike that rolls back at 25%.</title>
+  <rect width="1026" height="538" rx="10" fill="#0f172a"/>
+  <rect width="1026" height="26" rx="10" fill="#1e293b"/>
+  <g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14">
+  <text x="24" y="54" xml:space="preserve" fill="#94a3b8">$ npm run demo</text>
+  <text x="24" y="76" xml:space="preserve" fill="#38bdf8">Scenario                         Outcome      Where               Check</text>
+  <text x="24" y="98" xml:space="preserve" fill="#38bdf8">-------------------------------  -----------  ------------------  -----------</text>
+  <text x="24" y="120" xml:space="preserve" fill="#e2e8f0">clean-rollout                    completed    reached 100%        as expected</text>
+  <text x="24" y="142" xml:space="preserve" fill="#e2e8f0">error-spike-at-25                rolled-back  rolled back at 25%  as expected</text>
+  <text x="24" y="164" xml:space="preserve" fill="#e2e8f0">slow-requests-at-50              rolled-back  rolled back at 50%  as expected</text>
+  <text x="24" y="186" xml:space="preserve" fill="#e2e8f0">too-little-traffic-at-5          held         held at 5%          as expected</text>
+  <text x="24" y="208" xml:space="preserve" fill="#e2e8f0">exactly-at-limit-then-one-over   rolled-back  rolled back at 50%  as expected</text>
+  <text x="24" y="230" xml:space="preserve" fill="#e2e8f0">recovery-does-not-undo-rollback  rolled-back  rolled back at 25%  as expected</text>
+  <text x="24" y="252" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="274" xml:space="preserve" fill="#f8fafc">Scenario error-spike-at-25:</text>
+  <text x="24" y="296" xml:space="preserve" fill="#38bdf8">Stage  Requests  Errors   Slow       p95     Decision     Why</text>
+  <text x="24" y="318" xml:space="preserve" fill="#38bdf8">-----  --------  -------  ---------  ------  -----------  ---------------------------------------------------------</text>
+  <text x="24" y="340" xml:space="preserve" fill="#e2e8f0">5%     200       2 (1%)   3 (1.5%)   397 ms  CONTINUE     all 4 gates passed with 200 requests</text>
+  <text x="24" y="362" xml:space="preserve" fill="#fca5a5">25%    1000      60 (6%)  16 (1.6%)  395 ms  ROLLBACK     error rate 6% is above the limit 2% (60 of 1000 requests)</text>
+  <text x="24" y="384" xml:space="preserve" fill="#e2e8f0">50%    -         -        -          -       NOT REACHED  not reached: the rollout was rolled back at 25%</text>
+  <text x="24" y="406" xml:space="preserve" fill="#e2e8f0">100%   -         -        -          -       NOT REACHED  not reached: the rollout was rolled back at 25%</text>
+  <text x="24" y="428" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="450" xml:space="preserve" fill="#f8fafc">Lantern Freight Tracking API 2.8.0: ROLLED-BACK. New version carries 0% of the traffic.</text>
+  <text x="24" y="472" xml:space="preserve" fill="#f8fafc">Automatic rollback at 25%: gate maxErrorRate, saw 0.06, limit 0.02.</text>
+  <text x="24" y="494" xml:space="preserve" fill="#f8fafc">Traffic is back to 100% on the previous version and 0% on the new one. No later stage can start.</text>
+  <text x="24" y="516" xml:space="preserve" fill="#e2e8f0">2 observations for later stages were ignored.</text>
+  </g>
+</svg>
