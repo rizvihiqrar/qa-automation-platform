@@ -208,11 +208,11 @@ export function execute(argv: string[]): Outcome {
   }
 }
 
-/** True when this file is the one being run, even if it was started through a symbolic link or a junction. */
-export function isEntryPoint(argv1: string | undefined, moduleUrl: string): boolean {
+/** True when this file is the one being run, even if it was started through a symbolic link or a junction. The third argument is only for tests (it stands in for the real-path lookup). */
+export function isEntryPoint(argv1: string | undefined, moduleUrl: string, realPath: (p: string) => string = fs.realpathSync): boolean {
   if (argv1 === undefined) return false;
   try {
-    return fs.realpathSync(argv1) === fs.realpathSync(fileURLToPath(moduleUrl));
+    return realPath(argv1) === realPath(fileURLToPath(moduleUrl));
   } catch {
     return false;
   }

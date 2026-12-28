@@ -222,7 +222,7 @@ cd packages/enablement-trackers && npm ci && npm test
 | dates | The year range is not enforced when a date is read | 14 |
 | dates | A date can step past the last supported day | 6 |
 | dates | The business-day count runs one day too far | 4 |
-| command line | The entry-point check ignores symbolic links and junctions | 1 |
+| command line | The entry-point check ignores symbolic links and junctions | 2 |
 | csv | Text after a closing quote is accepted | 3 |
 | csv | A quote in the middle of an unquoted value is accepted | 2 |
 | console | Long middle columns are cut again | 3 |
