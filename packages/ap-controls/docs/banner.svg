@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240" role="img" aria-labelledby="t d">
+  <title id="t">ap-controls</title>
+  <desc id="d">Two read-only accounts payable checks: a three-way match of purchase orders, receipts and invoices, and a vendor compliance gate.</desc>
+  <rect width="1280" height="240" rx="12" fill="#0f172a"/>
+  <rect x="0" y="228" width="1280" height="12" fill="#2563eb"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="90" y="52" width="48" height="64" rx="6"/>
+    <rect x="150" y="52" width="48" height="64" rx="6"/>
+    <rect x="210" y="52" width="48" height="64" rx="6"/>
+    <path d="M100 76h28M100 92h20M160 76h28M160 92h20M220 76h28M220 92h20"/>
+    <path d="M114 150h120" stroke="#64748b"/>
+    <path d="M152 170l18 18 40-44" stroke="#f59e0b"/>
+  </g>
+  <text x="300" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#f8fafc">ap-controls</text>
+  <text x="302" y="162" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#cbd5e1">Match the order, the receipt and the invoice. Hold the vendor who is not covered.</text>
+</svg>

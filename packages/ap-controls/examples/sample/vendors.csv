@@ -1,0 +1,13 @@
+vendor_id,name,insurance_expiry,waiver_status,on_hold
+V101,Northfield Bearings Ltd,2026-08-30,none,no
+V102,Maple Ridge Fasteners,2027-01-26,none,no
+V103,Cedar Hollow Packaging,2026-10-10,none,no
+V104,Tidewater Filters,2026-05-01,none,no
+V105,Lakeshore Gaskets,2026-02-19,approved,no
+V106,Pinecrest Cable Co.,2026-03-19,none,no
+V107,Brightwater Tools,2026-03-31,none,no
+V108,Foxglove Hose and Fitting,,none,no
+V109,Granite Bay Lubricants,2026-03-28,pending,no
+V110,Willow Creek Seals,2026-12-26,none,yes
+V111,Stonebridge Valves,2026-04-30,none,no
+V112,Copperfield Hardware,2026-09-17,none,no

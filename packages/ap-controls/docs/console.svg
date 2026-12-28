@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="732" viewBox="0 0 1100 732" role="img" aria-labelledby="t">
+  <title id="t">Console output of the demo: the exceptions table, the vendors held from payment, and the payment that would go to a held vendor.</title>
+  <rect width="1100" height="732" rx="10" fill="#0f172a"/>
+  <rect width="1100" height="26" rx="10" fill="#1e293b"/>
+  <g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14">
+  <text x="24" y="54" xml:space="preserve" fill="#94a3b8">$ npm run check</text>
+  <text x="24" y="76" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="98" xml:space="preserve" fill="#f8fafc">EXCEPTION: 7</text>
+  <text x="24" y="120" xml:space="preserve" fill="#38bdf8">invoice    vendor  po-line    ordered  received  invoiced  amount    diff  why</text>
+  <text x="24" y="142" xml:space="preserve" fill="#64748b">---------  ------  ---------  -------  --------  --------  --------  ----  ----------------------------------------...</text>
+  <text x="24" y="164" xml:space="preserve" fill="#e2e8f0">INV-20017  V101    PO-5101-1  39       0         39        20473.83  0.00  invoiced but not received: 39 units invo...</text>
+  <text x="24" y="186" xml:space="preserve" fill="#e2e8f0">INV-20018  V102    PO-5102-1  53       53        53        48517.26  1.59  price 915.42 is 0.03 over the PO price 9...</text>
+  <text x="24" y="208" xml:space="preserve" fill="#e2e8f0">INV-20019  V103    PO-5103-1  58       58        60        53351.40  0.00  quantity over ordered: 60 invoiced in to...</text>
+  <text x="24" y="230" xml:space="preserve" fill="#e2e8f0">INV-20020  V104    PO-5104-1  8        8         8         1852.88   0.00  duplicate invoice: INV-20020 for PO PO-5...</text>
+  <text x="24" y="252" xml:space="preserve" fill="#94a3b8">(more rows left out of this picture)</text>
+  <text x="24" y="274" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="296" xml:space="preserve" fill="#f8fafc">Three-way match: 29 lines, 20 matched, 2 partial, 7 exceptions.</text>
+  <text x="24" y="318" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="340" xml:space="preserve" fill="#f8fafc">HELD: 6</text>
+  <text x="24" y="362" xml:space="preserve" fill="#38bdf8">vendor  name                      insurance   waiver   why</text>
+  <text x="24" y="384" xml:space="preserve" fill="#64748b">------  ------------------------  ----------  -------  ---------------------------------------------------------------</text>
+  <text x="24" y="406" xml:space="preserve" fill="#e2e8f0">V106    Pinecrest Cable Co.       2026-03-19  none     insurance expired on 2026-03-19, 12 days before 2026-03-31; ...</text>
+  <text x="24" y="428" xml:space="preserve" fill="#e2e8f0">V107    Brightwater Tools         2026-03-31  none     insurance expires on 2026-03-31, today (the warning window i...</text>
+  <text x="24" y="450" xml:space="preserve" fill="#e2e8f0">V108    Foxglove Hose and Fit...  (blank)     none     insurance expiry date is blank; there is no waiver</text>
+  <text x="24" y="472" xml:space="preserve" fill="#e2e8f0">V109    Granite Bay Lubricants    2026-03-28  pending  insurance expired on 2026-03-28, 3 days before 2026-03-31; t...</text>
+  <text x="24" y="494" xml:space="preserve" fill="#e2e8f0">V110    Willow Creek Seals        2026-12-26  none     already flagged on hold in the vendor list</text>
+  <text x="24" y="516" xml:space="preserve" fill="#e2e8f0">V111    Stonebridge Valves        2026-04-30  none     insurance expires on 2026-04-30, in 30 days (the warning win...</text>
+  <text x="24" y="538" xml:space="preserve" fill="#f8fafc">Vendor gate as of 2026-03-31 (warning window 30 days): 12 vendors, 6 held, 6 clear.</text>
+  <text x="24" y="560" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="582" xml:space="preserve" fill="#f8fafc">PAYMENTS TO HELD VENDORS: 1</text>
+  <text x="24" y="604" xml:space="preserve" fill="#38bdf8">vendor  invoice    po-line    match    amount  why</text>
+  <text x="24" y="626" xml:space="preserve" fill="#64748b">------  ---------  ---------  -------  ------  -----------------------------------------------------------------------</text>
+  <text x="24" y="648" xml:space="preserve" fill="#e2e8f0">V106    INV-20027  PO-5110-1  MATCHED  996.90  pay would go to a held vendor: insurance expired on 2026-03-19, 12 d...</text>
+  <text x="24" y="670" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="692" xml:space="preserve" fill="#f8fafc">Combined: 1 invoice line would pay a held vendor, 996.90 in total.</text>
+  </g>
+</svg>
