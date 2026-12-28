@@ -78,7 +78,7 @@ export function renderHtml(d: Dictionary): string {
   out.push(grid('Tables and views', ['Name', 'Kind', 'Columns', 'Description'], d.tables.map((t, i) => [`<a href="#t${i}">${h(t.name)}</a>`, t.kind === 'view' ? 'View' : 'Table', String(t.columns.length), desc(t.description)])));
   out.push('<h2>Relationships</h2>');
   if (d.relationships.length === 0) out.push('<p>No foreign keys are declared.</p>');
-  else out.push(`<p>${plural(d.relationships.length, 'foreign key')}, each shown as the child columns pointing at the parent columns.</p>`, '<ul>', ...d.relationships.map((r) => `<li>${h(describeRelationship(r))}</li>`), '</ul>', '<p>The same relationships as a plain-text diagram, child to parent:</p>', `<pre><code>${h(diagramLines(d.relationships).map(visible).join('\n'))}</code></pre>`);
+  else out.push(`<p>${plural(d.relationships.length, 'foreign key')}, each shown as the child columns pointing at the parent columns.</p>`, '<ul>', ...d.relationships.map((r) => `<li>${h(describeRelationship(r))}</li>`), '</ul>', '<p>The same relationships as a plain-text diagram, child to parent:</p>', `<pre tabindex="0" role="region" aria-label="Relationship diagram"><code>${h(diagramLines(d.relationships).map(visible).join('\n'))}</code></pre>`);
   out.push('<h2>Tables</h2>');
   if (d.tables.length === 0) out.push('<p>The database has no tables or views.</p>');
   else out.push('<nav aria-label="Jump to a table"><ul>', ...d.tables.map((t, i) => `<li><a href="#t${i}">${h(t.name)}</a></li>`), '</ul></nav>');

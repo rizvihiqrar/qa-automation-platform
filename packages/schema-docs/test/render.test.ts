@@ -150,7 +150,7 @@ describe('the HTML page', () => {
   test('scrolling tables are focusable regions with a name', () => assert.match(html, /<div class="scroll" role="region" aria-label="Columns of customers" tabindex="0">/));
   test('lists the relationship and the diagram', () => {
     assert.match(html, /<li>orders \(customer_id\) -&gt; customers \(id\)<\/li>/);
-    assert.match(html, /<pre><code>orders -&gt; customers<\/code><\/pre>/);
+    assert.match(html, /<pre tabindex="0" role="region" aria-label="Relationship diagram"><code>orders -&gt; customers<\/code><\/pre>/);
   });
   test('shows NULL in italics', () => assert.match(html, /<span class="null">NULL<\/span>/));
   test('is the same every time', () => assert.equal(page(SHOP, { descriptions: SHOP_DESC, title: 'Shop' }), html));
