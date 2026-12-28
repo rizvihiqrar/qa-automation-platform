@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding Path And Skills Tracker</title>
+<style>:root{--bg:#f7f8fa;--fg:#1b1f27;--muted:#4a5160;--card:#fff;--line:#c4c9d4;--accent:#1d4ed8;--bad:#9b1c1c;--badbg:#fdecec;--ok:#14633a;--okbg:#e6f4ea;--warn:#7a4b00;--warnbg:#fff3d6;--focus:#1d4ed8}
+@media (prefers-color-scheme:dark){:root{--bg:#121316;--fg:#ececf1;--muted:#b4b7c4;--card:#1d1f26;--line:#3b3e4a;--accent:#8ab4f8;--bad:#f2b8b5;--badbg:#3a1f1f;--ok:#7fd99a;--okbg:#17301f;--warn:#f5d58a;--warnbg:#3a2f12;--focus:#8ab4f8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,Segoe UI,Helvetica,Arial,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px}h1{font-size:1.7rem;margin:.4em 0 .1em}h2{font-size:1.25rem;margin:1.6em 0 .5em}h3{font-size:1.05rem;margin:1em 0 .3em}
+.sub{color:var(--muted);margin:0 0 .8em}nav{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+a{color:var(--accent)}nav a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:8px 14px;border:2px solid var(--accent);border-radius:8px;text-decoration:none;font-weight:600}nav a[aria-current=page]{background:var(--accent);color:var(--bg)}
+a:focus-visible,button:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.status{padding:10px 14px;border-radius:8px;border:2px solid var(--line);background:var(--card);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}.card b{display:block;font-size:1.6rem}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--bg)}
+.tag{display:inline-block;padding:1px 8px;border-radius:6px;border:1px solid currentColor;font-weight:600;white-space:nowrap}.tag.bad{color:var(--bad);background:var(--badbg)}.tag.ok{color:var(--ok);background:var(--okbg)}.tag.warn{color:var(--warn);background:var(--warnbg)}.tag.plain{color:var(--muted)}
+.bar{display:inline-block;width:120px;height:10px;border:1px solid var(--line);border-radius:5px;vertical-align:middle;margin-right:8px;overflow:hidden}.bar span{display:block;height:100%;background:var(--accent)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.filters button{min-height:44px;min-width:44px;padding:8px 14px;border:2px solid var(--accent);border-radius:8px;background:transparent;color:var(--fg);font:inherit;font-weight:600;cursor:pointer}.filters button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+details{margin:8px 0}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+ol.chain li{margin:.4em 0}.banner{padding:12px 14px;border-radius:8px;border:2px solid currentColor;font-weight:700}.banner.bad{color:var(--bad);background:var(--badbg)}.banner.ok{color:var(--ok);background:var(--okbg)}
+.card h2 a{display:inline-flex;align-items:center;min-height:44px}
+footer{margin:2em 0 1em;color:var(--muted);font-size:.9rem}</style>
+</head>
+<body>
+<main>
+<h1>Onboarding Path And Skills Tracker</h1>
+<p class="sub">Tamarack Row Goods</p>
+<nav aria-label="Pages"><a href="index.html">Overview</a><a href="onboarding.html" aria-current="page">Onboarding Tracker</a><a href="close.html">Month-End Close</a><a href="health.html">Process Health Check</a></nav>
+<p class="status" id="status" role="status">7 people, 34% of path steps done on average, 2 people below a skill target, 8 findings.</p>
+<div class="filters" id="filters" role="group" aria-label="Filter rows"><button type="button" data-filter="all" aria-pressed="true">All People</button><button type="button" data-filter="gaps" aria-pressed="false">People With Gaps</button></div>
+<div class="cards"><div class="card"><b>7</b>People</div><div class="card"><b>34%</b>Average Steps Done</div><div class="card"><b>2</b>People With Gaps</div><div class="card"><b>8</b>Findings</div></div>
+<h2>Progress Per Person</h2>
+<div class="scroll" role="region" aria-label="Progress per person" tabindex="0"><table><thead><tr><th scope="col">Person</th><th scope="col">Role</th><th scope="col">Path Progress</th><th scope="col">Skill Gaps</th></tr></thead><tbody>
+<tr data-tags="clear"><th scope="row">Callum Reid <small>(P-01)</small></th><td>Support Agent</td><td><span class="bar" aria-hidden="true"><span style="width:57%"></span></span>4 of 7 steps done (57%), 1 in progress</td><td><span class="tag ok">No Gaps</span></td></tr>
+<tr data-tags="clear"><th scope="row">Omar Haddad <small>(P-02)</small></th><td>Support Agent</td><td><span class="bar" aria-hidden="true"><span style="width:29%"></span></span>2 of 7 steps done (29%), 1 in progress</td><td><span class="tag ok">No Gaps</span></td></tr>
+<tr data-tags="gaps"><th scope="row">Dana Okafor <small>(P-03)</small></th><td>Support Agent</td><td><span class="bar" aria-hidden="true"><span style="width:29%"></span></span>2 of 7 steps done (29%)</td><td><span class="tag bad">Gap: ticket-triage 1 of 2</span></td></tr>
+<tr data-tags="clear"><th scope="row">Zara Whitfield <small>(P-04)</small></th><td>Warehouse Associate</td><td><span class="bar" aria-hidden="true"><span style="width:40%"></span></span>2 of 5 steps done (40%), 1 in progress</td><td><span class="tag ok">No Gaps</span></td></tr>
+<tr data-tags="gaps"><th scope="row">Isla Brennan <small>(P-05)</small></th><td>Support Agent</td><td><span class="bar" aria-hidden="true"><span style="width:14%"></span></span>1 of 7 steps done (14%)</td><td><span class="tag bad">Gap: refund-policy 0 of 2 (not rated)</span></td></tr>
+<tr data-tags="clear"><th scope="row">Sofia Lindqvist <small>(P-06)</small></th><td>Billing Clerk</td><td><span class="bar" aria-hidden="true"><span style="width:50%"></span></span>2 of 4 steps done (50%), 1 in progress</td><td><span class="tag ok">No Gaps</span></td></tr>
+<tr data-tags="clear"><th scope="row">Kenji Aoki <small>(P-07)</small></th><td>Warehouse Associate</td><td><span class="bar" aria-hidden="true"><span style="width:20%"></span></span>1 of 5 steps done (20%)</td><td><span class="tag ok">No Gaps</span></td></tr>
+</tbody></table></div>
+<h2>Skills Matrix</h2><p class="sub">Each cell is the current level and the target for the role. Levels run from 0 (new) to 3 (can teach it).</p>
+<div class="scroll" role="region" aria-label="Skills matrix" tabindex="0"><table><thead><tr><th scope="col">Person</th><th scope="col">Ticket Triage</th><th scope="col">Refund Policy</th><th scope="col">Pick And Pack</th><th scope="col">Label Printing</th><th scope="col">Invoice Entry</th><th scope="col">Month-End Basics</th></tr></thead><tbody>
+<tr><th scope="row">Callum Reid <small>(support-agent)</small></th><td>2 of 2 <span class="tag ok">Meets Target</span></td><td>2 of 2 <span class="tag ok">Meets Target</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td></tr>
+<tr><th scope="row">Omar Haddad <small>(support-agent)</small></th><td>2 of 2 <span class="tag ok">Meets Target</span></td><td>3 of 2 <span class="tag ok">Meets Target</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td></tr>
+<tr><th scope="row">Dana Okafor <small>(support-agent)</small></th><td>1 of 2 <span class="tag bad">Gap</span></td><td>2 of 2 <span class="tag ok">Meets Target</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td></tr>
+<tr><th scope="row">Zara Whitfield <small>(warehouse-associate)</small></th><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td>3 of 2 <span class="tag ok">Meets Target</span></td><td>2 of 1 <span class="tag ok">Meets Target</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td></tr>
+<tr><th scope="row">Isla Brennan <small>(support-agent)</small></th><td>3 of 2 <span class="tag ok">Meets Target</span></td><td>0 of 2 <span class="tag bad">Gap</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td></tr>
+<tr><th scope="row">Sofia Lindqvist <small>(billing-clerk)</small></th><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td>2 of 2 <span class="tag ok">Meets Target</span></td><td>1 of 1 <span class="tag ok">Meets Target</span></td></tr>
+<tr><th scope="row">Kenji Aoki <small>(warehouse-associate)</small></th><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td>2 of 2 <span class="tag ok">Meets Target</span></td><td>1 of 1 <span class="tag ok">Meets Target</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td></tr>
+</tbody></table></div>
+<h2>Check-In Plan</h2>
+<div class="scroll" role="region" aria-label="Check-in plan" tabindex="0"><table><thead><tr><th scope="col">Role</th><th scope="col">Day 1</th><th scope="col">Day 7</th><th scope="col">Day 30</th><th scope="col">Day 60</th><th scope="col">Day 90</th></tr></thead><tbody>
+<tr><th scope="row">Support Agent</th><td><span class="tag ok">Planned</span></td><td><span class="tag ok">Planned</span></td><td><span class="tag ok">Planned</span></td><td><span class="tag ok">Planned</span></td><td><span class="tag ok">Planned</span></td></tr>
+<tr><th scope="row">Warehouse Associate</th><td><span class="tag ok">Planned</span></td><td><span class="tag ok">Planned</span></td><td><span class="tag ok">Planned</span></td><td><span class="tag ok">Planned</span></td><td><span class="tag bad">Missing</span></td></tr>
+<tr><th scope="row">Billing Clerk</th><td><span class="tag ok">Planned</span></td><td><span class="tag ok">Planned</span></td><td><span class="tag ok">Planned</span></td><td><span class="tag bad">Missing</span></td><td><span class="tag ok">Planned</span></td></tr>
+</tbody></table></div>
+<h2>Learning Paths</h2>
+<details><summary>Support Agent Path (7 steps)</summary><div class="scroll" role="region" aria-label="Support Agent path" tabindex="0"><table><thead><tr><th scope="col">Step</th><th scope="col">Title</th><th scope="col">Owner</th><th scope="col">Due Day</th></tr></thead><tbody>
+<tr><th scope="row">S-SUP-01</th><td>Welcome And Accounts Setup</td><td>Liam Castellano</td><td>1</td></tr>
+<tr><th scope="row">S-SUP-02</th><td>Read The Support Handbook</td><td>Liam Castellano</td><td>3</td></tr>
+<tr><th scope="row">S-SUP-03</th><td>Shadow Three Live Chats</td><td>Elena Voss</td><td>3</td></tr>
+<tr><th scope="row">S-SUP-04</th><td>Triage Practice Queue</td><td><span class="tag bad">No Owner</span></td><td>7</td></tr>
+<tr><th scope="row">S-SUP-05</th><td>Refund Policy Quiz</td><td>Liam Castellano</td><td>10</td></tr>
+<tr><th scope="row">S-SUP-06</th><td>Handle Tickets With Review</td><td>Elena Voss</td><td>30</td></tr>
+<tr><th scope="row">S-SUP-07</th><td>Escalation Walkthrough</td><td>Liam Castellano</td><td>5</td></tr>
+</tbody></table></div></details>
+<details><summary>Warehouse Associate Path (6 steps)</summary><div class="scroll" role="region" aria-label="Warehouse Associate path" tabindex="0"><table><thead><tr><th scope="col">Step</th><th scope="col">Title</th><th scope="col">Owner</th><th scope="col">Due Day</th></tr></thead><tbody>
+<tr><th scope="row">S-WH-01</th><td>Safety Induction</td><td>Amara Osei</td><td>1</td></tr>
+<tr><th scope="row">S-WH-02</th><td>Scanner Training</td><td>Amara Osei</td><td>2</td></tr>
+<tr><th scope="row">S-WH-02</th><td>Label Printer Training</td><td>Elena Voss</td><td>3</td></tr>
+<tr><th scope="row">S-WH-03</th><td>Pick And Pack Shadowing</td><td>Elena Voss</td><td>7</td></tr>
+<tr><th scope="row">S-WH-04</th><td>Solo Pick Shift</td><td>Amara Osei</td><td>5</td></tr>
+<tr><th scope="row">S-WH-05</th><td>Cycle Count Practice</td><td>Elena Voss</td><td>30</td></tr>
+</tbody></table></div></details>
+<details><summary>Billing Clerk Path (4 steps)</summary><div class="scroll" role="region" aria-label="Billing Clerk path" tabindex="0"><table><thead><tr><th scope="col">Step</th><th scope="col">Title</th><th scope="col">Owner</th><th scope="col">Due Day</th></tr></thead><tbody>
+<tr><th scope="row">S-BIL-01</th><td>Finance Systems Access</td><td>Amara Osei</td><td>1</td></tr>
+<tr><th scope="row">S-BIL-02</th><td>Invoice Entry Practice</td><td>Liam Castellano</td><td>5</td></tr>
+<tr><th scope="row">S-BIL-03</th><td>Credit Note Walkthrough</td><td>Liam Castellano</td><td>14</td></tr>
+<tr><th scope="row">S-BIL-04</th><td>Month-End Shadowing</td><td>Amara Osei</td><td>30</td></tr>
+</tbody></table></div></details>
+<h2>Findings</h2><div class="scroll" role="region" aria-label="Findings" tabindex="0"><table><thead><tr><th scope="col">Rule</th><th scope="col">Where</th><th scope="col">What Is Wrong</th></tr></thead><tbody>
+<tr><th scope="row">missing-owner</th><td>S-SUP-04</td><td>Step S-SUP-04 &quot;Triage Practice Queue&quot; on the support-agent path has no owner.</td></tr>
+<tr><th scope="row">due-out-of-order</th><td>S-SUP-07</td><td>Step S-SUP-07 is due on day 5, but the step before it on the support-agent path, S-SUP-06, is due on day 30.</td></tr>
+<tr><th scope="row">due-out-of-order</th><td>S-WH-04</td><td>Step S-WH-04 is due on day 5, but the step before it on the warehouse-associate path, S-WH-03, is due on day 7.</td></tr>
+<tr><th scope="row">duplicate-step-id</th><td>S-WH-02</td><td>The step id S-WH-02 is used 2 times (warehouse-associate).</td></tr>
+<tr><th scope="row">missing-checkin</th><td>warehouse-associate 90</td><td>The warehouse-associate path has no check-in on day 90.</td></tr>
+<tr><th scope="row">missing-checkin</th><td>billing-clerk 60</td><td>The billing-clerk path has no check-in on day 60.</td></tr>
+<tr><th scope="row">skill-gap</th><td>P-03 ticket-triage</td><td>Dana Okafor (P-03) is at level 1 for ticket-triage; the support-agent target is 2.</td></tr>
+<tr><th scope="row">skill-gap</th><td>P-05 refund-policy</td><td>Isla Brennan (P-05) is at level 0 (not rated) for refund-policy; the support-agent target is 2.</td></tr>
+</tbody></table></div>
+<footer>Made-up data. Generated by enablement-trackers. This page loads nothing from the network.</footer>
+</main>
+<script>(function(){var g=document.getElementById('filters');if(!g)return;var rows=[].slice.call(document.querySelectorAll('[data-tags]'));var s=document.getElementById('status');var base=s.textContent;var btns=[].slice.call(g.querySelectorAll('button'));
+function show(f,b){var n=0;rows.forEach(function(r){var ok=f==='all'||(' '+r.getAttribute('data-tags')+' ').indexOf(' '+f+' ')>=0;r.hidden=!ok;if(ok)n++});btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});s.textContent=f==='all'?base:'Showing '+n+' of '+rows.length+' rows: '+b.textContent+'.'}
+btns.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-filter'),b)})})})();</script>
+</body>
+</html>

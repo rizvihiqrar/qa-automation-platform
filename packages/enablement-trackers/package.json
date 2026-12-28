@@ -1,0 +1,22 @@
+{
+  "name": "enablement-trackers",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Three small trackers for an enablement or operations team, run on plain files with made-up data: an onboarding path and skills tracker, a month-end close checklist and a process health check",
+  "bin": {
+    "enablement-trackers": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=60000 \"test/*.test.ts\"",
+    "check": "node src/cli.ts all --onboarding examples/sample/onboarding.json --tasks examples/sample/close-tasks.csv --calendar examples/sample/close-calendar.json --questions examples/sample/health-questions.json --answers examples/sample/health-answers.json --as-of 2027-01-08",
+    "report": "node src/cli.ts all --onboarding examples/sample/onboarding.json --tasks examples/sample/close-tasks.csv --calendar examples/sample/close-calendar.json --questions examples/sample/health-questions.json --answers examples/sample/health-answers.json --as-of 2027-01-08 --out examples/report",
+    "demo": "node src/demo.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "company": "Tamarack Row Goods",
+  "close_start": "2026-12-29",
+  "signoff": "C-20",
+  "holidays": [
+    {
+      "date": "2026-12-31",
+      "name": "Lantern Eve"
+    },
+    {
+      "date": "2027-01-01",
+      "name": "Founders Day"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Process Health Check",
+  "questions": [
+    {
+      "id": "Q-1",
+      "text": "Is every step of the process written down where the team can find it?",
+      "means_if_no": "New people learn the process by asking around, and the answers differ.",
+      "next_step": "Write the steps in one page and put the link in the team channel."
+    },
+    {
+      "id": "Q-2",
+      "text": "Does one named person own the process?",
+      "means_if_no": "Nobody decides when the process changes, so problems wait.",
+      "next_step": "Name one owner and write the name at the top of the process page."
+    },
+    {
+      "id": "Q-3",
+      "text": "Can a new person do the process within their first month?",
+      "means_if_no": "The process depends on knowledge that is not shared.",
+      "next_step": "Pick one task and write a short training note for it this week."
+    },
+    {
+      "id": "Q-4",
+      "text": "Do you measure how long the process takes?",
+      "means_if_no": "Nobody can say whether it is getting better or worse.",
+      "next_step": "Write down the start and end time of the next 10 runs."
+    },
+    {
+      "id": "Q-5",
+      "text": "Do mistakes get written down with their cause?",
+      "means_if_no": "The same mistakes come back because nothing is learned from them.",
+      "next_step": "Start a short list of mistakes with one line on the cause of each."
+    },
+    {
+      "id": "Q-6",
+      "text": "Is there a backup person for each step?",
+      "means_if_no": "One absence stops the process.",
+      "next_step": "Name a backup for the step with the fewest people who can do it."
+    },
+    {
+      "id": "Q-7",
+      "text": "Do you review the process at least once a year?",
+      "means_if_no": "The process drifts away from how the work is really done.",
+      "next_step": "Put a yearly review in the calendar with the owner and two others."
+    },
+    {
+      "id": "Q-8",
+      "text": "Do the people who use the output say it is useful?",
+      "means_if_no": "The work may be going to waste, or to the wrong people.",
+      "next_step": "Ask two users what they do with the output and what is missing."
+    }
+  ]
+}

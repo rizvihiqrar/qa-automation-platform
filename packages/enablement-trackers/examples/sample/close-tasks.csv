@@ -1,0 +1,21 @@
+id,name,owner,due_day,depends_on,status
+C-09,Review Intercompany B,Callum Reid,7,C-08,todo
+C-13,Prepare Tax Provisions,Isla Brennan,9,C-05,todo
+C-02,Cut Off Purchases Ledger,Omar Haddad,1,,done
+C-17,Draft Management Report,Callum Reid,10,C-12,todo
+C-19,Hold Close Review Meeting,Isla Brennan,11,C-17;C-18;C-16,todo
+C-20,Controller Sign-Off,Callum Reid,12,C-19,todo
+C-12,Review Receivables Aging,Isla Brennan,9,C-11,todo
+C-10,Review Prepaid Schedule,Omar Haddad,7,C-03,todo
+C-01,Cut Off Sales Ledger,Callum Reid,1,,done
+C-08,Review Intercompany A,Callum Reid,7,C-09,todo
+C-07,Accrue Utilities,Zara Whitfield,6,C-04,doing
+C-04,Post Depreciation,Zara Whitfield,2,C-02,done
+C-14,Prepare Fixed Asset Roll,Zara Whitfield,9,C-99,todo
+C-16,Check Expense Accruals,Omar Haddad,8,C-15,todo
+C-03,Post Payroll Journal,Isla Brennan,2,C-01,done
+C-15,Review Payables Aging,Dana Okafor,9,,todo
+C-05,Reconcile Bank Accounts,Dana Okafor,4,C-03,todo
+C-18,Write Variance Commentary,Omar Haddad,10,C-13;C-14,todo
+C-06,Reconcile Inventory Count,,8,C-04,todo
+C-11,Reconcile Receivables,Dana Okafor,10,C-07,todo

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240" role="img" aria-labelledby="t d">
+  <title id="t">enablement-trackers</title>
+  <desc id="d">Three small trackers for an enablement or operations team: an onboarding path and skills tracker, a month-end close checklist and a process health check.</desc>
+  <rect width="1280" height="240" rx="12" fill="#0f172a"/>
+  <rect x="0" y="228" width="1280" height="12" fill="#0d9488"/>
+  <g fill="none" stroke="#5eead4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="90" y="48" width="56" height="72" rx="6"/>
+    <path d="M104 72l8 8 14-16M104 100l8 8 14-16"/>
+    <path d="M168 120V80M194 120V56M220 120V92M246 120V68" stroke="#f59e0b"/>
+    <path d="M90 156h170" stroke="#64748b"/>
+    <path d="M110 186l16 16 36-38" stroke="#5eead4"/>
+  </g>
+  <text x="300" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#f8fafc">enablement-trackers</text>
+  <text x="302" y="162" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#cbd5e1">Onboarding paths, the month-end close and a process health check, on plain files.</text>
+</svg>
