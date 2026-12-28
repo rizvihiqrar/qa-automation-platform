@@ -1,3 +1,4 @@
 examples/sample/**/*.md -text
 examples/sample/**/*.html -text
 examples/sample/**/*.json -text
+examples/seeded-problems.json -text
