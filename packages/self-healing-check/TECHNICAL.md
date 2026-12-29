@@ -50,6 +50,10 @@ For a harmless change the right answer is the Pay button (`data-truth`). For a d
 
 `healed` and `missed` and `wrong` are for harmless changes; `caught` and `false heal` are for defects. The totals are in the README. A test writes out all 63 cells, so a change to the rules or the page that moves one result is seen at once.
 
+## What the table does not cover
+
+Every change either renames the id or removes it, because the question is what a locator does once the id no longer finds the element. A defect that keeps the id is found by id by all three strategies. That is not a heal, and the test then fails when it clicks a disabled or hidden button. A test checks that only d02, d03 and d04 keep the id. A duplicated id returns the first match; refusing it is not built.
+
 ## Design choices
 
 - The answer key is never read by a locator, and a test checks that each harmless page still has exactly one usable Pay button.
@@ -69,8 +73,8 @@ For a harmless change the right answer is the Pay button (`data-truth`). For a d
 
 ## Tests
 
-25 tests, run with `npm test`:
+26 tests, run with `npm test`:
 
 - `test/dom.test.ts`: flatten order and parents, attributes, find, clone, usable.
 - `test/locate.test.ts`: the three strategies, the score arithmetic, the inclusive limits, label and usability refusals, ties.
-- `test/measure.test.ts`: all 63 results, the totals, the answer key, the baseline kept clean, the five outcomes, the report and the command line.
+- `test/measure.test.ts`: all 63 results, the totals, the answer key, the baseline kept clean, the five outcomes, the report, the command line (from any folder), and which changes keep the id.

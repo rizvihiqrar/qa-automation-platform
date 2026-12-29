@@ -3,9 +3,6 @@
   "version": "1.0.0",
   "type": "module",
   "description": "Do self-healing locators actually heal? Three locator strategies are measured on a made-up checkout page against 13 harmless changes (that should heal) and 8 real defects (that must not be healed over)",
-  "bin": {
-    "self-healing-check": "src/cli.ts"
-  },
   "scripts": {
     "test": "node --test --test-timeout=60000 \"test/*.test.ts\"",
     "demo": "node src/cli.ts",

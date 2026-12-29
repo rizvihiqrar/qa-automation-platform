@@ -30,7 +30,7 @@ npm run demo     # prints the table; npm run report also writes output/report.md
 - The answer key (`data-truth`) is on the element a person means. No locator reads it.
 - A table for each change and strategy, plus totals. The same numbers go to `results.json` for other tools.
 - Exit code 0, or 2 for an unknown option or an `--out` with no folder.
-- Total tests: 25, including the full 63-cell answer written out, so the table cannot drift.
+- Total tests: 26, including the full 63-cell answer written out, so the table cannot drift.
 
 ## Results
 
@@ -46,13 +46,15 @@ The naive locator never misses a harmless change and hides every defect. The str
 
 - The page, the shop and the healing rules are small and made up. The numbers show how the measure works, not how a commercial tool performs. To test a real tool, put its choice into `locate` and keep the same 21 changes.
 - The guard's limits (a score of 5, a margin of 1.5) were set with this page in view. A real team would set its own and measure again.
+- Every change renames or removes the id, so the locator has to decide. A defect that keeps the id (a disabled Pay button with the same id) is found by id by every strategy, because finding it by id is not healing; the click then fails on its own. That case is not in the table.
+- A duplicated id returns the first element. A guarded strategy could refuse it; this one does not.
 - One element and one page. More pages would give a better rate but the same lesson.
 - Everything is invented.
 
 ## Development
 
 ```bash
-npm test                                   # 25 tests, no browser, no network
+npm test                                   # 26 tests, no browser, no network
 node ../../node_modules/typescript/bin/tsc -p tsconfig.json    # type check (CI runs this for every package)
 ```
 

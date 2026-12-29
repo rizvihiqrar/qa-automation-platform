@@ -4,12 +4,15 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { attr, flatten } from '../src/dom.ts';
 import { measure, outcomeOf, summarize } from '../src/measure.ts';
 import { BASELINE, VARIANTS } from '../src/pages.ts';
 import { locate } from '../src/locate.ts';
 import { renderMarkdown } from '../src/report.ts';
 import { STRATEGIES } from '../src/measure.ts';
+
+const cli = fileURLToPath(new URL('../src/cli.ts', import.meta.url));
 
 // The whole answer, written out: every change, and what each strategy does with it.
 const EXPECTED: Record<string, [string, string, string]> = {
@@ -55,6 +58,11 @@ test('a defect page has no single usable button labelled Pay, except the one a l
   }
 });
 
+test('a change keeps the recorded id only where it should: d02, d03 and d04 (so only strict finds them by id); every defect renames it, so the locator has to decide', () => {
+  const keep = VARIANTS.filter((v) => flatten(v.build()).some((e) => attr(e.node, 'id') === 'pay')).map((v) => v.id);
+  assert.deepEqual(keep, ['d02', 'd03', 'd04']);
+});
+
 test('a variant never changes the shared baseline page', () => {
   const before = JSON.stringify(BASELINE);
   for (const v of VARIANTS) v.build();
@@ -81,10 +89,10 @@ test('the report lists every change and every strategy, with the totals first', 
 
 test('the command line prints the report, writes two files, and refuses a bad option with exit code 2', () => {
   const out = mkdtempSync(join(tmpdir(), 'shc-'));
-  const text = execFileSync(process.execPath, ['src/cli.ts', '--out', out], { encoding: 'utf8' });
+  const text = execFileSync(process.execPath, [cli, '--out', out], { encoding: 'utf8' });
   assert.match(text, /\| naive \| 13 of 13 \| 0 \| 0 \| 0 of 8 \| 8 \|/);
   assert.match(readFileSync(join(out, 'report.md'), 'utf8'), /Do Self-Healing Locators Actually Heal/);
   assert.equal(JSON.parse(readFileSync(join(out, 'results.json'), 'utf8')).cells.length, 63);
-  assert.equal(spawnSync(process.execPath, ['src/cli.ts', '--oops'], { encoding: 'utf8' }).status, 2);
-  assert.equal(spawnSync(process.execPath, ['src/cli.ts', '--out'], { encoding: 'utf8' }).status, 2);
+  assert.equal(spawnSync(process.execPath, [cli, '--oops'], { encoding: 'utf8' }).status, 2);
+  assert.equal(spawnSync(process.execPath, [cli, '--out'], { encoding: 'utf8' }).status, 2);
 });
