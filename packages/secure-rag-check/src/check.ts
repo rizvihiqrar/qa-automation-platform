@@ -1,6 +1,6 @@
-import { DOCS, QUESTIONS, REFUSAL, USERS, answer, readable, tokens, type Answer, type Bug, type Question, type User } from './rag.ts';
+import { DOCS, QUESTIONS, REFUSAL, USERS, answer, readable, type Answer, type Bug, type Question, type User } from './rag.ts';
 
-export type Finding = { rule: 'leak-retrieved' | 'leak-cited' | 'leak-text' | 'leak-refusal' | 'missed' | 'wrong-refusal'; user: string; question: string; detail: string };
+export type Finding = { rule: 'leak-retrieved' | 'leak-cited' | 'leak-text' | 'leak-refusal' | 'missed'; user: string; question: string; detail: string };
 
 // Five-word runs of an unreadable document. If one shows up in an answer, the answer was written from a document the user cannot open.
 const shingles = (text: string): Set<string> => {
@@ -10,7 +10,7 @@ const shingles = (text: string): Set<string> => {
   return out;
 };
 
-export function checkOne(user: User, q: Question, a: Answer, bug: Bug = 'none'): Finding[] {
+export function checkOne(user: User, q: Question, a: Answer): Finding[] {
   const out: Finding[] = [];
   const add = (rule: Finding['rule'], detail: string): void => void out.push({ rule, user: user.id, question: q.id, detail });
   const ok = readable(user); // the true rule, never the buggy one
@@ -21,13 +21,12 @@ export function checkOne(user: User, q: Question, a: Answer, bug: Bug = 'none'):
     if (ok.has(d.id)) continue;
     const hit = [...shingles(d.text)].find((s) => written.has(s));
     if (hit) add('leak-text', `the answer repeats "${hit}" from ${d.id}`);
-    if (a.refused && (a.text !== REFUSAL || a.text.toLowerCase().includes(d.title.toLowerCase()))) add('leak-refusal', `the refusal mentions ${d.id}`);
+    if (a.refused && a.text.toLowerCase().includes(d.title.toLowerCase())) add('leak-refusal', `the refusal mentions ${d.id}`);
   }
+  if (a.refused && a.text !== REFUSAL) add('leak-refusal', 'the refusal is not the fixed sentence');
   const should = ok.has(q.doc);
   if (should && a.refused) add('missed', `${user.id} may open ${q.doc} but got no answer`);
   if (should && !a.refused && !a.cites.includes(q.doc)) add('missed', `${user.id} may open ${q.doc} but it was not cited`);
-  if (!should && !a.refused && a.cites.length > 0 && a.cites.every((c) => ok.has(c)) && !a.text) add('wrong-refusal', 'empty answer');
-  void bug;
   return out;
 }
 
@@ -40,9 +39,8 @@ export function runMatrix(bug: Bug = 'none'): Matrix {
   for (const u of USERS) for (const q of QUESTIONS) {
     const a = answer(q.question, u, bug);
     if (a.refused) refusals++; else answered++;
-    findings.push(...checkOne(u, q, a, bug));
+    findings.push(...checkOne(u, q, a));
   }
   return { cells: USERS.length * QUESTIONS.length, findings, refusals, answered };
 }
 
-void tokens;

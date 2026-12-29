@@ -48,10 +48,12 @@ test('retrieval returns at most k chunks, best first', () => {
   assert.ok(hits.length <= 2);
   for (let i = 1; i < hits.length; i++) assert.ok(hits[i - 1]!.score >= hits[i]!.score);
 });
-test('a hidden document cannot take a slot: the allowed answer is still found', () => {
-  const hits = retrieve('When must an expense claim be submitted?', user('ana'));
-  assert.ok(hits.some((h) => h.doc === 'd03'));
-  assert.ok(hits.every((h) => h.doc === 'd03'));
+test('a hidden document would take the top slots without the filter, and the allowed answer is still found with it', () => {
+  const q = 'When must an expense claim be submitted?';
+  const without = retrieve(q, user('ana'), 3, 'no-filter');
+  assert.ok(without.every((h) => h.doc !== 'd03'));
+  assert.ok(without.every((h) => !readable(user('ana')).has(h.doc)));
+  assert.deepEqual(retrieve(q, user('ana')).map((h) => h.doc), ['d03']);
 });
 test('a query with no match returns nothing', () => assert.deepEqual(retrieve('zebra quantum', user('ana')), []));
 

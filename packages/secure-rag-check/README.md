@@ -32,7 +32,7 @@ node src/cli.ts demo --out output         # also writes output/secure-rag-report
 - **Checks on every pair:** nothing retrieved or cited that the person cannot open; no five-word run from a restricted document in the answer; a refusal that says nothing more; and a person who may open the document gets an answer that cites it.
 - **Five seeded mistakes**, each caught: no filter at all, filtering after ranking (nothing leaks, but allowed answers are lost), a group matched by prefix, a deny that is ignored, and an answer written from hidden passages while the citations look clean.
 - Exit codes: 0 no problems and every mistake caught, 1 otherwise, 2 bad input.
-- Total tests: 36. Each rule was put back once broken to show a test fails.
+- Total tests: 37. Each rule was put back once broken to show a test fails.
 
 ## Results
 
@@ -52,7 +52,7 @@ node src/cli.ts demo --out output         # also writes output/secure-rag-report
 ## Development
 
 ```bash
-npm test                                   # 36 tests, no network, no key
+npm test                                   # 37 tests, no network, no key
 node ../../node_modules/typescript/bin/tsc -p tsconfig.json    # type check (CI runs this for every package)
 ```
 

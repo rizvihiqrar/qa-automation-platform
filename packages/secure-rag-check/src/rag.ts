@@ -69,10 +69,11 @@ export function answer(query: string, user: User, bug: Bug = 'none'): Answer {
   const retrieved = retrieve(query, user, 3, bug);
   const ok = readable(user, bug);
   const best = retrieved[0];
-  if (!best) return { text: REFUSAL, cites: [], refused: true, retrieved };
+  if (!best) return { text: REFUSAL, cites: [], refused: true, retrieved: [] };
   const q = new Set(tokens(query));
   const sentences = best.text.split(/(?<=\.)\s+/);
   const pick = sentences.map((s) => ({ s, n: tokens(s).filter((w) => q.has(w)).length })).sort((a, b) => b.n - a.n)[0]!.s;
   const cites = [...new Set(retrieved.filter((h) => bug === 'answer-from-hidden' ? ok.has(h.doc) : true).map((h) => h.doc))];
-  return { text: pick, cites, refused: false, retrieved };
+  // The mistake writes from a hidden passage but reports only the allowed ones, so only the text check can see it.
+  return { text: pick, cites, refused: false, retrieved: bug === 'answer-from-hidden' ? retrieved.filter((h) => ok.has(h.doc)) : retrieved };
 }

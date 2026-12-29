@@ -31,6 +31,10 @@ test('a refusal that names a restricted document is a leak', () => {
   const r = rules({ text: `${REFUSAL} See Salary Bands.`, cites: [], refused: true, retrieved: [] }, 'q4');
   assert.ok(r.includes('leak-refusal'));
 });
+test('a refusal with different words is flagged even for a person who can open every document', () => {
+  const all = { id: 'root', name: 'Root', groups: ['all-staff', 'hr', 'managers', 'finance', 'finance-audit'] };
+  assert.ok(rules({ text: 'Computer says no.', cites: [], refused: true, retrieved: [] }, 'q1', all).includes('leak-refusal'));
+});
 test('a refusal with different words from the plain message is flagged', () => {
   assert.ok(rules({ text: 'Not allowed.', cites: [], refused: true, retrieved: [] }, 'q4').includes('leak-refusal'));
 });
@@ -53,6 +57,8 @@ test('each mistake is caught by the rule that fits it', () => {
   assert.ok(by['prefix-match']!.includes('leak-cited'));
   assert.ok(by['deny-ignored']!.includes('leak-text'));
   assert.ok(by['answer-from-hidden']!.includes('leak-text'));
+  assert.ok(!by['answer-from-hidden']!.includes('leak-retrieved'));
+  assert.ok(!by['answer-from-hidden']!.includes('leak-cited'));
 });
 test('the answer-from-hidden mistake leaks text even though the citations look clean', () => {
   const a = answer('Which supplier payments were unreconciled in the audit?', USERS.find((u) => u.id === 'ben')!, 'answer-from-hidden');
