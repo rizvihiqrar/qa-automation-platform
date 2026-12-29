@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="212" viewBox="0 0 1100 212" role="img" aria-labelledby="t d">
+  <title id="t">Console output of the qualification demo</title>
+  <desc id="d">The practice API is qualified when the approvals gateway is correct, and not qualified for each of four seeded faults in the gateway, with the scripts that caught it.</desc>
+  <rect width="1100" height="212" rx="12" fill="#0f172a"/>
+  <g font-family="Consolas, Menlo, monospace" font-size="17">
+  <text x="28" y="52" fill="#86efac" xml:space="preserve">no seeded fault        Qualified</text>
+  <text x="28" y="78" fill="#fca5a5" xml:space="preserve">skip-audit-on-cancel   Not qualified  failed: OQ-06</text>
+  <text x="28" y="104" fill="#fca5a5" xml:space="preserve">weak-signature         Not qualified  failed: OQ-08, OQ-09</text>
+  <text x="28" y="130" fill="#fca5a5" xml:space="preserve">no-reason              Not qualified  failed: OQ-08</text>
+  <text x="28" y="156" fill="#fca5a5" xml:space="preserve">weak-chain             Not qualified  failed: OQ-06, OQ-07, PQ-01</text>
+  <text x="28" y="182" fill="#cbd5e1" xml:space="preserve">Evidence for each run is in output\&lt;name></text>
+  </g>
+</svg>

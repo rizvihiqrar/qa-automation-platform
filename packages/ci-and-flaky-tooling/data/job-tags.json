@@ -30,6 +30,7 @@
   "upload-audit": "tools",
   "rollout-gate": "tools",
   "ap-controls": "tools",
+  "validation-pack": "tools",
   "llm-run-report": "tools",
   "enablement-trackers": "tools",
   "schema-docs": "tools",

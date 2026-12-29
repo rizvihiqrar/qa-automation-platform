@@ -1,0 +1,17 @@
+{
+  "system": "Harbourline order desk (the practice API plus an approvals gateway)",
+  "version": "1.0.0",
+  "requirements": [
+    { "id": "URS-01", "text": "Only a signed-in user can read or change an order.", "risk": "high" },
+    { "id": "URS-02", "text": "A customer can see only their own orders.", "risk": "high" },
+    { "id": "URS-03", "text": "Only shop staff can move an order along; a customer can only cancel their own order.", "risk": "high" },
+    { "id": "URS-04", "text": "An order follows the allowed path only: pending, processing, shipped, delivered, with cancel allowed before shipping.", "risk": "medium" },
+    { "id": "URS-05", "text": "Cancelling an order returns its stock.", "risk": "medium" },
+    { "id": "URS-06", "text": "Every approval, done or refused, is written to the audit trail with who, what, from, to, when and why.", "risk": "high" },
+    { "id": "URS-07", "text": "A change to the audit trail after the fact is detected.", "risk": "high" },
+    { "id": "URS-08", "text": "A signature needs the signer's own password, a stated meaning and a reason; anything less is refused and logged.", "risk": "high" },
+    { "id": "URS-09", "text": "A signature shows the printed name, the date and time, and the meaning, and these are kept with the record.", "risk": "medium" },
+    { "id": "URS-10", "text": "The system under test is identified and running before any test is accepted.", "risk": "low" },
+    { "id": "URS-11", "text": "An order can go from placement to delivery with a signed approval at each step.", "risk": "medium" }
+  ]
+}

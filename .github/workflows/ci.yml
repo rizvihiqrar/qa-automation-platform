@@ -148,6 +148,7 @@ jobs:
           - { package: upload-audit,             browsers: false, command: npm test }
           - { package: rollout-gate,             browsers: false, command: npm test }
           - { package: ap-controls,              browsers: false, command: npm test }
+          - { package: validation-pack,          browsers: false, command: npm ci --prefix ../qa-practice-api && npm test }
           - { package: llm-run-report,           browsers: false, command: npm test }
           - { package: schema-docs,              browsers: false, command: npm test }
           # Evidence pack: numbered step screenshots, one self-contained report and a results file the Release Gate reads, in Chromium and Firefox
