@@ -1,0 +1,23 @@
+{
+  "name": "release-pipeline",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A release pipeline for a made-up service: build, test, scan, a required Release Gate verdict, then a release-folder deploy with a smoke test and rollback, plus a checker for the GitHub Actions workflow that runs it",
+  "bin": {
+    "release-pipeline": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=120000 \"test/*.test.ts\"",
+    "pipeline": "node src/cli.ts run",
+    "check-workflow": "node src/cli.ts check-workflow",
+    "demo": "node src/demo.ts",
+    "docs": "node src/render-docs.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}

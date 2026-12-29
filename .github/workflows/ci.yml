@@ -156,6 +156,8 @@ jobs:
           - { package: git-habits,               browsers: false, command: npm test }
           # Docker packaging: Desk Queue service image, nine Dockerfile rules, and tests that build and run the real image
           - { package: docker-packaging,         browsers: false, command: npm test }
+          # Release pipeline: build, test, scan, a Release Gate verdict and a release-folder deploy for a made-up service, plus a checker for its GitHub Actions workflow
+          - { package: release-pipeline,         browsers: false, command: npm test }
           - { package: schema-docs,              browsers: false, command: npm test }
           # Evidence pack: numbered step screenshots, one self-contained report and a results file the Release Gate reads, in Chromium and Firefox
           - { package: evidence-pack,            browsers: true,  browserList: chromium firefox, command: npm test }

@@ -1,0 +1,130 @@
+# Release pipeline for the Label Service (a made-up service).
+# build -> test -> scan -> gate -> deploy. The deploy job needs the gate job, and the gate job
+# needs the Release Gate to say "go" for exactly this build, so nothing ships on a no-go.
+# Copy this file to .github/workflows/release.yml in your own repository and change the paths.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Every job gets read-only access unless it asks for more.
+permissions:
+  contents: read
+
+env:
+  PIPELINE: packages/release-pipeline/src/cli.ts
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node $PIPELINE build --work work
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build
+          path: work/dist
+          retention-days: 7
+
+  test:
+    runs-on: ubuntu-latest
+    needs: [build]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node $PIPELINE test --work work
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: work/results/tests.json
+          retention-days: 7
+
+  scan:
+    runs-on: ubuntu-latest
+    needs: [build]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: build
+          path: work/dist
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node $PIPELINE scan --work work
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scan-results
+          path: work/results/scan.json
+          retention-days: 7
+
+  gate:
+    runs-on: ubuntu-latest
+    needs: [build, test, scan]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: build
+          path: work/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: test-results
+          path: work/results
+      - uses: actions/download-artifact@v4
+        with:
+          name: scan-results
+          path: work/results
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # Exits 1 on a no-go, which fails this job and so keeps the deploy job from starting.
+      - run: node $PIPELINE gate --work work
+      - run: cat work/results/gate.md >> "$GITHUB_STEP_SUMMARY"
+        if: always()
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gate-verdict
+          path: work/results/gate.json
+          retention-days: 7
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: [gate]
+    if: github.ref == 'refs/heads/main'
+    environment: staging
+    concurrency:
+      group: deploy-staging
+      cancel-in-progress: false
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: build
+          path: work/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: gate-verdict
+          path: work/results
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # "Staging" here is a folder. It stands in for a server or a cloud service.
+      - run: node $PIPELINE deploy --work work --target staging
+      - uses: actions/upload-artifact@v4
+        with:
+          name: staging
+          path: staging
+          retention-days: 7

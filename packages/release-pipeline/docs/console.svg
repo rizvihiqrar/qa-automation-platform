@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1227" height="1178" viewBox="0 0 1227 1178" role="img" aria-labelledby="t">
+  <title id="t">Console output of the pipeline: a good service is released, the same version is refused, a bug and a leaked key stop at the gate, and the workflow passes 7 of 7 rules where a seeded one passes 1.</title>
+  <rect width="1227" height="1178" rx="10" fill="#0f172a"/>
+  <rect width="1227" height="26" rx="10" fill="#1e293b"/>
+  <g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14">
+  <text x="24" y="54" xml:space="preserve" fill="#94a3b8">$ release-pipeline run</text>
+  <text x="24" y="76" xml:space="preserve" fill="#4ade80">PASS build  label-service 1.4.0, 2 files</text>
+  <text x="24" y="98" xml:space="preserve" fill="#4ade80">PASS test   11 passed, 0 failed, 0 skipped</text>
+  <text x="24" y="120" xml:space="preserve" fill="#4ade80">PASS scan   5 of 5 scan rules passed</text>
+  <text x="24" y="142" xml:space="preserve" fill="#4ade80">PASS gate   GO for 1.4.0</text>
+  <text x="24" y="164" xml:space="preserve" fill="#4ade80">PASS deploy 1.4.0 is live, smoke test passed</text>
+  <text x="24" y="186" xml:space="preserve" fill="#4ade80">Released 1.4.0: 5 of 5 stages passed</text>
+  <text x="24" y="208" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="230" xml:space="preserve" fill="#94a3b8">$ release-pipeline run   # same version again</text>
+  <text x="24" y="252" xml:space="preserve" fill="#4ade80">PASS build  label-service 1.4.0, 2 files</text>
+  <text x="24" y="274" xml:space="preserve" fill="#4ade80">PASS test   11 passed, 0 failed, 0 skipped</text>
+  <text x="24" y="296" xml:space="preserve" fill="#4ade80">PASS scan   5 of 5 scan rules passed</text>
+  <text x="24" y="318" xml:space="preserve" fill="#4ade80">PASS gate   GO for 1.4.0</text>
+  <text x="24" y="340" xml:space="preserve" fill="#f87171">FAIL deploy refused: 1.4.0 is already deployed; a release is never overwritten, so raise VERSION</text>
+  <text x="24" y="362" xml:space="preserve" fill="#f87171">Not released: 4 of 5 stages passed</text>
+  <text x="24" y="384" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="406" xml:space="preserve" fill="#94a3b8">$ release-pipeline run   # a bug in the quantity limit</text>
+  <text x="24" y="428" xml:space="preserve" fill="#4ade80">PASS build  label-service 1.4.0, 2 files</text>
+  <text x="24" y="450" xml:space="preserve" fill="#f87171">FAIL test   9 passed, 2 failed, 0 skipped</text>
+  <text x="24" y="472" xml:space="preserve" fill="#4ade80">PASS scan   5 of 5 scan rules passed</text>
+  <text x="24" y="494" xml:space="preserve" fill="#f87171">FAIL gate   NO-GO for 1.4.0: service-tests: 2 failed test(s), limit is 0</text>
+  <text x="24" y="516" xml:space="preserve" fill="#fbbf24">SKIP deploy the gate said no-go</text>
+  <text x="24" y="538" xml:space="preserve" fill="#f87171">Not released: 2 of 5 stages passed</text>
+  <text x="24" y="560" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="582" xml:space="preserve" fill="#94a3b8">$ release-pipeline run   # a key left in the code</text>
+  <text x="24" y="604" xml:space="preserve" fill="#4ade80">PASS build  label-service 1.4.0, 2 files</text>
+  <text x="24" y="626" xml:space="preserve" fill="#4ade80">PASS test   11 passed, 0 failed, 0 skipped</text>
+  <text x="24" y="648" xml:space="preserve" fill="#f87171">FAIL scan   SC-1 app.mjs: AWS access key id</text>
+  <text x="24" y="670" xml:space="preserve" fill="#f87171">FAIL gate   NO-GO for 1.4.0: scan: SC-1 app.mjs: AWS access key id</text>
+  <text x="24" y="692" xml:space="preserve" fill="#fbbf24">SKIP deploy the gate said no-go</text>
+  <text x="24" y="714" xml:space="preserve" fill="#f87171">Not released: 2 of 5 stages passed</text>
+  <text x="24" y="736" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="758" xml:space="preserve" fill="#94a3b8">$ release-pipeline check-workflow</text>
+  <text x="24" y="780" xml:space="preserve" fill="#4ade80">PASS WF-1  The workflow asks for read-only access by default: contents: read</text>
+  <text x="24" y="802" xml:space="preserve" fill="#4ade80">PASS WF-2  Every action is pinned to a version, not a branch: 21 actions pinned</text>
+  <text x="24" y="824" xml:space="preserve" fill="#4ade80">PASS WF-3  Deploy can only start after the Release Gate job: deploy needs gate</text>
+  <text x="24" y="846" xml:space="preserve" fill="#4ade80">PASS WF-4  The gate waits for build, test and scan: gate needs build, test and scan</text>
+  <text x="24" y="868" xml:space="preserve" fill="#4ade80">PASS WF-5  Deploy uses a named environment and never runs two at once: environment and one-at-a-time group</text>
+  <text x="24" y="890" xml:space="preserve" fill="#4ade80">PASS WF-6  It cannot be started by a pull request from a fork: no pull_request_target</text>
+  <text x="24" y="912" xml:space="preserve" fill="#4ade80">PASS WF-7  Every job has a time limit and no job prints a secret: 5 jobs limited, no secret printed</text>
+  <text x="24" y="934" xml:space="preserve" fill="#e2e8f0">7 of 7 passed</text>
+  <text x="24" y="956" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="978" xml:space="preserve" fill="#94a3b8">$ release-pipeline check-workflow --workflow examples/release.seeded.yml</text>
+  <text x="24" y="1000" xml:space="preserve" fill="#f87171">FAIL WF-1  The workflow asks for read-only access by default: there is no top-level permissions block, so jobs get the repository default</text>
+  <text x="24" y="1022" xml:space="preserve" fill="#f87171">FAIL WF-2  Every action is pinned to a version, not a branch: not pinned: actions/checkout@main</text>
+  <text x="24" y="1044" xml:space="preserve" fill="#f87171">FAIL WF-3  Deploy can only start after the Release Gate job: deploy does not need gate</text>
+  <text x="24" y="1066" xml:space="preserve" fill="#4ade80">PASS WF-4  The gate waits for build, test and scan: gate needs build, test and scan</text>
+  <text x="24" y="1088" xml:space="preserve" fill="#f87171">FAIL WF-5  Deploy uses a named environment and never runs two at once: no environment; cancel-in-progress would stop a deploy half way</text>
+  <text x="24" y="1110" xml:space="preserve" fill="#f87171">FAIL WF-6  It cannot be started by a pull request from a fork: pull_request_target runs with secrets on code from a fork</text>
+  <text x="24" y="1132" xml:space="preserve" fill="#f87171">FAIL WF-7  Every job has a time limit and no job prints a secret: no timeout-minutes on: deploy; 1 line(s) print a secret</text>
+  <text x="24" y="1154" xml:space="preserve" fill="#e2e8f0">1 of 7 passed</text>
+  </g>
+</svg>
