@@ -1,0 +1,21 @@
+{
+  "name": "llm-run-report",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A readable report for one run of an LLM question set: each answer is checked against what it should say and against the source text it may use, each question gets its latency and token cost, and the run fails when cost or latency passes a set limit",
+  "bin": {
+    "llm-run-report": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=60000 \"test/*.test.ts\"",
+    "demo": "node src/demo.ts",
+    "report": "node src/cli.ts report --run examples/runs/steady.json --questions examples/questions.json --source examples/source.md --budget examples/budget.json --out output/steady"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}

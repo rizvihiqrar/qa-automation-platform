@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="394" viewBox="0 0 1400 394" role="img" aria-labelledby="t d">
+  <title id="t">Console output of the demo</title>
+  <desc id="d">Three stub runs of the same twelve questions: the steady run is within budget, the inventive run has four unsupported answers, and the slow run breaks five limits.</desc>
+  <rect width="1400" height="394" rx="12" fill="#0f172a"/>
+  <g font-family="Consolas, Menlo, monospace" font-size="17">
+  <text x="28" y="52" fill="#f8fafc" xml:space="preserve">stub-steady: 12 of 12 correct, 0 with an unsupported statement, average 429 ms (slowest 507 ms), cost $0.0040</text>
+  <text x="28" y="78" fill="#86efac" xml:space="preserve">  within budget</text>
+  <text x="28" y="104" fill="#f8fafc" xml:space="preserve">stub-inventive: 8 of 12 correct, 4 with an unsupported statement, average 441 ms (slowest 522 ms), cost $0.0043</text>
+  <text x="28" y="130" fill="#fca5a5" xml:space="preserve">  over budget: max_flagged_answers is 4, limit 0 (q02, q06, q11, q12)</text>
+  <text x="28" y="156" fill="#fca5a5" xml:space="preserve">  over budget: min_correct is 8, limit 12 (q02, q06, q11, q12)</text>
+  <text x="28" y="182" fill="#fca5a5" xml:space="preserve">  2 limits exceeded</text>
+  <text x="28" y="208" fill="#f8fafc" xml:space="preserve">stub-slow: 12 of 12 correct, 0 with an unsupported statement, average 767 ms (slowest 2535 ms), cost $0.0045</text>
+  <text x="28" y="234" fill="#fca5a5" xml:space="preserve">  over budget: max_latency_ms is 2535, limit 900 (q03, q08)</text>
+  <text x="28" y="260" fill="#fca5a5" xml:space="preserve">  over budget: max_average_latency_ms is 767, limit 600</text>
+  <text x="28" y="286" fill="#fca5a5" xml:space="preserve">  over budget: max_tokens_out is 42, limit 40 (q07)</text>
+  <text x="28" y="312" fill="#fca5a5" xml:space="preserve">  over budget: max_question_cost_microdollars is 780, limit 600 (q07)</text>
+  <text x="28" y="338" fill="#fca5a5" xml:space="preserve">  over budget: max_total_cost_microdollars is 4452, limit 4300</text>
+  <text x="28" y="364" fill="#fca5a5" xml:space="preserve">  5 limits exceeded</text>
+  </g>
+</svg>

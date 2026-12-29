@@ -1,0 +1,10 @@
+{
+  "pricing": { "input_per_1k": 3000, "output_per_1k": 15000 },
+  "max_latency_ms": 900,
+  "max_average_latency_ms": 600,
+  "max_tokens_out": 40,
+  "max_question_cost_microdollars": 600,
+  "max_total_cost_microdollars": 4300,
+  "max_flagged_answers": 0,
+  "min_correct": 12
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240" role="img" aria-labelledby="t d">
+  <title id="t">llm-run-report</title>
+  <desc id="d">A readable report for one run of an LLM question set: right answers, made-up statements, latency and cost, and a build that fails over budget.</desc>
+  <rect width="1280" height="240" rx="12" fill="#0f172a"/>
+  <rect x="0" y="228" width="1280" height="12" fill="#2563eb"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="86" y="50" width="150" height="104" rx="10"/>
+    <path d="M110 82h60M110 104h100M110 126h80"/>
+    <path d="M118 188l22-22 22 22 34-44" stroke="#f59e0b"/>
+  </g>
+  <text x="300" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#f8fafc">llm-run-report</text>
+  <text x="302" y="162" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#cbd5e1">Right answers, made-up claims, speed and cost on one page. Fails when over budget.</text>
+</svg>

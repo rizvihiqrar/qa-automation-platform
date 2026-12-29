@@ -13,7 +13,7 @@ One repository of test automation work, run by one CI pipeline: browser tests, A
 
 ## Start here
 
-- **What it is:** One repository of 48 test projects run by one CI pipeline, with a live page of the results.
+- **What it is:** One repository of 49 test projects run by one CI pipeline, with a live page of the results.
 - **Open first:** [the live CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/)
 - **Run it:** `npm ci`, then `cd packages/qa-practice-api && npm ci && npm test`
 
@@ -42,7 +42,7 @@ Each folder under `packages/` is a small project that either tests something (a 
 
 ## At a glance
 
-- **Scale:** 48 packages, about 6,960 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
+- **Scale:** 49 packages, about 7,020 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
 - **Live:** a [CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/) of pass rate, run time and flaky jobs, rebuilt after every run on main
 - **Flaky tests:** tracked across the last 14 runs, one GitHub issue each, opened and closed automatically
 - **AI tests reviewed** before they count, and an AI grader checked against a person’s answers
@@ -138,6 +138,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [test-management-kit](packages/test-management-kit) | 52 test cases as plain data, sent to TestRail and Jira, each tested against a local mock. | 128 |
 | [schema-docs](packages/schema-docs) | Writes a data dictionary from a database, fails when it goes stale, and finds 11 seeded problems. | 716 |
 | [evidence-pack](packages/evidence-pack) | Saves a screenshot per step into one report the Release Gate reads, and shows later edits (25 tests). | 25 |
+| [llm-run-report](packages/llm-run-report) | Reports one LLM run: right answers, made-up claims, speed and cost per question; fails over budget (3 stub runs). | 55 |
 | [enablement-trackers](packages/enablement-trackers) | Three trackers for onboarding paths, month-end close and process health; the checks find all 16 seeded problems. | 625 |
 | [ap-controls](packages/ap-controls) | Three-way match of orders, receipts and invoices plus a vendor payment-hold gate, finding all 16 seeded problems. | 577 |
 | [rollout-gate](packages/rollout-gate) | Checks each rollout stage against 4 gates, and a breach rolls back for good (6 seeded scenarios). | 494 |

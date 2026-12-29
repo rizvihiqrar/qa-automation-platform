@@ -1,0 +1,17 @@
+{
+  "name": "Tasklane help questions",
+  "questions": [
+    { "id": "q01", "question": "How many open tasks can one person keep?", "expect": ["200"] },
+    { "id": "q02", "question": "How far ahead can a reminder be set?", "expect": ["30 days"] },
+    { "id": "q03", "question": "What snooze options are there?", "expect": ["10 minutes", "1 hour", "tomorrow"] },
+    { "id": "q04", "question": "How many times can a reminder be snoozed?", "expect": ["3 times"] },
+    { "id": "q05", "question": "Who can see a saved filter?", "expect": ["private"] },
+    { "id": "q06", "question": "How long does an account stay locked?", "expect": ["15 minutes"] },
+    { "id": "q07", "question": "How long does the reset link work?", "expect": ["24 hours"] },
+    { "id": "q08", "question": "When does the weekly digest go out?", "expect": ["Monday", "8 am"] },
+    { "id": "q09", "question": "How long are finished tasks kept on a free plan?", "expect": ["90 days"] },
+    { "id": "q10", "question": "How fast does support answer?", "expect": ["one business day"] },
+    { "id": "q11", "question": "Can I pay with a card?", "unanswerable": true },
+    { "id": "q12", "question": "Does Tasklane have a phone app?", "unanswerable": true }
+  ]
+}
