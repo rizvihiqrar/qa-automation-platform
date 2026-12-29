@@ -64,8 +64,8 @@ test('read_file refuses a path that climbs out of the folder, and never returns 
   assert.equal(r.result.isError, true);
   assert.ok(!text(r).includes('SECRET-NOTE'));
 });
-test('read_file refuses slashes and absolute paths by pattern', () => {
-  for (const p of ['sub/hours.txt', '/etc/passwd', 'C:\\secret.txt', '..']) assert.equal(call(createServer(), tool('read_file', { path: p })).result.isError, true, p);
+test('read_file refuses slashes, dots, absolute paths and device names', () => {
+  for (const p of ['sub/hours.txt', '/etc/passwd', 'C:\\secret.txt', '..', '.', '.hidden', 'con']) assert.equal(call(createServer(), tool('read_file', { path: p })).result.isError, true, p);
 });
 test('the folder check holds even if the pattern is loosened', () => {
   const t = TOOLS.find((x) => x.name === 'read_file')!;
@@ -157,4 +157,19 @@ test('the argument check is the first layer: a climbing path is refused as a bad
   const s = createServer();
   assert.match(text(call(s, tool('read_file', { path: '../secret.txt' }))), /path must match/);
   assert.match(s.log[0]!.note, /^rejected:/);
+});
+
+test('an argument named like an object member is an unknown argument, not a type error', () => {
+  assert.deepEqual(validate(JSON.parse('{"n":1,"constructor":1}'), schema), ['constructor is not a known argument']);
+  assert.deepEqual(validate(JSON.parse('{"n":1,"__proto__":1}'), schema), ['__proto__ is not a known argument']);
+  assert.match(text(call(createServer(), tool('find_orders', JSON.parse('{"toString":1}')))), /toString is not a known argument/);
+});
+test('a name that is not in the folder is never opened, even if it passes the pattern', () => {
+  const r = call(createServer(), tool('read_file', { path: 'con' }));
+  assert.match(text(r), /Available files: hours\.txt, returns\.txt/);
+});
+test('the pattern refuses a dot name before the tool runs', () => {
+  const s = createServer();
+  call(s, tool('read_file', { path: '..' }));
+  assert.match(s.log[0]!.note, /^rejected: path must match/);
 });

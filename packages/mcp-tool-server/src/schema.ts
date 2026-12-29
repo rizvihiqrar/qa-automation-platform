@@ -8,7 +8,7 @@ export function validate(value: unknown, schema: Schema): string[] {
   const obj = value as Record<string, unknown>;
   for (const key of schema.required ?? []) if (!(key in obj)) problems.push(`${key} is required`);
   for (const [key, v] of Object.entries(obj)) {
-    const p = schema.properties[key];
+    const p = Object.hasOwn(schema.properties, key) ? schema.properties[key] : undefined;
     if (!p) {
       if (schema.additionalProperties === false) problems.push(`${key} is not a known argument`);
       continue;

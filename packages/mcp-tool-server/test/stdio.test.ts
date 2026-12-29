@@ -4,12 +4,13 @@ import { spawn } from 'node:child_process';
 import { readFileSync, mkdtempSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { run, runSession, renderLog, SESSION, InputError } from '../src/cli.ts';
 
 // Starts the real server as a child process and talks to it the way a client would: one JSON message per line.
 function exchange(lines: string[]): Promise<{ out: string[]; err: string }> {
   return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, [new URL('../src/stdio.ts', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')], { stdio: ['pipe', 'pipe', 'pipe'] });
+    const child = spawn(process.execPath, [fileURLToPath(new URL('../src/stdio.ts', import.meta.url))], { stdio: ['pipe', 'pipe', 'pipe'] });
     let out = '';
     let err = '';
     child.stdout.on('data', (d) => { out += d; });
@@ -59,6 +60,8 @@ test('the call log page lists every call and escapes table characters', () => {
   const md = renderLog(runSession());
   assert.equal(md.split('\n').filter((l) => /^\| \d+ \|/.test(l)).length, 6);
   assert.ok(md.includes('refused'));
+  assert.ok(md.includes('order\\_id'), 'underscores in arguments are escaped');
+  for (const l of md.split('\n').filter((x) => /^\| \d+ \|/.test(x))) assert.equal(l.split(/(?<!\\)\|/).length, 7, l);
 });
 test('the demo writes the call log with --out', () => {
   const d = mkdtempSync(join(tmpdir(), 'mcp-'));

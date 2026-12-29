@@ -32,12 +32,12 @@ npm run serve                 # the real server: type one JSON message per line
 
 - Three tools: `read_file` (one text file from the notes folder), `find_orders` (by customer or status, with a limit) and `order_status` (one order by id).
 - **Inputs are checked first.** Each tool has a schema (type, allowed values, pattern, length, range, no unknown arguments). A bad call comes back as a tool error that names every problem, for example `status must be one of packed, shipped, delivered, cancelled`.
-- **Two layers on file access.** The argument pattern allows only plain file names, and the tool also checks the resolved path stays inside the notes folder. A test loosens the first layer and shows the second still holds.
+- **Two layers on file access.** The argument pattern allows only plain file names that start with a letter or digit, and the tool also checks the resolved path stays inside the notes folder. A test loosens the first layer and shows the second still holds.
 - **Two kinds of error.** A call to a tool that does not exist, an unknown method and malformed JSON are protocol errors with the standard codes (-32602, -32601, -32700, -32600). A real tool failing or a bad argument is a normal reply with `isError: true` and a message the assistant can act on.
 - **A call log** records each tool call in order: tool, arguments, whether it worked, and a note. A rejected call is logged with the reason.
 - Standard output carries only JSON replies, one per line, so a client can parse every line. A notification gets no reply.
 - Exit codes of the demo: 0 every step behaved as expected, 1 otherwise, 2 bad input.
-- Total tests: 41, including three that start the real process. Each rule was put back once broken to show a test fails.
+- Total tests: 44, including three that start the real process. Each rule was put back once broken to show a test fails.
 
 ## Results
 
@@ -57,7 +57,7 @@ npm run serve                 # the real server: type one JSON message per line
 ## Development
 
 ```bash
-npm test                                   # 41 tests, no network, no key
+npm test                                   # 44 tests, no network, no key
 node ../../node_modules/typescript/bin/tsc -p tsconfig.json    # type check (CI runs this for every package)
 ```
 
