@@ -136,3 +136,20 @@ test('the HTML is one page, says the verdict in words as well as colour, and esc
 test('the within-budget page says so', () => {
   assert.match(toHtml(report('steady')), /&#10003; Within budget/);
 });
+
+test('the report holds the cost per correct answer, and the wrong run costs more per right answer', () => {
+  const qs = parseQuestions(QUESTIONS);
+  const make = (n: string) => buildReport(parseRun(run(n), qs), qs, SOURCE, parseBudget(BUDGET));
+  const steady = make('steady');
+  const inventive = make('inventive');
+  assert.equal(steady.cost_per_correct_microdollars, Math.round(steady.total_cost_microdollars / steady.correct));
+  assert.equal(inventive.cost_per_correct_microdollars, Math.round(inventive.total_cost_microdollars / 8));
+  assert.ok(inventive.cost_per_correct_microdollars! > steady.cost_per_correct_microdollars!);
+  assert.ok(inventive.total_cost_microdollars - steady.total_cost_microdollars < 400);
+});
+test('the report page shows the cost per correct answer, and none correct says so', () => {
+  const qs = parseQuestions(QUESTIONS);
+  const r = buildReport(parseRun(run('steady'), qs), qs, SOURCE, parseBudget(BUDGET));
+  assert.match(toHtml(r), /<b>\$0\.000\d{3}<\/b>per correct answer/);
+  assert.match(toHtml({ ...r, cost_per_correct_microdollars: null }), /none correct<\/b>per correct answer/);
+});

@@ -58,9 +58,10 @@ All settings are optional and read strictly: an unknown name, a negative number 
 | `max_tokens_out` | the longest answer is above it | yes |
 | `max_question_cost_microdollars` | the dearest question is above it | yes |
 | `max_total_cost_microdollars` | the sum is above it | no |
+| `max_cost_per_correct_microdollars` | the total cost divided by the correct answers, rounded to a whole microdollar, is above it; with no correct answer it always fails | no |
 | `max_flagged_answers` | more answers have an unsupported statement | yes |
 | `min_correct` | fewer answers are fully correct | the ones that are not |
-| `pricing` | not a limit, but required by the two cost limits: `{ "input_per_1k", "output_per_1k" }` in microdollars | |
+| `pricing` | not a limit, but required by the three cost limits: `{ "input_per_1k", "output_per_1k" }` in microdollars | |
 
 A microdollar is a millionth of a dollar, so $3 per million input tokens is 3,000 per 1,000 tokens. Cost per question is `round((tokens_in × input_per_1k + tokens_out × output_per_1k) / 1000)`. A cost limit needs `pricing` (without it every cost is 0 and the limit could never fail, so the budget is refused). Exactly at a limit passes; one over fails.
 
@@ -132,4 +133,4 @@ The step fails the job on exit 1, and `if: always()` keeps the report when it do
 
 ## Tests
 
-60 tests, no network and no key, run with `npm test`. They cover the text helpers, each judge rule at its boundary, every budget limit at, one under and one over, the three recorded runs (and that they equal what the stub writes now), the CSV and HTML output including hostile text, strict reading of every input, and the command line exit codes. Each rule was also broken once on purpose and a named test failed: the half-overlap constant, `>` against `>=` in the limits, a stem ending, the CSV formula guard, the HTML escape, the missing-answer check, the stub's match threshold, the unknown-setting error, the first-word skip, the refusal skip, the exit code and the `min_correct` limit.
+68 tests, no network and no key, run with `npm test`. They cover the text helpers, each judge rule at its boundary, every budget limit at, one under and one over, the three recorded runs (and that they equal what the stub writes now), the CSV and HTML output including hostile text, strict reading of every input, and the command line exit codes. Each rule was also broken once on purpose and a named test failed: the half-overlap constant, `>` against `>=` in the limits, a stem ending, the CSV formula guard, the HTML escape, the missing-answer check, the stub's match threshold, the unknown-setting error, the first-word skip, the refusal skip, the exit code and the `min_correct` limit.

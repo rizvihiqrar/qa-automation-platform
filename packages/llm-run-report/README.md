@@ -32,7 +32,7 @@ node src/cli.ts report --run run.json --questions questions.json --source source
 { "max_latency_ms": 900, "max_average_latency_ms": 600, "max_total_cost_microdollars": 4300, "max_flagged_answers": 0, "min_correct": 12 }
 ```
 
-The JSON above is a budget. Every limit is optional; one you leave out is not checked.
+The JSON above is a budget. Every limit is optional; one you leave out is not checked. [`examples/budget-per-correct.json`](examples/budget-per-correct.json) sets only `max_cost_per_correct_microdollars` (400): the steady run passes at 332 and the inventive run fails at 536.
 
 ## At A Glance
 
@@ -41,19 +41,20 @@ The JSON above is a budget. Every limit is optional; one you leave out is not ch
 - Correctness: every phrase in a question's `expect` list must be in the answer. A question marked unanswerable is only answered correctly by saying the source does not have it.
 - Made-up statements: a sentence is flagged when it has a number the source and the question do not have, a name they do not have, or too few of its words in any one source sentence. The reason is named on the row.
 - Latency and tokens per question, and cost in whole microdollars from a price you set, so sums have no rounding error.
-- Seven limits: slowest question, average speed, longest answer, one question's cost, total cost, flagged answers, and correct answers. Exactly at a limit is fine; one over fails and names the questions behind it.
+- Eight limits: slowest question, average speed, longest answer, one question's cost, total cost, cost per correct answer, flagged answers, and correct answers.
+- Cost per correct answer: the total cost divided by the correct answers, so a cheap run that is often wrong shows up as the dearer one. A run with no correct answer has no figure and fails that limit. Exactly at a limit is fine; one over fails and names the questions behind it.
 - Exit code 0 within budget, 1 over budget, 2 bad input. A run that does not match the questions, an unknown option and a misspelled budget setting all stop with 2, so a typo can never look like a pass.
 - A deterministic stub model with three profiles (steady, inventive, slow) so the demo and the tests need no key, no network and no clock. The three recorded runs are tested to match what the stub writes.
 - Read only: it never changes an input file. The report page loads nothing from anywhere and escapes everything it shows.
-- Total tests: 60, including three recorded runs that must equal what the stub writes now, so the examples cannot drift.
+- Total tests: 68, including three recorded runs that must equal what the stub writes now, so the examples cannot drift.
 
 ## Results
 
-| Run | Correct | Unsupported | Average | Slowest | Cost | Budget |
-|---|---:|---:|---:|---:|---:|---|
-| steady | 12 of 12 | 0 | 429 ms | 507 ms | $0.0040 | within |
-| inventive | 8 of 12 | 4 | 441 ms | 522 ms | $0.0043 | 2 limits over |
-| slow | 12 of 12 | 0 | 767 ms | 2,535 ms | $0.0045 | 5 limits over |
+| Run | Correct | Unsupported | Average | Slowest | Cost | Per correct | Budget |
+|---|---:|---:|---:|---:|---:|---:|---|
+| steady | 12 of 12 | 0 | 429 ms | 507 ms | $0.0040 | $0.000332 | within |
+| inventive | 8 of 12 | 4 | 441 ms | 522 ms | $0.0043 | $0.000536 | 2 limits over |
+| slow | 12 of 12 | 0 | 767 ms | 2,535 ms | $0.0045 | $0.000371 | 5 limits over |
 
 Every number comes from `npm run demo` and is checked by the tests. The stub's latency and token counts are worked out from the text, not measured, so they show how the report behaves, not how a real model performs.
 
@@ -68,7 +69,7 @@ Every number comes from `npm run demo` and is checked by the tests. The stub's l
 ## Development
 
 ```bash
-npm test                                   # 60 tests, no network, no key
+npm test                                   # 68 tests, no network, no key
 node ../../node_modules/typescript/bin/tsc -p tsconfig.json    # type check (CI runs this for every package)
 ```
 

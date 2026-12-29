@@ -1,5 +1,5 @@
 // Turns one run into rows, totals, a budget result and three files: results.json, results.csv and report.html.
-import { InputError, checkBudget, costOf } from './budget.ts';
+import { InputError, checkBudget, costOf, costPerCorrect } from './budget.ts';
 import type { Breach, Budget, Row } from './budget.ts';
 import { judge } from './judge.ts';
 import type { Flag, Question } from './judge.ts';
@@ -15,6 +15,7 @@ export type Report = {
   average_latency_ms: number;
   max_latency_ms: number;
   total_cost_microdollars: number;
+  cost_per_correct_microdollars: number | null;
   budget_passed: boolean;
   breaches: Breach[];
   lines: Line[];
@@ -71,6 +72,7 @@ export function buildReport(run: Run, questions: Question[], source: string, bud
     average_latency_ms: Math.round(lines.reduce((a, l) => a + l.latency_ms, 0) / lines.length),
     max_latency_ms: Math.max(...lines.map((l) => l.latency_ms)),
     total_cost_microdollars: lines.reduce((a, l) => a + l.cost_microdollars, 0),
+    cost_per_correct_microdollars: costPerCorrect(lines.reduce((a, l) => a + l.cost_microdollars, 0), lines.filter((l) => l.correct).length),
     budget_passed: breaches.length === 0,
     breaches,
     lines,
@@ -78,6 +80,8 @@ export function buildReport(run: Run, questions: Question[], source: string, bud
 }
 
 export const dollars = (microdollars: number): string => `$${(microdollars / 1e6).toFixed(4)}`;
+// Per-answer sums are small, so the cost per correct answer shows six decimals.
+export const dollarsFine = (microdollars: number): string => `$${(microdollars / 1e6).toFixed(6)}`;
 
 const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 // A spreadsheet runs a cell that starts with = + - or @ as a formula, so such a cell gets a quote in front of it.
@@ -118,6 +122,7 @@ table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--li
 <div class="card"><b>${r.flagged}</b>answers with an unsupported statement</div>
 <div class="card"><b>${r.average_latency_ms} ms</b>average, slowest ${r.max_latency_ms} ms</div>
 <div class="card"><b>${dollars(r.total_cost_microdollars)}</b>total cost</div>
+<div class="card"><b>${r.cost_per_correct_microdollars === null ? 'none correct' : dollarsFine(r.cost_per_correct_microdollars)}</b>per correct answer</div>
 </div>
 <table><thead><tr><th>Id</th><th>Question</th><th>Answer</th><th>Verdict</th><th>Latency (ms)</th><th>Tokens in / out</th><th>Cost</th></tr></thead><tbody>
 ${rows}

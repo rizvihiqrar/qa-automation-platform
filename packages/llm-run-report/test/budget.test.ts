@@ -50,3 +50,30 @@ test('a budget is read strictly: unknown settings, negative or non-number limits
     assert.throws(() => parseBudget(bad), InputError, JSON.stringify(bad));
   }
 });
+
+import { costPerCorrect } from '../src/budget.ts';
+
+test('cost per correct answer is the total divided by the correct count, rounded to a whole microdollar', () => {
+  assert.equal(costPerCorrect(4300, 8), 538);
+  assert.equal(costPerCorrect(4000, 12), 333);
+  assert.equal(costPerCorrect(0, 5), 0);
+});
+test('with no correct answer there is no cost per correct answer', () => assert.equal(costPerCorrect(900, 0), null));
+test('the cost per correct limit: exactly at it is fine, one over is a breach', () => {
+  const rows = [
+    { id: 'a', latency_ms: 1, tokens_out: 1, cost_microdollars: 300, flagged: false, correct: true },
+    { id: 'b', latency_ms: 1, tokens_out: 1, cost_microdollars: 300, flagged: false, correct: false },
+  ];
+  assert.deepEqual(checkBudget(rows, { max_cost_per_correct_microdollars: 600 }), []);
+  assert.equal(checkBudget(rows, { max_cost_per_correct_microdollars: 599 })[0]!.actual, 600);
+});
+test('a run with no correct answer breaks the cost per correct limit and names every question', () => {
+  const rows = [{ id: 'a', latency_ms: 1, tokens_out: 1, cost_microdollars: 100, flagged: false, correct: false }];
+  const b = checkBudget(rows, { max_cost_per_correct_microdollars: 1000000 });
+  assert.equal(b.length, 1);
+  assert.deepEqual(b[0]!.ids, ['a']);
+});
+test('the cost per correct limit needs a pricing setting', () => {
+  assert.throws(() => parseBudget({ max_cost_per_correct_microdollars: 5 }), /needs a pricing setting/);
+  assert.equal(parseBudget({ max_cost_per_correct_microdollars: 5, pricing: { input_per_1k: 1, output_per_1k: 1 } }).max_cost_per_correct_microdollars, 5);
+});

@@ -6,6 +6,7 @@ export type Budget = {
   max_tokens_out?: number; // any one answer
   max_question_cost_microdollars?: number; // any one question
   max_total_cost_microdollars?: number;
+  max_cost_per_correct_microdollars?: number; // total cost divided by correct answers; a run with none correct is over
   max_flagged_answers?: number;
   min_correct?: number;
   pricing?: { input_per_1k: number; output_per_1k: number }; // microdollars per 1,000 tokens
@@ -15,7 +16,7 @@ export type Row = { id: string; latency_ms: number; tokens_out: number; cost_mic
 
 export class InputError extends Error {}
 
-const LIMITS = ['max_latency_ms', 'max_average_latency_ms', 'max_tokens_out', 'max_question_cost_microdollars', 'max_total_cost_microdollars', 'max_flagged_answers', 'min_correct'] as const;
+const LIMITS = ['max_latency_ms', 'max_average_latency_ms', 'max_tokens_out', 'max_question_cost_microdollars', 'max_total_cost_microdollars', 'max_cost_per_correct_microdollars', 'max_flagged_answers', 'min_correct'] as const;
 
 export function parseBudget(value: unknown): Budget {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) throw new InputError('The budget must be a JSON object');
@@ -34,11 +35,14 @@ export function parseBudget(value: unknown): Budget {
       throw new InputError(`Unknown budget setting ${key}. Use ${[...LIMITS, 'pricing'].join(', ')}.`);
     }
   }
-  for (const k of ['max_question_cost_microdollars', 'max_total_cost_microdollars']) {
+  for (const k of ['max_question_cost_microdollars', 'max_total_cost_microdollars', 'max_cost_per_correct_microdollars']) {
     if (k in out && !('pricing' in out)) throw new InputError(`${k} needs a pricing setting, or every cost is 0 and the limit can never fail`);
   }
   return out as Budget;
 }
+
+// Whole microdollars, rounded; null when no answer is correct (the cost per right answer has no number).
+export const costPerCorrect = (totalMicrodollars: number, correct: number): number | null => (correct > 0 ? Math.round(totalMicrodollars / correct) : null);
 
 export const costOf = (tokensIn: number, tokensOut: number, pricing: Budget['pricing']): number =>
   pricing ? Math.round((tokensIn * pricing.input_per_1k + tokensOut * pricing.output_per_1k) / 1000) : 0;
@@ -55,6 +59,13 @@ export function checkBudget(rows: Row[], budget: Budget): Breach[] {
   over('max_tokens_out', budget.max_tokens_out, Math.max(0, ...rows.map((r) => r.tokens_out)), slow(budget.max_tokens_out, (r) => r.tokens_out));
   over('max_question_cost_microdollars', budget.max_question_cost_microdollars, Math.max(0, ...rows.map((r) => r.cost_microdollars)), slow(budget.max_question_cost_microdollars, (r) => r.cost_microdollars));
   over('max_total_cost_microdollars', budget.max_total_cost_microdollars, rows.reduce((a, r) => a + r.cost_microdollars, 0));
+  // Cost per correct answer: a cheap run that is often wrong costs more per right answer than a dearer run that is right.
+  const totalCost = rows.reduce((a, r) => a + r.cost_microdollars, 0);
+  const rightCount = rows.filter((r) => r.correct).length;
+  if (budget.max_cost_per_correct_microdollars !== undefined) {
+    if (rightCount === 0) breaches.push({ rule: 'max_cost_per_correct_microdollars', limit: budget.max_cost_per_correct_microdollars, actual: totalCost, ids: rows.map((r) => r.id) });
+    else over('max_cost_per_correct_microdollars', budget.max_cost_per_correct_microdollars, costPerCorrect(totalCost, rightCount) ?? 0);
+  }
   const flagged = rows.filter((r) => r.flagged);
   over('max_flagged_answers', budget.max_flagged_answers, flagged.length, flagged.map((r) => r.id));
   const correct = rows.filter((r) => r.correct).length;
