@@ -42,6 +42,7 @@ export const PACKAGES = [
   'upload-audit',
   'rollout-gate',
   'ap-controls',
+  'validation-pack',
   'enablement-trackers',
   'schema-docs',
   'evidence-pack',

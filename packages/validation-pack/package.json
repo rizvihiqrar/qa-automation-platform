@@ -1,0 +1,22 @@
+{
+  "name": "validation-pack",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A computer system validation pack for regulated work, run on the practice API: numbered requirements, qualification scripts (installation, operation, performance), a traceability matrix, an audit trail and e-signature gateway with tests, and one summary report that says qualified or not qualified",
+  "bin": {
+    "validation-pack": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=120000 \"test/*.test.ts\"",
+    "demo": "node src/demo.ts",
+    "qualify": "node src/cli.ts qualify --start-api --out output/qualification",
+    "trace": "node src/cli.ts trace --requirements examples/requirements.json"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}
