@@ -31,6 +31,7 @@
   "rollout-gate": "tools",
   "ap-controls": "tools",
   "llm-run-report": "tools",
+  "linux-drill": "tools",
   "enablement-trackers": "tools",
   "schema-docs": "tools",
   "evidence-pack": "tools",

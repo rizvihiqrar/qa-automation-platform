@@ -1,0 +1,4 @@
+# services that must be active and running
+sshd
+cron
+app-api

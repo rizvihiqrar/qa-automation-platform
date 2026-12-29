@@ -1,0 +1,5 @@
+Filesystem     1024-blocks     Used Available Capacity Mounted on
+/dev/vda1         41152812 18234112  22918700      45% /
+/dev/vdb1         20511312 19075000   1436312      93% /var
+tmpfs               998256        0    998256       0% /dev/shm
+/dev/vdc1         10255636  3076692   7178944      30% /opt/app
