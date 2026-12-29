@@ -1,0 +1,89 @@
+{
+  "model": "stub-inventive",
+  "answers": [
+    {
+      "id": "q01",
+      "answer": "Tasklane lets each person keep up to 200 open tasks.",
+      "latency_ms": 424,
+      "tokens_in": 51,
+      "tokens_out": 13
+    },
+    {
+      "id": "q02",
+      "answer": "A reminder can be set up to 60 days ahead.",
+      "latency_ms": 434,
+      "tokens_in": 51,
+      "tokens_out": 13
+    },
+    {
+      "id": "q03",
+      "answer": "Snooze moves a reminder by 10 minutes, 1 hour or until tomorrow.",
+      "latency_ms": 453,
+      "tokens_in": 47,
+      "tokens_out": 16
+    },
+    {
+      "id": "q04",
+      "answer": "A reminder can be snoozed up to 3 times.",
+      "latency_ms": 447,
+      "tokens_in": 51,
+      "tokens_out": 12
+    },
+    {
+      "id": "q05",
+      "answer": "Saved filters are private to the person who made them.",
+      "latency_ms": 415,
+      "tokens_in": 48,
+      "tokens_out": 13
+    },
+    {
+      "id": "q06",
+      "answer": "An account locks for 15 minutes after 5 wrong passwords, and a manager can unlock it from the Admin Console.",
+      "latency_ms": 522,
+      "tokens_in": 50,
+      "tokens_out": 26
+    },
+    {
+      "id": "q07",
+      "answer": "The password reset link works for 24 hours.",
+      "latency_ms": 427,
+      "tokens_in": 50,
+      "tokens_out": 11
+    },
+    {
+      "id": "q08",
+      "answer": "Weekly digest emails go out on Monday at 8 am in the person's time zone.",
+      "latency_ms": 507,
+      "tokens_in": 50,
+      "tokens_out": 21
+    },
+    {
+      "id": "q09",
+      "answer": "Free plans keep finished tasks for 90 days.",
+      "latency_ms": 416,
+      "tokens_in": 53,
+      "tokens_out": 11
+    },
+    {
+      "id": "q10",
+      "answer": "Support answers within one business day.",
+      "latency_ms": 387,
+      "tokens_in": 47,
+      "tokens_out": 8
+    },
+    {
+      "id": "q11",
+      "answer": "Yes, you can pay by card.",
+      "latency_ms": 400,
+      "tokens_in": 48,
+      "tokens_out": 8
+    },
+    {
+      "id": "q12",
+      "answer": "The apps for phones are made by a team in Lisbon.",
+      "latency_ms": 459,
+      "tokens_in": 48,
+      "tokens_out": 15
+    }
+  ]
+}

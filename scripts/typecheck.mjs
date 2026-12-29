@@ -45,6 +45,7 @@ export const PACKAGES = [
   'enablement-trackers',
   'schema-docs',
   'evidence-pack',
+  'llm-run-report',
   // CI demos: plain JavaScript checked with checkJs (they exist to show CI patterns)
   'contract-testing-demo',
   'mutation-testing-demo',
