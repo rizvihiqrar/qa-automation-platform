@@ -59,6 +59,7 @@ export const PACKAGES = [
   'self-healing-check',
   'spec-to-tests',
   'qa-agent-skill',
+  'mcp-tool-server',
   'secure-rag-check',
   'agent-limits-check',
   // CI demos: plain JavaScript checked with checkJs (they exist to show CI patterns)

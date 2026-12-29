@@ -36,6 +36,7 @@
   "self-healing-check": "tools",
   "spec-to-tests": "tools",
   "qa-agent-skill": "tools",
+  "mcp-tool-server": "tools",
   "secure-rag-check": "tools",
   "agent-limits-check": "tools",
   "linux-drill": "tools",
