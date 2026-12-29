@@ -86,12 +86,13 @@ test('llm-judge-check overrides the two libraries promptfoo pins to vulnerable r
 });
 
 // Dependabot's node-forge security update failed again on 2026-12-20: the fix was 1.4.4 or newer
-// and both Newman packages still pinned 1.4.3. A floor, so an older pin cannot come back.
+// and both Newman packages still pinned 1.4.3. A floor, so an older pin cannot come back. On 2026-12-29 new
+// advisories (up to 1.4.5) needed 1.5.0, and the packages moved to 1.6.0; the floor is the first fixed release.
 test('the Newman packages override node-forge with a release that has the known advisories fixed', () => {
   for (const name of ['postman-api-collection', 'food-truck-postman']) {
     const version = withOverrides.find((p) => p.name === name)?.overrides['node-forge'];
     assert.ok(isExact(version), `${name} must override node-forge with an exact release`);
-    assert.ok(version.localeCompare('1.4.5', 'en', { numeric: true }) >= 0, `${name}: node-forge ${version} still has advisories: use 1.4.5 or newer`);
+    assert.ok(version.localeCompare('1.5.0', 'en', { numeric: true }) >= 0, `${name}: node-forge ${version} still has advisories: use 1.5.0 or newer`);
   }
 });
 
