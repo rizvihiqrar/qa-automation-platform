@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1026" height="826" viewBox="0 0 1026 826" role="img" aria-labelledby="t">
+  <title id="t">Console output of the plan checker: the real stack passes 8 of 8, a destroy plan fails 1 and a seeded stack fails 7.</title>
+  <rect width="1026" height="826" rx="10" fill="#0f172a"/>
+  <rect width="1026" height="26" rx="10" fill="#1e293b"/>
+  <g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14">
+  <text x="24" y="54" xml:space="preserve" fill="#94a3b8">$ tf-check --plan fixtures/plan-clean.json</text>
+  <text x="24" y="76" xml:space="preserve" fill="#4ade80">PASS TF-1  Every provider has a version constraint</text>
+  <text x="24" y="98" xml:space="preserve" fill="#4ade80">PASS TF-2  The plan deletes or replaces nothing and finds nothing changed outside Terraform</text>
+  <text x="24" y="120" xml:space="preserve" fill="#4ade80">PASS TF-3  Compose files pin the image and bind ports to 127.0.0.1</text>
+  <text x="24" y="142" xml:space="preserve" fill="#4ade80">PASS TF-4  Compose services have a health check, a memory limit, a read-only disk and a user that is not root</text>
+  <text x="24" y="164" xml:space="preserve" fill="#4ade80">PASS TF-5  Secrets live in sensitive files with owner-only permission, and nothing else is open to all</text>
+  <text x="24" y="186" xml:space="preserve" fill="#4ade80">PASS TF-6  A variable named like a secret has no default and is marked sensitive</text>
+  <text x="24" y="208" xml:space="preserve" fill="#4ade80">PASS TF-7  Every environment gets the same set of resources</text>
+  <text x="24" y="230" xml:space="preserve" fill="#4ade80">PASS TF-8  The plan creates at most 10 resources</text>
+  <text x="24" y="252" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="274" xml:space="preserve" fill="#e2e8f0">8 of 8 rules passed</text>
+  <text x="24" y="296" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="318" xml:space="preserve" fill="#94a3b8">$ tf-check --plan fixtures/plan-destroy.json</text>
+  <text x="24" y="340" xml:space="preserve" fill="#4ade80">PASS TF-1  Every provider has a version constraint</text>
+  <text x="24" y="362" xml:space="preserve" fill="#f87171">FAIL TF-2  The plan deletes or replaces nothing and finds nothing changed outside Terraform: local_file.compose["dev"…</text>
+  <text x="24" y="384" xml:space="preserve" fill="#4ade80">PASS TF-3  Compose files pin the image and bind ports to 127.0.0.1</text>
+  <text x="24" y="406" xml:space="preserve" fill="#4ade80">PASS TF-4  Compose services have a health check, a memory limit, a read-only disk and a user that is not root</text>
+  <text x="24" y="428" xml:space="preserve" fill="#4ade80">PASS TF-5  Secrets live in sensitive files with owner-only permission, and nothing else is open to all</text>
+  <text x="24" y="450" xml:space="preserve" fill="#4ade80">PASS TF-6  A variable named like a secret has no default and is marked sensitive</text>
+  <text x="24" y="472" xml:space="preserve" fill="#4ade80">PASS TF-7  Every environment gets the same set of resources</text>
+  <text x="24" y="494" xml:space="preserve" fill="#4ade80">PASS TF-8  The plan creates at most 10 resources</text>
+  <text x="24" y="516" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="538" xml:space="preserve" fill="#e2e8f0">7 of 8 rules passed, 1 failed</text>
+  <text x="24" y="560" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="582" xml:space="preserve" fill="#94a3b8">$ tf-check --plan fixtures/plan-seeded.json</text>
+  <text x="24" y="604" xml:space="preserve" fill="#f87171">FAIL TF-1  Every provider has a version constraint: provider local has no version constraint</text>
+  <text x="24" y="626" xml:space="preserve" fill="#4ade80">PASS TF-2  The plan deletes or replaces nothing and finds nothing changed outside Terraform</text>
+  <text x="24" y="648" xml:space="preserve" fill="#f87171">FAIL TF-3  Compose files pin the image and bind ports to 127.0.0.1: local_file.compose["dev"] service desk-queue: des…</text>
+  <text x="24" y="670" xml:space="preserve" fill="#f87171">FAIL TF-4  Compose services have a health check, a memory limit, a read-only disk and a user that is not root: local_…</text>
+  <text x="24" y="692" xml:space="preserve" fill="#f87171">FAIL TF-5  Secrets live in sensitive files with owner-only permission, and nothing else is open to all: local_file.co…</text>
+  <text x="24" y="714" xml:space="preserve" fill="#f87171">FAIL TF-6  A variable named like a secret has no default and is marked sensitive: variable db_password has a default …</text>
+  <text x="24" y="736" xml:space="preserve" fill="#f87171">FAIL TF-7  Every environment gets the same set of resources: environment dev has local_file.compose, local_file.notes…</text>
+  <text x="24" y="758" xml:space="preserve" fill="#f87171">FAIL TF-8  The plan creates at most 10 resources: 11 resources would be created, over the budget of 10</text>
+  <text x="24" y="780" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="802" xml:space="preserve" fill="#e2e8f0">1 of 8 rules passed, 7 failed</text>
+  </g>
+</svg>
