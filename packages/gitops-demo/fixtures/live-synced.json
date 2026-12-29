@@ -1,0 +1,193 @@
+{
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "labels": {
+          "gitops-demo/managed": "true",
+          "kubernetes.io/metadata.name": "desk-gitops"
+        },
+        "name": "desk-gitops"
+      },
+      "spec": {
+        "finalizers": [
+          "kubernetes"
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "labels": {
+          "gitops-demo/managed": "true"
+        },
+        "name": "desk-queue-config",
+        "namespace": "desk-gitops"
+      },
+      "data": {
+        "LOG_LEVEL": "info"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "kube-root-ca.crt",
+        "namespace": "desk-gitops"
+      },
+      "data": {
+        "ca.crt": "-----BEGIN CERTIFICATE-----\nMIIDBTCCAe2gAwIBAgIIW3wKin7/aSgwDQYJKoZIhvcNAQELBQAwFTETMBEGA1UE\nAxMKa3ViZXJuZXRlczAeFw0yNjEyMjkwNzM5MjJaFw0zNjEyMjYwNzQ0MjJaMBUx\nEzARBgNVBAMTCmt1YmVybmV0ZXMwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEK\nAoIBAQDa8m7JXZB6QW/Cg+x38ZcnYQ60Cw9Qjf1r+qyTWiiUc2iQ8BVG5laoWxKS\nCIgFh+WUro5sIkzoJf7Ims0MNIGbHD58z83MmLEcnyVNU7we3djjnTrF1hQXetFw\nMdhGsp7nTNXjI/5WesMQNiU6EmyfLPrxoKmIof/5FJtFvNKnbwSkRRqPxCRKDFWx\nPriNQza0JpcotqFJU/gMM50qVXnWjgowYbod30MafkqA7g07e+fGI7u3EvomV3BA\nYP0QC75Rb9xT/MbRMKr97HaJNMly+8uXHcB3qJE56cumQDkGC1+VJfakPLUUVf/l\n9SJK9DkIVTAu7dtZfrNA5caGA8PZAgMBAAGjWTBXMA4GA1UdDwEB/wQEAwICpDAP\nBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBR59BJmDZCuYxlGuMd7zKt7mUZguzAV\nBgNVHREEDjAMggprdWJlcm5ldGVzMA0GCSqGSIb3DQEBCwUAA4IBAQCAk5Chqf7v\nVYashQtqYld2Tycvrs3OpMgPrBexgYdwt5mfV8iE2ffvhxTXIw2tta39DD5O/rno\n48Cj+RALvhGz/JVOodoQavWW/HgAW/3iJt08pICgE2gOOYQLe446Yn2qrYakEE8s\nOB5ZRSelo72CuRA8j6//agO9PVZP6cwH3V5BEw1SzkknfQWuUag5+FQGaLaRD4e5\npJsMSOXZr6S3p3NbvDdL3RvEa1N9Pq94idw6aJpO2Z1bSNeccB6SPgyN8lScvc+u\n3SoTMwG7SU9lwpqyXZeROlx9zaonsxmsy4nQznSk3rbrBsBiDv6sWWIl/cB2SW/B\nzw4eZGEUEdyQ\n-----END CERTIFICATE-----\n"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "labels": {
+          "app": "desk-queue",
+          "gitops-demo/managed": "true"
+        },
+        "name": "desk-queue",
+        "namespace": "desk-gitops"
+      },
+      "spec": {
+        "clusterIP": "10.96.154.10",
+        "clusterIPs": [
+          "10.96.154.10"
+        ],
+        "internalTrafficPolicy": "Cluster",
+        "ipFamilies": [
+          "IPv4"
+        ],
+        "ipFamilyPolicy": "SingleStack",
+        "ports": [
+          {
+            "name": "http",
+            "port": 80,
+            "protocol": "TCP",
+            "targetPort": "http"
+          }
+        ],
+        "selector": {
+          "app": "desk-queue"
+        },
+        "sessionAffinity": "None",
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "labels": {
+          "app": "desk-queue",
+          "gitops-demo/managed": "true"
+        },
+        "name": "desk-queue",
+        "namespace": "desk-gitops"
+      },
+      "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 2,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app": "desk-queue"
+          }
+        },
+        "strategy": {
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          },
+          "type": "RollingUpdate"
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "desk-queue"
+            }
+          },
+          "spec": {
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "env": [
+                  {
+                    "name": "PORT",
+                    "value": "8080"
+                  },
+                  {
+                    "name": "LOG_LEVEL",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "LOG_LEVEL",
+                        "name": "desk-queue-config"
+                      }
+                    }
+                  }
+                ],
+                "image": "desk-queue:1.0.0",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "desk-queue",
+                "ports": [
+                  {
+                    "containerPort": 8080,
+                    "name": "http",
+                    "protocol": "TCP"
+                  }
+                ],
+                "readinessProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/health",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "periodSeconds": 2,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "200m",
+                    "memory": "128Mi"
+                  },
+                  "requests": {
+                    "cpu": "50m",
+                    "memory": "64Mi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "readOnlyRootFilesystem": true,
+                  "runAsNonRoot": true,
+                  "runAsUser": 1000
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {},
+            "terminationGracePeriodSeconds": 30
+          }
+        }
+      },
+      "status": {
+        "replicas": 2,
+        "readyReplicas": 2
+      }
+    }
+  ]
+}

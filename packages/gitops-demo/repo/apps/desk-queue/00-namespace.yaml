@@ -1,0 +1,7 @@
+# The desired state lives here, in Git. Everything under this folder is what the cluster should hold.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: desk-gitops
+  labels:
+    gitops-demo/managed: "true"

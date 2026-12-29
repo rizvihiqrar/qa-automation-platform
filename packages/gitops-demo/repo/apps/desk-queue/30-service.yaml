@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: desk-queue
+  namespace: desk-gitops
+  labels:
+    app: desk-queue
+    gitops-demo/managed: "true"
+spec:
+  type: ClusterIP
+  selector:
+    app: desk-queue
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

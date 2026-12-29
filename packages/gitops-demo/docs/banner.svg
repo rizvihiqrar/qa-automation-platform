@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240" role="img" aria-labelledby="t d">
+  <title id="t">gitops-demo</title>
+  <desc id="d">Git says what should run. A sync loop catches drift and heals it.</desc>
+  <rect width="1280" height="240" rx="12" fill="#0f172a"/>
+  <rect x="0" y="228" width="1280" height="12" fill="#2563eb"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="6" stroke-linejoin="round">
+    <circle cx="90" cy="96" r="12"/><circle cx="90" cy="164" r="12"/><circle cx="170" cy="124" r="12"/><path d="M90 108 L90 152 M90 140 C90 124 120 124 158 124" stroke="#f59e0b"/>
+  </g>
+  <path d="M50 184c30 12 60 12 90 0s60-12 90 0" fill="none" stroke="#f8fafc" stroke-opacity="0.7" stroke-width="6" stroke-linecap="round"/>
+  <text x="260" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#f8fafc">gitops-demo</text>
+  <text x="262" y="162" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#cbd5e1">Git says what should run. A sync loop catches drift and heals it.</text>
+</svg>
