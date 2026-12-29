@@ -6,8 +6,12 @@
   "scripts": {
     "test:consumer": "jest consumer/",
     "test:provider": "jest provider/",
-    "test":          "npm run test:consumer && npm run test:provider",
-    "repro:slow-connect": "node scripts/slow-connect-repro.js"
+    "test:broker":   "jest broker/",
+    "test":          "npm run test:consumer && npm run test:provider && npm run test:broker",
+    "repro:slow-connect": "node scripts/slow-connect-repro.js",
+    "broker:publish": "node broker/cli.js publish",
+    "broker:record": "node broker/cli.js record",
+    "broker:can-i-deploy": "node broker/cli.js can-i-deploy"
   },
   "devDependencies": {
     "@pact-foundation/pact": "^17.1.5",
