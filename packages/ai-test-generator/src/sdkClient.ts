@@ -16,7 +16,8 @@ export function sdkClient(client: Anthropic): MessagesClient {
           return {
             model: message.model,
             stop_reason: message.stop_reason,
-            stop_details: message.stop_details,
+            // stop_details is a union on SDK 1.25+; only the refusal variant carries a category.
+            stop_details: message.stop_details?.type === 'refusal' ? message.stop_details : null,
             // Only text is read; thinking, fallback and other blocks are left out.
             content: message.content.flatMap((block) => (block.type === 'text' ? [{ type: 'text' as const, text: block.text }] : [])),
             usage: { input_tokens: message.usage.input_tokens, output_tokens: message.usage.output_tokens },
