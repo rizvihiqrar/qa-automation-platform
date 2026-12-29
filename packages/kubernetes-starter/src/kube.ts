@@ -12,7 +12,7 @@ export function run(cmd: string, args: string[], timeoutMs = 240000, input?: str
 }
 
 function works(cmd: string, args: string[]): boolean {
-  const r = spawnSync(cmd, args, { encoding: 'utf8', timeout: 20000 });
+  const r = spawnSync(cmd, args, { encoding: 'utf8', timeout: 60000 });
   return r.status === 0;
 }
 

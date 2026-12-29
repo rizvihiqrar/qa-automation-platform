@@ -11,6 +11,13 @@ import { PKG } from '../src/paths.ts';
 const missing = [!dockerAvailable() && 'a Docker engine', !kindAvailable() && 'kind', !kubectlAvailable() && 'kubectl'].filter(Boolean);
 const skip = missing.length === 0 ? false : `needs ${missing.join(', ')}`;
 
+// A skipped test counts as a pass, so in CI a missing tool is a failure instead: the job cannot go green without a cluster.
+if (skip !== false && process.env.CI) {
+  test('the tools the cluster tests need are installed (required in CI)', () => {
+    assert.fail(`${skip}; the cluster tests cannot be skipped in CI`);
+  });
+}
+
 const cluster = `ks-test-${process.pid}`;
 const kubeconfig = path.join(os.tmpdir(), `${cluster}.kubeconfig`);
 const IMAGE = 'desk-queue:1.0.0';

@@ -85,10 +85,10 @@ test/             rule, file, command line, docs and cluster tests
 ## Tests
 
 ```bash
-npm test            # 87 tests
+npm test            # 94 tests
 ```
 
-The rule tests are plain text in, findings out. Only `cluster.test.ts` needs Docker, kind and kubectl; it is skipped, with the missing tool named, when one is absent. The cluster tests take about two minutes.
+The rule tests are plain text in, findings out. Only `cluster.test.ts` needs Docker, kind and kubectl; it is skipped, with the missing tool named, when one is absent. In CI (`CI` is set) a missing tool fails the run instead, because a skipped test counts as a pass. The cluster tests take about two minutes.
 
 ## CI integration
 

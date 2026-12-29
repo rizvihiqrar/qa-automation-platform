@@ -105,11 +105,13 @@ function podSc(u: Unit): Obj {
   return asObj(u.pod.securityContext);
 }
 
-// runAsNonRoot true (container first, then pod) or a numeric runAsUser above 0.
+// The effective user is the container's runAsUser, else the pod's. It must be above 0, and runAsNonRoot must not be
+// switched off. With no number at all, runAsNonRoot true (container first, then pod) is what keeps root out.
 function nonRoot(u: Unit): boolean {
+  const flag = sc(u).runAsNonRoot ?? podSc(u).runAsNonRoot;
+  if (flag === false) return false;
   const user = sc(u).runAsUser ?? podSc(u).runAsUser;
   if (typeof user === 'number') return user > 0;
-  const flag = sc(u).runAsNonRoot ?? podSc(u).runAsNonRoot;
   return flag === true;
 }
 
@@ -137,7 +139,10 @@ function fail(list: string[], ok: string): { pass: boolean; detail: string } {
 
 export function checkManifests(resources: Resource[]): Finding[] {
   const all = units(resources);
-  const deployments = resources.filter((r) => WORKLOADS.has(r.kind));
+  const workloads = resources.filter((r) => WORKLOADS.has(r.kind));
+  const autoscaled = new Set(
+    resources.filter((r) => r.kind === 'HorizontalPodAutoscaler').map((r) => `${r.namespace ?? 'default'}/${str(asObj(asObj(r.body.spec).scaleTargetRef).kind)}/${str(asObj(asObj(r.body.spec).scaleTargetRef).name)}`),
+  );
   const services = resources.filter((r) => r.kind === 'Service');
   const results: Record<string, { pass: boolean; detail: string }> = {};
 
@@ -175,7 +180,7 @@ export function checkManifests(resources: Resource[]): Finding[] {
   );
   results['K8-7'] = fail(all.filter((u) => sc(u).readOnlyRootFilesystem !== true).map((u) => `${u.owner}: root filesystem is writable`), 'read-only root filesystems');
   results['K8-8'] = fail(
-    deployments.filter((r) => r.kind === 'Deployment' && !(Number(asObj(r.body.spec).replicas) >= 2)).map((r) => {
+    workloads.filter((r) => r.kind === 'Deployment' && !(Number(asObj(r.body.spec).replicas) >= 2) && !(asObj(r.body.spec).replicas === undefined && autoscaled.has(`${r.namespace ?? 'default'}/Deployment/${r.name}`))).map((r) => {
       const n = asObj(r.body.spec).replicas;
       return `${label(r)}: ${n === undefined ? 'replicas not set, so one copy' : `replicas is ${str(n)}`}`;
     }),
@@ -184,12 +189,13 @@ export function checkManifests(resources: Resource[]): Finding[] {
   const serviceProblems: string[] = [];
   for (const s of services) {
     const spec = asObj(s.body.spec);
+    if (str(spec.type) === 'ExternalName') continue; // points at a DNS name, not at pods
     const selector = Object.entries(asObj(spec.selector)).map(([k, v]) => [k, str(v)] as const);
     if (selector.length === 0) {
       serviceProblems.push(`${label(s)}: no selector, so it finds no pods`);
       continue;
     }
-    const matches = deployments.filter((d) => {
+    const matches = workloads.filter((d) => {
       const labels = podLabels(d);
       return (d.namespace ?? 'default') === (s.namespace ?? 'default') && selector.every(([k, v]) => labels[k] === v);
     });

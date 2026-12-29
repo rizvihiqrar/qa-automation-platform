@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, test } from 'node:test';
 import { checkManifests, parseManifests } from '../src/manifest.ts';
+import { PKG } from '../src/paths.ts';
 import { read, realResources } from './helpers.ts';
 
 describe('the real manifests', () => {
@@ -48,6 +51,13 @@ describe('the real manifests', () => {
     const pdb = resources.find((r) => r.kind === 'PodDisruptionBudget')!.body as any; // eslint-disable-line @typescript-eslint/no-explicit-any
     assert.deepEqual(pdb.spec.selector.matchLabels, deployment.spec.selector.matchLabels);
     assert.ok(pdb.spec.minAvailable >= 1 && pdb.spec.minAvailable < deployment.spec.replicas);
+  });
+  test('name the same image the cluster test builds and loads, and the docker-packaging service really sits next door', () => {
+    assert.equal(container.image, /const IMAGE = '([^']+)'/.exec(read('test/cluster.test.ts'))![1]);
+    const dockerfile = fs.readFileSync(path.join(PKG, '..', 'docker-packaging', 'Dockerfile'), 'utf8');
+    assert.match(dockerfile, /^USER node$/m, 'the image runs as node, which is user 1000 in the node image');
+    assert.match(dockerfile, /EXPOSE 8080/);
+    assert.equal(container.ports[0].containerPort, 8080);
   });
   test('have a selector that matches the pod labels exactly', () => {
     assert.deepEqual(deployment.spec.selector.matchLabels, deployment.spec.template.metadata.labels);

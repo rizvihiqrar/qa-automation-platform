@@ -111,6 +111,13 @@ describe('K8-5 non-root', () => {
   test('runAsNonRoot false fails', () => {
     assert.deepEqual(failedIds(changed(({ container }) => { delete container.securityContext.runAsUser; container.securityContext.runAsNonRoot = false; })), ['K8-5']);
   });
+  test('runAsNonRoot false fails even when a user above 0 is set', () => {
+    assert.deepEqual(failedIds(changed(({ container }) => { container.securityContext.runAsNonRoot = false; })), ['K8-5']);
+  });
+  test('a pod-level user of 0 is not rescued by runAsNonRoot on the container', () => {
+    const r = changed(({ pod, container }) => { delete container.securityContext.runAsUser; pod.securityContext = { runAsUser: 0 }; });
+    assert.deepEqual(failedIds(r), ['K8-5']);
+  });
   test('a pod-level user covers the container', () => {
     const r = changed(({ pod, container }) => { delete container.securityContext.runAsUser; delete container.securityContext.runAsNonRoot; pod.securityContext = { runAsUser: 2000 }; });
     assert.deepEqual(failedIds(r), []);
@@ -153,6 +160,14 @@ describe('K8-8 copies', () => {
     const r = changed(({ deployment }) => { delete deployment.spec.replicas; });
     assert.match(byId(check(r), 'K8-8').detail, /replicas not set/);
   });
+  test('replicas left out is fine when an autoscaler manages that deployment', () => {
+    const hpa = parseManifests('kind: HorizontalPodAutoscaler\nmetadata:\n  name: desk-queue\n  namespace: desk\nspec:\n  scaleTargetRef:\n    kind: Deployment\n    name: desk-queue\n');
+    assert.equal(byId(check(changed(({ deployment, resources }) => { delete deployment.spec.replicas; resources.push(...hpa); })), 'K8-8').pass, true);
+  });
+  test('an autoscaler aimed at a different deployment does not excuse this one', () => {
+    const hpa = parseManifests('kind: HorizontalPodAutoscaler\nmetadata:\n  name: other\n  namespace: desk\nspec:\n  scaleTargetRef:\n    kind: Deployment\n    name: other\n');
+    assert.equal(byId(check(changed(({ deployment, resources }) => { delete deployment.spec.replicas; resources.push(...hpa); })), 'K8-8').pass, false);
+  });
   test('three copies pass', () => {
     assert.deepEqual(failedIds(changed(({ deployment }) => { deployment.spec.replicas = 3; })), []);
   });
@@ -186,6 +201,10 @@ describe('K8-9 the service finds its pods', () => {
   });
   test('a selector that asks for two labels needs both', () => {
     assert.match(byId(check(changed(({ service }) => { service.spec.selector = { app: 'desk-queue', tier: 'web' }; })), 'K8-9').detail, /tier=web/);
+  });
+  test('an ExternalName service has no selector and is not an error', () => {
+    const r = changed(({ resources }) => { resources.push(...parseManifests('kind: Service\nmetadata:\n  name: hosted-db\n  namespace: desk\nspec:\n  type: ExternalName\n  externalName: db.example.test\n')); });
+    assert.equal(byId(check(r), 'K8-9').pass, true);
   });
   test('with no services in the files the rule passes and says zero', () => {
     const r = changed(({ resources }) => { resources.splice(resources.findIndex((x) => x.kind === 'Service'), 1); });

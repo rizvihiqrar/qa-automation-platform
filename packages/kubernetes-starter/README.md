@@ -51,7 +51,7 @@ Then tidy up with `kind delete cluster --name desk`.
 - Drift is shown, not described: scale by hand and `kubectl diff` reports it, apply the files and it is gone.
 - The container is checked from the inside: it runs as user 1000 and cannot write to its disk.
 - Exit code 0 all pass, 1 a rule failed, 2 the input is bad.
-- 87 tests; the 7 cluster tests are skipped, with a message, when Docker, kind or kubectl is missing.
+- 94 tests; the 7 cluster tests are skipped, with a message, when Docker, kind or kubectl is missing.
 
 ## Features
 
@@ -80,7 +80,7 @@ FAIL K8-8  Every Deployment runs at least two copies: Deployment/desk-queue: rep
 
 ## Results
 
-- 87 tests: the rules on both sides (53), the real manifests and the kind file (12), the command line (9), the docs (6), and 7 that run on a real kind cluster.
+- 94 tests: the rules on both sides (58), the real manifests and the kind file (13), the command line (9), the docs (6), 7 that run on a real kind cluster, and 1 that fails the run in CI if a tool for those is missing.
 - The seeded file fails exactly K8-1 to K8-8, K8-10 and K8-11, and keeps K8-9, so a fix that breaks a good habit shows up.
 - On the cluster, a rollout to a tag that does not exist stalls with both old copies still ready, and `kubectl rollout undo` brings it back.
 
@@ -88,7 +88,7 @@ FAIL K8-8  Every Deployment runs at least two copies: Deployment/desk-queue: rep
 
 ```bash
 npm ci
-npm test            # 87 tests
+npm test            # 94 tests
 npm run docs        # rewrites docs/console.svg and docs/banner.svg from the real output
 ```
 
