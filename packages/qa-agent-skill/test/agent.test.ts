@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parseSkill } from '../src/skill.ts';
-import { withSkill, withoutSkill } from '../src/agent.ts';
+import { hasSign, withSkill, withoutSkill } from '../src/agent.ts';
 import { grade, passes, type Case } from '../src/rubric.ts';
 import { benchmark } from '../src/benchmark.ts';
 import { run } from '../src/cli.ts';
@@ -58,3 +58,14 @@ test('cli all prints the three results and exits 0', () => {
 });
 test('cli rejects an unknown command', () => assert.throws(() => run('nope'), /Use one of/));
 test('cli lint exits 1 for a bad skill file', () => assert.equal(run('lint', 'evals/bad-skill.md').code, 1));
+test('a sign matches whole words only', () => {
+  assert.equal(hasSign('listening on port 5023', '502'), false);
+  assert.equal(hasSign('HTTP 502 returned', '502'), true);
+  assert.equal(hasSign('seeded data', 'seed'), false);
+  assert.equal(hasSign('net::ERR_CONNECTION_RESET', 'net::err'), true);
+});
+test('cli returns 1 when a result falls below the line', () => {
+  assert.equal(run('trigger', 'evals/bad-skill.md').code, 1);
+  assert.equal(run('bench', 'evals/bad-skill.md').code, 1);
+});
+test('cli reports an unreadable file as bad input', () => assert.throws(() => run('lint', 'nope.md'), /Cannot read/));

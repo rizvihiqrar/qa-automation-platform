@@ -30,8 +30,8 @@ node src/cli.ts lint evals/bad-skill.md   # a badly written skill: exit code 1
 - **Lint:** the name format, a description that says "Use when" and "Not for", no vague phrases, the needed sections, every category with signs and a next step, and a length limit of 80 lines.
 - **Trigger check:** 24 prompts, 12 that should fire the skill and 12 that should not. The result is 22 of 24, and the two misses are kept in the set on purpose.
 - **Benchmark:** 8 failure logs, five yes-or-no checks each (right category, a real log line, the key line, no skip or delete advice, rerun only when it fits). A case passes only when all five pass.
-- Exit codes: 0 all good, 1 the lint found a problem, 2 bad input.
-- Total tests: 34. Each rule of the lint, the rubric and the trigger score was put back once broken to show a test fails.
+- Exit codes: 0 all good, 1 the lint found a problem or the trigger check (under 80% right) or the benchmark (under 75%, or not better than no skill) fell below its line, 2 bad input.
+- Total tests: 42. Each rule of the lint, the rubric and the trigger score was put back once broken to show a test fails.
 
 ## Results
 
@@ -54,7 +54,7 @@ The one benchmark miss is seeded. A log shows both a timeout and a missing eleme
 ## Development
 
 ```bash
-npm test                                   # 34 tests, no network, no key
+npm test                                   # 42 tests, no network, no key
 node ../../node_modules/typescript/bin/tsc -p tsconfig.json    # type check (CI runs this for every package)
 ```
 
