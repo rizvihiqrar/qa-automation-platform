@@ -1,0 +1,17 @@
+{
+  "name": "qa-agent-skill",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A QA agent skill for triaging a failing test, with an eval suite: a linter for the skill file, a trigger eval (does it fire on the right requests), and a with-skill against without-skill benchmark on eight failing-test logs, using a deterministic stand-in for the agent",
+  "scripts": {
+    "test": "node --test --test-timeout=60000 \"test/*.test.ts\"",
+    "demo": "node src/cli.ts all"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}
