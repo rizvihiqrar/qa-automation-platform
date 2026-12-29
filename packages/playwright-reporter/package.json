@@ -1,0 +1,19 @@
+{
+  "name": "playwright-reporter",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "An installable Playwright reporter that turns one test run into one readable page: failures grouped by cause with a plain hint, tests that passed only on a retry, the slowest tests, and what changed since the last run",
+  "main": "src/reporter.ts",
+  "scripts": {
+    "test": "node --test --test-timeout=120000 \"test/*.test.ts\"",
+    "demo": "node src/demo.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5"
+  }
+}

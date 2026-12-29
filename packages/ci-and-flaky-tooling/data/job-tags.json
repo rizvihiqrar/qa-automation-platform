@@ -32,6 +32,7 @@
   "ap-controls": "tools",
   "validation-pack": "tools",
   "llm-run-report": "tools",
+  "playwright-reporter": "tools",
   "linux-drill": "tools",
   "git-habits": "tools",
   "docker-packaging": "tools",

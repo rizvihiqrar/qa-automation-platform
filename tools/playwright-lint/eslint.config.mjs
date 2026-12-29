@@ -17,6 +17,7 @@ export const PACKAGES = [
   'qa-practice-api',
   'selector-drill',
   'evidence-pack',
+  'playwright-reporter',
   'browser-matrix',
   'synthetic-monitor',
   'visual-regression-demo',
