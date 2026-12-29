@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240" role="img" aria-labelledby="t d">
+  <title id="t">git-habits</title>
+  <desc id="d">Fourteen good habits for a repository, each a pass or fail line.</desc>
+  <rect width="1280" height="240" rx="12" fill="#0f172a"/>
+  <rect x="0" y="228" width="1280" height="12" fill="#2563eb"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="90" cy="70" r="14"/>
+    <circle cx="90" cy="170" r="14"/>
+    <circle cx="170" cy="120" r="14" stroke="#f59e0b"/>
+    <path d="M90 84v72"/>
+    <path d="M90 130c0-10 10-10 66-10" stroke="#f8fafc" stroke-opacity="0.7"/>
+  </g>
+  <text x="260" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#f8fafc">git-habits</text>
+  <text x="262" y="162" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#cbd5e1">Fourteen good habits for a repository, each a pass or fail line.</text>
+</svg>

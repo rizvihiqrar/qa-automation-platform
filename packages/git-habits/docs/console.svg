@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1026" height="914" viewBox="0 0 1026 914" role="img" aria-labelledby="t">
+  <title id="t">Console output of the audit: a tidy repository passes 6 of 6, a seeded one fails 5, and branch protection settings pass 8 or fail 7.</title>
+  <rect width="1026" height="914" rx="10" fill="#0f172a"/>
+  <rect width="1026" height="26" rx="10" fill="#1e293b"/>
+  <g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14">
+  <text x="24" y="54" xml:space="preserve" fill="#94a3b8">$ git-habits --repo tidy-repo</text>
+  <text x="24" y="76" xml:space="preserve" fill="#4ade80">PASS GIT-1  the pull request template has all 4 sections</text>
+  <text x="24" y="98" xml:space="preserve" fill="#4ade80">PASS GIT-2  CODEOWNERS covers every path (@your-team/maintainers) with 3 rules</text>
+  <text x="24" y="120" xml:space="preserve" fill="#4ade80">PASS GIT-3  2 working branches follow &lt;type&gt;/&lt;short-description&gt;</text>
+  <text x="24" y="142" xml:space="preserve" fill="#4ade80">PASS GIT-4  3 commit subjects are 10 to 72 characters with no full stop</text>
+  <text x="24" y="164" xml:space="preserve" fill="#4ade80">PASS GIT-5  .gitignore keeps node_modules and .env out</text>
+  <text x="24" y="186" xml:space="preserve" fill="#4ade80">PASS GIT-6  none of the 6 tracked files looks like a secret</text>
+  <text x="24" y="208" xml:space="preserve" fill="#e2e8f0">6 habits: 6 pass, 0 fail</text>
+  <text x="24" y="230" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="252" xml:space="preserve" fill="#94a3b8">$ git-habits --repo seeded-repo</text>
+  <text x="24" y="274" xml:space="preserve" fill="#f87171">FAIL GIT-1  the pull request template has no "Risk and rollback" heading (the wording must match, a colon at the end is fine)</text>
+  <text x="24" y="296" xml:space="preserve" fill="#4ade80">PASS GIT-2  CODEOWNERS covers every path (@your-team/maintainers) with 3 rules</text>
+  <text x="24" y="318" xml:space="preserve" fill="#f87171">FAIL GIT-3  branch names that break &lt;type&gt;/&lt;short-description&gt;: Fix/Login-Redirect, my-branch</text>
+  <text x="24" y="340" xml:space="preserve" fill="#f87171">FAIL GIT-4  "Rewrite the whole login flo..." is over 72 characters; "fixed some stuff in the log..." ends with a full stop; "wip" is under 10 characters</text>
+  <text x="24" y="362" xml:space="preserve" fill="#f87171">FAIL GIT-5  .gitignore does not list node_modules and .env</text>
+  <text x="24" y="384" xml:space="preserve" fill="#f87171">FAIL GIT-6  tracked files that look like secrets: .env</text>
+  <text x="24" y="406" xml:space="preserve" fill="#e2e8f0">6 habits: 1 pass, 5 fail</text>
+  <text x="24" y="428" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="450" xml:space="preserve" fill="#94a3b8">$ git-habits --protection examples/protection-good.json</text>
+  <text x="24" y="472" xml:space="preserve" fill="#4ade80">PASS PROT-1  pull requests need 1 approving review</text>
+  <text x="24" y="494" xml:space="preserve" fill="#4ade80">PASS PROT-2  new commits dismiss earlier approvals</text>
+  <text x="24" y="516" xml:space="preserve" fill="#4ade80">PASS PROT-3  2 required status checks: checks, lint</text>
+  <text x="24" y="538" xml:space="preserve" fill="#4ade80">PASS PROT-4  the branch must be up to date before merging</text>
+  <text x="24" y="560" xml:space="preserve" fill="#4ade80">PASS PROT-5  the rules apply to administrators</text>
+  <text x="24" y="582" xml:space="preserve" fill="#4ade80">PASS PROT-6  force pushes are blocked</text>
+  <text x="24" y="604" xml:space="preserve" fill="#4ade80">PASS PROT-7  the branch cannot be deleted</text>
+  <text x="24" y="626" xml:space="preserve" fill="#4ade80">PASS PROT-8  review conversations must be resolved</text>
+  <text x="24" y="648" xml:space="preserve" fill="#e2e8f0">8 habits: 8 pass, 0 fail</text>
+  <text x="24" y="670" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="692" xml:space="preserve" fill="#94a3b8">$ git-habits --protection examples/protection-weak.json</text>
+  <text x="24" y="714" xml:space="preserve" fill="#f87171">FAIL PROT-1  a pull request is required but needs 0 approving reviews</text>
+  <text x="24" y="736" xml:space="preserve" fill="#f87171">FAIL PROT-2  earlier approvals stay valid after new commits</text>
+  <text x="24" y="758" xml:space="preserve" fill="#f87171">FAIL PROT-3  no status check is required before merging</text>
+  <text x="24" y="780" xml:space="preserve" fill="#f87171">FAIL PROT-4  a branch that is behind can still merge</text>
+  <text x="24" y="802" xml:space="preserve" fill="#f87171">FAIL PROT-5  administrators can skip the rules</text>
+  <text x="24" y="824" xml:space="preserve" fill="#f87171">FAIL PROT-6  force pushes are allowed</text>
+  <text x="24" y="846" xml:space="preserve" fill="#4ade80">PASS PROT-7  the branch cannot be deleted</text>
+  <text x="24" y="868" xml:space="preserve" fill="#f87171">FAIL PROT-8  open review conversations do not block a merge</text>
+  <text x="24" y="890" xml:space="preserve" fill="#e2e8f0">8 habits: 1 pass, 7 fail</text>
+  </g>
+</svg>
