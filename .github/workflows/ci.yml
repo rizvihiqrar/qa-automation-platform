@@ -154,6 +154,8 @@ jobs:
           - { package: playwright-reporter,      browsers: false, command: npm test }
           # Self-healing check: three locator strategies measured on a made-up page against 13 harmless changes and 8 real defects
           - { package: self-healing-check,       browsers: false, command: npm test }
+          # Spec to tests: a drafting step, a human approval gate that blocks until every case is decided, and the approval log
+          - { package: spec-to-tests,            browsers: false, command: npm test && npm run demo }
           # Linux drill: 13 pass or fail checks in plain sh and awk on a practice VM snapshot
           - { package: linux-drill,              browsers: false, command: npm test }
           # Git habits: branch, pull request and review templates plus an audit of 14 habits, on real throwaway Git repositories

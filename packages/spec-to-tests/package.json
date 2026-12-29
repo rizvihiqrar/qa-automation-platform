@@ -1,0 +1,17 @@
+{
+  "name": "spec-to-tests",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A spec goes in, a drafting step writes test cases from it, and nothing is released until a named person has approved or rejected every case; a seeded wrong requirement is caught at that step and the approval log says who decided each case",
+  "scripts": {
+    "test": "node --test --test-timeout=60000 \"test/*.test.ts\"",
+    "demo": "node src/cli.ts demo"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}

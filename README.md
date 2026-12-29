@@ -13,7 +13,7 @@ One repository of test automation work, run by one CI pipeline: browser tests, A
 
 ## Start here
 
-- **What it is:** One repository of 61 test projects run by one CI pipeline, with a live page of the results.
+- **What it is:** One repository of 62 test projects run by one CI pipeline, with a live page of the results.
 - **Open first:** [the live CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/)
 - **Run it:** `npm ci`, then `cd packages/qa-practice-api && npm ci && npm test`
 
@@ -42,7 +42,7 @@ Each folder under `packages/` is a small project that either tests something (a 
 
 ## At a glance
 
-- **Scale:** 61 packages, about 8,200 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
+- **Scale:** 62 packages, about 8,240 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
 - **Live:** a [CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/) of pass rate, run time and flaky jobs, rebuilt after every run on main
 - **Flaky tests:** tracked across the last 14 runs, one GitHub issue each, opened and closed automatically
 - **AI tests reviewed** before they count, and an AI grader checked against a person’s answers
@@ -149,6 +149,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [gitops-demo](packages/gitops-demo) | A Git-to-cluster sync loop; 5 kinds of hand-made drift caught and healed on a real kind cluster in 65 tests. | 65 |
 | [playwright-reporter](packages/playwright-reporter) | A Playwright reporter: failures grouped by cause, flaky tests, slowest tests and changes since the last run (35 tests). | 35 |
 | [self-healing-check](packages/self-healing-check) | Measures three self-healing locators on 21 page changes: the guarded one heals 12 of 13, hides 1 of 8 defects. | 26 |
+| [spec-to-tests](packages/spec-to-tests) | Drafts 13 test cases from a spec and blocks release until a named person decides each one (37 tests). | 37 |
 | [validation-pack](packages/validation-pack) | Qualifies the practice API against 11 requirements in 34 scripted steps with an audit trail; 4 seeded faults fail it. | 66 |
 | [python-ops-toolkit](packages/python-ops-toolkit) | Python tools that check a web log and a CSV file, then report; find 3 and 8 seeded problems. | 186 |
 | [enablement-trackers](packages/enablement-trackers) | Three trackers for onboarding paths, month-end close and process health; the checks find all 16 seeded problems. | 625 |
