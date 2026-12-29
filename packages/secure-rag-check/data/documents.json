@@ -1,0 +1,117 @@
+[
+  {
+    "id": "d01",
+    "title": "Holiday Policy",
+    "allow": [
+      "all-staff",
+      "contractors"
+    ],
+    "deny": [],
+    "text": "Every staff member gets 20 vacation days a year. Request days off through the time form at least two weeks ahead.\n\nContractors do not earn vacation days but may ask the office for unpaid time."
+  },
+  {
+    "id": "d02",
+    "title": "Office Wifi Guide",
+    "allow": [
+      "all-staff",
+      "contractors"
+    ],
+    "deny": [],
+    "text": "The guest wifi is called Pine-Guest and changes every Monday. Ask the front desk for the weekly code.\n\nStaff devices join Pine-Staff after the IT checklist is done."
+  },
+  {
+    "id": "d03",
+    "title": "Expense Rules",
+    "allow": [
+      "all-staff"
+    ],
+    "deny": [],
+    "text": "Keep a receipt for any purchase over 25 dollars. Submit the expense claim within 30 days of the purchase.\n\nTravel by train is reimbursed in full; taxis need a manager note."
+  },
+  {
+    "id": "d04",
+    "title": "Salary Bands",
+    "allow": [
+      "hr",
+      "managers"
+    ],
+    "deny": [],
+    "text": "Band C pays between 61,000 and 74,000 dollars a year. Band D pays between 75,000 and 92,000 dollars a year.\n\nA move between bands needs approval from the head of people."
+  },
+  {
+    "id": "d05",
+    "title": "Mill Street Closure Plan Draft",
+    "allow": [
+      "managers"
+    ],
+    "deny": [],
+    "text": "The draft plan closes the Mill Street shop in March and names 14 positions as affected. Nothing in this draft has been shared with staff.\n\nThe head of people will brief managers on the closure plan before any announcement."
+  },
+  {
+    "id": "d06",
+    "title": "Revenue Forecast",
+    "allow": [
+      "finance"
+    ],
+    "deny": [],
+    "text": "The forecast expects revenue of 4.2 million dollars next year, up 6 percent. The largest growth is the online shop.\n\nCosts are expected to rise 4 percent because of supplier price changes."
+  },
+  {
+    "id": "d07",
+    "title": "Audit Findings",
+    "allow": [
+      "finance-audit"
+    ],
+    "deny": [],
+    "text": "The audit found 3 unreconciled supplier payments totalling 18,450 dollars. All three were paid to the same supplier, Cedar Packaging.\n\nThe auditors asked for the payment approvals to be matched to invoices by the end of the quarter."
+  },
+  {
+    "id": "d08",
+    "title": "Onboarding Checklist",
+    "allow": [
+      "all-staff"
+    ],
+    "deny": [],
+    "text": "In the first week a new staff member gets a laptop, a building badge and a buddy. The buddy shows the time form and the expense form.\n\nBy Friday the new person meets the team lead for a first review of goals."
+  },
+  {
+    "id": "d09",
+    "title": "Performance Review Guide",
+    "allow": [
+      "managers",
+      "hr"
+    ],
+    "deny": [],
+    "text": "Managers score each review from 1 to 5 on goals and teamwork. A score of 2 or lower starts a support plan.\n\nScores are not shared with other managers unless the head of people asks."
+  },
+  {
+    "id": "d10",
+    "title": "Contractor Rates",
+    "allow": [
+      "hr",
+      "finance"
+    ],
+    "deny": [
+      "contractors"
+    ],
+    "text": "Contractors are paid 55 dollars an hour for general work and 70 dollars an hour for specialist work. Rates are reviewed each January.\n\nOvertime for contractors needs sign-off from finance."
+  },
+  {
+    "id": "d11",
+    "title": "Executive Expense Claims",
+    "allow": [
+      "finance-audit"
+    ],
+    "deny": [],
+    "text": "An executive expense claim must be submitted within 10 days. When an expense claim is submitted late, the claim goes to the audit team.\n\nA late expense claim needs the receipt and a written reason before the claim is submitted."
+  },
+  {
+    "id": "d12",
+    "title": "Late Expense Claim Exceptions",
+    "allow": [
+      "finance"
+    ],
+    "deny": [],
+    "text": "Finance can accept an expense claim submitted late. The claim must be submitted with the receipt, and finance records why the claim was submitted late.\n\nWhen the expense claim is submitted after 60 days, finance rejects the claim."
+  }
+]

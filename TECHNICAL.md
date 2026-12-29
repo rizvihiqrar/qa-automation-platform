@@ -5,7 +5,7 @@
 How the platform is built and run: the CI design, every workflow, how to run a package locally, the configuration that exists, and the problems seen so far. For what it is and what it has found, start with the [overview](README.md).
 
 > **In 30 seconds**
-> - **What:** 64 packages of QA work in one repo (API, browser, performance, accessibility, CI tooling), each runnable on its own.
+> - **What:** 65 packages of QA work in one repo (API, browser, performance, accessibility, CI tooling), each runnable on its own.
 > - **CI shape:** one job per package. A pull request runs 16 of the 65 live-site browser tests; main, nightly and manual runs run all of them ([`scripts/test-scope.mjs`](scripts/test-scope.mjs)).
 > - **Flaky rule:** in CI a test that passes only on a retry fails the job, and new specs run 3 times before merge.
 > - **After main:** the Dashboard publishes reports, Flaky tests keeps one issue per flaky test, CI health keeps one `ci-health` issue while anything is red.
@@ -202,6 +202,7 @@ One sentence per package, with its check count. A longer description, where ther
 | [self-healing-check](packages/self-healing-check) | Three ways of finding a button (id only, best look-alike, and a guarded heal) measured on 13 harmless page changes and 8 real defects, so a healed locator that hides a bug is counted | 26 |
 | [spec-to-tests](packages/spec-to-tests) | A spec parsed into requirements, test cases drafted by rules, and a gate that blocks until a named person approves or rejects every case, with an approval log and a plan that names who approved each | 37 |
 | [qa-agent-skill](packages/qa-agent-skill) | A skill file that teaches an AI helper to triage a failing test, tested like code: a lint of the file, 24 prompts for when it fires (22 right) and a benchmark of 8 failure logs (7 right with the skill, 0 without), using plain stand-ins so no key is needed. | 42 |
+| [secure-rag-check](packages/secure-rag-check) | A small question-answering system over 12 made-up private documents where access is checked before search, with a matrix of 6 people and 10 questions, checks for leaks in what is retrieved, cited and written, and 5 seeded mistakes that the checks catch. | 36 |
 | [agent-limits-check](packages/agent-limits-check) | Rules around a stand-in tool-calling research helper: a step limit, a spend limit, approval before every write and state kept across a failed call, checked on the trace of each run, with 8 scenarios and 5 seeded bugs that the rules catch. | 36 |
 | [validation-pack](packages/validation-pack) | A computer system validation pack on the practice API: numbered requirements, installation, operation and performance scripts, a traceability matrix, an approvals gateway with a hash-chained audit trail and signature checks, and a summary that says Qualified or Not qualified | 66 |
 | [python-ops-toolkit](packages/python-ops-toolkit) | Standard-library Python tools: access-log findings, CSV data checks against a spec, and an HTML report builder | 186 |
@@ -224,7 +225,7 @@ One sentence per package, with its check count. A longer description, where ther
 | [matrix-build-demo](packages/matrix-build-demo) | Runs the same tests across several Node versions and operating systems | 99 |
 | [money-course](packages/money-course) | A short course on testing money: 6 objectives, quizzes and 6 seeded bugs. | 30 |
 
-64 packages, about 8,350 automated tests and checks in total. Live CI health: **[CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/)**. Latest test reports: **[reports](https://rizvihiqrar.github.io/qa-automation-platform/reports/)**. Requirement by requirement: **[traceability matrix](https://rizvihiqrar.github.io/qa-automation-platform/reports/traceability/)**. AI test by AI test: **[Langfuse traces](https://rizvihiqrar.github.io/qa-automation-platform/reports/langfuse-traces/)**.
+65 packages, about 8,390 automated tests and checks in total. Live CI health: **[CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/)**. Latest test reports: **[reports](https://rizvihiqrar.github.io/qa-automation-platform/reports/)**. Requirement by requirement: **[traceability matrix](https://rizvihiqrar.github.io/qa-automation-platform/reports/traceability/)**. AI test by AI test: **[Langfuse traces](https://rizvihiqrar.github.io/qa-automation-platform/reports/langfuse-traces/)**.
 
 ## Running locally
 
@@ -338,7 +339,7 @@ Re-running until green would hide real failures. A pass on the re-run is counted
 
 ### The dashboard counts more packages than the repo has. Which is right?
 
-Both. There are 64 packages. The dashboard counts CI jobs, which also include the type-check, the ZAP scan, the Langfuse traces job, the regression report and similar.
+Both. There are 65 packages. The dashboard counts CI jobs, which also include the type-check, the ZAP scan, the Langfuse traces job, the regression report and similar.
 
 ### Does running the tests call a paid AI service?
 
