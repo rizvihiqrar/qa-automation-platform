@@ -162,6 +162,8 @@ jobs:
           - { package: secure-rag-check,         browsers: false, command: npm test && npm run demo }
           # MCP tool server: a small local JSON-RPC tool server with checked inputs and a call log
           - { package: mcp-tool-server,          browsers: false, command: npm test && npm run demo }
+          # Knowledge graph: entities and relationships from text, with sources on every edge
+          - { package: knowledge-graph-demo,     browsers: false, command: npm test && npm run demo }
           # Agent skill: a skill file with a lint, a trigger check and a with-and-without benchmark
           - { package: qa-agent-skill,           browsers: false, command: npm test && npm run demo }
           # Linux drill: 13 pass or fail checks in plain sh and awk on a practice VM snapshot
