@@ -35,6 +35,7 @@
   "linux-drill": "tools",
   "git-habits": "tools",
   "docker-packaging": "tools",
+  "release-pipeline": "tools",
   "python-ops-toolkit": "tools",
   "enablement-trackers": "tools",
   "schema-docs": "tools",

@@ -1,0 +1,5 @@
+{
+  "requiredChecks": ["service-tests", "scan"],
+  "maxFailedTests": 0,
+  "maxFlakyTests": 0
+}
