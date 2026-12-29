@@ -88,7 +88,7 @@ test/             rule, file, command line, docs and live tests
 ## Tests
 
 ```bash
-npm test            # 70 tests
+npm test            # 76 tests
 ```
 
 The rule tests change a copy of the clean plan one field at a time. Only `live.test.ts` needs Terraform; it is skipped, saying so, when Terraform is missing. In CI (`CI` is set) a missing Terraform fails the run instead, because a skipped test counts as a pass.

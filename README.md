@@ -42,7 +42,7 @@ Each folder under `packages/` is a small project that either tests something (a 
 
 ## At a glance
 
-- **Scale:** 57 packages, about 7,990 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
+- **Scale:** 57 packages, about 8,000 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
 - **Live:** a [CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/) of pass rate, run time and flaky jobs, rebuilt after every run on main
 - **Flaky tests:** tracked across the last 14 runs, one GitHub issue each, opened and closed automatically
 - **AI tests reviewed** before they count, and an AI grader checked against a person’s answers
@@ -144,7 +144,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [docker-packaging](packages/docker-packaging) | A small service in a Docker image with 9 Dockerfile rules checked and tests that build and run it. | 84 |
 | [release-pipeline](packages/release-pipeline) | A release pipeline where the Release Gate must say go before deploy; 7 workflow rules checked (135 tests). | 135 |
 | [kubernetes-starter](packages/kubernetes-starter) | Desk Queue on a local kind cluster; 11 manifest rules checked and 7 cluster tests run it for real. | 94 |
-| [terraform-stack](packages/terraform-stack) | The Desk Queue stack as Terraform; 8 plan rules checked and real apply, drift and destroy run in 70 tests. | 70 |
+| [terraform-stack](packages/terraform-stack) | The Desk Queue stack as Terraform; 8 plan rules checked and real apply, drift and destroy run in 76 tests. | 76 |
 | [validation-pack](packages/validation-pack) | Qualifies the practice API against 11 requirements in 34 scripted steps with an audit trail; 4 seeded faults fail it. | 66 |
 | [python-ops-toolkit](packages/python-ops-toolkit) | Python tools that check a web log and a CSV file, then report; find 3 and 8 seeded problems. | 186 |
 | [enablement-trackers](packages/enablement-trackers) | Three trackers for onboarding paths, month-end close and process health; the checks find all 16 seeded problems. | 625 |

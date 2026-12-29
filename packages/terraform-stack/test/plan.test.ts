@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { CREATE_BUDGET, checkPlan, imageProblem, parsePlan, permission, PlanError, RULES } from '../src/plan.ts';
+import { CREATE_BUDGET, checkPlan, imageProblem, parsePlan, permission, PlanError, portOpenToAll, RULES } from '../src/plan.ts';
 import { byId, changed, failedIds, fixture } from './helpers.ts';
 
 describe('the rule list', () => {
@@ -157,6 +157,41 @@ describe('TF-5 files and secrets', () => {
   });
   test('0400 and 0600 on a sensitive file pass', () => {
     for (const mode of ['0400', '0600']) assert.deepEqual(failedIds(changed(({ resources }) => { resources.find((r) => r.type === 'local_sensitive_file')!.values.file_permission = mode; })), [], mode);
+  });
+});
+
+describe('TF-3 and TF-5 review fixes', () => {
+  test('the long port form with a loopback host_ip passes, without one it fails with a readable label', () => {
+    assert.deepEqual(failedIds(changed(({ setCompose }) => setCompose('dev', (s) => { s.ports = [{ target: 8080, published: 18080, host_ip: '127.0.0.1' }]; }))), []);
+    const plan = changed(({ setCompose }) => setCompose('dev', (s) => { s.ports = [{ target: 8080, published: 18080 }]; }));
+    assert.match(byId(checkPlan(plan), 'TF-3').detail, /port 18080:8080 is open on every network interface/);
+  });
+  test('[::1] and localhost count as loopback; a bare port number does not', () => {
+    for (const port of ['[::1]:18080:8080', 'localhost:18080:8080']) assert.deepEqual(failedIds(changed(({ setCompose }) => setCompose('dev', (s) => { s.ports = [port]; }))), [], port);
+    assert.deepEqual(failedIds(changed(({ setCompose }) => setCompose('dev', (s) => { s.ports = ['8080']; }))), ['TF-3']);
+    assert.equal(portOpenToAll('192.168.1.5:18080:8080'), '192.168.1.5:18080:8080');
+  });
+  test('a secret in a compose environment list or map fails TF-5 without printing the value', () => {
+    for (const env of [['DB_PASSWORD=hunter2'], { DB_PASSWORD: 'hunter2' }]) {
+      const plan = changed(({ setCompose }) => setCompose('dev', (s) => { s.environment = env; }));
+      assert.deepEqual(failedIds(plan), ['TF-5']);
+      assert.match(byId(checkPlan(plan), 'TF-5').detail, /environment DB_PASSWORD/);
+      assert.doesNotMatch(byId(checkPlan(plan), 'TF-5').detail, /hunter2/);
+    }
+  });
+  test('a compose environment with only plain settings, or an empty secret, passes', () => {
+    assert.deepEqual(failedIds(changed(({ setCompose }) => setCompose('dev', (s) => { s.environment = ['PORT=8080', 'DB_PASSWORD=']; }))), []);
+  });
+  test('YAML list and key forms of a secret in a plain file are caught', () => {
+    for (const line of ['- DB_PASSWORD=x', '  api_token: abc', '"APP_SECRET": "x"']) {
+      const plan = changed(({ resources }) => { resources.find((r) => r.name === 'settings')!.values.content = `PORT=8080\n${line}\n`; });
+      assert.equal(byId(checkPlan(plan), 'TF-5').pass, false, line);
+    }
+  });
+  test('a plan with no compose file or no environment passes but says there is nothing to check', () => {
+    const plan = changed(({ resources }) => { resources.length = 0; });
+    assert.match(byId(checkPlan(plan), 'TF-3').detail, /nothing to check/);
+    assert.match(byId(checkPlan(plan), 'TF-7').detail, /nothing to check/);
   });
 });
 

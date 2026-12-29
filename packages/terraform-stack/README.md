@@ -51,7 +51,7 @@ Hand-edit a generated `docker-compose.yml` and run the plan again: Terraform rep
 - Drift and destroy are shown for real: a hand edit and a destroy plan both fail TF-2.
 - The checker reads saved plan JSON, so it runs anywhere, in CI, with no Terraform and no internet.
 - Exit code 0 all pass, 1 a rule failed, 2 the input is bad.
-- 70 tests; the 9 live tests are skipped, with a message, when Terraform is missing.
+- 76 tests; the 9 live tests are skipped, with a message, when Terraform is missing.
 
 ## Features
 
@@ -76,7 +76,7 @@ FAIL TF-2  The plan deletes or replaces nothing and finds nothing changed outsid
 
 ## Results
 
-- 70 tests: the rules on both sides (38), the stack files and saved plans (9), the command line (7), the docs (6), 9 that run the real Terraform, and 1 that fails the run in CI if Terraform is missing.
+- 76 tests: the rules on both sides (44), the stack files and saved plans (9), the command line (7), the docs (6), 9 that run the real Terraform, and 1 that fails the run in CI if Terraform is missing.
 - The seeded stack fails exactly TF-1 and TF-3 to TF-8, and keeps TF-2, so a fix that breaks a good habit shows up.
 - The saved plans are compared with a fresh real plan on every run, so they cannot go stale.
 
@@ -84,7 +84,7 @@ FAIL TF-2  The plan deletes or replaces nothing and finds nothing changed outsid
 
 ```bash
 npm ci
-npm test            # 70 tests
+npm test            # 76 tests
 npm run fixtures    # rewrites fixtures/ from real Terraform runs (needs Terraform)
 npm run docs        # rewrites docs/console.svg and docs/banner.svg from the real output
 ```

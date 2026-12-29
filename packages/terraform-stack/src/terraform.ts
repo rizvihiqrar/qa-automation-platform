@@ -21,10 +21,21 @@ export function terraformAvailable(): boolean {
   return r.status === 0;
 }
 
+// Drops the parts of a plan that change from run to run or with the Terraform release, so saved plans only change when the stack does.
+export function normalizePlan(plan: Record<string, unknown>): Record<string, unknown> {
+  const copy = structuredClone(plan);
+  delete copy.timestamp;
+  delete copy.terraform_version;
+  const prior = copy.prior_state as Record<string, unknown> | undefined;
+  if (prior) delete prior.terraform_version;
+  return copy;
+}
+
 // A scratch copy of a stack folder, so no test writes state or plugins next to the committed files.
 export function scratchCopy(from: string): string {
   const to = fs.mkdtempSync(path.join(os.tmpdir(), 'tfstack-'));
-  fs.cpSync(from, to, { recursive: true, filter: (src) => !/[\\/](\.terraform|out)$/.test(src) && !/terraform\.tfstate/.test(src) });
+  // Only the top-level .terraform and out folders and the state files are left behind.
+  fs.cpSync(from, to, { recursive: true, filter: (src) => !['.terraform', 'out'].includes(path.relative(from, src)) && !/^terraform\.tfstate(\.backup)?$/.test(path.basename(src)) });
   return to;
 }
 

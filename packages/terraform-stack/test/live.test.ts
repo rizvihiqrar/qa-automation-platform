@@ -5,7 +5,7 @@ import { before, describe, test } from 'node:test';
 import { parse } from 'yaml';
 import { checkPlan, parsePlan } from '../src/plan.ts';
 import { PKG } from '../src/paths.ts';
-import { planJson, scratchCopy, terraform, terraformAvailable } from '../src/terraform.ts';
+import { normalizePlan, planJson, scratchCopy, terraform, terraformAvailable } from '../src/terraform.ts';
 import { fixture } from './helpers.ts';
 
 // These tests run the real Terraform: validate, plan, apply, drift, destroy. They write only to scratch folders.
@@ -39,9 +39,7 @@ describe('the real stack under Terraform', { skip }, () => {
     const p = planJson(dir);
     assert.equal(p.code, 0, p.err);
     assert.deepEqual(failed(p.json), []);
-    const live = JSON.parse(p.json);
-    delete live.timestamp;
-    assert.deepEqual(live, fixture('clean'), 'run npm run fixtures if the stack changed on purpose');
+    assert.deepEqual(normalizePlan(JSON.parse(p.json)), fixture('clean'), 'run npm run fixtures if the stack changed on purpose');
   });
   test('apply writes both environments, and the compose file is the one the rules read', () => {
     assert.equal(terraform(dir, ['apply', '-input=false', '-auto-approve', '-no-color', 'tfplan']).code, 0);

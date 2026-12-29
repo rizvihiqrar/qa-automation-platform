@@ -3,13 +3,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PKG } from './paths.ts';
-import { planJson, scratchCopy, terraform } from './terraform.ts';
+import { normalizePlan, planJson, scratchCopy, terraform } from './terraform.ts';
 
 // Drops the parts that change on every run, so the committed files only change when the stack does.
 function steady(json: string): string {
-  const plan = JSON.parse(json) as Record<string, unknown>;
-  delete plan.timestamp;
-  return JSON.stringify(plan, null, 1) + '\n';
+  return JSON.stringify(normalizePlan(JSON.parse(json) as Record<string, unknown>), null, 1) + '\n';
 }
 
 export function writeFixtures(): void {

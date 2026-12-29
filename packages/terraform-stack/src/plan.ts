@@ -82,6 +82,20 @@ function pass(list: string[], ok: string): { pass: boolean; detail: string } {
   return list.length === 0 ? { pass: true, detail: ok } : { pass: false, detail: list.join('; ') };
 }
 
+// Short form "127.0.0.1:18080:8080" or long form {target, published, host_ip}. Returns a description when the port is
+// not bound to a loopback address, else null. Loopback is 127.0.0.1, [::1] and localhost.
+const LOOPBACK = /^(127\.0\.0\.1|\[::1\]|localhost)$/;
+export function portOpenToAll(p: unknown): string | null {
+  if (isObj(p)) {
+    const ip = str(p.host_ip);
+    return LOOPBACK.test(ip) ? null : `${ip === '' ? '' : `${ip}:`}${str(p.published)}:${str(p.target)}`;
+  }
+  const port = str(p);
+  // The address is everything before the last two colon-separated numbers: "127.0.0.1:18080:8080", "[::1]:18080:8080".
+  const m = /^(.+):[^:]*:[^:]*$/.exec(port);
+  return m !== null && LOOPBACK.test(m[1]!) ? null : port;
+}
+
 interface Compose {
   where: string;
   services: Array<[string, Obj]>;
@@ -99,6 +113,12 @@ function composeFiles(res: Planned[], problems: string[]): Compose[] {
     out.push({ where: r.address, services: Object.entries(asObj(asObj(doc).services)).map(([k, v]) => [k, asObj(v)]) });
   }
   return out;
+}
+
+// A compose "environment" is either a map or a list of KEY=value strings.
+function environmentEntries(env: unknown): Array<[string, string]> {
+  if (Array.isArray(env)) return env.map((e) => str(e)).map((e) => [e.split('=')[0]!, e.includes('=') ? e.slice(e.indexOf('=') + 1) : ''] as [string, string]);
+  return Object.entries(asObj(env)).map(([k, v]) => [k, str(v)] as [string, string]);
 }
 
 export function checkPlan(plan: Obj): Finding[] {
@@ -125,6 +145,7 @@ export function checkPlan(plan: Obj): Finding[] {
     'nothing is deleted, replaced or changed outside Terraform',
   );
 
+  const t5: string[] = [];
   const composeProblems: string[] = [];
   const composes = composeFiles(res, composeProblems);
   const t3 = [...composeProblems];
@@ -135,9 +156,10 @@ export function checkPlan(plan: Obj): Finding[] {
       const ip = imageProblem(str(svc.image));
       if (ip) t3.push(`${at}: ${ip}`);
       for (const p of asArr(svc.ports)) {
-        const port = str(p);
-        if (!/^127\.0\.0\.1:/.test(port)) t3.push(`${at}: port ${port} is open on every network interface`);
+        const open = portOpenToAll(p);
+        if (open !== null) t3.push(`${at}: port ${open} is open on every network interface`);
       }
+      for (const [key, value] of environmentEntries(svc.environment)) if (SECRET_NAME.test(key) && value !== '') t5.push(`${c.where} service ${name}: environment ${key} has its value written in the compose file; use env_file`);
       if (!isObj(svc.healthcheck)) t4.push(`${at}: no healthcheck`);
       if (str(svc.mem_limit) === '') t4.push(`${at}: no mem_limit`);
       if (svc.read_only !== true) t4.push(`${at}: read_only is not true`);
@@ -145,13 +167,13 @@ export function checkPlan(plan: Obj): Finding[] {
       if (user === '' || user === '0' || user === 'root' || user.startsWith('0:') || user.startsWith('root:')) t4.push(`${at}: runs as root`);
     }
   }
-  results['TF-3'] = pass(t3, `${composes.length} compose file${composes.length === 1 ? '' : 's'} bind to 127.0.0.1 with a pinned image`);
-  results['TF-4'] = pass(t4, `${composes.length} compose file${composes.length === 1 ? '' : 's'} complete`);
+  const nothing = composes.length === 0 ? ' (no compose file in this plan, so nothing to check)' : '';
+  results['TF-3'] = pass(t3, `${composes.length} compose file${composes.length === 1 ? '' : 's'} bind to 127.0.0.1 with a pinned image${nothing}`);
+  results['TF-4'] = pass(t4, `${composes.length} compose file${composes.length === 1 ? '' : 's'} complete${nothing}`);
 
-  const t5: string[] = [];
   for (const r of res.filter((x) => x.type === 'local_file')) {
     if (permission(r.values.file_permission) & ~0o644) t5.push(`${r.address}: permission ${str(r.values.file_permission)} is open to more than the owner can write`);
-    if (/(^|\n)\s*[A-Za-z0-9_]*(PASSWORD|PASSWD|SECRET|TOKEN|API_?KEY|PRIVATE_?KEY|ACCESS_?KEY)[A-Za-z0-9_]*\s*=/i.test(str(r.values.content))) t5.push(`${r.address}: holds a secret; use local_sensitive_file`);
+    if (/(^|\n)\s*(-\s*)?["']?[A-Za-z0-9_]*(PASSWORD|PASSWD|SECRET|TOKEN|API_?KEY|PRIVATE_?KEY|ACCESS_?KEY)[A-Za-z0-9_]*["']?\s*[=:]\s*\S/i.test(str(r.values.content))) t5.push(`${r.address}: holds a secret; use local_sensitive_file`);
   }
   for (const r of res.filter((x) => x.type === 'local_sensitive_file')) {
     if (permission(r.values.file_permission) & 0o077) t5.push(`${r.address}: permission ${str(r.values.file_permission)} lets others read a secret`);
@@ -181,7 +203,7 @@ export function checkPlan(plan: Obj): Finding[] {
     const common = distinct.map((s) => ({ s, n: [...shapes.values()].filter((x) => x === s).length })).sort((a, b) => b.n - a.n)[0]!.s;
     for (const [k, s] of shapes) if (s !== common) t7.push(`environment ${k} has ${s}, the others have ${common}`);
   }
-  results['TF-7'] = pass(t7, `${byIndex.size} environment${byIndex.size === 1 ? '' : 's'}, one shape`);
+  results['TF-7'] = pass(t7, `${byIndex.size} environment${byIndex.size === 1 ? '' : 's'}, one shape${byIndex.size === 0 ? ' (no environments in this plan, so nothing to check)' : ''}`);
 
   const creates = changes.filter((c) => asArr(asObj(c.change).actions).includes('create')).length;
   results['TF-8'] = creates > CREATE_BUDGET ? { pass: false, detail: `${creates} resources would be created, over the budget of ${CREATE_BUDGET}` } : { pass: true, detail: `${creates} of ${CREATE_BUDGET} creates` };

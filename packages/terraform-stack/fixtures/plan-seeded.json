@@ -1,6 +1,5 @@
 {
  "format_version": "1.2",
- "terraform_version": "1.13.5",
  "variables": {
   "db_password": {
    "value": "hunter2"

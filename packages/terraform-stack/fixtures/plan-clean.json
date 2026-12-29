@@ -1,6 +1,5 @@
 {
  "format_version": "1.2",
- "terraform_version": "1.13.5",
  "variables": {
   "environments": {
    "value": {
@@ -532,7 +531,6 @@
  },
  "prior_state": {
   "format_version": "1.0",
-  "terraform_version": "1.13.5",
   "values": {
    "outputs": {
     "compose_files": {
