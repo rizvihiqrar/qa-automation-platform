@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240" role="img" aria-labelledby="t d">
+  <title id="t">evidence-pack</title>
+  <desc id="d">Runs scripted checks, saves a numbered screenshot for every step, and packs them into one report with a file manifest that shows later edits.</desc>
+  <rect width="1280" height="240" rx="12" fill="#0f172a"/>
+  <rect x="0" y="228" width="1280" height="12" fill="#2563eb"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="62" y="64" width="150" height="104" rx="8"/>
+    <path d="M62 140l44-40 34 30 24-18 48 40"/>
+    <circle cx="172" cy="98" r="9" stroke="#f59e0b"/>
+    <path d="M230 168v-30h24" stroke="#f8fafc" stroke-opacity="0.55"/>
+  </g>
+  <text x="300" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#f8fafc">evidence-pack</text>
+  <text x="302" y="162" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#cbd5e1">A picture for every step, and proof the pack was not edited.</text>
+</svg>
