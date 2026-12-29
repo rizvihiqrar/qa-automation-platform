@@ -37,6 +37,7 @@
   "docker-packaging": "tools",
   "release-pipeline": "tools",
   "kubernetes-starter": "tools",
+  "terraform-stack": "tools",
   "python-ops-toolkit": "tools",
   "enablement-trackers": "tools",
   "schema-docs": "tools",

@@ -56,16 +56,16 @@ describe('TF-1 providers', () => {
 
 describe('TF-2 deletes and replaces', () => {
   test('a delete fails and says deleted', () => {
-    const plan = changed(({ changes }) => { changes[0].change.actions = ['delete']; });
+    const plan = changed(({ changes }) => { changes[0]!.change.actions = ['delete']; });
     assert.deepEqual(failedIds(plan), ['TF-2']);
     assert.match(byId(checkPlan(plan), 'TF-2').detail, /would be deleted/);
   });
   test('delete then create is a replace and says replaced', () => {
-    const plan = changed(({ changes }) => { changes[0].change.actions = ['delete', 'create']; });
+    const plan = changed(({ changes }) => { changes[0]!.change.actions = ['delete', 'create']; });
     assert.match(byId(checkPlan(plan), 'TF-2').detail, /would be replaced/);
   });
   test('an update in place and a no-op pass', () => {
-    assert.deepEqual(failedIds(changed(({ changes }) => { changes[0].change.actions = ['update']; changes[1].change.actions = ['no-op']; })), []);
+    assert.deepEqual(failedIds(changed(({ changes }) => { changes[0]!.change.actions = ['update']; changes[1]!.change.actions = ['no-op']; })), []);
   });
   test('the destroy plan fails only TF-2 and lists every resource', () => {
     const f = checkPlan(fixture('destroy'));
