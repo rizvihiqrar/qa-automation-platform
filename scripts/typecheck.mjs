@@ -57,6 +57,7 @@ export const PACKAGES = [
   'gitops-demo',
   'playwright-reporter',
   'self-healing-check',
+  'spec-to-tests',
   // CI demos: plain JavaScript checked with checkJs (they exist to show CI patterns)
   'contract-testing-demo',
   'mutation-testing-demo',
