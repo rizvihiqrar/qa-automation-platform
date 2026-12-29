@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240" role="img" aria-labelledby="t d">
+  <title id="t">validation-pack</title>
+  <desc id="d">A validation pack for regulated work: requirements, qualification scripts, a traceability matrix, an audit trail and signature check, and a summary that says qualified or not.</desc>
+  <rect width="1280" height="240" rx="12" fill="#0f172a"/>
+  <rect x="0" y="228" width="1280" height="12" fill="#2563eb"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 44l62 22v50c0 34-26 56-62 70-36-14-62-36-62-70V66z"/>
+    <path d="M92 112l22 22 40-46" stroke="#f59e0b"/>
+  </g>
+  <text x="270" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#f8fafc">validation-pack</text>
+  <text x="272" y="162" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#cbd5e1">Requirements, scripts, audit trail and signatures, ending in one qualified or not.</text>
+</svg>
