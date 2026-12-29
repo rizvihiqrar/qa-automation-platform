@@ -42,7 +42,7 @@ Each folder under `packages/` is a small project that either tests something (a 
 
 ## At a glance
 
-- **Scale:** 50 packages, about 7,090 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
+- **Scale:** 51 packages, about 7,230 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
 - **Live:** a [CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/) of pass rate, run time and flaky jobs, rebuilt after every run on main
 - **Flaky tests:** tracked across the last 14 runs, one GitHub issue each, opened and closed automatically
 - **AI tests reviewed** before they count, and an AI grader checked against a person’s answers
@@ -139,6 +139,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [schema-docs](packages/schema-docs) | Writes a data dictionary from a database, fails when it goes stale, and finds 11 seeded problems. | 716 |
 | [evidence-pack](packages/evidence-pack) | Saves a screenshot per step into one report the Release Gate reads, and shows later edits (25 tests). | 25 |
 | [llm-run-report](packages/llm-run-report) | Reports one LLM run: right answers, made-up claims, speed and cost per question; fails over budget (3 stub runs). | 60 |
+| [linux-drill](packages/linux-drill) | Thirteen pass or fail checks on a practice VM's disk, logs, services and permissions; finds 8 seeded faults. | 146 |
 | [validation-pack](packages/validation-pack) | Qualifies the practice API against 11 requirements in 34 scripted steps with an audit trail; 4 seeded faults fail it. | 66 |
 | [enablement-trackers](packages/enablement-trackers) | Three trackers for onboarding paths, month-end close and process health; the checks find all 16 seeded problems. | 625 |
 | [ap-controls](packages/ap-controls) | Three-way match of orders, receipts and invoices plus a vendor payment-hold gate, finding all 16 seeded problems. | 577 |

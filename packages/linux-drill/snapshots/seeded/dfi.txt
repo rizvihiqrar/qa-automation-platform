@@ -1,0 +1,5 @@
+Filesystem      Inodes  IUsed   IFree IUse% Mounted on
+/dev/vda1      2621440 184220 2437220    8% /
+/dev/vdb1      1310720 402118  908602   31% /var
+tmpfs           249564      1  249563    1% /dev/shm
+/dev/vdc1       655360  21005  634355    4% /opt/app

@@ -150,6 +150,8 @@ jobs:
           - { package: ap-controls,              browsers: false, command: npm test }
           - { package: validation-pack,          browsers: false, command: npm ci --prefix ../qa-practice-api && npm test }
           - { package: llm-run-report,           browsers: false, command: npm test }
+          # Linux drill: 13 pass or fail checks in plain sh and awk on a practice VM snapshot
+          - { package: linux-drill,              browsers: false, command: npm test }
           - { package: schema-docs,              browsers: false, command: npm test }
           # Evidence pack: numbered step screenshots, one self-contained report and a results file the Release Gate reads, in Chromium and Firefox
           - { package: evidence-pack,            browsers: true,  browserList: chromium firefox, command: npm test }

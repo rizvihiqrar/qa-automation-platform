@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1026" height="782" viewBox="0 0 1026 782" role="img" aria-labelledby="t">
+  <title id="t">Console output of the drill on a healthy practice VM (13 pass) and on the seeded one (8 fail).</title>
+  <rect width="1026" height="782" rx="10" fill="#0f172a"/>
+  <rect width="1026" height="26" rx="10" fill="#1e293b"/>
+  <g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14">
+  <text x="24" y="54" xml:space="preserve" fill="#94a3b8">$ sh bin/drill.sh snapshots/healthy</text>
+  <text x="24" y="76" xml:space="preserve" fill="#4ade80">PASS DISK-1  space under 90% on all 4 filesystems (highest 62% on /var)</text>
+  <text x="24" y="98" xml:space="preserve" fill="#4ade80">PASS DISK-2  inodes under 90% on all 4 filesystems (highest 31% on /var)</text>
+  <text x="24" y="120" xml:space="preserve" fill="#4ade80">PASS LOG-1  all 5 log files are under 50 MB</text>
+  <text x="24" y="142" xml:space="preserve" fill="#4ade80">PASS LOG-2  2 ERROR lines in the last 100 lines of app.log (limit is under 5)</text>
+  <text x="24" y="164" xml:space="preserve" fill="#4ade80">PASS LOG-3  app.log was last written 0 hours ago (limit is 24)</text>
+  <text x="24" y="186" xml:space="preserve" fill="#4ade80">PASS LOG-4  app.log has a rotated copy</text>
+  <text x="24" y="208" xml:space="preserve" fill="#4ade80">PASS SVC-1  all 3 required services are active and running</text>
+  <text x="24" y="230" xml:space="preserve" fill="#4ade80">PASS SVC-2  no service is in the failed state</text>
+  <text x="24" y="252" xml:space="preserve" fill="#4ade80">PASS PERM-1  /etc/shadow is 640 or tighter and owned by root</text>
+  <text x="24" y="274" xml:space="preserve" fill="#4ade80">PASS PERM-2  no world-writable files outside the temp folders</text>
+  <text x="24" y="296" xml:space="preserve" fill="#4ade80">PASS PERM-3  1 private SSH key is readable by the owner only</text>
+  <text x="24" y="318" xml:space="preserve" fill="#4ade80">PASS PERM-4  3 paths under /opt/app, all owned by app</text>
+  <text x="24" y="340" xml:space="preserve" fill="#4ade80">PASS PERM-5  2 setuid programs are on the allowed list</text>
+  <text x="24" y="362" xml:space="preserve" fill="#e2e8f0">13 checks: 13 pass, 0 fail</text>
+  <text x="24" y="384" xml:space="preserve" fill="#e2e8f0">exit code 0</text>
+  <text x="24" y="406" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="428" xml:space="preserve" fill="#94a3b8">$ sh bin/drill.sh snapshots/seeded</text>
+  <text x="24" y="450" xml:space="preserve" fill="#f87171">FAIL DISK-1  space at or over 90%: /var 93%</text>
+  <text x="24" y="472" xml:space="preserve" fill="#4ade80">PASS DISK-2  inodes under 90% on all 4 filesystems (highest 31% on /var)</text>
+  <text x="24" y="494" xml:space="preserve" fill="#4ade80">PASS LOG-1  all 3 log files are under 50 MB</text>
+  <text x="24" y="516" xml:space="preserve" fill="#f87171">FAIL LOG-2  7 ERROR lines in the last 100 lines of app.log (limit is under 5)</text>
+  <text x="24" y="538" xml:space="preserve" fill="#4ade80">PASS LOG-3  app.log was last written 0 hours ago (limit is 24)</text>
+  <text x="24" y="560" xml:space="preserve" fill="#f87171">FAIL LOG-4  app.log has no rotated copy (app.log.1 or app.log-20261228)</text>
+  <text x="24" y="582" xml:space="preserve" fill="#f87171">FAIL SVC-1  required service not running: app-api (inactive/dead)</text>
+  <text x="24" y="604" xml:space="preserve" fill="#f87171">FAIL SVC-2  failed services: backup.service</text>
+  <text x="24" y="626" xml:space="preserve" fill="#4ade80">PASS PERM-1  /etc/shadow is 640 or tighter and owned by root</text>
+  <text x="24" y="648" xml:space="preserve" fill="#f87171">FAIL PERM-2  world-writable outside the temp folders: /opt/app/config.yml (666)</text>
+  <text x="24" y="670" xml:space="preserve" fill="#f87171">FAIL PERM-3  private SSH key open to others: /home/deploy/.ssh/id_ed25519 (644)</text>
+  <text x="24" y="692" xml:space="preserve" fill="#4ade80">PASS PERM-4  3 paths under /opt/app, all owned by app</text>
+  <text x="24" y="714" xml:space="preserve" fill="#f87171">FAIL PERM-5  setuid program not on the allowed list: /usr/local/bin/rescue (4755)</text>
+  <text x="24" y="736" xml:space="preserve" fill="#e2e8f0">13 checks: 5 pass, 8 fail</text>
+  <text x="24" y="758" xml:space="preserve" fill="#e2e8f0">exit code 1</text>
+  </g>
+</svg>
