@@ -160,6 +160,8 @@ jobs:
           - { package: release-pipeline,         browsers: false, command: npm test }
           # Kubernetes starter: Desk Queue manifests, eleven rules that read them, and tests that run the real thing on a kind cluster (skipped, with a message, where Docker, kind or kubectl is missing)
           - { package: kubernetes-starter, browsers: false, kind: true, command: npm test }
+          # Terraform stack: the Desk Queue practice stack as code with no cloud account, eight rules that read its plan, and tests that run real plan, apply, drift and destroy (Terraform is installed by the job; a missing Terraform fails the run)
+          - { package: terraform-stack, browsers: false, terraform: true, command: npm test }
           - { package: schema-docs,              browsers: false, command: npm test }
           # Evidence pack: numbered step screenshots, one self-contained report and a results file the Release Gate reads, in Chromium and Firefox
           - { package: evidence-pack,            browsers: true,  browserList: chromium firefox, command: npm test }
@@ -274,6 +276,14 @@ jobs:
       - name: Install k6
         if: matrix.k6
         uses: grafana/setup-k6-action@v1
+
+      # Terraform runs the real plan, apply, drift and destroy for terraform-stack. The version is pinned; the wrapper is off so output stays plain.
+      - name: Install Terraform
+        if: matrix.terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.13.5
+          terraform_wrapper: false
 
       # kind makes the practice cluster for kubernetes-starter. The version is pinned and the download is checked against its checksum.
       - name: Install kind

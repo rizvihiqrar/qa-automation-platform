@@ -1,0 +1,26 @@
+{
+  "name": "terraform-stack",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "The Desk Queue practice stack as Terraform: two environments written as files, eight policy rules that read the plan, and tests that run real plan, apply, drift and destroy",
+  "bin": {
+    "tf-check": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=600000 \"test/*.test.ts\"",
+    "check": "node src/cli.ts",
+    "demo": "node src/demo.ts",
+    "fixtures": "node src/fixtures.ts",
+    "docs": "node src/render-docs.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "yaml": "2.8.3"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}

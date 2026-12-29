@@ -1,0 +1,772 @@
+{
+ "format_version": "1.2",
+ "variables": {
+  "environments": {
+   "value": {
+    "dev": {
+     "memory": "128m",
+     "port": 18080
+    },
+    "staging": {
+     "memory": "128m",
+     "port": 18081
+    }
+   }
+  },
+  "image": {
+   "value": "desk-queue:1.0.0"
+  },
+  "output_dir": {
+   "value": "./out"
+  }
+ },
+ "planned_values": {
+  "root_module": {}
+ },
+ "resource_changes": [
+  {
+   "address": "local_file.compose[\"dev\"]",
+   "mode": "managed",
+   "type": "local_file",
+   "name": "compose",
+   "index": "dev",
+   "provider_name": "registry.terraform.io/hashicorp/local",
+   "change": {
+    "actions": [
+     "delete"
+    ],
+    "before": {
+     "content": "\"services\":\n  \"desk-queue\":\n    \"env_file\":\n    - \"./secrets.env\"\n    \"healthcheck\":\n      \"interval\": \"10s\"\n      \"retries\": 3\n      \"test\":\n      - \"CMD\"\n      - \"node\"\n      - \"-e\"\n      - \"fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\"\n    \"image\": \"desk-queue:1.0.0\"\n    \"mem_limit\": \"128m\"\n    \"ports\":\n    - \"127.0.0.1:18080:8080\"\n    \"read_only\": true\n    \"user\": \"1000\"\n",
+     "content_base64": null,
+     "content_base64sha256": "d1yHffulD4oG1RSsb1shRNOH0Cg5I2Q+yCRbg8jdSmM=",
+     "content_base64sha512": "sNsQ3zY+g5e6jGI1Eg2CzyXW6vzYwLcT+OOwEhRQU+s+FyouFH++6rlP2RCnfUgz4aLF621QbHtfIE9GG9USFw==",
+     "content_md5": "c90f3c15d9780a9ec39a150d7446ae0f",
+     "content_sha1": "6314e0eb74b7e28711cb37b8b95f98383180b096",
+     "content_sha256": "775c877dfba50f8a06d514ac6f5b2144d387d0283923643ec8245b83c8dd4a63",
+     "content_sha512": "b0db10df363e8397ba8c6235120d82cf25d6eafcd8c0b713f8e3b012145053eb3e172a2e147fbeeab94fd910a77d4833e1a2c5eb6d506c7b5f204f461bd51217",
+     "directory_permission": "0777",
+     "file_permission": "0644",
+     "filename": "./out/dev/docker-compose.yml",
+     "id": "6314e0eb74b7e28711cb37b8b95f98383180b096",
+     "sensitive_content": null,
+     "source": null
+    },
+    "after": null,
+    "after_unknown": {},
+    "before_sensitive": {
+     "sensitive_content": true
+    },
+    "after_sensitive": false
+   }
+  },
+  {
+   "address": "local_file.compose[\"staging\"]",
+   "mode": "managed",
+   "type": "local_file",
+   "name": "compose",
+   "index": "staging",
+   "provider_name": "registry.terraform.io/hashicorp/local",
+   "change": {
+    "actions": [
+     "delete"
+    ],
+    "before": {
+     "content": "\"services\":\n  \"desk-queue\":\n    \"env_file\":\n    - \"./secrets.env\"\n    \"healthcheck\":\n      \"interval\": \"10s\"\n      \"retries\": 3\n      \"test\":\n      - \"CMD\"\n      - \"node\"\n      - \"-e\"\n      - \"fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\"\n    \"image\": \"desk-queue:1.0.0\"\n    \"mem_limit\": \"128m\"\n    \"ports\":\n    - \"127.0.0.1:18081:8080\"\n    \"read_only\": true\n    \"user\": \"1000\"\n",
+     "content_base64": null,
+     "content_base64sha256": "AvN3q8KioLbjmY9QRfnuGJ7BxFNrLuCFBvmqeX8hy3Q=",
+     "content_base64sha512": "42QOi9reTKPVVHDYuW20B03N3JjQrs/syeC9kIWpQ3Ex7Wu0gw+bVPto1xoMis1K2r8WgoBSB7WIxfIgizCu9g==",
+     "content_md5": "a21bedd815ed398e53e8e92f6b52bebf",
+     "content_sha1": "b1c001e7d7c0d984874cc06137ce882cb1e1332b",
+     "content_sha256": "02f377abc2a2a0b6e3998f5045f9ee189ec1c4536b2ee08506f9aa797f21cb74",
+     "content_sha512": "e3640e8bdade4ca3d55470d8b96db4074dcddc98d0aecfecc9e0bd9085a9437131ed6bb4830f9b54fb68d71a0c8acd4adabf1682805207b588c5f2208b30aef6",
+     "directory_permission": "0777",
+     "file_permission": "0644",
+     "filename": "./out/staging/docker-compose.yml",
+     "id": "b1c001e7d7c0d984874cc06137ce882cb1e1332b",
+     "sensitive_content": null,
+     "source": null
+    },
+    "after": null,
+    "after_unknown": {},
+    "before_sensitive": {
+     "sensitive_content": true
+    },
+    "after_sensitive": false
+   }
+  },
+  {
+   "address": "local_file.settings[\"dev\"]",
+   "mode": "managed",
+   "type": "local_file",
+   "name": "settings",
+   "index": "dev",
+   "provider_name": "registry.terraform.io/hashicorp/local",
+   "change": {
+    "actions": [
+     "delete"
+    ],
+    "before": {
+     "content": "PORT=8080\nENVIRONMENT=dev\n",
+     "content_base64": null,
+     "content_base64sha256": "o9UiDQrEluxilKjuYGAtp2tRGI/FElP4JF0KNoP4ySY=",
+     "content_base64sha512": "mOzGX0F6Rf9q9beTJ09ppAjQ6RfCZnRTxvUU0lDMS5O06O38kBQQB3bUrV7cOAjHfb4B14I3LDxAwLn+9y6sQQ==",
+     "content_md5": "4f85f8e77592ff9ba72d4058b1b57f06",
+     "content_sha1": "4566fc2c33982f6aa3402a1b42a1a94c7d1e6a66",
+     "content_sha256": "a3d5220d0ac496ec6294a8ee60602da76b51188fc51253f8245d0a3683f8c926",
+     "content_sha512": "98ecc65f417a45ff6af5b793274f69a408d0e917c2667453c6f514d250cc4b93b4e8edfc9014100776d4ad5edc3808c77dbe01d782372c3c40c0b9fef72eac41",
+     "directory_permission": "0777",
+     "file_permission": "0644",
+     "filename": "./out/dev/settings.env",
+     "id": "4566fc2c33982f6aa3402a1b42a1a94c7d1e6a66",
+     "sensitive_content": null,
+     "source": null
+    },
+    "after": null,
+    "after_unknown": {},
+    "before_sensitive": {
+     "sensitive_content": true
+    },
+    "after_sensitive": false
+   }
+  },
+  {
+   "address": "local_file.settings[\"staging\"]",
+   "mode": "managed",
+   "type": "local_file",
+   "name": "settings",
+   "index": "staging",
+   "provider_name": "registry.terraform.io/hashicorp/local",
+   "change": {
+    "actions": [
+     "delete"
+    ],
+    "before": {
+     "content": "PORT=8080\nENVIRONMENT=staging\n",
+     "content_base64": null,
+     "content_base64sha256": "B20Emzo18PwnxKILCyoNkVMuiGvWgkYHIFKTFgw2SkI=",
+     "content_base64sha512": "wMzj2jF7A7WYv4N9XqLNGe60gqRgBcBsJLyAG3IpOqmulLrfqfq4lgZ14HVByi3Fl9lrmlCXmsALayjHOpjRRw==",
+     "content_md5": "636c356a0441234ad87cc1eec5676eda",
+     "content_sha1": "e53e5a803db507503ca2147fd5de41bc22410b8e",
+     "content_sha256": "076d049b3a35f0fc27c4a20b0b2a0d91532e886bd6824607205293160c364a42",
+     "content_sha512": "c0cce3da317b03b598bf837d5ea2cd19eeb482a46005c06c24bc801b72293aa9ae94badfa9fab8960675e07541ca2dc597d96b9a50979ac00b6b28c73a98d147",
+     "directory_permission": "0777",
+     "file_permission": "0644",
+     "filename": "./out/staging/settings.env",
+     "id": "e53e5a803db507503ca2147fd5de41bc22410b8e",
+     "sensitive_content": null,
+     "source": null
+    },
+    "after": null,
+    "after_unknown": {},
+    "before_sensitive": {
+     "sensitive_content": true
+    },
+    "after_sensitive": false
+   }
+  },
+  {
+   "address": "local_sensitive_file.secrets[\"dev\"]",
+   "mode": "managed",
+   "type": "local_sensitive_file",
+   "name": "secrets",
+   "index": "dev",
+   "provider_name": "registry.terraform.io/hashicorp/local",
+   "change": {
+    "actions": [
+     "delete"
+    ],
+    "before": {
+     "content": "DB_PASSWORD=ALitTH0sDHsPHZHGxw0rObMk\n",
+     "content_base64": null,
+     "content_base64sha256": "G8CE6tQGHuN05gogfmi8ztapkO1TlzazuJDAOV0lICY=",
+     "content_base64sha512": "Qurvii8uFxl7ic37YDJ1a213yoWQrZQibsaS+gC8+LUz0hN6pP15ify08Ti9W4DJP2gv8Os9RIx7a57dp8LTlQ==",
+     "content_md5": "55eb1040570b9bd436b7dfa74ca16b29",
+     "content_sha1": "acd8e7060e4aec8a1ec48a381e091d83043358b6",
+     "content_sha256": "1bc084ead4061ee374e60a207e68bcced6a990ed539736b3b890c0395d252026",
+     "content_sha512": "42eaef8a2f2e17197b89cdfb6032756b6d77ca8590ad94226ec692fa00bcf8b533d2137aa4fd7989fcb4f138bd5b80c93f682ff0eb3d448c7b6b9edda7c2d395",
+     "directory_permission": "0700",
+     "file_permission": "0600",
+     "filename": "./out/dev/secrets.env",
+     "id": "acd8e7060e4aec8a1ec48a381e091d83043358b6",
+     "source": null
+    },
+    "after": null,
+    "after_unknown": {},
+    "before_sensitive": {
+     "content": true,
+     "content_base64": true
+    },
+    "after_sensitive": false
+   }
+  },
+  {
+   "address": "local_sensitive_file.secrets[\"staging\"]",
+   "mode": "managed",
+   "type": "local_sensitive_file",
+   "name": "secrets",
+   "index": "staging",
+   "provider_name": "registry.terraform.io/hashicorp/local",
+   "change": {
+    "actions": [
+     "delete"
+    ],
+    "before": {
+     "content": "DB_PASSWORD=mKn5mIvXDxzjVnhOeHaV9sCp\n",
+     "content_base64": null,
+     "content_base64sha256": "Lc1jFxff20Ym9lHOQzE1BEvc/3Mr3io91mfCgn1sAD8=",
+     "content_base64sha512": "3uf1Lr27ej5RL+1VSosAkg37LuTA/cVMQb3qlA8huPU2XGHKAFAL2rHB5FfdrHaAOnONrcA2p0RM9W0vsFhmjg==",
+     "content_md5": "0917b1c1338953de6c36353b92f7f2e5",
+     "content_sha1": "13740982a460dd51285ba3376315146baaea2e17",
+     "content_sha256": "2dcd631717dfdb4626f651ce433135044bdcff732bde2a3dd667c2827d6c003f",
+     "content_sha512": "dee7f52ebdbb7a3e512fed554a8b00920dfb2ee4c0fdc54c41bdea940f21b8f5365c61ca00500bdab1c1e457ddac76803a738dadc036a7444cf56d2fb058668e",
+     "directory_permission": "0700",
+     "file_permission": "0600",
+     "filename": "./out/staging/secrets.env",
+     "id": "13740982a460dd51285ba3376315146baaea2e17",
+     "source": null
+    },
+    "after": null,
+    "after_unknown": {},
+    "before_sensitive": {
+     "content": true,
+     "content_base64": true
+    },
+    "after_sensitive": false
+   }
+  },
+  {
+   "address": "random_password.db[\"dev\"]",
+   "mode": "managed",
+   "type": "random_password",
+   "name": "db",
+   "index": "dev",
+   "provider_name": "registry.terraform.io/hashicorp/random",
+   "change": {
+    "actions": [
+     "delete"
+    ],
+    "before": {
+     "bcrypt_hash": "$2a$10$krW/x1E.IIBKXkucgKZ12OyjOejD.rTrFx9PHzmk2Gv.toP5MxAxq",
+     "id": "none",
+     "keepers": null,
+     "length": 24,
+     "lower": true,
+     "min_lower": 0,
+     "min_numeric": 0,
+     "min_special": 0,
+     "min_upper": 0,
+     "number": true,
+     "numeric": true,
+     "override_special": null,
+     "result": "ALitTH0sDHsPHZHGxw0rObMk",
+     "special": false,
+     "upper": true
+    },
+    "after": null,
+    "after_unknown": {},
+    "before_sensitive": {
+     "bcrypt_hash": true,
+     "result": true
+    },
+    "after_sensitive": false
+   }
+  },
+  {
+   "address": "random_password.db[\"staging\"]",
+   "mode": "managed",
+   "type": "random_password",
+   "name": "db",
+   "index": "staging",
+   "provider_name": "registry.terraform.io/hashicorp/random",
+   "change": {
+    "actions": [
+     "delete"
+    ],
+    "before": {
+     "bcrypt_hash": "$2a$10$ybCvhCm0tTdhy6mEwQa1rO3a/uHqxWfE6OLjyCxEHAbyFBHNpsD3e",
+     "id": "none",
+     "keepers": null,
+     "length": 24,
+     "lower": true,
+     "min_lower": 0,
+     "min_numeric": 0,
+     "min_special": 0,
+     "min_upper": 0,
+     "number": true,
+     "numeric": true,
+     "override_special": null,
+     "result": "mKn5mIvXDxzjVnhOeHaV9sCp",
+     "special": false,
+     "upper": true
+    },
+    "after": null,
+    "after_unknown": {},
+    "before_sensitive": {
+     "bcrypt_hash": true,
+     "result": true
+    },
+    "after_sensitive": false
+   }
+  }
+ ],
+ "output_changes": {
+  "compose_files": {
+   "actions": [
+    "delete"
+   ],
+   "before": {
+    "dev": "./out/dev/docker-compose.yml",
+    "staging": "./out/staging/docker-compose.yml"
+   },
+   "after": null,
+   "after_unknown": false,
+   "before_sensitive": false,
+   "after_sensitive": false
+  }
+ },
+ "prior_state": {
+  "format_version": "1.0",
+  "values": {
+   "outputs": {
+    "compose_files": {
+     "sensitive": false,
+     "value": {
+      "dev": "./out/dev/docker-compose.yml",
+      "staging": "./out/staging/docker-compose.yml"
+     },
+     "type": [
+      "object",
+      {
+       "dev": "string",
+       "staging": "string"
+      }
+     ]
+    }
+   },
+   "root_module": {
+    "resources": [
+     {
+      "address": "local_file.compose[\"dev\"]",
+      "mode": "managed",
+      "type": "local_file",
+      "name": "compose",
+      "index": "dev",
+      "provider_name": "registry.terraform.io/hashicorp/local",
+      "schema_version": 0,
+      "values": {
+       "content": "\"services\":\n  \"desk-queue\":\n    \"env_file\":\n    - \"./secrets.env\"\n    \"healthcheck\":\n      \"interval\": \"10s\"\n      \"retries\": 3\n      \"test\":\n      - \"CMD\"\n      - \"node\"\n      - \"-e\"\n      - \"fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\"\n    \"image\": \"desk-queue:1.0.0\"\n    \"mem_limit\": \"128m\"\n    \"ports\":\n    - \"127.0.0.1:18080:8080\"\n    \"read_only\": true\n    \"user\": \"1000\"\n",
+       "content_base64": null,
+       "content_base64sha256": "d1yHffulD4oG1RSsb1shRNOH0Cg5I2Q+yCRbg8jdSmM=",
+       "content_base64sha512": "sNsQ3zY+g5e6jGI1Eg2CzyXW6vzYwLcT+OOwEhRQU+s+FyouFH++6rlP2RCnfUgz4aLF621QbHtfIE9GG9USFw==",
+       "content_md5": "c90f3c15d9780a9ec39a150d7446ae0f",
+       "content_sha1": "6314e0eb74b7e28711cb37b8b95f98383180b096",
+       "content_sha256": "775c877dfba50f8a06d514ac6f5b2144d387d0283923643ec8245b83c8dd4a63",
+       "content_sha512": "b0db10df363e8397ba8c6235120d82cf25d6eafcd8c0b713f8e3b012145053eb3e172a2e147fbeeab94fd910a77d4833e1a2c5eb6d506c7b5f204f461bd51217",
+       "directory_permission": "0777",
+       "file_permission": "0644",
+       "filename": "./out/dev/docker-compose.yml",
+       "id": "6314e0eb74b7e28711cb37b8b95f98383180b096",
+       "sensitive_content": null,
+       "source": null
+      },
+      "sensitive_values": {
+       "sensitive_content": true
+      }
+     },
+     {
+      "address": "local_file.compose[\"staging\"]",
+      "mode": "managed",
+      "type": "local_file",
+      "name": "compose",
+      "index": "staging",
+      "provider_name": "registry.terraform.io/hashicorp/local",
+      "schema_version": 0,
+      "values": {
+       "content": "\"services\":\n  \"desk-queue\":\n    \"env_file\":\n    - \"./secrets.env\"\n    \"healthcheck\":\n      \"interval\": \"10s\"\n      \"retries\": 3\n      \"test\":\n      - \"CMD\"\n      - \"node\"\n      - \"-e\"\n      - \"fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\"\n    \"image\": \"desk-queue:1.0.0\"\n    \"mem_limit\": \"128m\"\n    \"ports\":\n    - \"127.0.0.1:18081:8080\"\n    \"read_only\": true\n    \"user\": \"1000\"\n",
+       "content_base64": null,
+       "content_base64sha256": "AvN3q8KioLbjmY9QRfnuGJ7BxFNrLuCFBvmqeX8hy3Q=",
+       "content_base64sha512": "42QOi9reTKPVVHDYuW20B03N3JjQrs/syeC9kIWpQ3Ex7Wu0gw+bVPto1xoMis1K2r8WgoBSB7WIxfIgizCu9g==",
+       "content_md5": "a21bedd815ed398e53e8e92f6b52bebf",
+       "content_sha1": "b1c001e7d7c0d984874cc06137ce882cb1e1332b",
+       "content_sha256": "02f377abc2a2a0b6e3998f5045f9ee189ec1c4536b2ee08506f9aa797f21cb74",
+       "content_sha512": "e3640e8bdade4ca3d55470d8b96db4074dcddc98d0aecfecc9e0bd9085a9437131ed6bb4830f9b54fb68d71a0c8acd4adabf1682805207b588c5f2208b30aef6",
+       "directory_permission": "0777",
+       "file_permission": "0644",
+       "filename": "./out/staging/docker-compose.yml",
+       "id": "b1c001e7d7c0d984874cc06137ce882cb1e1332b",
+       "sensitive_content": null,
+       "source": null
+      },
+      "sensitive_values": {
+       "sensitive_content": true
+      }
+     },
+     {
+      "address": "local_file.settings[\"dev\"]",
+      "mode": "managed",
+      "type": "local_file",
+      "name": "settings",
+      "index": "dev",
+      "provider_name": "registry.terraform.io/hashicorp/local",
+      "schema_version": 0,
+      "values": {
+       "content": "PORT=8080\nENVIRONMENT=dev\n",
+       "content_base64": null,
+       "content_base64sha256": "o9UiDQrEluxilKjuYGAtp2tRGI/FElP4JF0KNoP4ySY=",
+       "content_base64sha512": "mOzGX0F6Rf9q9beTJ09ppAjQ6RfCZnRTxvUU0lDMS5O06O38kBQQB3bUrV7cOAjHfb4B14I3LDxAwLn+9y6sQQ==",
+       "content_md5": "4f85f8e77592ff9ba72d4058b1b57f06",
+       "content_sha1": "4566fc2c33982f6aa3402a1b42a1a94c7d1e6a66",
+       "content_sha256": "a3d5220d0ac496ec6294a8ee60602da76b51188fc51253f8245d0a3683f8c926",
+       "content_sha512": "98ecc65f417a45ff6af5b793274f69a408d0e917c2667453c6f514d250cc4b93b4e8edfc9014100776d4ad5edc3808c77dbe01d782372c3c40c0b9fef72eac41",
+       "directory_permission": "0777",
+       "file_permission": "0644",
+       "filename": "./out/dev/settings.env",
+       "id": "4566fc2c33982f6aa3402a1b42a1a94c7d1e6a66",
+       "sensitive_content": null,
+       "source": null
+      },
+      "sensitive_values": {
+       "sensitive_content": true
+      }
+     },
+     {
+      "address": "local_file.settings[\"staging\"]",
+      "mode": "managed",
+      "type": "local_file",
+      "name": "settings",
+      "index": "staging",
+      "provider_name": "registry.terraform.io/hashicorp/local",
+      "schema_version": 0,
+      "values": {
+       "content": "PORT=8080\nENVIRONMENT=staging\n",
+       "content_base64": null,
+       "content_base64sha256": "B20Emzo18PwnxKILCyoNkVMuiGvWgkYHIFKTFgw2SkI=",
+       "content_base64sha512": "wMzj2jF7A7WYv4N9XqLNGe60gqRgBcBsJLyAG3IpOqmulLrfqfq4lgZ14HVByi3Fl9lrmlCXmsALayjHOpjRRw==",
+       "content_md5": "636c356a0441234ad87cc1eec5676eda",
+       "content_sha1": "e53e5a803db507503ca2147fd5de41bc22410b8e",
+       "content_sha256": "076d049b3a35f0fc27c4a20b0b2a0d91532e886bd6824607205293160c364a42",
+       "content_sha512": "c0cce3da317b03b598bf837d5ea2cd19eeb482a46005c06c24bc801b72293aa9ae94badfa9fab8960675e07541ca2dc597d96b9a50979ac00b6b28c73a98d147",
+       "directory_permission": "0777",
+       "file_permission": "0644",
+       "filename": "./out/staging/settings.env",
+       "id": "e53e5a803db507503ca2147fd5de41bc22410b8e",
+       "sensitive_content": null,
+       "source": null
+      },
+      "sensitive_values": {
+       "sensitive_content": true
+      }
+     },
+     {
+      "address": "local_sensitive_file.secrets[\"dev\"]",
+      "mode": "managed",
+      "type": "local_sensitive_file",
+      "name": "secrets",
+      "index": "dev",
+      "provider_name": "registry.terraform.io/hashicorp/local",
+      "schema_version": 0,
+      "values": {
+       "content": "DB_PASSWORD=ALitTH0sDHsPHZHGxw0rObMk\n",
+       "content_base64": null,
+       "content_base64sha256": "G8CE6tQGHuN05gogfmi8ztapkO1TlzazuJDAOV0lICY=",
+       "content_base64sha512": "Qurvii8uFxl7ic37YDJ1a213yoWQrZQibsaS+gC8+LUz0hN6pP15ify08Ti9W4DJP2gv8Os9RIx7a57dp8LTlQ==",
+       "content_md5": "55eb1040570b9bd436b7dfa74ca16b29",
+       "content_sha1": "acd8e7060e4aec8a1ec48a381e091d83043358b6",
+       "content_sha256": "1bc084ead4061ee374e60a207e68bcced6a990ed539736b3b890c0395d252026",
+       "content_sha512": "42eaef8a2f2e17197b89cdfb6032756b6d77ca8590ad94226ec692fa00bcf8b533d2137aa4fd7989fcb4f138bd5b80c93f682ff0eb3d448c7b6b9edda7c2d395",
+       "directory_permission": "0700",
+       "file_permission": "0600",
+       "filename": "./out/dev/secrets.env",
+       "id": "acd8e7060e4aec8a1ec48a381e091d83043358b6",
+       "source": null
+      },
+      "sensitive_values": {
+       "content": true,
+       "content_base64": true
+      },
+      "depends_on": [
+       "random_password.db"
+      ]
+     },
+     {
+      "address": "local_sensitive_file.secrets[\"staging\"]",
+      "mode": "managed",
+      "type": "local_sensitive_file",
+      "name": "secrets",
+      "index": "staging",
+      "provider_name": "registry.terraform.io/hashicorp/local",
+      "schema_version": 0,
+      "values": {
+       "content": "DB_PASSWORD=mKn5mIvXDxzjVnhOeHaV9sCp\n",
+       "content_base64": null,
+       "content_base64sha256": "Lc1jFxff20Ym9lHOQzE1BEvc/3Mr3io91mfCgn1sAD8=",
+       "content_base64sha512": "3uf1Lr27ej5RL+1VSosAkg37LuTA/cVMQb3qlA8huPU2XGHKAFAL2rHB5FfdrHaAOnONrcA2p0RM9W0vsFhmjg==",
+       "content_md5": "0917b1c1338953de6c36353b92f7f2e5",
+       "content_sha1": "13740982a460dd51285ba3376315146baaea2e17",
+       "content_sha256": "2dcd631717dfdb4626f651ce433135044bdcff732bde2a3dd667c2827d6c003f",
+       "content_sha512": "dee7f52ebdbb7a3e512fed554a8b00920dfb2ee4c0fdc54c41bdea940f21b8f5365c61ca00500bdab1c1e457ddac76803a738dadc036a7444cf56d2fb058668e",
+       "directory_permission": "0700",
+       "file_permission": "0600",
+       "filename": "./out/staging/secrets.env",
+       "id": "13740982a460dd51285ba3376315146baaea2e17",
+       "source": null
+      },
+      "sensitive_values": {
+       "content": true,
+       "content_base64": true
+      },
+      "depends_on": [
+       "random_password.db"
+      ]
+     },
+     {
+      "address": "random_password.db[\"dev\"]",
+      "mode": "managed",
+      "type": "random_password",
+      "name": "db",
+      "index": "dev",
+      "provider_name": "registry.terraform.io/hashicorp/random",
+      "schema_version": 3,
+      "values": {
+       "bcrypt_hash": "$2a$10$krW/x1E.IIBKXkucgKZ12OyjOejD.rTrFx9PHzmk2Gv.toP5MxAxq",
+       "id": "none",
+       "keepers": null,
+       "length": 24,
+       "lower": true,
+       "min_lower": 0,
+       "min_numeric": 0,
+       "min_special": 0,
+       "min_upper": 0,
+       "number": true,
+       "numeric": true,
+       "override_special": null,
+       "result": "ALitTH0sDHsPHZHGxw0rObMk",
+       "special": false,
+       "upper": true
+      },
+      "sensitive_values": {
+       "bcrypt_hash": true,
+       "result": true
+      }
+     },
+     {
+      "address": "random_password.db[\"staging\"]",
+      "mode": "managed",
+      "type": "random_password",
+      "name": "db",
+      "index": "staging",
+      "provider_name": "registry.terraform.io/hashicorp/random",
+      "schema_version": 3,
+      "values": {
+       "bcrypt_hash": "$2a$10$ybCvhCm0tTdhy6mEwQa1rO3a/uHqxWfE6OLjyCxEHAbyFBHNpsD3e",
+       "id": "none",
+       "keepers": null,
+       "length": 24,
+       "lower": true,
+       "min_lower": 0,
+       "min_numeric": 0,
+       "min_special": 0,
+       "min_upper": 0,
+       "number": true,
+       "numeric": true,
+       "override_special": null,
+       "result": "mKn5mIvXDxzjVnhOeHaV9sCp",
+       "special": false,
+       "upper": true
+      },
+      "sensitive_values": {
+       "bcrypt_hash": true,
+       "result": true
+      }
+     }
+    ]
+   }
+  }
+ },
+ "configuration": {
+  "provider_config": {
+   "local": {
+    "name": "local",
+    "full_name": "registry.terraform.io/hashicorp/local",
+    "version_constraint": "~> 2.5"
+   },
+   "random": {
+    "name": "random",
+    "full_name": "registry.terraform.io/hashicorp/random",
+    "version_constraint": "~> 3.6"
+   }
+  },
+  "root_module": {
+   "outputs": {
+    "compose_files": {
+     "expression": {
+      "references": [
+       "local_file.compose"
+      ]
+     }
+    }
+   },
+   "resources": [
+    {
+     "address": "local_file.compose",
+     "mode": "managed",
+     "type": "local_file",
+     "name": "compose",
+     "provider_config_key": "local",
+     "expressions": {
+      "content": {
+       "references": [
+        "var.image",
+        "each.value.port",
+        "each.value",
+        "each.value.memory",
+        "each.value"
+       ]
+      },
+      "file_permission": {
+       "constant_value": "0644"
+      },
+      "filename": {
+       "references": [
+        "var.output_dir",
+        "each.key"
+       ]
+      }
+     },
+     "schema_version": 0,
+     "for_each_expression": {
+      "references": [
+       "var.environments"
+      ]
+     }
+    },
+    {
+     "address": "local_file.settings",
+     "mode": "managed",
+     "type": "local_file",
+     "name": "settings",
+     "provider_config_key": "local",
+     "expressions": {
+      "content": {
+       "references": [
+        "each.key"
+       ]
+      },
+      "file_permission": {
+       "constant_value": "0644"
+      },
+      "filename": {
+       "references": [
+        "var.output_dir",
+        "each.key"
+       ]
+      }
+     },
+     "schema_version": 0,
+     "for_each_expression": {
+      "references": [
+       "var.environments"
+      ]
+     }
+    },
+    {
+     "address": "local_sensitive_file.secrets",
+     "mode": "managed",
+     "type": "local_sensitive_file",
+     "name": "secrets",
+     "provider_config_key": "local",
+     "expressions": {
+      "content": {
+       "references": [
+        "random_password.db",
+        "each.key"
+       ]
+      },
+      "file_permission": {
+       "constant_value": "0600"
+      },
+      "filename": {
+       "references": [
+        "var.output_dir",
+        "each.key"
+       ]
+      }
+     },
+     "schema_version": 0,
+     "for_each_expression": {
+      "references": [
+       "var.environments"
+      ]
+     }
+    },
+    {
+     "address": "random_password.db",
+     "mode": "managed",
+     "type": "random_password",
+     "name": "db",
+     "provider_config_key": "random",
+     "expressions": {
+      "length": {
+       "constant_value": 24
+      },
+      "special": {
+       "constant_value": false
+      }
+     },
+     "schema_version": 3,
+     "for_each_expression": {
+      "references": [
+       "var.environments"
+      ]
+     }
+    }
+   ],
+   "variables": {
+    "environments": {
+     "default": {
+      "dev": {
+       "memory": "128m",
+       "port": 18080
+      },
+      "staging": {
+       "memory": "128m",
+       "port": 18081
+      }
+     },
+     "description": "One entry per environment: the local port and the memory limit."
+    },
+    "image": {
+     "default": "desk-queue:1.0.0",
+     "description": "The Desk Queue image, with a pinned tag."
+    },
+    "output_dir": {
+     "default": "./out",
+     "description": "Where the environment folders are written."
+    }
+   }
+  }
+ },
+ "relevant_attributes": [
+  {
+   "resource": "local_file.compose",
+   "attribute": []
+  },
+  {
+   "resource": "random_password.db",
+   "attribute": []
+  }
+ ],
+ "checks": [
+  {
+   "address": {
+    "kind": "var",
+    "name": "image",
+    "to_display": "var.image"
+   },
+   "status": "unknown"
+  }
+ ],
+ "applyable": true,
+ "complete": true,
+ "errored": false
+}
