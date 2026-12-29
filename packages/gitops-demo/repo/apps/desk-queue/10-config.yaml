@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: desk-queue-config
+  namespace: desk-gitops
+  labels:
+    gitops-demo/managed: "true"
+data:
+  LOG_LEVEL: info

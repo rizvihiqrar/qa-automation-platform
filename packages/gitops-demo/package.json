@@ -1,0 +1,26 @@
+{
+  "name": "gitops-demo",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A small GitOps loop for Desk Queue: Git holds what should run, a sync command compares it with a real cluster, catches drift and heals it, and tests run it on a kind cluster",
+  "bin": {
+    "gitops-sync": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=600000 \"test/*.test.ts\"",
+    "check": "node src/cli.ts",
+    "demo": "node src/demo.ts",
+    "fixtures": "node src/fixtures.ts",
+    "docs": "node src/render-docs.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "yaml": "2.8.3"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}

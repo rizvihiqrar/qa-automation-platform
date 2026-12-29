@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1026" height="562" viewBox="0 0 1026 562" role="img" aria-labelledby="t">
+  <title id="t">Console output of the sync check: a cluster that matches Git passes 6 of 6 rules, and one changed by hand fails 4.</title>
+  <rect width="1026" height="562" rx="10" fill="#0f172a"/>
+  <rect width="1026" height="26" rx="10" fill="#1e293b"/>
+  <g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14">
+  <text x="24" y="54" xml:space="preserve" fill="#94a3b8">$ gitops-sync --live fixtures/live-synced.json</text>
+  <text x="24" y="76" xml:space="preserve" fill="#e2e8f0">Git: 4 objects in repo/apps/desk-queue; namespaces desk-gitops</text>
+  <text x="24" y="98" xml:space="preserve" fill="#4ade80">PASS GD-1  Everything in Git exists in the cluster</text>
+  <text x="24" y="120" xml:space="preserve" fill="#4ade80">PASS GD-2  Nothing in the cluster differs from Git</text>
+  <text x="24" y="142" xml:space="preserve" fill="#4ade80">PASS GD-3  Nothing the demo manages is missing from Git</text>
+  <text x="24" y="164" xml:space="preserve" fill="#4ade80">PASS GD-4  Every Deployment has all its copies ready</text>
+  <text x="24" y="186" xml:space="preserve" fill="#4ade80">PASS GD-5  Git holds no Secret objects</text>
+  <text x="24" y="208" xml:space="preserve" fill="#4ade80">PASS GD-6  Every image in Git has a pinned tag</text>
+  <text x="24" y="230" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="252" xml:space="preserve" fill="#e2e8f0">6 of 6 rules passed</text>
+  <text x="24" y="274" xml:space="preserve" fill="#e2e8f0">Application desk-queue: Synced, Healthy</text>
+  <text x="24" y="296" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="318" xml:space="preserve" fill="#94a3b8">$ gitops-sync --live fixtures/live-drifted.json</text>
+  <text x="24" y="340" xml:space="preserve" fill="#e2e8f0">Git: 4 objects in repo/apps/desk-queue; namespaces desk-gitops</text>
+  <text x="24" y="362" xml:space="preserve" fill="#f87171">FAIL GD-1  Everything in Git exists in the cluster: Service/desk-queue is in Git but not in the cluster</text>
+  <text x="24" y="384" xml:space="preserve" fill="#f87171">FAIL GD-2  Nothing in the cluster differs from Git: Deployment/desk-queue spec.replicas: is 5, Git says 2; Deployment…</text>
+  <text x="24" y="406" xml:space="preserve" fill="#f87171">FAIL GD-3  Nothing the demo manages is missing from Git: ConfigMap/stray is in the cluster, marked as managed, but no…</text>
+  <text x="24" y="428" xml:space="preserve" fill="#f87171">FAIL GD-4  Every Deployment has all its copies ready: Deployment/desk-queue has 2 of 5 copies ready</text>
+  <text x="24" y="450" xml:space="preserve" fill="#4ade80">PASS GD-5  Git holds no Secret objects</text>
+  <text x="24" y="472" xml:space="preserve" fill="#4ade80">PASS GD-6  Every image in Git has a pinned tag</text>
+  <text x="24" y="494" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="516" xml:space="preserve" fill="#e2e8f0">2 of 6 rules passed, 4 failed</text>
+  <text x="24" y="538" xml:space="preserve" fill="#e2e8f0">Application desk-queue: OutOfSync, Degraded</text>
+  </g>
+</svg>

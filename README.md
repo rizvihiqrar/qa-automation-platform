@@ -13,7 +13,7 @@ One repository of test automation work, run by one CI pipeline: browser tests, A
 
 ## Start here
 
-- **What it is:** One repository of 58 test projects run by one CI pipeline, with a live page of the results.
+- **What it is:** One repository of 59 test projects run by one CI pipeline, with a live page of the results.
 - **Open first:** [the live CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/)
 - **Run it:** `npm ci`, then `cd packages/qa-practice-api && npm ci && npm test`
 
@@ -42,7 +42,7 @@ Each folder under `packages/` is a small project that either tests something (a 
 
 ## At a glance
 
-- **Scale:** 58 packages, about 8,070 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
+- **Scale:** 59 packages, about 8,130 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
 - **Live:** a [CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/) of pass rate, run time and flaky jobs, rebuilt after every run on main
 - **Flaky tests:** tracked across the last 14 runs, one GitHub issue each, opened and closed automatically
 - **AI tests reviewed** before they count, and an AI grader checked against a person’s answers
@@ -138,7 +138,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [test-management-kit](packages/test-management-kit) | 52 test cases as plain data, sent to TestRail and Jira, each tested against a local mock. | 128 |
 | [schema-docs](packages/schema-docs) | Writes a data dictionary from a database, fails when it goes stale, and finds 11 seeded problems. | 716 |
 | [evidence-pack](packages/evidence-pack) | Saves a screenshot per step into one report the Release Gate reads, and shows later edits (25 tests). | 25 |
-| [llm-run-report](packages/llm-run-report) | Reports one LLM run: right answers, made-up claims, speed and cost per question; fails over budget (3 stub runs). | 60 |
+| [llm-run-report](packages/llm-run-report) | Reports one LLM run: right answers, made-up claims, speed and cost per question; fails over budget (3 stub runs). | 65 |
 | [linux-drill](packages/linux-drill) | Thirteen pass or fail checks on a practice VM's disk, logs, services and permissions; finds 8 seeded faults. | 146 |
 | [git-habits](packages/git-habits) | Git templates and an audit of 14 habits, 6 from a repository and 8 from branch protection (186 tests). | 186 |
 | [docker-packaging](packages/docker-packaging) | A small service in a Docker image with 9 Dockerfile rules checked and tests that build and run it. | 84 |
@@ -146,6 +146,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [kubernetes-starter](packages/kubernetes-starter) | Desk Queue on a local kind cluster; 11 manifest rules checked and 7 cluster tests run it for real. | 94 |
 | [terraform-stack](packages/terraform-stack) | The Desk Queue stack as Terraform; 8 plan rules checked and real apply, drift and destroy run in 76 tests. | 76 |
 | [monitoring-pack](packages/monitoring-pack) | Prometheus alerts and a Grafana dashboard checked by 7 rules; the real stack fires them in 72 tests. | 72 |
+| [gitops-demo](packages/gitops-demo) | A Git-to-cluster sync loop; 5 kinds of hand-made drift caught and healed on a real kind cluster in 65 tests. | 65 |
 | [validation-pack](packages/validation-pack) | Qualifies the practice API against 11 requirements in 34 scripted steps with an audit trail; 4 seeded faults fail it. | 66 |
 | [python-ops-toolkit](packages/python-ops-toolkit) | Python tools that check a web log and a CSV file, then report; find 3 and 8 seeded problems. | 186 |
 | [enablement-trackers](packages/enablement-trackers) | Three trackers for onboarding paths, month-end close and process health; the checks find all 16 seeded problems. | 625 |
