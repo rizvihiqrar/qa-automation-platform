@@ -13,7 +13,7 @@ One repository of test automation work, run by one CI pipeline: browser tests, A
 
 ## Start here
 
-- **What it is:** One repository of 67 test projects run by one CI pipeline, with a live page of the results.
+- **What it is:** One repository of 68 test projects run by one CI pipeline, with a live page of the results.
 - **Open first:** [the live CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/)
 - **Run it:** `npm ci`, then `cd packages/qa-practice-api && npm ci && npm test`
 
@@ -42,7 +42,7 @@ Each folder under `packages/` is a small project that either tests something (a 
 
 ## At a glance
 
-- **Scale:** 67 packages, about 8,460 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
+- **Scale:** 68 packages, about 8,490 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
 - **Live:** a [CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/) of pass rate, run time and flaky jobs, rebuilt after every run on main
 - **Flaky tests:** tracked across the last 14 runs, one GitHub issue each, opened and closed automatically
 - **AI tests reviewed** before they count, and an AI grader checked against a person’s answers
@@ -151,6 +151,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [self-healing-check](packages/self-healing-check) | Measures three self-healing locators on 21 page changes: the guarded one heals 12 of 13, hides 1 of 8 defects. | 26 |
 | [spec-to-tests](packages/spec-to-tests) | Drafts 13 test cases from a spec and blocks release until a named person decides each one (37 tests). | 37 |
 | [qa-agent-skill](packages/qa-agent-skill) | Tests an AI skill file with a lint, a trigger check and a benchmark: 7 of 8 right (42 tests). | 42 |
+| [multi-agent-handoff](packages/multi-agent-handoff) | Four assistant roles share one context and every hand-off is checked: 4 of 4 seeded mistakes caught. | 29 |
 | [knowledge-graph-demo](packages/knowledge-graph-demo) | Builds a graph from text with a source on every link; 12 of 12 labelled facts found, none guessed. | 34 |
 | [mcp-tool-server](packages/mcp-tool-server) | A small local tool server for AI assistants with checked inputs and a call log: 10 of 10 steps right. | 44 |
 | [secure-rag-check](packages/secure-rag-check) | Tests that a document Q&A system never shows a person a document they cannot open: 5 of 5 mistakes caught. | 37 |
