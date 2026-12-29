@@ -1,21 +1,26 @@
 {
   "name": "contract-testing-demo",
   "version": "1.0.0",
-  "description": "Consumer-driven contract testing with Pact.js — defines API contracts between a frontend consumer and a REST API provider",
-  "engines": { "node": ">=22" },
+  "description": "Consumer-driven contract testing with Pact.js \u00e2\u20ac\u201d defines API contracts between a frontend consumer and a REST API provider",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test:consumer": "jest consumer/",
     "test:provider": "jest provider/",
-    "test":          "npm run test:consumer && npm run test:provider",
-    "repro:slow-connect": "node scripts/slow-connect-repro.js"
+    "test:broker": "jest broker/",
+    "test": "npm run test:consumer && npm run test:provider && npm run test:broker",
+    "repro:slow-connect": "node scripts/slow-connect-repro.js",
+    "broker:publish": "node broker/cli.js publish",
+    "broker:can-i-deploy": "node broker/cli.js can-i-deploy"
   },
   "devDependencies": {
     "@pact-foundation/pact": "^17.1.5",
-    "jest":                  "^30.5.2"
+    "jest": "^30.5.2"
   },
   "jest": {
     "testEnvironment": "node",
-    "testTimeout":     30000
+    "testTimeout": 30000
   },
   "overrides": {
     "glob": "^14.0.6",

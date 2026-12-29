@@ -42,7 +42,7 @@ Each folder under `packages/` is a small project that either tests something (a 
 
 ## At a glance
 
-- **Scale:** 64 packages, about 8,320 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
+- **Scale:** 64 packages, about 8,340 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
 - **Live:** a [CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/) of pass rate, run time and flaky jobs, rebuilt after every run on main
 - **Flaky tests:** tracked across the last 14 runs, one GitHub issue each, opened and closed automatically
 - **AI tests reviewed** before they count, and an AI grader checked against a person’s answers
@@ -106,7 +106,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [graphql-test-suite](packages/graphql-test-suite) | Tests a GraphQL API: queries, errors and partial results, in 33 tests. | 33 |
 | [postman-api-collection](packages/postman-api-collection) | API checks in Postman, runnable from the command line: 12 requests, 25 checks. | 25 |
 | [food-truck-postman](packages/food-truck-postman) | Payments and order flows tested from Postman and Newman; 9 seeded bugs must fail every run. | 305 |
-| [contract-testing-demo](packages/contract-testing-demo) | Checks that a live API still returns what the app using it expects, across 3 consumer interactions. | 9 |
+| [contract-testing-demo](packages/contract-testing-demo) | Checks a live API matches what the app expects; asks a Pact Broker if it can ship (34 tests). | 34 |
 | [sql-data-integrity](packages/sql-data-integrity) | 15 SQL rules over an orders database that list the exact rows breaking them. | 35 |
 | [test-data-factory](packages/test-data-factory) | Generates realistic, repeatable test data as JSON, CSV or SQL, with 36 tests. | 36 |
 

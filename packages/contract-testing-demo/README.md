@@ -31,10 +31,37 @@ npm install
 npm test               # consumer first (writes the pact), then provider
 npm run test:consumer
 npm run test:provider
+npm run test:broker         # the broker steps below, against an in-process stand-in (no Docker)
 npm run repro:slow-connect   # shows the CI network failure fixed below
 ```
 
-**9 tests:** 3 consumer interactions, 1 provider verification covering all three, 1 check of the network setting and 4 of the rate limit pass-through below.
+**34 tests:** 3 consumer interactions, 1 provider verification covering all three, 1 check of the network setting, 4 of the rate limit pass-through below and 25 of the broker steps.
+
+---
+
+## Pact Broker And can-i-deploy
+
+A Pact Broker is a small server that keeps the contracts and the results of checking them, and answers one question: is this version safe to release? The files in [`broker/`](broker) run that flow against a broker on your own computer, and the answer goes to the [Release Gate](../release-gate) as one of its checks.
+
+```bash
+docker compose -f broker/docker-compose.yml up -d        # a local broker at http://localhost:9292 (user demo, password demo)
+export PACT_BROKER_USERNAME=demo PACT_BROKER_PASSWORD=demo
+node broker/cli.js publish --url http://localhost:9292 --version 1.0.0 --tag main
+node broker/cli.js record --url http://localhost:9292 --version 1.0.0 --provider-version p-1 --success true
+node broker/cli.js can-i-deploy --url http://localhost:9292 --version 1.0.0 --out contract.json
+node ../release-gate/src/cli.js --policy <policy> --version 1.0.0 --check api-contract=contract.json
+docker compose -f broker/docker-compose.yml down -v      # stop it and throw the data away
+```
+
+| Step | What it does | Exit code |
+|---|---|---|
+| `publish` | Uploads `pacts/FrontendApp-UsersAPI.json` under a version, with an optional tag | 0 done, 2 broker refused or unreachable |
+| `record` | Records that the provider check passed or failed against that pact (the Pact verifier does this itself in a full set-up) | 0 done, 2 error |
+| `can-i-deploy` | Asks the broker. Yes is exit 0. No, or no result yet, is exit 1 | 0 yes, 1 no or unknown, 2 error |
+
+An answer of "unknown" (nothing has been verified yet) counts as not safe, never as a pass. The `--out` file is `{ "passed": …, "summary": … }`, which the Release Gate reads as a check.
+
+I ran this against a real broker in Docker: publish, then unknown (exit 1), then a passing result and yes (exit 0), then a failing result on another version and no (exit 1), and the Release Gate returned GO on the yes file. The 25 tests do not need Docker: they use a small stand-in for the broker that answers the same four calls.
 
 ---
 

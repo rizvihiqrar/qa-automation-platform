@@ -1,0 +1,29 @@
+# A local Pact Broker for trying the publish and can-i-deploy steps by hand.
+# Start it with: docker compose -f broker/docker-compose.yml up -d
+# Open http://localhost:9292 (user: demo, password: demo). Stop it with: docker compose -f broker/docker-compose.yml down -v
+# The passwords below are for a throwaway local broker only.
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: broker
+      POSTGRES_PASSWORD: broker-local-only
+      POSTGRES_DB: broker
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U broker"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  broker:
+    image: pactfoundation/pact-broker:latest
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:9292:9292"
+    environment:
+      PACT_BROKER_DATABASE_URL: postgres://broker:broker-local-only@postgres/broker
+      PACT_BROKER_BASIC_AUTH_USERNAME: demo
+      PACT_BROKER_BASIC_AUTH_PASSWORD: demo
+      PACT_BROKER_ALLOW_PUBLIC_READ: "false"
