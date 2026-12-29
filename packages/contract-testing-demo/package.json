@@ -14,7 +14,7 @@
     "broker:can-i-deploy": "node broker/cli.js can-i-deploy"
   },
   "devDependencies": {
-    "@pact-foundation/pact": "^17.1.5",
+    "@pact-foundation/pact": "^17.1.6",
     "jest":                  "^30.5.2"
   },
   "jest": {
