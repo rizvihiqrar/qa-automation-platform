@@ -4,7 +4,7 @@ A light tool for **session-based exploratory testing**: write a charter, test fo
 
 **In plain English:** exploratory testing is a skilled tester investigating the product without a script. Without some structure it's hard to show what was covered or what was found. Charters, timeboxes and tagged notes give it that structure, and the debrief makes it reportable.
 
-> The sample sessions in `sessions/` are **made up** to show the format and the debrief. They don't describe a real application. The three in `sessions/qa-practice-api/` are **real**: [what they found](docs/exploratory-charters.md) on the product list of [qa-practice-api](../qa-practice-api) (5 bugs, 1 risk, 6 questions), each one pinned by a test there.
+> The sample sessions in `sessions/` are **mock** to show the format and the debrief. They don't describe a real application. The three in `sessions/qa-practice-api/` are **real**: [what they found](docs/exploratory-charters.md) on the product list of [qa-practice-api](../qa-practice-api) (5 bugs, 1 risk, 6 questions), each one pinned by a test there.
 
 ---
 

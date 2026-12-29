@@ -8,9 +8,9 @@ Runs scripted checks in a real browser, saves a numbered screenshot after every 
 
 **[Technical guide →](TECHNICAL.md)**
 
-[![Console output: a pack built with the seeded defect, verified as intact, then verified again after the report was edited, which names the changed file](docs/console.svg)](docs/console.svg)
+[![Console output: a pack built with the built-in defect, verified as intact, then verified again after the report was edited, which names the changed file](docs/console.svg)](docs/console.svg)
 
-*Run on a made-up form, the Lantern Freight expense claim. One defect is seeded on purpose (`--seeded-bug`): a claim over $500 is confirmed without its cents. The pack shows it, and the edit that follows is caught.*
+*Run on a mock form, the Lantern Freight expense claim. One defect is built in on purpose (`--seeded-bug`): a claim over $500 is confirmed without its cents. The pack shows it, and the edit that follows is caught.*
 
 ## Installation
 
@@ -37,7 +37,7 @@ node ../release-gate/src/cli.js --policy gate.policy.json --playwright evidence=
 
 ## At A Glance
 
-- 3 scenarios and 10 steps on a made-up expense claim form: a small claim accepted, an empty form refused with three reasons, and a claim over $500 that needs an approver.
+- 3 scenarios and 10 steps on a mock expense claim form: a small claim accepted, an empty form refused with three reasons, and a claim over $500 that needs an approver.
 - One screenshot after every step that ran, named `steps/<scenario>/<nn>-<what-was-done>.png`, numbered in step order.
 - A failed step keeps its reason and its picture. The steps after it are "not run" and have no picture, so a gap is never hidden.
 - One HTML report with the pictures inside it (no outside links, no scripts), a verdict line, and a mark in words and symbols (`✔ Passed`, `✖ Failed`), not colour alone. Light and dark.
@@ -68,7 +68,7 @@ node ../release-gate/src/cli.js --policy gate.policy.json --playwright evidence=
 
 ### The Page Under Test
 
-`src/page.ts` is a small invented form with one rule worth testing: a claim over $500 needs an approver. With `seededBug` the confirmation of a large claim drops its cents, which is exactly the kind of defect a screenshot helps explain.
+`src/page.ts` is a small mock form with one rule worth testing: a claim over $500 needs an approver. With `seededBug` the confirmation of a large claim drops its cents, which is exactly the kind of defect a screenshot helps explain.
 
 ## Test Evidence
 
@@ -76,7 +76,7 @@ node ../release-gate/src/cli.js --policy gate.policy.json --playwright evidence=
 
 ## Limits
 
-- The pictures are of one made-up page. The builder is the part that carries over: replace `src/scenarios.ts` and `src/page.ts` with your own steps.
+- The pictures are of one mock page. The builder is the part that carries over: replace `src/scenarios.ts` and `src/page.ts` with your own steps.
 - Screenshots are not compared with earlier ones. For that see `visual-regression-demo`.
 - A pack made on one machine may differ byte for byte from one made on another (fonts and rendering), so `verify` compares a pack with its own manifest, never with another pack.
 

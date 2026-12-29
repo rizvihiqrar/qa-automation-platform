@@ -34,7 +34,7 @@ describe('the docs match the code', () => {
   });
   test('the README says 13 checks and 8 seeded failures', () => {
     assert.match(readme, /13 checks/);
-    assert.match(readme, /eight problems seeded/);
+    assert.match(readme, /eight built-in problems/);
   });
   test('the failing lines quoted in the README are lines the seeded drill prints', () => {
     const out = demoText();

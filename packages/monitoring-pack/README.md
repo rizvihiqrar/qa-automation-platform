@@ -8,9 +8,9 @@ Prometheus and Grafana for the Desk Queue practice service: three alert rules, o
 
 **[Technical guide →](TECHNICAL.md)**
 
-[![Console output of the monitoring checker: the real files pass 7 of 7 and a seeded set fails all 7](docs/console.svg)](docs/console.svg)
+[![Console output of the monitoring checker: the real files pass 7 of 7 and a built-in set fails all 7](docs/console.svg)](docs/console.svg)
 
-*The checker on the real files and on a seeded set (every rule broken on purpose). The picture is written by `npm run docs`.*
+*The checker on the real files and on a built-in set (every rule broken on purpose). The picture is written by `npm run docs`.*
 
 ## Installation
 
@@ -72,7 +72,7 @@ FAIL MP-4  Every metric an alert uses is one the service exports: DeskQueueError
 ## Results
 
 - 72 tests: the rules on both sides (25), the service (11), the files (11), the command line (6), the docs (6), 3 on promtool, 9 on the real stack, and 1 that fails the run in CI if Docker is missing.
-- The seeded set fails exactly the seven rules, so fixing one rule at a time shows up.
+- The built-in set fails exactly the seven rules, so fixing one rule at a time shows up.
 - Wrong metric names, a dashboard without units and a scrape on the wrong port are each shown failing in the tests.
 
 ## Development

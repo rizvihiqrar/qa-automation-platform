@@ -29,7 +29,7 @@ Python 3.12 and Node 24 (the API runs on Node).
 .venv/bin/python -m pytest        # Windows: .venv\Scripts\python -m pytest
 ```
 
-A pytest fixture starts `qa-practice-api` on a free port, signs in as its seeded admin once, runs the cases and stops the server. To test an API that is already running, set `BASE_URL`.
+A pytest fixture starts `qa-practice-api` on a free port, signs in as its mock admin once, runs the cases and stops the server. To test an API that is already running, set `BASE_URL`.
 
 ## At a glance
 

@@ -1,6 +1,6 @@
 # Import Runbook: Weekly Timesheet Upload
 
-A worked example of the [runbook template](runbook-template.md). The business, the codes and the data are all made up.
+A worked example of the [runbook template](runbook-template.md). The business, the codes and the data are mock.
 
 ## Purpose And When To Use It
 

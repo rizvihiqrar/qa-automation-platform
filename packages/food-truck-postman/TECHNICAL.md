@@ -106,11 +106,11 @@ Postman sees only what the API says. If the API voids nothing when the provider 
 
 `npm run breaks` proves the point: the "second charge kept" bug passes every Postman test and fails one node test.
 
-### Seeded bugs
+### Built-in bugs
 
-`scripts/breaks.ts` copies the source to a temporary folder, changes one line, and runs the suite against the copy. The real code has no test switches. If a line to change has gone, the script fails, so a refactor can't quietly turn a seeded bug into nothing. Only the named test counts. If the seeded API stops answering, or more than a few node tests fail, that is a miss: a broken suite is not a caught bug.
+`scripts/breaks.ts` copies the source to a temporary folder, changes one line, and runs the suite against the copy. The real code has no test switches. If a line to change has gone, the script fails, so a refactor can't quietly turn a built-in bug into nothing. Only the named test counts. If the mock-fault API stops answering, or more than a few node tests fail, that is a miss: a broken suite is not a caught bug.
 
-| Seeded bug | Caught by |
+| Built-in bug | Caught by |
 |---|---|
 | Tax rounded per item | `Tax is rounded once per order, not per item` |
 | A declined card marks the order paid | `Declined order is still unpaid` |
@@ -144,7 +144,7 @@ Postman sees only what the API says. If the API voids nothing when the provider 
 | `npm run data` | The two data-file runs |
 | `npm run report` | Like `npm test`, plus HTML and JUnit files in `reports/` |
 | `npm run burn-in` | `npm test` five times, each on a fresh API |
-| `npm run breaks` | Each seeded bug, which must go red |
+| `npm run breaks` | Each built-in bug, which must go red |
 | `npm run test:unit` | The node tests and the guards on the Postman files |
 | `npm start` | The API alone, for the Postman app |
 
@@ -194,7 +194,7 @@ A reader should be able to import one file and see it all, the way a Postman tea
 | Every request fails in Postman with `ECONNREFUSED` | The API isn't running | `npm start`, and choose the **food truck local** environment |
 | `Orders from CSV` is skipped in Postman | No data file chosen | Pick `data/orders.csv` in the Collection Runner |
 | `food-truck-postman: audit FAILED` | A new high advisory | Update the `overrides` in `package.json` or triage it in `scripts/audit-allowlist.json` |
-| `the line to change is gone from src/...` | The code changed under a seeded bug | Update `from` in `scripts/breaks.ts` |
+| `the line to change is gone from src/...` | The code changed under a built-in bug | Update `from` in `scripts/breaks.ts` |
 
 ## Development
 
@@ -214,4 +214,4 @@ MIT
 
 The platform's [technical guide](../../TECHNICAL.md#package-reference) now carries one sentence per package. This is the longer description that used to sit in that table row.
 
-A food truck API tested from Postman: test-card payments, a chained order flow, data-driven runs and schema checks in Newman. Nine seeded bugs must go red on every run. Checks: 39 + 266 Postman tests.
+A food truck API tested from Postman: test-card payments, a chained order flow, data-driven runs and schema checks in Newman. Nine built-in bugs must go red on every run. Checks: 39 + 266 Postman tests.

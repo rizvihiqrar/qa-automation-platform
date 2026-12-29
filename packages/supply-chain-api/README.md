@@ -2,7 +2,7 @@
 
 # supply-chain-api
 
-A small purchasing, inventory and shipping API on invented data, built to test the four places where stock most often goes wrong: more arriving than was ordered, the same shipping notice counted twice, two buyers getting the last unit, and a part shipment that closes the order. Each rule can be switched off on purpose, and a test shows the bug being caught. A JMeter plan drives the same flow with many users at once and fails the build when an answer is wrong or responses get slow.
+A small purchasing, inventory and shipping API on mock data, built to test the four places where stock most often goes wrong: more arriving than was ordered, the same shipping notice counted twice, two buyers getting the last unit, and a part shipment that closes the order. Each rule can be switched off on purpose, and a test shows the bug being caught. A JMeter plan drives the same flow with many users at once and fails the build when an answer is wrong or responses get slow.
 
 **Overview:** in a warehouse system, a wrong number on the shelf turns into a wrong promise to a customer. These four bugs are the classic ones. They are easy to miss with one user clicking through screens, and easy to catch with a test that asks the right question. Each example is short enough to explain aloud in a minute.
 
@@ -54,13 +54,13 @@ And with the rule switched off (`--bug last-unit`):
 ## At a Glance
 
 - Four worked examples, each a short story run against the real API over HTTP
-- Each example has a seeded bug. CI checks that each bug fails its own example and no other
+- Each example has a built-in bug. CI checks that each bug fails its own example and no other
 - One JMeter plan covers the same flow: purchase order, receipt, repeated notice, over-receipt, sales order, two shipments, and 20 buyers released at once for the last unit
 - The JMeter run fails the build on any failed assertion, a p95 over 1 second, too few samples, or a missing request
-- Each seeded bug also turns the JMeter run red, with the failing request named
+- Each built-in bug also turns the JMeter run red, with the failing request named
 - Guard tests on the plan itself: nothing switched off, every request has an assertion, every variable is defined
 - JMeter's version and SHA-512 checksum are pinned in CI
-- Invented data only: five items, three example suppliers
+- Mock data only: five items, three example suppliers
 
 ## The JMeter Run
 
@@ -76,9 +76,9 @@ And with the rule switched off (`--bug last-unit`):
 | 8 Order the last unit | 20 | `201` or `409`, all 20 released together |
 | 9 Read the last unit's stock | 1 | reserved 1, available 0 |
 
-A local run on the correct API: 162 samples, 0 failed, p95 30 ms. With each seeded bug, the run fails:
+A local run on the correct API: 162 samples, 0 failed, p95 30 ms. With each built-in bug, the run fails:
 
-| Seeded bug | JMeter result |
+| Built-in bug | JMeter result |
 |---|---|
 | over-receipt | 20 of 102 samples failed: "4 Over-receipt is refused" got 201 |
 | duplicate-notice | 20 of 82 failed: "3 Same notice again" got 409 instead of 200 |

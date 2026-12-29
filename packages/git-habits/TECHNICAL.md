@@ -67,7 +67,7 @@ A key that is missing is read as not set, so an incomplete file fails instead of
 | `src/repo.ts` | reads a repository with git and runs the six repository rules |
 | `src/audit.ts` | reads the settings file, joins the results, formats the lines |
 | `src/cli.ts` | the command line: options, exit codes, `--json` |
-| `src/fixture.ts` | builds the tidy, seeded and empty practice repositories in a temporary folder |
+| `src/fixture.ts` | builds the tidy, built-in-fault and empty practice repositories in a temporary folder |
 | `src/demo.ts` | the demo text |
 | `src/render-docs.ts` | writes `docs/console.svg` and `docs/banner.svg` from the real output |
 | `templates/` | the six files to copy |

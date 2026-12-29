@@ -81,9 +81,9 @@ npm test   # 36 tests, Node built-in test runner
 
 | File | Covers |
 |---|---|
-| `test/generators.test.js` | Record counts, id uniqueness, email format, order totals, ship-date rules, seeding |
+| `test/generators.test.js` | Record counts, id uniqueness, email format, order totals, ship-date rules, seeded random numbers |
 | `test/exporters.test.js` | CSV flattening and quoting, SQL escaping, JSON round-trip, empty input |
 | `test/isolation.test.ts` | Parallel runs: same-seed workers collide, `--run` workers share no key, reproducibility, stamping keeps records valid, the collision check, run-name rules |
-| `test/cli.test.js` | Argument validation, exit codes, seeded output, SQL table names |
+| `test/cli.test.js` | Argument validation, exit codes, mock output, SQL table names |
 
 Two bugs were fixed while writing these tests: orders could have a ship date before their order date (or for orders that never shipped), and `--count abc` silently produced empty output.

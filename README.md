@@ -19,7 +19,7 @@ One repository of test automation work, run by one CI pipeline: browser tests, A
 
 > **If you have five minutes**, open these three packages. Together they show the depth behind the list below:
 >
-> - [**banking-api**](packages/banking-api): exact money in whole minor units (cents, yen, fils), transfers that move money once even when sent twice, and 197 of 197 seeded bugs caught
+> - [**banking-api**](packages/banking-api): exact money in whole minor units (cents, yen, fils), transfers that move money once even when sent twice, and 197 of 197 built-in bugs caught
 > - [**qa-practice-api**](packages/qa-practice-api): 119 cases designed from a written [test strategy](docs/test-strategy/README.md), run in memory and on a real Postgres
 > - [**ai-test-generator**](packages/ai-test-generator): AI-written browser tests, reviewed before they count: 42 of 43 passed on their first run, and the review caught one that checked nothing
 >
@@ -72,12 +72,12 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 
 | Package | What it does | Checks |
 |---|---|---:|
-| [banking-api](packages/banking-api) | Banking API and UI with exact money and safe retries; 197 of 197 seeded bugs caught. | 594 |
+| [banking-api](packages/banking-api) | Banking API and UI with exact money and safe retries; 197 of 197 built-in bugs caught. | 594 |
 | [qa-practice-api](packages/qa-practice-api) | A REST API built to be tested: 119 designed cases, in memory and on real Postgres. | 554 |
 | [ai-test-generator](packages/ai-test-generator) | AI-written browser tests, reviewed before they count: 42 of 43 passed first run. | 146 |
 | [hcm-conversion-validation](packages/hcm-conversion-validation) | HR and payroll conversion checks in Python: three mock cycles take 22 exceptions to 0. | 200 |
 | [k6-performance](packages/k6-performance) | Load and spike tests that found each login froze other requests for about 70 ms. | 8 |
-| [release-gate](packages/release-gate) | Reads smoke, contract and performance results and blocks a deployment with reasons; its plan check caught all 23 seeded faults. | 235 |
+| [release-gate](packages/release-gate) | Reads smoke, contract and performance results and blocks a deployment with reasons; its plan check caught all 23 built-in faults. | 235 |
 | [llm-judge-check](packages/llm-judge-check) | Checks an AI grader against a person’s answers; 900 of 900 AI tests traced. | 91 |
 | [flaky-test-analyzer](packages/flaky-test-analyzer) | Finds tests that only pass on a retry and keeps one GitHub issue per test; 37 tests cover it. | 37 |
 
@@ -89,7 +89,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | Package | What it does | Checks |
 |---|---|---:|
 | [multi-user-flow-patterns](packages/multi-user-flow-patterns) | Runs several users at once to catch bugs that only appear when people share a system; 9 tests. | 9 |
-| [visual-regression-demo](packages/visual-regression-demo) | Screenshot comparisons of the banking UI; catches 6 of 6 seeded visual bugs. | 46 |
+| [visual-regression-demo](packages/visual-regression-demo) | Screenshot comparisons of the banking UI; catches 6 of 6 built-in visual bugs. | 46 |
 | [selector-drill](packages/selector-drill) | Measures which of three selector styles still find 30 elements after four layout changes. | 11 |
 | [browser-matrix](packages/browser-matrix) | 11 probes of where Chromium, Firefox and WebKit differ, with no paid grid. | 39 |
 | [bdd-playwright-demo](packages/bdd-playwright-demo) | Plain-language scenarios a product owner can read: 9 scenarios, 30 steps. | 13 |
@@ -105,7 +105,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [webhook-harness](packages/webhook-harness) | Proves a webhook receiver rejects forged or replayed messages and processes each once; 301 seconds old fails, 299 passes. | 21 |
 | [graphql-test-suite](packages/graphql-test-suite) | Tests a GraphQL API: queries, errors and partial results, in 33 tests. | 33 |
 | [postman-api-collection](packages/postman-api-collection) | API checks in Postman, runnable from the command line: 12 requests, 25 checks. | 25 |
-| [food-truck-postman](packages/food-truck-postman) | Payments and order flows tested from Postman and Newman; 9 seeded bugs must fail every run. | 305 |
+| [food-truck-postman](packages/food-truck-postman) | Payments and order flows tested from Postman and Newman; 9 built-in bugs must fail every run. | 305 |
 | [contract-testing-demo](packages/contract-testing-demo) | Checks a live API matches what the app expects; asks a Pact Broker if it can ship (36 tests). | 36 |
 | [sql-data-integrity](packages/sql-data-integrity) | 15 SQL rules over an orders database that list the exact rows breaking them. | 35 |
 | [test-data-factory](packages/test-data-factory) | Generates realistic, repeatable test data as JSON, CSV or SQL, with 36 tests. | 36 |
@@ -114,7 +114,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 
 | Package | What it does | Checks |
 |---|---|---:|
-| [supply-chain-api](packages/supply-chain-api) | Purchasing, inventory and shipping: 4 worked examples, each with a seeded bug its test catches. | 52 |
+| [supply-chain-api](packages/supply-chain-api) | Purchasing, inventory and shipping: 4 worked examples, each with a built-in bug its test catches. | 52 |
 | [worker-scaling-benchmark](packages/worker-scaling-benchmark) | Measures whether parallel workers make a suite faster; on one real suite, 4 workers ran at 0.75x. | 12 |
 
 ### AI quality
@@ -136,10 +136,10 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [matrix-build-demo](packages/matrix-build-demo) | Runs the same 99 tests across several Node versions and operating systems. | 99 |
 | [defect-report-linter](packages/defect-report-linter) | Checks bug reports for missing steps, results, severity and evidence, with 20 tests. | 20 |
 | [test-management-kit](packages/test-management-kit) | 52 test cases as plain data, sent to TestRail and Jira, each tested against a local mock. | 128 |
-| [schema-docs](packages/schema-docs) | Writes a data dictionary from a database, fails when it goes stale, and finds 11 seeded problems. | 716 |
+| [schema-docs](packages/schema-docs) | Writes a data dictionary from a database, fails when it goes stale, and finds 11 built-in problems. | 716 |
 | [evidence-pack](packages/evidence-pack) | Saves a screenshot per step into one report the Release Gate reads, and shows later edits (25 tests). | 25 |
-| [llm-run-report](packages/llm-run-report) | Reports one LLM run: right answers, made-up claims, speed and cost per question; fails over budget (3 stub runs). | 75 |
-| [linux-drill](packages/linux-drill) | Thirteen pass or fail checks on a practice VM's disk, logs, services and permissions; finds 8 seeded faults. | 146 |
+| [llm-run-report](packages/llm-run-report) | Reports one LLM run: right answers, mock claims, speed and cost per question; fails over budget (3 stub runs). | 75 |
+| [linux-drill](packages/linux-drill) | Thirteen pass or fail checks on a practice VM's disk, logs, services and permissions; finds 8 built-in faults. | 146 |
 | [git-habits](packages/git-habits) | Git templates and an audit of 14 habits, 6 from a repository and 8 from branch protection (186 tests). | 186 |
 | [docker-packaging](packages/docker-packaging) | A small service in a Docker image with 9 Dockerfile rules checked and tests that build and run it. | 84 |
 | [release-pipeline](packages/release-pipeline) | A release pipeline where the Release Gate must say go before deploy; 7 workflow rules checked (135 tests). | 135 |
@@ -151,19 +151,19 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [self-healing-check](packages/self-healing-check) | Measures three self-healing locators on 21 page changes: the guarded one heals 12 of 13, hides 1 of 8 defects. | 26 |
 | [spec-to-tests](packages/spec-to-tests) | Drafts 13 test cases from a spec and blocks release until a named person decides each one (37 tests). | 37 |
 | [qa-agent-skill](packages/qa-agent-skill) | Tests an AI skill file with a lint, a trigger check and a benchmark: 7 of 8 right (42 tests). | 42 |
-| [multi-agent-handoff](packages/multi-agent-handoff) | Four assistant roles share one context and every hand-off is checked: 4 of 4 seeded mistakes caught. | 34 |
+| [multi-agent-handoff](packages/multi-agent-handoff) | Four assistant roles share one context and every hand-off is checked: 4 of 4 built-in mistakes caught. | 34 |
 | [knowledge-graph-demo](packages/knowledge-graph-demo) | Builds a graph from text with a source on every link; 12 of 12 labelled facts found, none guessed. | 34 |
 | [mcp-tool-server](packages/mcp-tool-server) | A small local tool server for AI assistants with checked inputs and a call log: 10 of 10 steps right. | 44 |
 | [secure-rag-check](packages/secure-rag-check) | Tests that a document Q&A system never shows a person a document they cannot open: 5 of 5 mistakes caught. | 37 |
-| [agent-limits-check](packages/agent-limits-check) | Tests an AI helper stops at its limits and asks before writing: 5 of 5 seeded bugs caught. | 36 |
-| [validation-pack](packages/validation-pack) | Qualifies the practice API against 11 requirements in 34 scripted steps with an audit trail; 4 seeded faults fail it. | 66 |
-| [python-ops-toolkit](packages/python-ops-toolkit) | Python tools that check a web log and a CSV file, then report; find 3 and 8 seeded problems. | 186 |
-| [enablement-trackers](packages/enablement-trackers) | Three trackers for onboarding paths, month-end close and process health; the checks find all 16 seeded problems. | 625 |
-| [ap-controls](packages/ap-controls) | Three-way match of orders, receipts and invoices plus a vendor payment-hold gate, finding all 16 seeded problems. | 577 |
-| [rollout-gate](packages/rollout-gate) | Checks each rollout stage against 4 gates, and a breach rolls back for good (6 seeded scenarios). | 494 |
-| [upload-audit](packages/upload-audit) | Read-only SQL queries audit uploaded work lines for gaps, late entries, duplicates and cost drift, finding all 20 seeded problems. | 507 |
-| [shadow-compare](packages/shadow-compare) | Compares a live service with its replacement on the same requests and reports only differences: all 8 seeded ones. | 233 |
-| [import-checks](packages/import-checks) | Checks bulk-upload files against a column spec and writes the column docs from it; finds all 15 seeded problems. | 261 |
+| [agent-limits-check](packages/agent-limits-check) | Tests an AI helper stops at its limits and asks before writing: 5 of 5 built-in bugs caught. | 36 |
+| [validation-pack](packages/validation-pack) | Qualifies the practice API against 11 requirements in 34 scripted steps with an audit trail; 4 built-in faults fail it. | 66 |
+| [python-ops-toolkit](packages/python-ops-toolkit) | Python tools that check a web log and a CSV file, then report; find 3 and 8 built-in problems. | 186 |
+| [enablement-trackers](packages/enablement-trackers) | Three trackers for onboarding paths, month-end close and process health; the checks find all 16 built-in problems. | 625 |
+| [ap-controls](packages/ap-controls) | Three-way match of orders, receipts and invoices plus a vendor payment-hold gate, finding all 16 built-in problems. | 577 |
+| [rollout-gate](packages/rollout-gate) | Checks each rollout stage against 4 gates, and a breach rolls back for good (6 built-in scenarios). | 494 |
+| [upload-audit](packages/upload-audit) | Read-only SQL queries audit uploaded work lines for gaps, late entries, duplicates and cost drift, finding all 20 built-in problems. | 507 |
+| [shadow-compare](packages/shadow-compare) | Compares a live service with its replacement on the same requests and reports only differences: all 8 built-in ones. | 233 |
+| [import-checks](packages/import-checks) | Checks bulk-upload files against a column spec and writes the column docs from it; finds all 15 built-in problems. | 261 |
 | [log-signature-grouper](packages/log-signature-grouper) | Groups thousands of log errors into patterns and flags those new since last release; 15 tests. | 15 |
 | [exploratory-session-tracker](packages/exploratory-session-tracker) | Charters, timeboxes and tagged notes that turn exploratory sessions into a team debrief; 14 tests. | 14 |
 | [sentry-error-demo](packages/sentry-error-demo) | Reports a handled and an unhandled error to Sentry with the right release and no secrets; 29 checks send nothing. | 29 |
@@ -172,7 +172,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 
 | Package | What it does | Checks |
 |---|---|---:|
-| [money-course](packages/money-course) | A short course on testing money: 6 objectives, quizzes and 6 seeded bugs. | 30 |
+| [money-course](packages/money-course) | A short course on testing money: 6 objectives, quizzes and 6 built-in bugs. | 30 |
 
 </details>
 
@@ -189,15 +189,15 @@ Not code: the thinking around it. Each keeps its facts in a data file that a tes
 | [AI tool use on product tasks](docs/product-and-support/ai-use/README.md) | A draft specification, a feedback summary and a prototype from free AI models, with the errors caught in each |
 | [NIST CSF 2.0 self-assessment](docs/program-management/nist-csf/README.md) | The practice API scored on 22 categories, two gaps closed with a [security policy](SECURITY.md) and an incident plan, and the scores before and after |
 | [AI tool governance](docs/program-management/ai-governance/README.md) | A usage policy and assessment of the AI test generator: eight risks drafted from its README, three more found in its code |
-| [Operating cadence](docs/program-management/operating-cadence/README.md) | Forums, decision rights and quality gates for an invented three-team program, with a checklist that finds the missing records and evidence |
-| [Strategic account review](docs/program-management/account-review/README.md) | A review template and three warning rules over invented customer histories: 3 of 5 escalations seen coming, and why the other 2 were not |
-| [Sprint metrics](docs/program-management/scrum-metrics/README.md) | Velocity, predictability and cycle time for two invented sprints, and what they cannot forecast |
-| [Process redesign](docs/program-management/process-redesign/README.md) | A refund process: four suspected causes tested against invented tickets, one rejected, and the redesign modelled on the same tickets |
+| [Operating cadence](docs/program-management/operating-cadence/README.md) | Forums, decision rights and quality gates for a mock three-team program, with a checklist that finds the missing records and evidence |
+| [Strategic account review](docs/program-management/account-review/README.md) | A review template and three warning rules over mock customer histories: 3 of 5 escalations seen coming, and why the other 2 were not |
+| [Sprint metrics](docs/program-management/scrum-metrics/README.md) | Velocity, predictability and cycle time for two mock sprints, and what they cannot forecast |
+| [Process redesign](docs/program-management/process-redesign/README.md) | A refund process: four suspected causes tested against mock tickets, one rejected, and the redesign modelled on the same tickets |
 | [Change readiness](docs/program-management/change-readiness/README.md) | A survey scored by team (small teams not shown), a plan for the lowest team shown, a change plan and a thirty-day adoption check |
 | [Business case](docs/program-management/business-case/README.md) | Three options for password resets with payback, and the two assumptions out of ten that change the decision |
-| [Statement of work](docs/program-management/statement-of-work/README.md) | A statement of work and a change-request template, and a scope-change test that caught 5 of 5 seeded unapproved changes in an invented work log |
-| [Document review](docs/program-management/document-review/README.md) | A ten-line checklist for a set of documents, with a script that caught 6 of 6 seeded mismatches in figures, references and revisions |
-| [Feedback synthesis](docs/program-management/feedback-synthesis/README.md) | Forty invented tickets and reviews grouped by an AI draft: 3 of 5 themes wrong on the check, and 36 of 40 items in the right one |
+| [Statement of work](docs/program-management/statement-of-work/README.md) | A statement of work and a change-request template, and a scope-change test that caught 5 of 5 built-in unapproved changes in a mock work log |
+| [Document review](docs/program-management/document-review/README.md) | A ten-line checklist for a set of documents, with a script that caught 6 of 6 built-in mismatches in figures, references and revisions |
+| [Feedback synthesis](docs/program-management/feedback-synthesis/README.md) | Forty mock tickets and reviews grouped by an AI draft: 3 of 5 themes wrong on the check, and 36 of 40 items in the right one |
 
 </details>
 
@@ -242,8 +242,8 @@ Each number links to where it comes from. The CI figures are as of 2026-12-23; t
 | Mutation score, AI-written discount code | 93.9% of 412 changes caught by designed cases and properties together | [scoreboard](docs/ai-written-code/scoreboard.md#and-mutation-testing) |
 | Flaky-test tracking | Last 14 runs on main; catches a test failing 1 run in 5 about 96% of the time, 1 in 100 only 13% | [flaky-test-analyzer](packages/flaky-test-analyzer#how-sure-are-we-run-to-run-variance) |
 | Money, race, ledger-check and UI mistakes put back on purpose and caught, banking API | 197 of 197 | [banking-api](packages/banking-api/TECHNICAL.md#deliberate-breaks) |
-| Visual bugs seeded in the banking UI and caught by the screenshot comparison (a button a few shades off, a 4 px shift, a missing button, a clipped amount, unreadable dark mode, a wrapped column) | 6 of 6 | [visual-regression-demo](packages/visual-regression-demo/TECHNICAL.md#seeded-visual-bugs) |
-| Seeded bugs in the course practical caught by the model answer, each by its own check only | 6 of 6 | [money-course](packages/money-course/TECHNICAL.md#the-model-answer-is-proven-against-each-bug) |
+| Built-in visual bugs in the banking UI and caught by the screenshot comparison (a button a few shades off, a 4 px shift, a missing button, a clipped amount, unreadable dark mode, a wrapped column) | 6 of 6 | [visual-regression-demo](packages/visual-regression-demo/TECHNICAL.md#built-in-visual-bugs) |
+| Built-in bugs in the course practical caught by the model answer, each by its own check only | 6 of 6 | [money-course](packages/money-course/TECHNICAL.md#the-model-answer-is-proven-against-each-bug) |
 | Requirements traced to passing tests | 18 of 18, 119 of 119 cases | [traceability matrix](https://rizvihiqrar.github.io/qa-automation-platform/reports/traceability/) |
 | AI tests with a matching trace | 900 of 900 | [Langfuse traces](https://rizvihiqrar.github.io/qa-automation-platform/reports/langfuse-traces/) |
 | Bugs found and fixed | Real ones, each with its fix | [full list](TECHNICAL.md#bugs-found-and-fixed-while-building-this) |

@@ -8,9 +8,9 @@ Three small command-line tools for the daily work of an operations or support te
 
 **[Technical guide →](TECHNICAL.md)**
 
-[![Console output of the three tools on the seeded example files: 3 findings in the access log, 8 in the orders file, and the report written](docs/console.svg)](docs/console.svg)
+[![Console output of the three tools on the built-in example files: 3 findings in the access log, 8 in the orders file, and the report written](docs/console.svg)](docs/console.svg)
 
-*The three tools on the seeded example files. The problems are seeded on purpose; the tests check that exactly these are found.*
+*The three tools on the built-in example files. The problems are built in on purpose; the tests check that exactly these are found.*
 
 ## Installation
 
@@ -39,7 +39,7 @@ python -m ops report --logs examples/access.log --data examples/orders.csv --spe
 - Every data finding names its line in the file, even after a field with a line break inside it.
 - The report has no dates in it, so the same input always gives the same bytes.
 - The HTML report is a real page: language set, one `main`, table captions, status in words, text escaped.
-- 186 tests, including one that checks the seeded example files are exactly what the generator writes.
+- 186 tests, including one that checks the built-in example files are exactly what the generator writes.
 
 ## Features
 
@@ -80,8 +80,8 @@ A spec lists the columns and what each may hold:
 ## Results
 
 - 186 tests across the three tools, the command line, the example files and the docs.
-- The seeded access log gives exactly 3 findings: unreadable lines starting at line 38, `/payments` failing, `/search` slow.
-- The seeded orders file gives exactly 8 findings, one on each of lines 8 to 15, and its first 7 rows are clean.
+- The built-in access log gives exactly 3 findings: unreadable lines starting at line 38, `/payments` failing, `/search` slow.
+- The mock orders file gives exactly 8 findings, one on each of lines 8 to 15, and its first 7 rows are clean.
 
 ## Development
 

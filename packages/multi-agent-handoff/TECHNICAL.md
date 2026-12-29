@@ -4,7 +4,7 @@
 
 ## Overview
 
-- **What it is:** four stand-in roles, a coordinator that orders them and checks every hand-off, eight scenarios, and four seeded mistakes.
+- **What it is:** four stand-in roles, a coordinator that orders them and checks every hand-off, eight scenarios, and four built-in mistakes.
 - **What it is for:** showing that the hand-offs between assistants can be tested, and that the combined answer can say where each part came from.
 
 ## Files
@@ -12,12 +12,12 @@
 | File | What it holds |
 |---|---|
 | `src/agents.ts` | The four roles, each with `needs`, `writes` and `run` |
-| `src/orchestrator.ts` | `plan` (order and circle check), `orchestrate` (the run), the four seeded mistakes |
+| `src/orchestrator.ts` | `plan` (order and circle check), `orchestrate` (the run), the four built-in mistakes |
 | `src/scenarios.ts` | Eight scenarios with the status and step count each must reach |
-| `src/check.ts` | `checkRun` (rules on any run) and the seeded-mistake run |
+| `src/check.ts` | `checkRun` (rules on any run) and the built-in mistake run |
 | `src/trace.ts` | The trace page |
 | `src/cli.ts` | `demo [--out folder]` |
-| `data/inventory.json` | Four made-up items and a budget |
+| `data/inventory.json` | Four mock items and a budget |
 
 ## How A Run Goes
 

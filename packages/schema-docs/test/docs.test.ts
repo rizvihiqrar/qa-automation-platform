@@ -82,7 +82,7 @@ claim('the README says how many problems are seeded, and the list has that many'
   const lint = SEEDED.filter((s) => s.command === 'lint' && s.kind === 'problem').length;
   const check = SEEDED.filter((s) => s.command === 'check' && s.kind === 'problem').length;
   const boundary = SEEDED.filter((s) => s.kind === 'boundary').length;
-  assert.match(readme, new RegExp(`${lint} schema and documentation problems and ${check} stale differences are seeded`));
+  assert.match(readme, new RegExp(`${lint} schema and documentation problems and ${check} stale differences are built in`));
   assert.match(guide, new RegExp(`${lint} lint problems and ${check} stale differences, and ${boundary} boundary cases`));
   assert.equal(lint, lintJson.finding_count);
   assert.equal(check, stale.difference_count);

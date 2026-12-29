@@ -2,7 +2,7 @@
 
 [← Back to overview](../../README.md)
 
-Documents about running a program: where the risks are, who decides, and what is done next. Each keeps its facts in a JSON file that a test compares with the repository. The programs, customers and business figures are invented; the NIST CSF and AI governance pages assess this repository's own code.
+Documents about running a program: where the risks are, who decides, and what is done next. Each keeps its facts in a JSON file that a test compares with the repository. The programs, customers and business figures are mock; the NIST CSF and AI governance pages assess this repository's own code.
 
 **Start here:** [Operating cadence](operating-cadence/README.md) for how decisions get made, and [Process redesign](process-redesign/README.md) for how a change is tested before it is made.
 
@@ -13,7 +13,7 @@ Ordered by focus area, governance first, rather than alphabetically.
 | [NIST CSF 2.0 self-assessment](nist-csf/README.md) | Governance | The practice API scored on 22 categories |
 | [AI tool governance](ai-governance/README.md) | Governance | A usage policy for the AI test generator, with its risks |
 | [Operating cadence](operating-cadence/README.md) | Governance | Forums, decisions and gates, run through a seven-rule checklist |
-| [Sprint metrics](scrum-metrics/README.md) | Delivery | Two invented sprints, with the limits of the numbers |
+| [Sprint metrics](scrum-metrics/README.md) | Delivery | Two mock sprints, with the limits of the numbers |
 | [Statement of work](statement-of-work/README.md) | Delivery | A test that finds work done without an approved change |
 | [Document review](document-review/README.md) | Delivery | A script that finds documents that disagree with each other |
 | [Process redesign](process-redesign/README.md) | Process | Causes tested against data before a refund process changes |

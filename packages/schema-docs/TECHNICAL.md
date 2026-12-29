@@ -2,7 +2,7 @@
 
 [← Back to overview](README.md)
 
-**Contents:** [How It Works](#how-it-works) · [What It Reads](#what-it-reads) · [The Dictionary Layout](#the-dictionary-layout) · [Descriptions And Masking](#descriptions-and-masking) · [The Docs-Up-To-Date Check](#the-docs-up-to-date-check) · [The Lint Rules](#the-lint-rules) · [The Page](#the-page) · [The Made-Up Sample](#the-made-up-sample) · [Output](#output) · [Exit Codes](#exit-codes) · [Configuration](#configuration) · [CI Integration](#ci-integration) · [Limits](#limits) · [What It Does Not Do](#what-it-does-not-do) · [Troubleshooting](#troubleshooting) · [Deliberate Breaks](#deliberate-breaks) · [Development](#development)
+**Contents:** [How It Works](#how-it-works) · [What It Reads](#what-it-reads) · [The Dictionary Layout](#the-dictionary-layout) · [Descriptions And Masking](#descriptions-and-masking) · [The Docs-Up-To-Date Check](#the-docs-up-to-date-check) · [The Lint Rules](#the-lint-rules) · [The Page](#the-page) · [The Mock Sample](#the-mock-sample) · [Output](#output) · [Exit Codes](#exit-codes) · [Configuration](#configuration) · [CI Integration](#ci-integration) · [Limits](#limits) · [What It Does Not Do](#what-it-does-not-do) · [Troubleshooting](#troubleshooting) · [Deliberate Breaks](#deliberate-breaks) · [Development](#development)
 
 ## How It Works
 
@@ -16,11 +16,11 @@
 | `src/html.ts` | Draws the same model as one self-contained page. |
 | `src/lint.ts` | The 7 lint rules. |
 | `src/check.ts` | Compares two dictionaries and names the difference table by table. |
-| `src/generate.ts`, `src/rng.ts` | The made-up sample: schema, rows from a fixed seed, descriptions, settings and the stale dictionary. |
+| `src/generate.ts`, `src/rng.ts` | The mock sample: schema, rows from a fixed seed, descriptions, settings and the stale dictionary. |
 | `src/cli.ts` | `schema-docs generate`, `check`, `lint` and `sample`. `execute(argv)` returns the exit code and text, so tests call it without a process. |
 | `src/demo.ts` | `npm run demo`: build the sample, generate, check, lint, and check the stale copy. |
 | `examples/sample/` | The settings, the descriptions, the dictionary, the page and the stale dictionary the sample makes for the default seed, checked in. The database itself is not checked in; a test builds it again and compares the files byte for byte. |
-| `examples/seeded-problems.json` | The seeded lint problems and stale differences, and the boundary cases the rules must leave alone. A test fails if the checks find anything else. |
+| `examples/seeded-problems.json` | The built-in lint problems and stale differences, and the boundary cases the rules must leave alone. A test fails if the checks find anything else. |
 
 The order of a run: read and validate the settings and the descriptions (any problem stops the run with exit 2), open the database read-only, read the catalogue, read the sample rows (masking as it goes), build the model, then draw, compare or lint.
 
@@ -95,9 +95,9 @@ Each finding has a `rule`, a `key` (`table`, `table.column` or `table.col1,col2`
 
 One file, no script, no `link`, no `img`, no web address. A content security policy of `default-src 'none'; style-src 'unsafe-inline'` backs that up. Light and dark follow `prefers-color-scheme`. Jump links are at least 44 pixels high and wide. Tables that overflow are focusable regions with a name. The Needs A Description label is words in a dashed box. Every value is escaped, and a control character shows as an escape such as `\n`.
 
-## The Made-Up Sample
+## The Mock Sample
 
-The invented Spokeline Cycle Works is a bike repair shop: 12 tables and 1 view, 55 columns, 11 foreign keys and 15 indexes, all from a fixed seed. It includes a composite primary key, a composite foreign key, a self-referencing foreign key, a WITHOUT ROWID and STRICT table, a view, a long note that is cut in the samples, and NULLs. Descriptions have 13 entries. The 11 lint problems and 5 stale differences, and 7 boundary cases, are in `examples/seeded-problems.json`. Seven boundary cases look like problems and must not be reported:
+The mock Spokeline Cycle Works is a bike repair shop: 12 tables and 1 view, 55 columns, 11 foreign keys and 15 indexes, all from a fixed seed. It includes a composite primary key, a composite foreign key, a self-referencing foreign key, a WITHOUT ROWID and STRICT table, a view, a long note that is cut in the samples, and NULLs. Descriptions have 13 entries. The 11 lint problems and 5 stale differences, and 7 boundary cases, are in `examples/seeded-problems.json`. Seven boundary cases look like problems and must not be reported:
 
 - the order line foreign key covered by the first column of its primary key;
 - a two-column foreign key covered by a two-column index;
@@ -106,7 +106,7 @@ The invented Spokeline Cycle Works is a bike repair shop: 12 tables and 1 view, 
 - a view, which is not asked for a primary key;
 - the email column, which is masked.
 
-The seeded lint problems are: 1 table with no primary key (`audit_log`), 1 foreign key with no index (`repair_orders.bike_id`), 1 foreign key to a missing table (`loyalty_cards.tier_id`), 1 undocumented table, 4 undocumented columns, 2 sensitive columns the mask list forgot (`customers.phone`, `mechanics.birthday`) and 1 description of a dropped column (`bikes.colour_code`). The stale dictionary is the good one with 5 edits: a missing table, a renamed column, a changed type, a dropped index and a description that is no longer in the descriptions file. Together: 11 lint problems and 5 stale differences, and 7 boundary cases.
+The built-in lint problems are: 1 table with no primary key (`audit_log`), 1 foreign key with no index (`repair_orders.bike_id`), 1 foreign key to a missing table (`loyalty_cards.tier_id`), 1 undocumented table, 4 undocumented columns, 2 sensitive columns the mask list forgot (`customers.phone`, `mechanics.birthday`) and 1 description of a dropped column (`bikes.colour_code`). The stale dictionary is the good one with 5 edits: a missing table, a renamed column, a changed type, a dropped index and a description that is no longer in the descriptions file. Together: 11 lint problems and 5 stale differences, and 7 boundary cases.
 
 ## Output
 
@@ -202,7 +202,7 @@ Checked-in generated files are compared on bytes, and git on Windows can turn LF
 | Check | The first different line misses an added line | The line-number test |
 | Lint | A foreign key index may start at any column | The second-column test |
 | Lint | A partial index counts as cover | The partial-index test |
-| Lint | Missing-table rule inverted | The seeded-problem test |
+| Lint | Missing-table rule inverted | The built-in problem test |
 | Lint | Mask list ignored | The mask-list test |
 | Lint | Stale column description not found | The stale-description test |
 | Lint | Views asked for a primary key; every table flagged | The view and WITHOUT ROWID tests |

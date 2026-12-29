@@ -8,9 +8,9 @@ The Desk Queue service from [docker-packaging](../docker-packaging) running on a
 
 **[Technical guide →](TECHNICAL.md)**
 
-[![Console output of the manifest checker: the real manifests pass 11 of 11 and a seeded file fails 10](docs/console.svg)](docs/console.svg)
+[![Console output of the manifest checker: the real manifests pass 11 of 11 and a built-in file fails 10](docs/console.svg)](docs/console.svg)
 
-*The checker on the real manifests, then on a seeded file (ten rules broken on purpose). The picture is written from the real output by `npm run docs`.*
+*The checker on the real manifests, then on a built-in file (ten rules broken on purpose). The picture is written from the real output by `npm run docs`.*
 
 ## Installation
 
@@ -81,7 +81,7 @@ FAIL K8-8  Every Deployment runs at least two copies: Deployment/desk-queue: rep
 ## Results
 
 - 94 tests: the rules on both sides (58), the real manifests and the kind file (13), the command line (9), the docs (6), 7 that run on a real kind cluster, and 1 that fails the run in CI if a tool for those is missing.
-- The seeded file fails exactly K8-1 to K8-8, K8-10 and K8-11, and keeps K8-9, so a fix that breaks a good habit shows up.
+- The built-in file fails exactly K8-1 to K8-8, K8-10 and K8-11, and keeps K8-9, so a fix that breaks a good habit shows up.
 - On the cluster, a rollout to a tag that does not exist stalls with both old copies still ready, and `kubectl rollout undo` brings it back.
 
 ## Development

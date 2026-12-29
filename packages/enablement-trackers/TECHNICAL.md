@@ -14,7 +14,7 @@ Three small trackers for enablement and operations on plain files: onboarding pa
 - [The Health Check](#the-health-check)
 - [The Static Pages](#the-static-pages)
 - [Command Line](#command-line)
-- [The Sample And The Seeded Problems](#the-sample-and-the-seeded-problems)
+- [The Sample And The Built-in Problems](#the-sample-and-the-built-in-problems)
 - [Source Files](#source-files)
 - [Tests](#tests)
 - [Deliberate Breaks](#deliberate-breaks)
@@ -117,11 +117,11 @@ enablement-trackers generate --out <folder> [--seed <number>] [--force]
 
 `--as-of` is required wherever dates matter and is never taken from the clock. A file over 5,000,000 bytes is refused. `generate` refuses to replace files without `--force`.
 
-## The Sample And The Seeded Problems
+## The Sample And The Built-in Problems
 
-`generate` writes made-up files for Tamarack Row Goods: 3 roles, 7 people, 17 steps, 20 close tasks and 8 questions, with two answer files. The 16 seeded problems and 4 boundary cases are listed in `examples/seeded-problems.json` and a test checks the checkers against that list, for five seeds. The seed changes names and the order of the task rows, never the problems.
+`generate` writes mock files for Tamarack Row Goods: 3 roles, 7 people, 17 steps, 20 close tasks and 8 questions, with two answer files. The 16 built-in problems and 4 boundary cases are listed in `examples/seeded-problems.json` and a test checks the checkers against that list, for five seeds. The seed changes names and the order of the task rows, never the problems.
 
-| What is seeded | Key | Result |
+| What is built in | Key | Result |
 |---|---|---|
 | A support step with no owner | `S-SUP-04` | missing-owner |
 | Due on day 5 after a step due on day 30 | `S-SUP-07` | due-out-of-order |
@@ -155,7 +155,7 @@ Checked-in generated files are compared with the generator's output byte for byt
 | `src/dates.ts` | Calendar and business-day maths on plain dates, in UTC |
 | `src/pages.ts` | The four static pages |
 | `src/report.ts` | The console tables and the JSON reports |
-| `src/generate.ts` | The made-up sample and the seeded list |
+| `src/generate.ts` | The mock sample and the built-in list |
 | `src/validate.ts` | Field checks, `InputError`, `esc()` and own-property reads |
 | `src/csv.ts` | CSV in and out, with formulas defused in what it writes |
 | `src/rng.ts` | The seeded random number generator |
@@ -172,7 +172,7 @@ Total tests: 625.
 | Loaders | Every refusal: missing columns, bad numbers, unknown fields, duplicates, inherited names such as `constructor` |
 | Command line | Exit codes 0, 1 and 2, the JSON shape, bad files, a file where a folder should be, and the real command line |
 | Pages | Counts match the report, escaping, no addresses, labels in words, Title Case, the checked-in pages byte for byte |
-| Seeded problems | The checks find exactly the seeded problems and no boundary case, for five seeds |
+| Built-in problems | The checks find exactly the built-in problems and no boundary case, for five seeds |
 | Docs | Every number, link, script and table in these pages is checked against the code |
 
 ```bash
@@ -218,7 +218,7 @@ cd packages/enablement-trackers && npm ci && npm test
 | command line | One problem exits 0 | 2 |
 | command line | The as-of date defaults silently | 1 |
 | command line | The input size limit is removed | 1 |
-| generator | The seeded missing owner is removed from the sample | 7 |
+| generator | The built-in missing owner is removed from the sample | 7 |
 | dates | The year range is not enforced when a date is read | 14 |
 | dates | A date can step past the last supported day | 6 |
 | dates | The business-day count runs one day too far | 4 |

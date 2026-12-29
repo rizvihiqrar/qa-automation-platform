@@ -2,15 +2,15 @@
 
 # docker-packaging
 
-A small made-up service, Desk Queue, packaged as a Docker image the careful way: a pinned base image, a user that is not root, a health check, a `.dockerignore`, and a start command that stops cleanly. A checker reads the Dockerfile and prints one `PASS` or `FAIL` line for each of nine rules, and tests build and run the real image. It is for support and operations people who are asked to "put it in a container" and want to know what good looks like.
+A small mock service, Desk Queue, packaged as a Docker image the careful way: a pinned base image, a user that is not root, a health check, a `.dockerignore`, and a start command that stops cleanly. A checker reads the Dockerfile and prints one `PASS` or `FAIL` line for each of nine rules, and tests build and run the real image. It is for support and operations people who are asked to "put it in a container" and want to know what good looks like.
 
 **In plain English:** a Docker image is a sealed box with a program inside. Most trouble comes from boxes packed in a hurry: the program runs as the all-powerful root user, nobody can tell if it is still alive, a password was left inside, or the box is a gigabyte because the whole project folder went in. This package packs one box well, and checks the packing list.
 
 **[Technical guide →](TECHNICAL.md)**
 
-[![Console output of the Dockerfile checker: the real Dockerfile passes 9 of 9 and a seeded one fails 8](docs/console.svg)](docs/console.svg)
+[![Console output of the Dockerfile checker: the real Dockerfile passes 9 of 9 and a built-in one fails 8](docs/console.svg)](docs/console.svg)
 
-*The checker on the real Dockerfile, then on a seeded one (eight rules broken on purpose). The picture is written from the real output by `npm run docs`.*
+*The checker on the real Dockerfile, then on a built-in one (eight rules broken on purpose). The picture is written from the real output by `npm run docs`.*
 
 ## Installation
 
@@ -73,7 +73,7 @@ FAIL DK-8  The start command is in exec form: line 7 is in shell form, so SIGTER
 ## Results
 
 - 84 tests: the service (20), every Dockerfile rule on both sides (38), the checker's command line (5), the real files (6), the docs (6), and 9 that build and run the real image.
-- The seeded Dockerfile fails exactly DK-1 to DK-8 and keeps DK-9, so a fix that breaks a good habit shows up.
+- The built-in Dockerfile fails exactly DK-1 to DK-8 and keeps DK-9, so a fix that breaks a good habit shows up.
 - The real image is well under the 250 MB limit the tests set, holds one file, runs as `node`, turns healthy, and stops with exit code 0.
 
 ## Development

@@ -2,7 +2,7 @@
 
 [← Back to Program management](../README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
 
-**At a glance:** A script finds work done without an approved change. The contract and work log are invented. **5 of 5 planted mistakes caught.**
+**At a glance:** A script finds work done without an approved change. The contract and work log are mock. **5 of 5 planted mistakes caught.**
 
 <details>
 <summary>About this page</summary>
@@ -11,7 +11,7 @@ A one-page statement of work, a one-page change-request form, and a script that 
 
 **Overview:** A statement of work says what will be built, for how much and by when. When someone asks for more, that is a change, and a change should say what it costs, how many days it adds and who agreed to it before anyone starts. This page has the two forms and a check that finds work done without that.
 
-Every figure and name is invented. Claude, an AI assistant, wrote the templates, made up the log and planted five mistakes in it, and Iqrar Rizvi has reviewed them. No real contract is behind this.
+Every figure and name is mock. Claude, an AI assistant, wrote the templates, wrote the mock log and planted five mistakes in it, and Iqrar Rizvi has reviewed them. No real contract is behind this.
 
 </details>
 
@@ -78,7 +78,7 @@ Five rules, applied to every entry in the log and every change request:
 4. An approval must be within the approver's limit, in cost and in days.
 5. A change request must show its cost and its schedule impact, and an approved one must show who approved it and when.
 
-## The invented contract
+## The mock contract
 
 <details>
 <summary>Show details</summary>
@@ -175,7 +175,7 @@ Who may approve a change:
 - It trusts the log. Work that was done and never written down is invisible to it.
 - It checks that an approval exists and is within the limit, not that the approver understood the change.
 - A change that is approved on paper and was agreed to in a hallway first would pass; the date check only catches work logged before the approval date.
-- The prices, days and limits are invented, so the figures say nothing about what changes cost in practice.
+- The prices, days and limits are mock, so the figures say nothing about what changes cost in practice.
 
 ## Run it
 

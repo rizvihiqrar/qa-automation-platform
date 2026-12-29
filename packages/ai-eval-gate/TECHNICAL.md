@@ -36,7 +36,7 @@ A reply is parsed strictly by `parseReply` in [`src/data.ts`](src/data.ts): one 
 | security | 10 | 4 / 6 / 0 |
 | other | 10 | 0 / 4 / 6 |
 
-10 questions carry a `tricky` note that says why a reader could go either way (for example Q32, a stack trace on an error page: it looks like a crash, but the harm is the exposed internals). The labels were drafted by Claude and are not reviewed by a second person. Reports are invented, in the style of this repository's own bugs.
+10 questions carry a `tricky` note that says why a reader could go either way (for example Q32, a stack trace on an error page: it looks like a crash, but the harm is the exposed internals). The labels were drafted by Claude and are not reviewed by a second person. Reports are mock, in the style of this repository's own bugs.
 
 ## The gate rules
 

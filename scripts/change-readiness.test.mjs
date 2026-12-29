@@ -136,6 +136,6 @@ test('each adoption row adds up, and a team just under the line never reads as o
   assert.match(row, /\| 69% \|.*Not adopting/);
 });
 
-test('the page says the raw answers are public only because they are invented', () => {
-  assert.match(read(PAGE), /only because they are invented/);
+test('the page says the raw answers are public only because they are mock', () => {
+  assert.match(read(PAGE), /only because they are mock/);
 });

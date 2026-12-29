@@ -59,9 +59,9 @@ claim('the picture shows real finding rows', () => {
 });
 claim('the README says how many problems and boundary cases are seeded, and the list has that many', () => {
   const problems = problemCount(seeded);
-  assert.match(readme, new RegExp(`${problems} seeded problems and ${seeded.length - problems} boundary cases`));
+  assert.match(readme, new RegExp(`${problems} built-in problems and ${seeded.length - problems} boundary cases`));
   assert.match(readme, new RegExp(`${problems} of ${problems}, and 0 extra`));
-  assert.match(guide, new RegExp(`The ${problems} seeded problems and ${seeded.length - problems} boundary cases`));
+  assert.match(guide, new RegExp(`The ${problems} built-in problems and ${seeded.length - problems} boundary cases`));
 });
 claim('the checked-in seeded list has the counts the docs give', () => {
   const list = JSON.parse(read('examples/seeded-problems.json')) as Array<{ kind: string }>;
@@ -154,7 +154,7 @@ claim('the numbers in the README tables match the demo findings by rule', () => 
   assert.match(readme, /\| Due day out of order \| 2 steps \|/); assert.match(readme, /\| Due before the task it waits for \| 2 tasks \|/);
 });
 claim('the "what it does" sentence is one sentence of 18 words or fewer with a number', () => {
-  const sentence = 'Three trackers for onboarding paths, month-end close and process health; the checks find all 16 seeded problems.';
+  const sentence = 'Three trackers for onboarding paths, month-end close and process health; the checks find all 16 built-in problems.';
   assert.ok(sentence.split(/\s+/).length <= 18); assert.match(sentence, /\d/); assert.equal((sentence.match(/\./g) ?? []).length, 1);
   assert.equal(problemCount(seeded), 16);
 });

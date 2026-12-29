@@ -150,7 +150,7 @@ Conditions are checked in this order, and the first one that fails decides the a
 | 11 | Admin | – | yes | yes | no, a third account has it | 409 | TC-DT-17 |
 | 12 | Admin | – | yes | yes | yes | 200 | TC-DT-15 |
 
-Rules 9 to 12 became testable on Day 36, when the server could be seeded with an admin (`ADMIN_EMAIL` and `ADMIN_PASSWORD`); before that, sign-up was the only way to get an account and it always makes a customer. Rule 3 changed the same day. It used to answer 404, because a deleted account's token still worked; the token is now refused before the route runs, so TC-DT-08 sends the admin's token instead of the deleted account's. An admin sending invalid fields hits the same check as rules 4 and 5, so it isn't repeated.
+Rules 9 to 12 became testable on Day 36, when the server could be set up with an admin (`ADMIN_EMAIL` and `ADMIN_PASSWORD`); before that, sign-up was the only way to get an account and it always makes a customer. Rule 3 changed the same day. It used to answer 404, because a deleted account's token still worked; the token is now refused before the route runs, so TC-DT-08 sends the admin's token instead of the deleted account's. An admin sending invalid fields hits the same check as rules 4 and 5, so it isn't repeated.
 
 ### Placing an order: `POST /orders`
 
@@ -273,7 +273,7 @@ Each case reaches its starting status through allowed moves only, then tries the
 <details>
 <summary>Show details</summary>
 
-Every protected action against every kind of caller: no token, a customer on their own data, a customer on someone else's, the admin, and the token of an account that was deleted. Each cell is what the API must answer; the case that checks it is named in the cell. The cases that checked "who" in the earlier sections only ever used one customer, because there was no way to create an admin until the server could be seeded with one (`ADMIN_EMAIL`, `ADMIN_PASSWORD`).
+Every protected action against every kind of caller: no token, a customer on their own data, a customer on someone else's, the admin, and the token of an account that was deleted. Each cell is what the API must answer; the case that checks it is named in the cell. The cases that checked "who" in the earlier sections only ever used one customer, because there was no way to create an admin until the server could be set up with one (`ADMIN_EMAIL`, `ADMIN_PASSWORD`).
 
 | Action | No token | Customer, own | Customer, someone else's | Admin | Deleted account's token |
 |---|---|---|---|---|---|

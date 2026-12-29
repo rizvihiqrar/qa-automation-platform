@@ -2,15 +2,15 @@
 
 # release-pipeline
 
-A release pipeline for a made-up service, Label Service: build it, run its tests, scan the build for secrets, ask the Release Gate for a go or no-go, and only on a go deploy it, check it came up, and keep the old release ready for a rollback. A GitHub Actions workflow runs the same five steps, and a checker reads that workflow and prints a `PASS` or `FAIL` line for each of seven safety rules. It is for support and operations people who release software and want to know what a safe pipeline looks like.
+A release pipeline for a mock service, Label Service: build it, run its tests, scan the build for secrets, ask the Release Gate for a go or no-go, and only on a go deploy it, check it came up, and keep the old release ready for a rollback. A GitHub Actions workflow runs the same five steps, and a checker reads that workflow and prints a `PASS` or `FAIL` line for each of seven safety rules. It is for support and operations people who release software and want to know what a safe pipeline looks like.
 
 **In plain English:** a release pipeline is the checklist a team runs before new software reaches customers, done by a machine so nobody can skip a step on a busy day. This one has a rule at the centre: the Release Gate has the last word, and the deploy step refuses to run unless the gate said go for exactly the build in front of it.
 
 **[Technical guide →](TECHNICAL.md)**
 
-[![Console output of the pipeline: a good service is released, the same version is refused, a bug and a leaked key stop at the gate, and the workflow passes 7 of 7 rules where a seeded one passes 1](docs/console.svg)](docs/console.svg)
+[![Console output of the pipeline: a good service is released, the same version is refused, a bug and a leaked key stop at the gate, and the workflow passes 7 of 7 rules where a built-in one passes 1](docs/console.svg)](docs/console.svg)
 
-*The pipeline on a good service, on the same version again, on a service with a bug and on one with a key left in the code, then the workflow checker on the real workflow and on a seeded one. Each run happens in a temporary folder.*
+*The pipeline on a good service, on the same version again, on a service with a bug and on one with a key left in the code, then the workflow checker on the real workflow and on a built-in one. Each run happens in a temporary folder.*
 
 ## Installation
 
@@ -89,8 +89,8 @@ FAIL WF-3  Deploy can only start after the Release Gate job: deploy does not nee
 
 ## Results
 
-- 135 tests: the service (11), build, test, scan, gate, deploy and rollback each on both sides of their rules, the whole pipeline on nine kinds of service, the workflow rules on the real and a seeded file, the command line, and the docs.
-- The seeded workflow fails exactly WF-1, 2, 3, 5, 6 and 7 and keeps WF-4.
+- 135 tests: the service (11), build, test, scan, gate, deploy and rollback each on both sides of their rules, the whole pipeline on nine kinds of service, the workflow rules on the real and a built-in file, the command line, and the docs.
+- The built-in workflow fails exactly WF-1, 2, 3, 5, 6 and 7 and keeps WF-4.
 - Four faults are shown stopping a release: a failing test, a leaked key, a library import, and a bad version. None reaches the target folder.
 
 ## Development

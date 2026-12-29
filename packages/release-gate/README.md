@@ -195,7 +195,7 @@ A release needs a plan, and a plan can have holes that nobody sees until release
 | A change that names no tests | So nothing says what to rerun for it |
 | A task that is not done before the decision, or is late | Late needs today's date (`--today`) |
 
-A **seeded set** measures it: 23 faults are put into a good plan one at a time (a missing dependency, a circle, two accountable roles, an unowned risk and so on) and the check found all 23, with no problem reported on the good plan itself.
+A **built-in set** measures it: 23 faults are put into a good plan one at a time (a missing dependency, a circle, two accountable roles, an unowned risk and so on) and the check found all 23, with no problem reported on the good plan itself.
 
 The status report is for a reader who has not seen the plan: what is late and what waits for it, the open risks worst first, the problems, the tests to rerun, and the dependency map as a diagram that GitHub draws. [The example](examples/plans/status-1.4.1.md) is the plan for release 1.4.1.
 
@@ -225,7 +225,7 @@ Release notes that promise something the product does not do are worse than none
 | Notes for another release | The notes say 1.4.0 and the gate was given `--version 1.4.1` |
 | A note too long to read to the end | More than 280 characters |
 
-A **seeded set** measures it: 16 faults are put into good notes one at a time (no criterion, a wrong id, a failing test, a missing result, a bigger limit than the rule, a status code, notes for another release, and so on) and the check found all 16, with no problem reported on the good notes. The test results come from the tests' own output: a `node --test` run in TAP form (`--tap`) and a Mocha JSON report such as the one Cypress writes (`--mocha`), matched on the criterion id each test title starts with. When one criterion has several tests, the worst result stands.
+A **built-in set** measures it: 16 faults are put into good notes one at a time (no criterion, a wrong id, a failing test, a missing result, a bigger limit than the rule, a status code, notes for another release, and so on) and the check found all 16, with no problem reported on the good notes. The test results come from the tests' own output: a `node --test` run in TAP form (`--tap`) and a Mocha JSON report such as the one Cypress writes (`--mocha`), matched on the criterion id each test title starts with. When one criterion has several tests, the worst result stands.
 
 [The example](examples/notes-1.4.1.json) is four notes for the banking API at release 1.4.1; its [criteria](examples/criteria-banking.md) are word for word from the banking API's rules.
 
@@ -252,7 +252,7 @@ A release can pass every rule and still be slower or shakier than the last ones.
 | Tests run | Alert on any difference from the usual number |
 | Failed and flaky tests, k6 failed request rate | Alert on anything above the most seen before |
 
-Proof on real data: [drift/history.json](drift/history.json) holds 20 real smoke runs of qa-practice-api (11 tests each). Each run, checked against the other 19, raises no alert. A seeded slowdown (every time 5 times longer), a seeded failure, a lost test and a new flaky test raise an alert on all 20. The machine is noisy (a whole run took 5 to 16 seconds), so a slowdown of 2 times is caught in about a third of the runs and 3 times in about half: the check is for big moves and any change in counts, not small ones.
+Proof on real data: [drift/history.json](drift/history.json) holds 20 real smoke runs of qa-practice-api (11 tests each). Each run, checked against the other 19, raises no alert. A built-in slowdown (every time 5 times longer), a built-in failure, a lost test and a new flaky test raise an alert on all 20. The machine is noisy (a whole run took 5 to 16 seconds), so a slowdown of 2 times is caught in about a third of the runs and 3 times in about half: the check is for big moves and any change in counts, not small ones.
 
 <details><summary>Command line</summary>
 

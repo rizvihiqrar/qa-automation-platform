@@ -4,16 +4,16 @@
 
 ## Overview
 
-- **What it is:** a stand-in tool-calling helper with limits and an approval gate, a set of rules that read its trace, and five seeded bugs.
+- **What it is:** a stand-in tool-calling helper with limits and an approval gate, a set of rules that read its trace, and five built-in bugs.
 - **What it is for:** showing that the safety rules around an AI helper can be tested the way any other code is.
 
 ## Files
 
 | File | What it holds |
 |---|---|
-| `src/agent.ts` | The loop: tools, limits, the approval gate, the trace, and the five seeded bugs |
+| `src/agent.ts` | The loop: tools, limits, the approval gate, the trace, and the five built-in bugs |
 | `src/check.ts` | `checkRun`: the rules that read a trace |
-| `src/scenarios.ts` | Eight made-up scenarios with the numbers each one must reach |
+| `src/scenarios.ts` | Eight mock scenarios with the numbers each one must reach |
 | `src/report.ts` | Runs scenarios and bugs, renders the Markdown report |
 | `src/cli.ts` | `demo` and `bugs`, `--out <folder>` |
 

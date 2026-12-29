@@ -60,9 +60,9 @@ claim('the picture shows the real table rows it quotes', () => {
 });
 claim('the README says how many problems and boundary cases are seeded, and the list has that many', () => {
   const problems = problemCount(seeded);
-  assert.match(readme, new RegExp(`${problems} seeded problems and ${seeded.length - problems} boundary cases`));
-  assert.match(readme, new RegExp(`${problems} problems are seeded`));
-  assert.match(guide, new RegExp(`The ${problems} seeded problems and ${seeded.length - problems} boundary cases`));
+  assert.match(readme, new RegExp(`${problems} built-in problems and ${seeded.length - problems} boundary cases`));
+  assert.match(readme, new RegExp(`${problems} problems are built in`));
+  assert.match(guide, new RegExp(`The ${problems} built-in problems and ${seeded.length - problems} boundary cases`));
 });
 claim('the checked-in seeded list has the same counts as the docs', () => {
   const list = JSON.parse(read('examples/seeded-problems.json')) as Array<{ kind: string }>;

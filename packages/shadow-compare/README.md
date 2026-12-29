@@ -10,7 +10,7 @@ Sends the same requests to the live version of a service and to its candidate re
 
 [![Console output of the demo: a table of Request, Where, Old, New and Note with 8 differences, then a summary by kind](docs/console.svg)](docs/console.svg)
 
-*The demo: 13 requests to a made-up quote service, v1 (live) and v2 (candidate). The 8 differences are seeded; 52 harmless ones (ids, times, a trace header) were ignored by the rules.*
+*The demo: 13 requests to an illustrative quote service, v1 (live) and v2 (candidate). The 8 differences are built in; 52 harmless ones (ids, times, a trace header) were ignored by the rules.*
 
 ## Installation
 
@@ -49,7 +49,7 @@ npm run demo      # starts two example services and replays examples/requests.js
 - Safe by default: refuses any address that is not on this computer, and skips POST, PUT, PATCH and DELETE.
 - `--scan-only` sends GET and HEAD only and never writes a file.
 - Works as a library too: `compare(oldResponse, newResponse, rules)` is a pure function with no network.
-- 233 tests, including a test that the demo reports exactly the 8 seeded differences and none of the noise.
+- 233 tests, including a test that the demo reports exactly the 8 built-in differences and none of the noise.
 
 ## Features
 
@@ -94,7 +94,7 @@ Each rule is checked when the file is read. A typo such as `ignoreFeilds` is ref
 | Proof | Number |
 |---|---|
 | Tests | 233, run three times in a row with no failure |
-| Differences seeded in the demo | 8, all found, with no ignored noise reported |
+| Differences built into the demo | 8, all found, with no ignored noise reported |
 | Noise ignored by the demo rules | 52 differences (ids, times, a header, tag order, a 0.0004 float) |
 | Deliberate breaks | 7 fixed bugs put back, each failing 1 to 7 tests |
 

@@ -4,7 +4,7 @@
 
 A skill file that teaches an AI helper to triage a failing test, plus the checks that prove the skill is written well, fires on the right requests and makes the answers better.
 
-**Overview:** a skill is a short Markdown file an AI helper reads when a request matches its description. Most are written once and never tested. This package treats one like code: a linter checks the file, 24 sample prompts check when it fires, and 8 made-up failure logs check whether the answers are better with the skill than without it. The helper here is a plain stand-in for a model, so it needs no key and gives the same answer every time.
+**Overview:** a skill is a short Markdown file an AI helper reads when a request matches its description. Most are written once and never tested. This package treats one like code: a linter checks the file, 24 sample prompts check when it fires, and 8 mock failure logs check whether the answers are better with the skill than without it. The helper here is a plain stand-in for a model, so it needs no key and gives the same answer every time.
 
 **[Technical guide →](TECHNICAL.md)**
 
@@ -42,14 +42,14 @@ node src/cli.ts lint evals/bad-skill.md   # a badly written skill: exit code 1
 | Benchmark with the skill | 7 of 8 |
 | Benchmark without the skill | 0 of 8 |
 
-The one benchmark miss is seeded. A log shows both a timeout and a missing element, the two categories score the same, and the table puts timeout first, so the skill says timeout. Moving the selector row first fixes it, which shows the order of the table matters.
+The one benchmark miss is built in. A log shows both a timeout and a missing element, the two categories score the same, and the table puts timeout first, so the skill says timeout. Moving the selector row first fixes it, which shows the order of the table matters.
 
 ## Limits
 
 - The helper is a set of plain rules, not a model. A real model would fail in other ways, and the same files can be used to test it.
 - The "without the skill" answer is a fixed generic reply, so 0 of 8 shows what the rubric rewards, not how a real model would do.
 - The trigger check reads the description only. Real triggering depends on the model as well.
-- The logs and the product names are invented.
+- The logs and the product names are mock.
 
 ## Development
 

@@ -105,7 +105,7 @@ One job in [`ci.yml`](../../.github/workflows/ci.yml): `npm ci`, then `npm test`
 
 So it runs anywhere and tells you what is wrong in plain words. `kubectl apply --dry-run` needs a reachable cluster even for client-side checks, and it says whether the file is valid, not whether it is a good idea.
 
-### Why is the seeded file valid YAML and valid Kubernetes?
+### Why is the built-in file valid YAML and valid Kubernetes?
 
 Bad habits are not syntax errors. A deployment with `latest`, one copy and no probes is accepted by every cluster, which is exactly why a checker is useful.
 

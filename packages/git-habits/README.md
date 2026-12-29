@@ -8,9 +8,9 @@ A small kit of Git and GitHub habits: branch, pull-request and review templates,
 
 **[Technical guide →](TECHNICAL.md)**
 
-[![Console output of the audit: a tidy repository passes 6 of 6, a seeded one fails 5, and branch protection settings pass 8 or fail 7](docs/console.svg)](docs/console.svg)
+[![Console output of the audit: a tidy repository passes 6 of 6, a built-in one fails 5, and branch protection settings pass 8 or fail 7](docs/console.svg)](docs/console.svg)
 
-*The audit on a tidy repository, a seeded one (5 habits broken on purpose) and two branch protection files. The repositories are built fresh for each run from the templates in this package.*
+*The audit on a tidy repository, a built-in one (5 habits broken on purpose) and two branch protection files. The repositories are built fresh for each run from the templates in this package.*
 
 ## Installation
 
@@ -65,9 +65,9 @@ Copy the files in `templates/` into your own repository: `.github/pull_request_t
 | PROT-7 | Deleting the branch | it is allowed |
 | PROT-8 | Conversations | open review conversations do not block a merge |
 
-### Seeded Examples
+### Built-in Examples
 
-The seeded repository breaks five habits on purpose and keeps GIT-2, so a fix that breaks a good habit shows up. The weak settings file fails 7 of 8 and keeps PROT-7.
+The built-in repository breaks five habits on purpose and keeps GIT-2, so a fix that breaks a good habit shows up. The weak settings file fails 7 of 8 and keeps PROT-7.
 
 ```text
 FAIL GIT-3  branch names that break <type>/<short-description>: Fix/Login-Redirect, my-branch
@@ -90,7 +90,7 @@ FAIL PROT-5  administrators can skip the rules
 
 - 186 tests: every habit on both sides of its limit (9 and 10 characters, 72 and 73), and each templates file checked against the rule it teaches.
 - A real Git repository is built for each repository test, so the audit is tested against what `git` really reports.
-- The seeded repository fails exactly GIT-1, 3, 4, 5 and 6; the weak settings fail PROT-1 to 6 and 8.
+- The built-in repository fails exactly GIT-1, 3, 4, 5 and 6; the weak settings fail PROT-1 to 6 and 8.
 
 ## Development
 

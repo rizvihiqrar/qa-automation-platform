@@ -4,17 +4,17 @@
 
 ## Overview
 
-- **What it is:** a rule-based reader that turns sentences into a graph of entities and relationships, with sources on every edge, a query step, an answer key and four seeded mistakes.
+- **What it is:** a rule-based reader that turns sentences into a graph of entities and relationships, with sources on every edge, a query step, an answer key and four built-in mistakes.
 - **What it is for:** showing how to build and test a graph so each insight can be traced to the sentence behind it.
 
 ## Files
 
 | File | What it holds |
 |---|---|
-| `data/documents.json` | Six short made-up documents |
+| `data/documents.json` | Six short mock documents |
 | `data/gold.json` | The 12 relationships a careful reader would find |
 | `src/graph.ts` | The sentence shapes, `buildGraph`, `neighbors`, `path` |
-| `src/check.ts` | Precision and recall, the rules on a graph, and the seeded-mistake run |
+| `src/check.ts` | Precision and recall, the rules on a graph, and the built-in mistake run |
 | `src/cli.ts` | `demo [--out folder]` and the Markdown report |
 
 ## How A Sentence Becomes An Edge

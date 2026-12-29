@@ -1,6 +1,6 @@
 # Three Real Exploratory Sessions on the Product List
 
-The sample sessions in `sessions/` are made up, to show the format. The three in [sessions/qa-practice-api](../sessions/qa-practice-api) are **real**: each one was run against the [qa-practice-api](../../qa-practice-api) product list on 2026-11-16, and everything in them was seen by sending requests to a running server. This page says what the charters were, what they found, and how to run them again.
+The sample sessions in `sessions/` are mock, to show the format. The three in [sessions/qa-practice-api](../sessions/qa-practice-api) are **real**: each one was run against the [qa-practice-api](../../qa-practice-api) product list on 2026-11-16, and everything in them was seen by sending requests to a running server. This page says what the charters were, what they found, and how to run them again.
 
 ## Charters
 

@@ -18,7 +18,7 @@
 | `src/render.ts` | the single-file page, with every value escaped |
 | `src/reporter.ts` | the Playwright reporter, and the history file reader |
 | `src/demo.ts` | runs the fixture suite and prints the summary |
-| `fixtures/` | the made-up suite the tests and the demo run for real, with its own config |
+| `fixtures/` | the mock suite the tests and the demo run for real, with its own config |
 
 `results.json` has `totals`, `verdict` (`pass`, `flaky` or `fail`), `failures` (groups), `flaky`, `slowest` and `trend` (`null` on a first run).
 

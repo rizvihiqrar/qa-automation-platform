@@ -4,19 +4,19 @@
 
 ## Overview
 
-- **What it is:** a tiny retrieval-and-answer pipeline with access control, a matrix of people and questions, and five seeded mistakes.
+- **What it is:** a tiny retrieval-and-answer pipeline with access control, a matrix of people and questions, and five built-in mistakes.
 - **What it is for:** showing that "a user never sees a document they cannot open" is a property that can be tested, not just promised.
 
 ## Files
 
 | File | What it holds |
 |---|---|
-| `data/documents.json` | 12 made-up documents with `allow` and `deny` groups |
+| `data/documents.json` | 12 mock documents with `allow` and `deny` groups |
 | `data/users.json` | 6 people and their groups |
 | `data/questions.json` | 10 questions, each with the document that holds the answer |
 | `src/rag.ts` | Word-count embedding, `canRead`, `retrieve`, `answer`, and the five mistakes |
 | `src/check.ts` | The rules that read one answer, and the matrix run |
-| `src/report.ts` | The seeded-mistake run and the Markdown report |
+| `src/report.ts` | The built-in mistake run and the Markdown report |
 | `src/cli.ts` | `demo [--out folder]` |
 
 ## The Order Of Steps

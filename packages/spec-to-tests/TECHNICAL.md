@@ -16,7 +16,7 @@
 | `src/gate.ts` | reads the approvals, checks them, and works out the status of every case |
 | `src/report.ts` | the released plan and the blocked message |
 | `src/cli.ts` | `draft`, `gate` and `demo`, and the exit codes |
-| `examples/` | the made-up spec and the reviewers' decisions |
+| `examples/` | the mock spec and the reviewers' decisions |
 
 ## The drafting rules
 
@@ -62,5 +62,5 @@ A case is `approved`, `rejected` or `undecided`. If more than one decision names
 37 tests, run with `npm test`:
 
 - `test/spec-draft.test.ts`: reading a spec and every drafting rule.
-- `test/gate.test.ts`: blocked and released, the seeded wrong requirement, superseded decisions by time, every refusal (date, name, spelling of the agent), an empty gate, the plan and its escaping.
+- `test/gate.test.ts`: blocked and released, the built-in wrong requirement, superseded decisions by time, every refusal (date, name, spelling of the agent), an empty gate, the plan and its escaping.
 - `test/cli.test.ts`: the commands, the files written, the exit codes, bad drafts files, the stale plan, and the demo from any folder.

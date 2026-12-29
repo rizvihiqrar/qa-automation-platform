@@ -10,7 +10,7 @@ A pack of 8 read-only SQL queries that audit the work lines a service company up
 
 [![Console output of the demo: the Late Entries table with 5 rows, the Upload Gaps table with 3 days, then the summary of 20 problems in 6 checks](docs/console.svg)](docs/console.svg)
 
-*The demo on a made-up company, Tasklane Field Services: 305 work orders and 584 uploaded lines over 68 working days. The 20 problems are seeded on purpose and listed in `examples/seeded-problems.json`; the 6 checks find all of them.*
+*The demo on a mock company, Tasklane Field Services: 305 work orders and 584 uploaded lines over 68 working days. The 20 problems are built in on purpose and listed in `examples/seeded-problems.json`; the 6 checks find all of them.*
 
 ## Installation
 
@@ -22,10 +22,10 @@ Node 24 or later. The database is SQLite through `node:sqlite`, which is built i
 
 ## Quick Start
 
-Build the made-up database, run the pack, then make the dashboard.
+Build the mock database, run the pack, then make the dashboard.
 
 ```bash
-npm run demo          # all three steps; exits 1 on purpose because it finds the seeded problems
+npm run demo          # all three steps; exits 1 on purpose because it finds the built-in problems
 # or one at a time:
 node src/cli.ts generate --db output/tasklane.db
 node src/cli.ts run --db output/tasklane.db --out output
@@ -42,13 +42,13 @@ node src/cli.ts dashboard --in output     # then open output/dashboard.html
 - Exit code 0 when nothing is found, 1 when problems are found, 2 when the input is bad.
 - The dashboard is one HTML file with no network, no library and no web address in it: light and dark themes, large targets, reduced motion respected, an SVG bar chart with text labels, and a table of every flagged row.
 - The data comes from a fixed seed, so every run builds the same database. Turn the problems off and the same generator builds a clean one, where every check finds nothing.
-- 507 tests, including one per query that checks it finds exactly the seeded problems and nothing on the clean database.
+- 507 tests, including one per query that checks it finds exactly the built-in problems and nothing on the clean database.
 
 ## Features
 
 ### The Checks
 
-| Check | Finds | Seeded in the demo |
+| Check | Finds | Built into the demo |
 |---|---|---|
 | Upload Gaps | A working day with no upload | 3 days |
 | Late Entries | A line entered more than 5 days after the work date | 5 lines |
@@ -78,7 +78,7 @@ Counts per problem type, a per-day bars chart (solid bars for lines uploaded, ha
 | Proof | Number |
 |---|---|
 | Tests | 507, run three times in a row with no failure |
-| Seeded problems found | 20 of 20, and 0 extra, by the 6 problem checks |
+| Built-in problems found | 20 of 20, and 0 extra, by the 6 problem checks |
 | Findings on the clean database | 0 |
 | Deliberate breaks | 45 bugs put in one at a time; 43 made tests fail at once, 2 needed a better test or a simpler query (see the technical guide) |
 

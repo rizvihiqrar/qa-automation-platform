@@ -176,7 +176,7 @@ The whole file is read into memory, which is fine at the row limit.
 - Dates are checked for being real calendar dates in the layout, not for being in a sensible range.
 - Numbers use a point for decimals. Thousands separators and currency signs are refused on purpose.
 - Lookups are exact, case-sensitive matches against a file; there is no live system lookup.
-- All data in the examples is invented, for a made-up business.
+- All data in the examples is mock, for a mock business.
 
 ## Troubleshooting
 

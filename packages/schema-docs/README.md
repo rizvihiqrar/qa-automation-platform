@@ -10,7 +10,7 @@ Reads a database without changing it and writes a data dictionary: every table a
 
 [![Console output of the demo: the dictionary summary, the lint findings by rule, and the stale dictionary check](docs/console.svg)](docs/console.svg)
 
-*The demo on a made-up bike repair shop, Spokeline Cycle Works: 12 tables and 1 view, 55 columns, 11 foreign keys. The problems are seeded on purpose and listed in `examples/seeded-problems.json`; the lint and the check find all of them.*
+*The demo on a mock bike repair shop, Spokeline Cycle Works: 12 tables and 1 view, 55 columns, 11 foreign keys. The problems are built in on purpose and listed in `examples/seeded-problems.json`; the lint and the check find all of them.*
 
 ## Installation
 
@@ -22,10 +22,10 @@ Node 24 or later. The database is SQLite through `node:sqlite`, which is built i
 
 ## Quick Start
 
-Build the made-up database, write its dictionary, lint it, then check the stale copy.
+Build the mock database, write its dictionary, lint it, then check the stale copy.
 
 ```bash
-npm run demo          # all of it; exits 1 on purpose because it finds the seeded problems
+npm run demo          # all of it; exits 1 on purpose because it finds the built-in problems
 # or one at a time:
 node src/cli.ts sample --out output/sample
 node src/cli.ts generate --db output/sample/spokeline.db --config output/sample/schema-docs.json --descriptions output/sample/descriptions.json --title "Spokeline Cycle Works" --out output/docs
@@ -49,7 +49,7 @@ Open `output/docs/data-dictionary.html` in a browser for the page, or `data-dict
 - Opens the database read-only. A test shows `INSERT`, `UPDATE`, `DELETE`, `DROP`, `CREATE`, `ALTER`, `PRAGMA` and `VACUUM` all fail on that handle, and the file is byte for byte the same afterwards. It never runs SQL that a user wrote.
 - Exit code 0 when clean, 1 when problems or stale docs are found, 2 when the input is bad. Every command can print `--json`.
 - The page has light and dark themes, large targets, no script and no web address in it.
-- Total tests: 716, including one per lint rule, one per metadata kind and one per seeded problem.
+- Total tests: 716, including one per lint rule, one per metadata kind and one per built-in problem.
 
 ## Features
 
@@ -82,7 +82,7 @@ Run `schema-docs check` in CI against the checked-in dictionary. If someone adds
 
 ### The Lint
 
-| Rule | Finds | Seeded in the demo |
+| Rule | Finds | Built into the demo |
 |---|---|---|
 | `no-primary-key` | A table whose rows cannot be told apart | 1 |
 | `foreign-key-without-index` | A foreign key with no index that starts with its columns | 1 |
@@ -111,8 +111,8 @@ One HTML file: a summary with `role="status"`, a linked table of contents, one s
 | Proof | Number |
 |---|---|
 | Tests | 716, run three times in a row with no failure |
-| Seeded problems found | 11 schema and documentation problems and 5 stale differences are seeded; all 16 found, 0 extra |
-| The seeded demo | 12 tables and 1 view, 55 columns, 11 foreign keys; 4 columns and 1 table need a description |
+| Built-in problems found | 11 schema and documentation problems and 5 stale differences are built in; all 16 found, 0 extra |
+| The built-in demo | 12 tables and 1 view, 55 columns, 11 foreign keys; 4 columns and 1 table need a description |
 | Lint findings in the demo | 11 lint findings in 7 of 7 rules |
 | Stale check in the demo | 5 differences |
 | Deliberate breaks | 58 bugs put in one at a time; 55 made tests fail at once, 3 needed a better test or a different bug (see the technical guide) |

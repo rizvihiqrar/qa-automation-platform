@@ -41,7 +41,7 @@ The checker (`src/monitor.ts`) reads three files: the alert rules, the Prometheu
 
 The service exports `deskqueue_http_requests_total`, a request-time histogram `deskqueue_http_request_duration_seconds`, `deskqueue_tickets_open` and `deskqueue_uptime_seconds`. Scrapes of `/metrics` itself are not counted. `POST /faults` takes `errors` (true or false) and `slowMs` (capped at 5000); `/health` is never affected, so the container stays healthy while the alerts fire.
 
-The alerts are `DeskQueueDown` (`up == 0`), `DeskQueueHighErrorRate` (errors over total above 0.05) and `DeskQueueSlowResponses` (the 95th percentile above 0.5 seconds). Each waits 15 seconds. The seeded files in `examples/` are what an alert set written in a hurry looks like.
+The alerts are `DeskQueueDown` (`up == 0`), `DeskQueueHighErrorRate` (errors over total above 0.05) and `DeskQueueSlowResponses` (the 95th percentile above 0.5 seconds). Each waits 15 seconds. The built-in files in `examples/` are what an alert set written in a hurry looks like.
 
 ## The live tests
 
@@ -72,7 +72,7 @@ Each run uses its own Compose project name and free ports, and takes the stack d
 app/              the service, with /metrics and /faults
 prometheus/       scrape file, alert rules and their promtool unit tests
 grafana/          dashboard JSON and provisioning
-examples/         the seeded set that breaks every rule
+examples/         the built-in set that breaks every rule
 src/monitor.ts    the seven rules
 src/cli.ts        monitor-check
 src/docker.ts     helpers that run Docker

@@ -1,8 +1,8 @@
-# Sprint metrics: two invented sprints
+# Sprint metrics: two mock sprints
 
 [← Back to Program management](../README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
 
-**At a glance:** Two sprints give a forecast range, not a trend. Backlog, dates and points are invented. **3 to 4 more sprints for the 50 points left.**
+**At a glance:** Two sprints give a forecast range, not a trend. Backlog, dates and points are mock. **3 to 4 more sprints for the 50 points left.**
 
 <details>
 <summary>About this page</summary>
@@ -11,7 +11,7 @@ Velocity, predictability and cycle time for two two-week sprints on a small back
 
 **Overview:** A sprint is a short, fixed stretch of work. These numbers describe how much a team finished, how much of its plan that was, and how long each piece took.
 
-The backlog, dates and points are invented: no team ran these sprints. Claude, an AI assistant, wrote the page and its data, and Iqrar Rizvi has reviewed them. No certification or practice test score is recorded here, no Scrum or SAFe experience is claimed, and SAFe (a framework for many teams together) is not covered.
+The backlog, dates and points are mock: no team ran these sprints. Claude, an AI assistant, wrote the page and its data, and Iqrar Rizvi has reviewed them. No certification or practice test score is recorded here, no Scrum or SAFe experience is claimed, and SAFe (a framework for many teams together) is not covered.
 
 </details>
 

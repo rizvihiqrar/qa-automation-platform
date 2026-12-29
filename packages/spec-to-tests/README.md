@@ -4,7 +4,7 @@
 
 A short product spec goes in, a drafting step writes test cases from it, and nothing is released until a named person has approved or rejected every case. A requirement that is wrong is caught at that step.
 
-**Overview:** letting an AI draft tests saves time, and a person still has to decide what is worth running. This package makes that step a rule, not a habit. The drafting step (a stand-in for a model, so it needs no key) writes cases. The gate blocks until every case has a decision from a person, and writes down who decided each one and when. A case rejected because the spec itself looks wrong becomes a question for the spec owner. The product (Desk Queue, an imaginary ticket system), the spec and the reviewers are made up.
+**Overview:** letting an AI draft tests saves time, and a person still has to decide what is worth running. This package makes that step a rule, not a habit. The drafting step (a stand-in for a model, so it needs no key) writes cases. The gate blocks until every case has a decision from a person, and writes down who decided each one and when. A case rejected because the spec itself looks wrong becomes a question for the spec owner. The product (Desk Queue, an imaginary ticket system), the spec and the reviewers are mock.
 
 **[Technical guide →](TECHNICAL.md)**
 
@@ -52,14 +52,14 @@ A decision looks like this. A rejection needs a note that says why.
 | Gate with no decisions | Blocked: 13 of 13 undecided, nothing released |
 | Gate with the reviewers' decisions | 12 of 13 released; 1 question for the spec owner (R6) |
 
-The seeded mistake is R6 ("a ticket with no reply for 7 days is deleted automatically"), which contradicts R5 ("a ticket is never deleted"). The reviewer rejects its case and says why, so the spec owner hears about it before anyone writes a test for it.
+The built-in mistake is R6 ("a ticket with no reply for 7 days is deleted automatically"), which contradicts R5 ("a ticket is never deleted"). The reviewer rejects its case and says why, so the spec owner hears about it before anyone writes a test for it.
 
 ## Limits
 
 - The drafting step is a set of plain rules, not a model. Real drafts would be better and more varied; the gate works the same way for any drafter.
 - The gate trusts the names in the approvals file. It does not prove who typed them. In a real team the file would come from a pull request review or a sign-in.
 - The released plan is a document. It does not run the tests; it is what a person or a test tool would run from.
-- The example people and the product are invented.
+- The example people and the product are mock.
 
 ## Development
 
