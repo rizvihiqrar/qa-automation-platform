@@ -19,5 +19,6 @@ export function renderPlan(g: GateResult): string {
 }
 
 export function renderBlocked(g: GateResult): string {
+  if (g.rows.length === 0) return 'Blocked: there are no drafted cases, so there is nothing to release.\n';
   return `Blocked: ${g.undecided.length} of ${g.rows.length} drafted cases have no decision yet (${g.undecided.join(', ')}). Nothing is released until every case is approved or rejected by a named person.\n`;
 }

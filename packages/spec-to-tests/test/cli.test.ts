@@ -16,8 +16,8 @@ test('draft writes the cases to a file and says how many', () => {
   const d = dir();
   const r = run('draft', '--spec', spec, '--out', join(d, 'drafts.json'));
   assert.equal(r.status, 0);
-  assert.match(r.stdout, /Drafted 12 cases/);
-  assert.equal(JSON.parse(readFileSync(join(d, 'drafts.json'), 'utf8')).length, 12);
+  assert.match(r.stdout, /Drafted 13 cases/);
+  assert.equal(JSON.parse(readFileSync(join(d, 'drafts.json'), 'utf8')).length, 13);
 });
 
 test('the gate is blocked without approvals: exit code 1, a log, and no plan', () => {
@@ -25,7 +25,7 @@ test('the gate is blocked without approvals: exit code 1, a log, and no plan', (
   run('draft', '--spec', spec, '--out', join(d, 'drafts.json'));
   const r = run('gate', '--drafts', join(d, 'drafts.json'), '--out', join(d, 'out'));
   assert.equal(r.status, 1);
-  assert.match(r.stdout, /Blocked: 12 of 12/);
+  assert.match(r.stdout, /Blocked: 13 of 13/);
   assert.ok(!existsSync(join(d, 'out', 'approved-tests.md')));
   assert.equal(JSON.parse(readFileSync(join(d, 'out', 'approval-log.json'), 'utf8')).blocked, true);
 });
@@ -35,10 +35,10 @@ test('with every case decided the gate releases the approved plan and the log: e
   run('draft', '--spec', spec, '--out', join(d, 'drafts.json'));
   const r = run('gate', '--drafts', join(d, 'drafts.json'), '--approvals', approvals, '--out', join(d, 'out'));
   assert.equal(r.status, 0);
-  assert.match(r.stdout, /Released 11 of 12 cases\. 1 question for the spec owner \(R6\)/);
+  assert.match(r.stdout, /Released 12 of 13 cases\. 1 question for the spec owner \(R6\)/);
   assert.match(readFileSync(join(d, 'out', 'approved-tests.md'), 'utf8'), /# Approved Test Plan/);
   const log = JSON.parse(readFileSync(join(d, 'out', 'approval-log.json'), 'utf8'));
-  assert.equal(log.log.length, 12);
+  assert.equal(log.log.length, 13);
   assert.equal(log.questions[0].requirement, 'R6');
 });
 
@@ -59,6 +59,26 @@ test('bad input is exit code 2 with a clear message: unknown option, missing val
 test('the demo shows the gate blocking and then releasing, and exits 0, from any folder', () => {
   const r = run('demo');
   assert.equal(r.status, 0);
-  assert.match(r.stdout, /1\. Draft, and no approvals yet:\nBlocked: 12 of 12/);
-  assert.match(r.stdout, /Released 11 of 12 cases/);
+  assert.match(r.stdout, /1\. Draft, and no approvals yet:\nBlocked: 13 of 13/);
+  assert.match(r.stdout, /Released 12 of 13 cases/);
+});
+
+test('an empty, broken or malformed drafts file is bad input (exit code 2), never a release', () => {
+  const d = dir();
+  for (const [name, text] of [['empty.json', '[]'], ['broken.json', '{ nope'], ['junk.json', '[{"a":1}]'], ['object.json', '{}']] as const) {
+    writeFileSync(join(d, name), text);
+    const r = run('gate', '--drafts', join(d, name), '--out', join(d, 'out'));
+    assert.equal(r.status, 2, name);
+    assert.ok(!existsSync(join(d, 'out', 'approved-tests.md')), name);
+  }
+});
+
+test('a plan from an earlier run is removed when the next run is blocked', () => {
+  const d = dir();
+  run('draft', '--spec', spec, '--out', join(d, 'drafts.json'));
+  assert.equal(run('gate', '--drafts', join(d, 'drafts.json'), '--approvals', approvals, '--out', join(d, 'out')).status, 0);
+  assert.ok(existsSync(join(d, 'out', 'approved-tests.md')));
+  const r = run('gate', '--drafts', join(d, 'drafts.json'), '--out', join(d, 'out')); // decisions removed
+  assert.equal(r.status, 1);
+  assert.ok(!existsSync(join(d, 'out', 'approved-tests.md')));
 });

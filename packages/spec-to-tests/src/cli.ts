@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { draftAll } from './draft.ts';
@@ -30,12 +30,28 @@ const read = (f: string): string => {
   }
 };
 
+function parseDrafts(json: string): TestCase[] {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(json);
+  } catch {
+    throw new InputError('The drafts file is not valid JSON');
+  }
+  const ok = (c: unknown): c is TestCase => {
+    const o = c as Record<string, unknown>;
+    return typeof o === 'object' && o !== null && typeof o.id === 'string' && typeof o.requirement === 'string' && typeof o.title === 'string' && Array.isArray(o.steps) && typeof o.expected === 'string' && typeof o.drafter === 'string';
+  };
+  if (!Array.isArray(raw) || raw.length === 0 || !raw.every(ok)) throw new InputError('The drafts file must be a non-empty list of drafted cases (run draft first)');
+  return raw;
+}
+
 function runGate(draftsFile: string, approvalsFile: string | undefined, out: string): number {
-  const drafts = JSON.parse(read(draftsFile)) as TestCase[];
+  const drafts = parseDrafts(read(draftsFile));
   const decisions = approvalsFile ? parseApprovals(read(approvalsFile)) : [];
   const g = gate(drafts, decisions);
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, 'approval-log.json'), JSON.stringify({ blocked: g.blocked, undecided: g.undecided, questions: g.questions, log: g.log }, null, 2) + '\n');
+  rmSync(join(out, 'approved-tests.md'), { force: true }); // a plan from an earlier run must not outlive a blocked one
   if (g.blocked) {
     process.stdout.write(renderBlocked(g));
     return 1;

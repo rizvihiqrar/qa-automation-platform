@@ -10,5 +10,6 @@
   { "test": "R6-T1", "decision": "reject", "by": "Marcus Webb", "at": "2026-01-05T09:25:00Z", "note": "R5 says a ticket is never deleted, so R6 cannot be right. Ask the spec owner." },
   { "test": "R7-T1", "decision": "approve", "by": "Priya Nair", "at": "2026-01-05T09:30:00Z" },
   { "test": "R8-T1", "decision": "approve", "by": "Priya Nair", "at": "2026-01-05T09:31:00Z" },
-  { "test": "R8-T2", "decision": "approve", "by": "Priya Nair", "at": "2026-01-05T09:32:00Z" }
+  { "test": "R8-T2", "decision": "approve", "by": "Priya Nair", "at": "2026-01-05T09:32:00Z" },
+  { "test": "R8-T3", "decision": "approve", "by": "Priya Nair", "at": "2026-01-05T09:33:00Z" }
 ]

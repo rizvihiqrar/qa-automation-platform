@@ -20,24 +20,24 @@
 
 ## The drafting rules
 
-For each requirement: `must` or `may` gives a positive case; `N to M` gives a case at both limits and a case just outside both; `up to`, `at most` or `within N` gives one case at the limit and one over it; `cannot`, `never` or `Only` gives a negative case. A requirement with none of these gets one plain check. Case ids are `R2-T1`, `R2-T2` and so on, and every case records that `stub-drafter` wrote it.
+For each requirement: `must` or `may` gives a positive case; `N to M` gives a case at both limits and a case just outside both (no below-minimum value when the lower limit is 0 or 1); each `up to`, `at most` or `within N` gives one case at the limit and one over it; `cannot`, `never`, `must not`, `may not`, `should not`, `can only` or `only` gives a negative case, and a negated `must` or `may` is not also read as allowed. A requirement with none of these gets one plain check. Case ids are `R2-T1`, `R2-T2` and so on, and every case records that `stub-drafter` wrote it.
 
 ## The gate
 
 A decision file is a list of `{ test, decision, by, at, note? }`. It is refused, with the entry number, when:
 
 - `decision` is not `approve` or `reject`,
-- `by` is empty, or is the drafting agent in any capitals,
-- `at` is not a date and time,
+- `by` is empty, or is the drafting agent however it is spelled (capitals, spaces, dashes and underscores are ignored),
+- `at` is not a full ISO date and time (`2026-01-05T09:10:00Z`, with or without seconds and with `Z` or an offset),
 - a rejection has no note,
 - it names a case that was not drafted.
 
-A case is `approved`, `rejected` or `undecided`. If more than one decision names a case, the last one counts and the earlier ones stay in the log with `superseded: true`. The gate is **blocked** while any case is undecided. A rejected case does not block; it adds its requirement to the questions for the spec owner.
+A case is `approved`, `rejected` or `undecided`. If more than one decision names a case, the one with the latest `at` counts (the later line wins a tie) and the others stay in the log with `superseded: true`. The gate is **blocked** while any case is undecided, and also when there are no cases at all. A rejected case does not block; it adds its requirement to the questions for the spec owner.
 
 ## What is written
 
 - `approval-log.json`: always. `blocked`, the undecided cases, the questions, and every decision with its `superseded` flag.
-- `approved-tests.md`: only when not blocked. A table of every case with its decision, who and when, then each approved case with its steps and expected result. Names and notes cannot break a table cell: a pipe is escaped and a new line becomes a space.
+- `approved-tests.md`: only when not blocked; a plan left by an earlier run is deleted first, so a blocked run never leaves a stale one. A table of every case with its decision, who and when, then each approved case with its steps and expected result. Names and notes cannot break a table cell: a pipe is escaped and a new line becomes a space.
 
 ## Design choices
 
@@ -59,8 +59,8 @@ A case is `approved`, `rejected` or `undecided`. If more than one decision names
 
 ## Tests
 
-28 tests, run with `npm test`:
+37 tests, run with `npm test`:
 
 - `test/spec-draft.test.ts`: reading a spec and every drafting rule.
-- `test/gate.test.ts`: blocked and released, the seeded wrong requirement, superseded decisions, every refusal, the plan and its escaping.
-- `test/cli.test.ts`: the commands, the files written, the exit codes, and the demo from any folder.
+- `test/gate.test.ts`: blocked and released, the seeded wrong requirement, superseded decisions by time, every refusal (date, name, spelling of the agent), an empty gate, the plan and its escaping.
+- `test/cli.test.ts`: the commands, the files written, the exit codes, bad drafts files, the stale plan, and the demo from any folder.

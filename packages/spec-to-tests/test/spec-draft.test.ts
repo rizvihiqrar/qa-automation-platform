@@ -25,12 +25,12 @@ test('a repeated id, an id with no text and an empty spec are refused', () => {
   assert.throws(() => parseSpec('# only a title'), /no requirements/);
 });
 
-test('the example spec has eight requirements and drafts twelve cases', () => {
+test('the example spec has eight requirements and drafts thirteen cases', () => {
   const reqs = parseSpec(example);
   assert.equal(reqs.length, 8);
   const per = Object.fromEntries(reqs.map((r) => [r.id, draftFor(r).length]));
-  assert.deepEqual(per, { R1: 1, R2: 3, R3: 1, R4: 2, R5: 1, R6: 1, R7: 1, R8: 2 });
-  assert.equal(draftAll(reqs).length, 12);
+  assert.deepEqual(per, { R1: 1, R2: 3, R3: 1, R4: 2, R5: 1, R6: 1, R7: 1, R8: 3 });
+  assert.equal(draftAll(reqs).length, 13);
 });
 
 test('a range gets a case at both limits and a case just outside both', () => {
@@ -65,4 +65,23 @@ test('every case has a unique id that starts with its requirement, and is marked
 
 test('the same spec always gives the same cases', () => {
   assert.deepEqual(draftAll(parseSpec(example)), draftAll(parseSpec(example)));
+});
+
+test('a negated requirement is a negative case, never an allowed one', () => {
+  for (const text of ["A customer must not see another customer's tickets.", 'A reviewer may not approve their own change.', 'Staff can only edit their own team.', 'Staff should not export raw data.']) {
+    const cases = draftFor({ id: 'R9', text });
+    assert.deepEqual(cases.map((c) => c.kind), ['negative'], text);
+  }
+  assert.deepEqual(draftFor({ id: 'R9', text: 'A user must log in and may not share a seat.' }).map((c) => c.kind), ['positive', 'negative']);
+});
+
+test('a lower limit of 0 or 1 gets no below-minimum case, because 0 is not a meaningful input', () => {
+  const [, , outside] = draftFor({ id: 'R1', text: 'A name must be 1 to 20 characters.' });
+  assert.equal(outside!.title, 'Just outside: 21 is refused');
+  assert.deepEqual(outside!.steps, ['Use 21']);
+});
+
+test('every upper limit in a requirement gets its own boundary case', () => {
+  const cases = draftFor({ id: 'R8', text: 'A customer may attach up to 3 files of at most 5 MB each.' });
+  assert.deepEqual(cases.map((c) => c.title.replace(/^.*?: /, '')).slice(1), ['3 is accepted and 4 is refused', '5 is accepted and 6 is refused']);
 });

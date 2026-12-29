@@ -14,6 +14,8 @@ export type GateResult = {
   log: Log[];
 };
 
+const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})$/;
+
 // An approval file is a list of decisions. Anything unclear stops the gate: a record that cannot be
 // trusted must never let a test through.
 export function parseApprovals(json: string): Decision[] {
@@ -31,8 +33,8 @@ export function parseApprovals(json: string): Decision[] {
     if (typeof o.test !== 'string' || o.test === '') throw new InputError(`${where} has no test`);
     if (o.decision !== 'approve' && o.decision !== 'reject') throw new InputError(`${where} (${o.test}): decision must be approve or reject`);
     if (typeof o.by !== 'string' || o.by.trim() === '') throw new InputError(`${where} (${o.test}): a decision needs the name of the person who made it`);
-    if (o.by.trim().toLowerCase() === DRAFTER) throw new InputError(`${where} (${o.test}): the drafting agent cannot decide its own cases`);
-    if (typeof o.at !== 'string' || Number.isNaN(Date.parse(o.at))) throw new InputError(`${where} (${o.test}): at must be a date and time`);
+    if (o.by.toLowerCase().replace(/[^a-z0-9]/g, '') === DRAFTER.replace(/[^a-z0-9]/g, '')) throw new InputError(`${where} (${o.test}): the drafting agent cannot decide its own cases`);
+    if (typeof o.at !== 'string' || !ISO.test(o.at) || Number.isNaN(Date.parse(o.at))) throw new InputError(`${where} (${o.test}): at must be a date and time`);
     if (o.decision === 'reject' && (typeof o.note !== 'string' || o.note.trim() === '')) throw new InputError(`${where} (${o.test}): a rejection needs a note that says why`);
     return { test: o.test, decision: o.decision, by: o.by.trim(), at: o.at, ...(typeof o.note === 'string' && o.note.trim() ? { note: o.note.trim() } : {}) };
   });
@@ -41,9 +43,12 @@ export function parseApprovals(json: string): Decision[] {
 export function gate(tests: TestCase[], decisions: Decision[]): GateResult {
   const ids = new Set(tests.map((t) => t.id));
   for (const d of decisions) if (!ids.has(d.test)) throw new InputError(`The approvals name a test that was not drafted: ${d.test}`);
-  // The later entry for a test wins; the earlier one stays in the log as superseded.
+  // The decision with the latest time wins (file order breaks a tie); the others stay in the log as superseded.
   const lastIndex = new Map<string, number>();
-  decisions.forEach((d, i) => lastIndex.set(d.test, i));
+  decisions.forEach((d, i) => {
+    const j = lastIndex.get(d.test);
+    if (j === undefined || Date.parse(d.at) >= Date.parse(decisions[j]!.at)) lastIndex.set(d.test, i);
+  });
   const log: Log[] = decisions.map((d, i) => ({ ...d, superseded: lastIndex.get(d.test) !== i }));
   const rows: Row[] = tests.map((test) => {
     const i = lastIndex.get(test.id);
@@ -60,5 +65,5 @@ export function gate(tests: TestCase[], decisions: Decision[]): GateResult {
     if (r.by && !q.by.includes(r.by)) q.by.push(r.by);
     byReq.set(r.test.requirement, q);
   }
-  return { rows, blocked: undecided.length > 0, undecided, questions: [...byReq.values()], log };
+  return { rows, blocked: undecided.length > 0 || rows.length === 0, undecided, questions: [...byReq.values()], log };
 }

@@ -14,15 +14,15 @@ const ok = (o: Partial<Decision> = {}): Decision => ({ test: 'R1-T1', decision: 
 test('with no decisions every case is undecided and the gate is blocked', () => {
   const g = gate(tests, []);
   assert.equal(g.blocked, true);
-  assert.equal(g.undecided.length, 12);
+  assert.equal(g.undecided.length, 13);
   assert.ok(g.rows.every((r) => r.status === 'undecided'));
 });
 
 test('one missing decision is enough to block, and the case is named', () => {
   const all = parseApprovals(approvalsText);
-  const g = gate(tests, all.filter((d) => d.test !== 'R8-T2'));
+  const g = gate(tests, all.filter((d) => d.test !== 'R8-T3'));
   assert.equal(g.blocked, true);
-  assert.deepEqual(g.undecided, ['R8-T2']);
+  assert.deepEqual(g.undecided, ['R8-T3']);
   assert.equal(gate(tests, all).blocked, false);
 });
 
@@ -31,7 +31,7 @@ test('the seeded wrong requirement is caught: R6 is a question for the spec owne
   assert.deepEqual(g.questions.map((q) => q.requirement), ['R6']);
   assert.deepEqual(g.questions[0]!.by, ['Marcus Webb']);
   assert.match(g.questions[0]!.notes[0]!, /never deleted/);
-  assert.equal(g.rows.filter((r) => r.status === 'approved').length, 11);
+  assert.equal(g.rows.filter((r) => r.status === 'approved').length, 12);
 });
 
 test('a later decision for a case wins and the earlier one stays in the log as superseded', () => {
@@ -71,7 +71,7 @@ test('the name is trimmed before it is kept', () => {
 
 test('the released plan lists who approved each case, leaves rejected cases out of the approved cases, and asks the spec owner', () => {
   const md = renderPlan(gate(tests, parseApprovals(approvalsText)));
-  assert.match(md, /11 of 12 drafted cases were approved by a named person/);
+  assert.match(md, /12 of 13 drafted cases were approved by a named person/);
   assert.match(md, /\| R1-T1 \| R1 \| positive \| approved \| Priya Nair \| 2026-01-05T09:10:00Z \|/);
   assert.match(md, /## Questions For The Spec Owner/);
   const approvedSection = md.slice(md.indexOf('## Approved Cases'));
@@ -94,6 +94,28 @@ test('a table cell cannot be broken by a pipe or a new line in a name or note', 
 
 test('the blocked message says how many cases wait and that nothing is released', () => {
   const text = renderBlocked(gate(tests, []));
-  assert.match(text, /^Blocked: 12 of 12 drafted cases have no decision yet/);
+  assert.match(text, /^Blocked: 13 of 13 drafted cases have no decision yet/);
   assert.match(text, /Nothing is released/);
+});
+
+test('the decision with the latest time wins, whatever the order in the file', () => {
+  const g = gate(tests, [ok({ decision: 'reject', note: 'newer', at: '2026-01-05T10:00:00Z' }), ok({ at: '2026-01-05T09:00:00Z' })]);
+  assert.equal(g.rows.find((r) => r.test.id === 'R1-T1')!.status, 'rejected');
+  assert.deepEqual(g.log.map((l) => l.superseded), [false, true]);
+  const tie = gate(tests, [ok({ decision: 'reject', note: 'x', at: '2026-01-05T10:00:00Z' }), ok({ at: '2026-01-05T10:00:00Z' })]);
+  assert.equal(tie.rows.find((r) => r.test.id === 'R1-T1')!.status, 'approved'); // a tie goes to the later line
+});
+
+test('the time must be a full date and time, not a loose string that a date parser accepts', () => {
+  for (const at of ['5', '2026', 'Jan 5 2026', '2026-01-05', '2026-01-05 09:10']) assert.throws(() => parseApprovals(JSON.stringify([ok({ at })])), /date and time/, at);
+  for (const at of ['2026-01-05T09:10Z', '2026-01-05T09:10:00+02:00', '2026-01-05T09:10:00.250Z']) assert.equal(parseApprovals(JSON.stringify([ok({ at })])).length, 1, at);
+});
+
+test('the agent name is refused however it is spelled', () => {
+  for (const by of ['stub_drafter', 'Stub Drafter', 'STUB-DRAFTER', 'stub.drafter']) assert.throws(() => parseApprovals(JSON.stringify([ok({ by })])), /cannot decide its own cases/, by);
+});
+
+test('a gate with no drafted cases is blocked, not released', () => {
+  assert.equal(gate([], []).blocked, true);
+  assert.match(renderBlocked(gate([], [])), /no drafted cases/);
 });
