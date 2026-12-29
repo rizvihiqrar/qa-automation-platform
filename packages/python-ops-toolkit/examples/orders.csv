@@ -1,0 +1,15 @@
+order_id,customer,status,amount,placed_on,email
+1001,Marlow Bakery,shipped,120.50,2026-12-01,orders@marlowbakery.example
+1002,Pine Street Florist,open,89.00,2026-12-02,hello@pinestreet.example
+1003,Harbour Cafe,shipped,245.75,2026-12-02,accounts@harbourcafe.example
+1004,Willow Books,delivered,60.00,2026-12-03,shop@willowbooks.example
+1005,Cedar Hardware,open,1310.20,2026-12-04,buy@cedarhardware.example
+1006,Northgate Pharmacy,shipped,78.40,2026-12-04,orders@northgate.example
+1003,Harbour Cafe,open,31.00,2026-12-05,accounts@harbourcafe.example
+1008,,open,45.00,2026-12-05,front@unnamed.example
+1009,Lakeview Garage,pending,150.00,2026-12-06,service@lakeview.example
+1010,Birch Tailoring,shipped,-20.00,2026-12-06,birch@tailoring.example
+1011,Stone Mill Bakery,open,95.10,2026-13-07,mill@stonemill.example
+1012,Aspen Optical,delivered,210.00,2026-12-07,not-an-email
+1013,Redwood Print,open,40.00,2026-12-08
+1014,Maple Dental,open,twelve,2026-12-08,reception@mapledental.example

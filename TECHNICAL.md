@@ -5,7 +5,7 @@
 How the platform is built and run: the CI design, every workflow, how to run a package locally, the configuration that exists, and the problems seen so far. For what it is and what it has found, start with the [overview](README.md).
 
 > **In 30 seconds**
-> - **What:** 52 packages of QA work in one repo (API, browser, performance, accessibility, CI tooling), each runnable on its own.
+> - **What:** 53 packages of QA work in one repo (API, browser, performance, accessibility, CI tooling), each runnable on its own.
 > - **CI shape:** one job per package. A pull request runs 16 of the 65 live-site browser tests; main, nightly and manual runs run all of them ([`scripts/test-scope.mjs`](scripts/test-scope.mjs)).
 > - **Flaky rule:** in CI a test that passes only on a retry fails the job, and new specs run 3 times before merge.
 > - **After main:** the Dashboard publishes reports, Flaky tests keeps one issue per flaky test, CI health keeps one `ci-health` issue while anything is red.
@@ -193,6 +193,7 @@ One sentence per package, with its check count. A longer description, where ther
 | [linux-drill](packages/linux-drill) | Four plain-sh scripts check disk, logs, services and permissions on a practice VM snapshot: 13 pass or fail lines, two seeded VMs, limits set from the shell | 146 |
 | [git-habits](packages/git-habits) | Pull request, CODEOWNERS, branch and review templates, and an audit of 14 habits read from a repository and its branch protection settings | 186 |
 | [validation-pack](packages/validation-pack) | A computer system validation pack on the practice API: numbered requirements, installation, operation and performance scripts, a traceability matrix, an approvals gateway with a hash-chained audit trail and signature checks, and a summary that says Qualified or Not qualified | 66 |
+| [python-ops-toolkit](packages/python-ops-toolkit) | Standard-library Python tools: access-log findings, CSV data checks against a spec, and an HTML report builder | 186 |
 | [enablement-trackers](packages/enablement-trackers) | Three small trackers on plain files: onboarding paths with a skills matrix, a month-end close with business-day maths and a critical path, and an eight-question health check | 625 |
 | [ap-controls](packages/ap-controls) | Two read-only accounts payable checks on CSV files: a three-way match of order, receipt and invoice lines with tolerances, and a vendor compliance gate that holds payments | 577 |
 | [rollout-gate](packages/rollout-gate) | Quality-gated progressive rollout checker: per-stage gates decide continue, hold or roll back, and a rollback is final | 494 |
@@ -212,7 +213,7 @@ One sentence per package, with its check count. A longer description, where ther
 | [matrix-build-demo](packages/matrix-build-demo) | Runs the same tests across several Node versions and operating systems | 99 |
 | [money-course](packages/money-course) | A short course on testing money: 6 objectives, quizzes and 6 seeded bugs. | 30 |
 
-52 packages, about 7,420 automated tests and checks in total. Live CI health: **[CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/)**. Latest test reports: **[reports](https://rizvihiqrar.github.io/qa-automation-platform/reports/)**. Requirement by requirement: **[traceability matrix](https://rizvihiqrar.github.io/qa-automation-platform/reports/traceability/)**. AI test by AI test: **[Langfuse traces](https://rizvihiqrar.github.io/qa-automation-platform/reports/langfuse-traces/)**.
+53 packages, about 7,610 automated tests and checks in total. Live CI health: **[CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/)**. Latest test reports: **[reports](https://rizvihiqrar.github.io/qa-automation-platform/reports/)**. Requirement by requirement: **[traceability matrix](https://rizvihiqrar.github.io/qa-automation-platform/reports/traceability/)**. AI test by AI test: **[Langfuse traces](https://rizvihiqrar.github.io/qa-automation-platform/reports/langfuse-traces/)**.
 
 ## Running locally
 
@@ -326,7 +327,7 @@ Re-running until green would hide real failures. A pass on the re-run is counted
 
 ### The dashboard counts more packages than the repo has. Which is right?
 
-Both. There are 52 packages. The dashboard counts CI jobs, which also include the type-check, the ZAP scan, the Langfuse traces job, the regression report and similar.
+Both. There are 53 packages. The dashboard counts CI jobs, which also include the type-check, the ZAP scan, the Langfuse traces job, the regression report and similar.
 
 ### Does running the tests call a paid AI service?
 

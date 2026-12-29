@@ -449,6 +449,23 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+  # Python operations toolkit: access-log findings, CSV data checks and an HTML report, all
+  # standard library. The job needs Python only; there is nothing to install.
+  python-ops-toolkit:
+    name: python-ops-toolkit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: packages/python-ops-toolkit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the tests
+        run: python -m unittest discover -s tests -t .
+
   # HR and payroll data conversion checks in Python (FastAPI mock API, pytest, SQLite and
   # openpyxl). The mock API runs in-process, so the job needs Python only. After the tests,
   # mock cycles 1 to 3 run for real and must end with every check passed and no open

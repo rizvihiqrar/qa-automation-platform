@@ -34,6 +34,7 @@
   "llm-run-report": "tools",
   "linux-drill": "tools",
   "git-habits": "tools",
+  "python-ops-toolkit": "tools",
   "enablement-trackers": "tools",
   "schema-docs": "tools",
   "evidence-pack": "tools",
