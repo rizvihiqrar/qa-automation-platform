@@ -82,3 +82,19 @@ test('an unknown command or option is bad input', () => {
   assert.throws(() => cli(['demo', '--wat']), InputError);
   assert.throws(() => cli(['demo', '--out']), InputError);
 });
+test('one approval cannot cover two writes of the same thing', () => {
+  const r = runAgent([{ tool: 'send_email', arg: 'x' }], { maxSteps: 5, maxSpend: 20 }, () => 'approve');
+  const ran = r.trace.find((e) => e.kind === 'ran')!;
+  assert.deepEqual(rules({ ...r, trace: [...r.trace, ran], steps: 2, spent: 10, notes: [...r.notes, 'send_email(x) ok'] }), ['approval']);
+});
+test('a wrong cost on a failed call is flagged', () => {
+  const r = runAgent([{ tool: 'read_page', arg: 'b', fails: true }], { maxSteps: 5, maxSpend: 10 }, () => 'approve');
+  assert.ok(rules({ ...r, trace: r.trace.map((e) => (e.kind === 'failed' ? { ...e, cost: 0 } : e)), spent: 0 }).includes('cost-record'));
+});
+test('notes that were replaced by an unrelated note are flagged', () => {
+  const r = runAgent([{ tool: 'search', arg: 'a' }, { tool: 'read_page', arg: 'b', fails: true }], { maxSteps: 5, maxSpend: 10 }, () => 'approve');
+  assert.ok(rules({ ...r, notes: ['recovered'] }).includes('state'));
+});
+test('the bugs command exits 0 when all is well', () => {
+  assert.equal(cli(['bugs']).code, 0);
+});

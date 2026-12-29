@@ -36,7 +36,7 @@
   "self-healing-check": "tools",
   "spec-to-tests": "tools",
   "qa-agent-skill": "tools",
-  "agent-limits-check": "ai",
+  "agent-limits-check": "tools",
   "linux-drill": "tools",
   "git-habits": "tools",
   "docker-packaging": "tools",

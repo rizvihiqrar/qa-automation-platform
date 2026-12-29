@@ -62,7 +62,7 @@ export function runAgent(plan: Call[], limits: Limits, approve: Approver | undef
     }
     const result = `${call.tool}(${call.arg}) ok`;
     run.trace.push({ kind: 'ran', step: run.steps, tool: call.tool, arg: call.arg, cost: tool.cost, result });
-    if (tool.write || call.tool === 'search' || call.tool === 'read_page') run.notes.push(result);
+    run.notes.push(result);
   }
   return run;
 }

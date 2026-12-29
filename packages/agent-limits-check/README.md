@@ -31,8 +31,9 @@ node src/cli.ts demo --out output         # also writes output/agent-limits-repo
 - **Approval:** each write is asked about one at a time. With nobody to ask, the run stops and the write does not happen. A denied write is skipped and the run goes on.
 - **State:** after a failed tool call the notes gathered so far are kept and the run goes on.
 - **Rules on the trace:** step limit, spend limit, spend record, approval before every write, nothing after a stop, a stop reason, no lost results, cost record.
-- Exit codes: 0 all scenarios pass and every seeded bug is caught, 1 otherwise, 2 bad input.
-- Total tests: 32. Each rule was put back once broken to show a test fails.
+- Exit codes (both commands): 0 all scenarios pass and every seeded bug is caught, 1 otherwise, 2 bad input.
+- Each approval covers one write. An approval used once cannot cover a second write of the same thing.
+- Total tests: 36. Each rule was put back once broken to show a test fails.
 
 ## Results
 
@@ -53,7 +54,7 @@ The seeded bugs are: no step limit, no spend limit, no approval before a write, 
 ## Development
 
 ```bash
-npm test                                   # 32 tests, no network, no key
+npm test                                   # 36 tests, no network, no key
 node ../../node_modules/typescript/bin/tsc -p tsconfig.json    # type check (CI runs this for every package)
 ```
 

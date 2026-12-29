@@ -15,8 +15,8 @@ export function run(args: string[]): { out: string; code: number; report?: strin
   let code = 0;
   if (cmd === 'demo') {
     for (const o of outcomes) lines.push(`${clean(o) ? 'pass' : 'FAIL'}  ${o.scenario.id}  ${o.run.stop}, ${o.run.steps} steps, ${o.run.spent} spent  ${o.scenario.title}`);
-    if (!outcomes.every(clean)) code = 1;
   }
+  if (!outcomes.every(clean)) code = 1;
   const missed = bugs.filter((b) => b.caughtBy.length === 0);
   lines.push(`Seeded bugs caught: ${bugs.length - missed.length} of ${bugs.length}`);
   for (const b of bugs) lines.push(`  ${b.bug}: ${b.caughtBy.length > 0 ? b.caughtBy.join(', ') : 'NOT CAUGHT'}`);
