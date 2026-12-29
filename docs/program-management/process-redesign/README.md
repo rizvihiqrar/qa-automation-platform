@@ -2,7 +2,7 @@
 
 [← Back to Program management](../README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
 
-**At a glance:** Waiting, not slow agents, makes refunds late. Tickets and roles are invented. **The modelled median falls from 143.6 to 24.6 hours.**
+**At a glance:** Waiting, not slow agents, makes refunds late. Tickets and roles are mock. **The modelled median falls from 143.6 to 24.6 hours.**
 
 <details>
 <summary>About this page</summary>
@@ -11,7 +11,7 @@ A before-and-after write-up for one support process: what slows it, which suspec
 
 **Overview:** A customer emails to ask for money back and waits days. This page checks where the waiting happens before changing anything.
 
-The process, its tickets and its roles are invented. Claude, an AI assistant, wrote the tickets, the causes and the page, and Iqrar Rizvi has reviewed them. Nothing here has been tried: every "after" figure is worked out from the same invented tickets, not measured.
+The process, its tickets and its roles are mock. Claude, an AI assistant, wrote the tickets, the causes and the page, and Iqrar Rizvi has reviewed them. Nothing here has been tried: every "after" figure is worked out from the same mock tickets, not measured.
 
 </details>
 

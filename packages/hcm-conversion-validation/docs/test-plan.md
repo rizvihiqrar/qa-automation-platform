@@ -26,7 +26,7 @@ Every requirement below has an ID. Each test names the requirements it checks wi
 
 | Level | What it shows | How |
 |---|---|---|
-| Rules | Each rule finds what it should and nothing else | 20 seeded defects with an answer key; each found by its own rule, no error outside the key |
+| Rules | Each rule finds what it should and nothing else | 20 built-in defects with an answer key; each found by its own rule, no error outside the key |
 | Target | The target refuses what it should | One good record per sheet, then one change per rule |
 | Reconciliation | What loaded is what was sent | Counts, hash totals, a SHA-256 hash of every record, a rerun; each check broken on purpose by a target that trims, rounds, drops or copies |
 | Cycles | Exceptions go down and the fixes close what they name | Three cycles into an empty tenant, deltas by rule, file, key and field |
@@ -68,7 +68,7 @@ Every fixed bug was put back once to show a test fails without the fix (the deli
 ## Entry criteria
 
 - The legacy extract matches its generator byte for byte (LX-01).
-- The answer key lists every seeded defect (LX-02).
+- The answer key lists every built-in defect (LX-02).
 - The target accepts a good template on every sheet (TR-01).
 
 ## Exit criteria
@@ -92,7 +92,7 @@ The third column names the rule or the check, exactly as the code reports it. A 
 | ID | Requirement | Rule or check |
 |---|---|---|
 | LX-01 | The extract is rebuilt byte for byte from seed 51, at the sizes the docs give | |
-| LX-02 | Twenty seeded defects of eight kinds are in the answer key, each on a line that shows it | |
+| LX-02 | Twenty built-in defects of eight kinds are in the answer key, each on a line that shows it | |
 | LX-03 | The data is fake, and real accents sit beside the garbled ones | |
 
 ### Mapping and validation rules
@@ -144,7 +144,7 @@ The third column names the rule or the check, exactly as the code reports it. A 
 |---|---|---|
 | CY-01 | Open exceptions fall from 22 to 12 to 0, and only cycle 3 passes every check | |
 | CY-02 | Deltas match exceptions by rule, file, key and field, not by line | |
-| CY-03 | Each seeded defect is fixed once or signed off, each fix closes the defect it names, and a fix that matches no row stops the run | |
+| CY-03 | Each built-in defect is fixed once or signed off, each fix closes the defect it names, and a fix that matches no row stops the run | |
 | CY-04 | An accepted exception must match a real exception and name its reason and who signed it off | |
 | CY-05 | Each cycle writes its exception workbook, keeping accents and leading zeros, and the command line sets its exit code | |
 
@@ -202,7 +202,7 @@ The third column names the rule or the check, exactly as the code reports it. A 
 
 ## Defect management
 
-The [defect log](defect-log.md) is worked out from the evidence, not typed: each seeded defect from the answer key, each new exception that arrives in a later cycle (named by the fix that closes it), each payroll setup change, and each signed-off difference. A defect is:
+The [defect log](defect-log.md) is worked out from the evidence, not typed: each built-in defect from the answer key, each new exception that arrives in a later cycle (named by the fix that closes it), each payroll setup change, and each signed-off difference. A defect is:
 
 | Status | When |
 |---|---|
@@ -216,7 +216,7 @@ Data defects belong to the HR data owner, payroll setup and differences to the p
 
 | Risk | What lowers it |
 |---|---|
-| A rule finds the seeded defect but also flags good rows | MR-16: no error outside the answer key |
+| A rule finds the built-in defect but also flags good rows | MR-16: no error outside the answer key |
 | Totals match while a field changed | RC-07: a hash of every record, each mismatch named by field |
 | A pay gap is waved through as rounding | PA-04 and PA-05: a replay, and a cap of a cent per rounded line |
 | The masked copy hides the bugs it was made to test | MK-05: the same 68 findings on both sides |

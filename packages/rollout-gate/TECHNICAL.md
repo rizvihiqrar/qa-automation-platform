@@ -2,7 +2,7 @@
 
 [← Back to overview](README.md)
 
-**Contents:** [How It Works](#how-it-works) · [How A Stage Is Decided](#how-a-stage-is-decided) · [Config File Reference](#config-file-reference) · [Observations](#observations) · [Rollback Rules](#rollback-rules) · [The Simulator](#the-simulator) · [Seeded Scenarios](#seeded-scenarios) · [Report Format](#report-format) · [Exit Codes](#exit-codes) · [CI Integration](#ci-integration) · [Limits](#limits) · [What It Does Not Do](#what-it-does-not-do) · [Troubleshooting](#troubleshooting) · [Development](#development)
+**Contents:** [How It Works](#how-it-works) · [How A Stage Is Decided](#how-a-stage-is-decided) · [Config File Reference](#config-file-reference) · [Observations](#observations) · [Rollback Rules](#rollback-rules) · [The Simulator](#the-simulator) · [Seeded Scenarios](#built-in-scenarios) · [Report Format](#report-format) · [Exit Codes](#exit-codes) · [CI Integration](#ci-integration) · [Limits](#limits) · [What It Does Not Do](#what-it-does-not-do) · [Troubleshooting](#troubleshooting) · [Development](#development)
 
 ## How It Works
 
@@ -12,11 +12,11 @@
 | `src/config.ts` | Reads and checks the rollout config. Merges `defaults` into each stage. |
 | `src/observations.ts` | Reads and checks the numbers seen per stage, from JSON or CSV. |
 | `src/engine.ts` | `evaluateStage` (a pure function), `RolloutState` (stage order and the final rollback) and `runRollout`. |
-| `src/simulate.ts`, `src/rng.ts` | The seeded simulator and its random numbers (mulberry32). |
+| `src/simulate.ts`, `src/rng.ts` | The built-in simulator and its random numbers (mulberry32). |
 | `src/scenarios.ts` | Reads the scenarios file and checks the engine against what each scenario expects. |
 | `src/report.ts` | The console table and the JSON report. |
 | `src/cli.ts` | `rollout-gate`: arguments, exit codes. |
-| `src/demo.ts` | `rollout-demo`: runs the 6 seeded scenarios. |
+| `src/demo.ts` | `rollout-demo`: runs the 6 built-in scenarios. |
 
 The engine does no network and no file access. It takes a config and a list of observations and returns a result, so the same inputs always give the same answer.
 
@@ -90,7 +90,7 @@ stage,requests,errors,slow,p95Ms,timeouts
 
 For practice and demos. A profile gives `baseRequests` (the requests a stage would see at 100%) and, for all stages and then for named ones, `errorRate`, `slowRate`, `p95Ms`, `volumeFactor` and `extras`. Requests at a stage are `baseRequests * percent / 100 * volumeFactor`. Each request fails and is slow by chance, using `mulberry32` seeded with the scenario's `seed`, so the same seed always gives the same numbers. p95 varies by up to 5% either way.
 
-## Seeded Scenarios
+## Built-in Scenarios
 
 `examples/seeded-scenarios.json` holds one config and 6 scenarios. Each has either `observations` (exact numbers) or `simulate` (a profile and a `seed`), an optional `defaults` that overrides those gates in every stage for that scenario (it wins even where a stage sets the same gate itself), and `expected`: the outcome, the rollback stage and gate, and a decision for every stage. A test runs the engine on each scenario and fails when they disagree.
 
@@ -138,7 +138,7 @@ Run it after a stage has collected enough traffic, and let the exit code stop th
 - It does not read metrics from a monitoring system. You give it the numbers.
 - It does no statistics beyond the stated rules: a breach is a number above a limit, not a significance test.
 - It does not compare against the previous version.
-- All data in the examples is made up.
+- All data in the examples is mock.
 
 ## Troubleshooting
 

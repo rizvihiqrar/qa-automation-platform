@@ -173,13 +173,13 @@ One sentence per package, with its check count. A longer description, where ther
 | [api-pytest](packages/api-pytest) | The same 40 designed API cases written again in Python with pytest, under the same case IDs. | 40 |
 | [repro-from-logs](packages/repro-from-logs) | Replays request logs to rebuild customer-style failures; 5 of 6 cases reproduce. | 48 |
 | [k6-performance](packages/k6-performance) | Load and spike tests that found each login froze other requests for about 70 ms. | 8 |
-| [supply-chain-api](packages/supply-chain-api) | Purchasing, inventory and shipping: 4 worked examples, each with a seeded bug its test catches. | 52 |
+| [supply-chain-api](packages/supply-chain-api) | Purchasing, inventory and shipping: 4 worked examples, each with a built-in bug its test catches. | 52 |
 | [contract-testing-demo](packages/contract-testing-demo) | Checks a live API still returns what the app expects, then asks a local Pact Broker if that version can ship (36 tests). | 36 |
 | [qa-practice-api](packages/qa-practice-api) | A REST API built to be tested: 119 designed cases, in memory and on real Postgres. | 554 |
-| [banking-api](packages/banking-api) | Banking API and UI with exact money and safe retries; 197 of 197 seeded bugs caught. | 594 |
+| [banking-api](packages/banking-api) | Banking API and UI with exact money and safe retries; 197 of 197 built-in bugs caught. | 594 |
 | [a11y-aoda-audit](packages/a11y-aoda-audit) | Audits a demo store against WCAG 2.0 AA, as Ontario’s AODA requires, before and after fixes. | 30 |
 | [multi-user-flow-patterns](packages/multi-user-flow-patterns) | Runs several users at once to catch bugs that only appear when people share a system | 9 |
-| [visual-regression-demo](packages/visual-regression-demo) | Compares screenshots of the banking UI with baselines in light, dark and phone width, in two browsers, and proves it by seeding visual bugs | 46 |
+| [visual-regression-demo](packages/visual-regression-demo) | Compares screenshots of the banking UI with baselines in light, dark and phone width, in two browsers, and proves it by building in visual bugs | 46 |
 | [selector-drill](packages/selector-drill) | Finds 30 elements three ways (a recorder's path, CSS, XPath), changes the page layout four ways and measures which selectors still find the right element | 11 |
 | [browser-matrix](packages/browser-matrix) | 11 probes of where Chromium, Firefox and WebKit differ, with no paid grid. | 39 |
 | [bdd-playwright-demo](packages/bdd-playwright-demo) | Tests written as plain-language scenarios that a product owner can read. Checks: 9 scenarios + 4. | 13 |
@@ -189,10 +189,10 @@ One sentence per package, with its check count. A longer description, where ther
 | [sentry-error-demo](packages/sentry-error-demo) | Reports a handled and an unhandled error to Sentry with the right release and no secrets; 29 checks send nothing. | 29 |
 | [schema-docs](packages/schema-docs) | Read-only SQLite catalogue to a Markdown and HTML data dictionary, with masked sample rows, a docs-up-to-date check and a 7-rule schema lint | 716 |
 | [evidence-pack](packages/evidence-pack) | Scripted checks with a numbered screenshot per step, one self-contained HTML report, a Playwright-style results file the Release Gate reads, and a SHA-256 manifest that shows later edits | 25 |
-| [llm-run-report](packages/llm-run-report) | One readable report for a recorded LLM run: each answer checked against its expected phrases and the source text (a made-up number, name or unsupported claim is flagged), plus latency, token cost per question and cost per correct answer; exits 1 when a set limit is passed | 75 |
-| [linux-drill](packages/linux-drill) | Four plain-sh scripts check disk, logs, services and permissions on a practice VM snapshot: 13 pass or fail lines, two seeded VMs, limits set from the shell | 146 |
+| [llm-run-report](packages/llm-run-report) | One readable report for a recorded LLM run: each answer checked against its expected phrases and the source text (an illustrative number, name or unsupported claim is flagged), plus latency, token cost per question and cost per correct answer; exits 1 when a set limit is passed | 75 |
+| [linux-drill](packages/linux-drill) | Four plain-sh scripts check disk, logs, services and permissions on a practice VM snapshot: 13 pass or fail lines, two practice VMs, one with built-in faults, limits set from the shell | 146 |
 | [git-habits](packages/git-habits) | Pull request, CODEOWNERS, branch and review templates, and an audit of 14 habits read from a repository and its branch protection settings | 186 |
-| [docker-packaging](packages/docker-packaging) | A made-up service packaged with a pinned base, non-root user and health check, a nine-rule Dockerfile checker, and tests that build and run the image | 84 |
+| [docker-packaging](packages/docker-packaging) | A mock service packaged with a pinned base, non-root user and health check, a nine-rule Dockerfile checker, and tests that build and run the image | 84 |
 | [release-pipeline](packages/release-pipeline) | Build, test, scan, Release Gate verdict and a release-folder deploy with smoke test and rollback, plus a checker for the GitHub Actions workflow that runs it | 135 |
 | [kubernetes-starter](packages/kubernetes-starter) | Four manifests for the Desk Queue service, an eleven-rule manifest checker, and tests that start a real kind cluster, roll out a bad tag and show drift | 94 |
 | [terraform-stack](packages/terraform-stack) | Two environments written as Terraform files, an eight-rule plan checker, and tests that run a real plan, apply, drift and destroy | 76 |
@@ -202,17 +202,17 @@ One sentence per package, with its check count. A longer description, where ther
 | [self-healing-check](packages/self-healing-check) | Three ways of finding a button (id only, best look-alike, and a guarded heal) measured on 13 harmless page changes and 8 real defects, so a healed locator that hides a bug is counted | 26 |
 | [spec-to-tests](packages/spec-to-tests) | A spec parsed into requirements, test cases drafted by rules, and a gate that blocks until a named person approves or rejects every case, with an approval log and a plan that names who approved each | 37 |
 | [qa-agent-skill](packages/qa-agent-skill) | A skill file that teaches an AI helper to triage a failing test, tested like code: a lint of the file, 24 prompts for when it fires (22 right) and a benchmark of 8 failure logs (7 right with the skill, 0 without), using plain stand-ins so no key is needed. | 42 |
-| [multi-agent-handoff](packages/multi-agent-handoff) | A request split between research, analysis, planning and execution roles that share one context, with checks that each role has its input, writes only its own field, stops the run on failure and names itself in the combined result, plus a trace page and 4 seeded mistakes. | 34 |
-| [knowledge-graph-demo](packages/knowledge-graph-demo) | Entities and relationships read from six made-up documents into a graph where every edge keeps its source sentences, negations and pronouns are left out and not guessed, shortest-path queries show their sources, and 4 seeded mistakes are caught. | 34 |
+| [multi-agent-handoff](packages/multi-agent-handoff) | A request split between research, analysis, planning and execution roles that share one context, with checks that each role has its input, writes only its own field, stops the run on failure and names itself in the combined result, plus a trace page and 4 built-in mistakes. | 34 |
+| [knowledge-graph-demo](packages/knowledge-graph-demo) | Entities and relationships read from six mock documents into a graph where every edge keeps its source sentences, negations and pronouns are left out and not guessed, shortest-path queries show their sources, and 4 built-in mistakes are caught. | 34 |
 | [mcp-tool-server](packages/mcp-tool-server) | A small tool server speaking JSON-RPC over standard input and output (a minimal subset of the Model Context Protocol) with three tools, input schemas, two layers of file-path checks, standard error codes and a call log, tested through the real process. | 44 |
-| [secure-rag-check](packages/secure-rag-check) | A small question-answering system over 12 made-up private documents where access is checked before search, with a matrix of 6 people and 10 questions, checks for leaks in what is retrieved, cited and written, and 5 seeded mistakes that the checks catch. | 37 |
-| [agent-limits-check](packages/agent-limits-check) | Rules around a stand-in tool-calling research helper: a step limit, a spend limit, approval before every write and state kept across a failed call, checked on the trace of each run, with 8 scenarios and 5 seeded bugs that the rules catch. | 36 |
+| [secure-rag-check](packages/secure-rag-check) | A small question-answering system over 12 mock private documents where access is checked before search, with a matrix of 6 people and 10 questions, checks for leaks in what is retrieved, cited and written, and 5 built-in mistakes that the checks catch. | 37 |
+| [agent-limits-check](packages/agent-limits-check) | Rules around a stand-in tool-calling research helper: a step limit, a spend limit, approval before every write and state kept across a failed call, checked on the trace of each run, with 8 scenarios and 5 built-in bugs that the rules catch. | 36 |
 | [validation-pack](packages/validation-pack) | A computer system validation pack on the practice API: numbered requirements, installation, operation and performance scripts, a traceability matrix, an approvals gateway with a hash-chained audit trail and signature checks, and a summary that says Qualified or Not qualified | 66 |
 | [python-ops-toolkit](packages/python-ops-toolkit) | Standard-library Python tools: access-log findings, CSV data checks against a spec, and an HTML report builder | 186 |
 | [enablement-trackers](packages/enablement-trackers) | Three small trackers on plain files: onboarding paths with a skills matrix, a month-end close with business-day maths and a critical path, and an eight-question health check | 625 |
 | [ap-controls](packages/ap-controls) | Two read-only accounts payable checks on CSV files: a three-way match of order, receipt and invoice lines with tolerances, and a vendor compliance gate that holds payments | 577 |
 | [rollout-gate](packages/rollout-gate) | Quality-gated progressive rollout checker: per-stage gates decide continue, hold or roll back, and a rollback is final | 494 |
-| [upload-audit](packages/upload-audit) | Read-only SQL queries on a made-up service database find gaps, late entries, duplicates, cost drift and closed-order charges, with a static dashboard | 507 |
+| [upload-audit](packages/upload-audit) | Read-only SQL queries on a mock service database find gaps, late entries, duplicates, cost drift and closed-order charges, with a static dashboard | 507 |
 | [shadow-compare](packages/shadow-compare) | Replays the same requests against a live service and its replacement and reports only the differences, ignoring noise such as timestamps and ids | 233 |
 | [import-checks](packages/import-checks) | Checks bulk-upload files (tab or CSV) against a YAML or JSON column spec, generates the column docs from the same spec, and fails CI when they are out of date | 261 |
 | [log-signature-grouper](packages/log-signature-grouper) | Groups thousands of log errors into a few patterns and flags error patterns that are new since the last release | 15 |
@@ -221,12 +221,12 @@ One sentence per package, with its check count. A longer description, where ther
 | [test-data-factory](packages/test-data-factory) | Generates realistic, repeatable test data as JSON, CSV, or SQL | 36 |
 | [mutation-testing-demo](packages/mutation-testing-demo) | Deliberately breaks the code to prove the tests would notice (89.2% caught) | 89 |
 | [postman-api-collection](packages/postman-api-collection) | API checks in Postman, runnable from the command line | 25 |
-| [food-truck-postman](packages/food-truck-postman) | Payments and order flows tested from Postman and Newman; 9 seeded bugs must fail every run. | 305 |
+| [food-truck-postman](packages/food-truck-postman) | Payments and order flows tested from Postman and Newman; 9 built-in bugs must fail every run. | 305 |
 | [graphql-test-suite](packages/graphql-test-suite) | Tests a GraphQL API: queries, errors, and partial results | 33 |
-| [release-gate](packages/release-gate) | Reads smoke, contract and performance results and blocks a deployment with reasons; its plan check caught all 23 seeded faults. | 235 |
+| [release-gate](packages/release-gate) | Reads smoke, contract and performance results and blocks a deployment with reasons; its plan check caught all 23 built-in faults. | 235 |
 | [pipeline-templates-demo](packages/pipeline-templates-demo) | One reusable CI/CD pipeline written for GitHub Actions, GitLab CI, and Azure DevOps | 28 |
 | [matrix-build-demo](packages/matrix-build-demo) | Runs the same tests across several Node versions and operating systems | 99 |
-| [money-course](packages/money-course) | A short course on testing money: 6 objectives, quizzes and 6 seeded bugs. | 30 |
+| [money-course](packages/money-course) | A short course on testing money: 6 objectives, quizzes and 6 built-in bugs. | 30 |
 
 68 packages, about 8,490 automated tests and checks in total. Live CI health: **[CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/)**. Latest test reports: **[reports](https://rizvihiqrar.github.io/qa-automation-platform/reports/)**. Requirement by requirement: **[traceability matrix](https://rizvihiqrar.github.io/qa-automation-platform/reports/traceability/)**. AI test by AI test: **[Langfuse traces](https://rizvihiqrar.github.io/qa-automation-platform/reports/langfuse-traces/)**.
 

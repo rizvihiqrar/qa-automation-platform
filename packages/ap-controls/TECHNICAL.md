@@ -2,7 +2,7 @@
 
 [← Back to overview](README.md)
 
-**Contents:** [How It Works](#how-it-works) · [Input Files](#input-files) · [The Three-Way Match Rules](#the-three-way-match-rules) · [The Vendor Gate Rules](#the-vendor-gate-rules) · [The Combined Check](#the-combined-check) · [The Made-Up Sample](#the-made-up-sample) · [Output](#output) · [Exit Codes](#exit-codes) · [Configuration](#configuration) · [CI Integration](#ci-integration) · [Limits](#limits) · [What It Does Not Do](#what-it-does-not-do) · [Troubleshooting](#troubleshooting) · [Deliberate Breaks](#deliberate-breaks) · [Development](#development)
+**Contents:** [How It Works](#how-it-works) · [Input Files](#input-files) · [The Three-Way Match Rules](#the-three-way-match-rules) · [The Vendor Gate Rules](#the-vendor-gate-rules) · [The Combined Check](#the-combined-check) · [The Mock Sample](#the-mock-sample) · [Output](#output) · [Exit Codes](#exit-codes) · [Configuration](#configuration) · [CI Integration](#ci-integration) · [Limits](#limits) · [What It Does Not Do](#what-it-does-not-do) · [Troubleshooting](#troubleshooting) · [Deliberate Breaks](#deliberate-breaks) · [Development](#development)
 
 ## How It Works
 
@@ -17,11 +17,11 @@
 | `src/vendors.ts` | The vendor compliance gate. |
 | `src/check.ts` | Both together: invoice lines whose vendor is held. |
 | `src/report.ts` | Console tables, the JSON report and the CSV files. The only module that writes, apart from the CLI creating folders for `generate`. |
-| `src/generate.ts`, `src/rng.ts` | The made-up sample files, from a fixed seed. |
+| `src/generate.ts`, `src/rng.ts` | The mock sample files, from a fixed seed. |
 | `src/cli.ts` | `ap-controls match`, `vendors`, `check` and `generate`. `execute(argv)` returns the exit code and text, so tests call it without a process. |
 | `src/demo.ts` | `npm run demo`: generate into `output/sample`, then run `check` and write `output/report`. |
 | `examples/sample/` | The sample files the generator makes for the default seed, checked in. |
-| `examples/seeded-problems.json` | The 16 seeded problems and 4 boundary cases. A test fails if the generator and this file disagree, or if the checks find anything else. |
+| `examples/seeded-problems.json` | The 16 built-in problems and 4 boundary cases. A test fails if the generator and this file disagree, or if the checks find anything else. |
 
 The order of a run: read and validate every file (any problem stops the run with exit 2 and nothing is printed or written), run the checks, print, then write the files if `--out` was given.
 
@@ -98,11 +98,11 @@ If the insurance has a problem (expired, expiring, blank or not a date), the wai
 
 `check` runs both and adds `held payments`: for every invoice line (matched, partial or exception) whose vendor is held, one entry with the vendor, invoice, PO line, the match result, the amount in cents and the reason `pay would go to a held vendor: ...`. An invoice whose vendor is not on the vendor list at all is flagged too (`pay would go to a vendor that is not on the vendor list`). PO lines received but not invoiced are not payments and are not flagged. The vendor is the invoice's own `vendor_id`.
 
-## The Made-Up Sample
+## The Mock Sample
 
-Harbourline Supply Co. is invented, like every vendor, part and amount. `generate` builds 12 vendors, 27 PO lines, 26 receipts and 28 invoice lines (the seeded repeat is one of them) from a fixed seed (2026 by default). The base lines come from the random stream; the seeded cases are fixed in shape, so every seed finds the same keys. The sample uses a quantity tolerance of 1, a price tolerance of 2 cents and a 30 day window, with the as-of date 2026-03-31.
+Harbourline Supply Co. is mock, like every vendor, part and amount. `generate` builds 12 vendors, 27 PO lines, 26 receipts and 28 invoice lines (the built-in repeat is one of them) from a fixed seed (2026 by default). The base lines come from the random stream; the built-in cases are fixed in shape, so every seed finds the same keys. The sample uses a quantity tolerance of 1, a price tolerance of 2 cents and a 30 day window, with the as-of date 2026-03-31.
 
-| Seeded problem | Key | Result |
+| Built-in problem | Key | Result |
 |---|---|---|
 | Invoiced, nothing received | `INV-20017 PO-5101-1` | EXCEPTION |
 | Price one cent past the 2 cent tolerance | `INV-20018 PO-5102-1` | EXCEPTION |
@@ -188,9 +188,9 @@ The row is in the test matrix of [`.github/workflows/ci.yml`](../../.github/work
 ## What It Does Not Do
 
 - It does not pay, hold or release anything. It reports.
-- It does not copy any real system's tables, field names, reports or messages. The file layouts are invented for this package.
+- It does not copy any real system's tables, field names, reports or messages. The file layouts are mock for this package.
 - It does not email or alert. Run it from a schedule and read the exit code.
-- All data is invented.
+- All data is mock.
 
 ## Troubleshooting
 
@@ -253,7 +253,7 @@ Each bug below was put into the code on its own, the whole suite was run, and th
 | `config.ts`: Unknown settings accepted | 9 |
 | `inputs.ts`: A repeated receipt id accepted | 1 |
 | `inputs.ts`: A repeated PO line accepted | 1 |
-| `generate.ts`: Seeded price case moved one cent inside the tolerance | 7 |
+| `generate.ts`: Built-in price case moved one cent inside the tolerance | 7 |
 | `config.ts`: Inherited names (constructor, toString) accepted as settings | 5 |
 | `vendors.ts`: An approved waiver clears a blank or unreadable date again | 1 |
 | `vendors.ts`: An approved waiver clears an unreadable (not blank) date again | 2 |

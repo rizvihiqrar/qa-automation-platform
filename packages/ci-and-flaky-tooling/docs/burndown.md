@@ -1,6 +1,6 @@
 # Sprint Burndown
 
-Sample sprint, 2 to 13 March 2026: invented data, written by hand so the burndown can be checked against a hand count.
+Sample sprint, 2 to 13 March 2026: mock data, written by hand so the burndown can be checked against a hand count.
 
 Made from `data/sprint.json` by `npm run planning`. Tickets left is counted at the end of each working day: opened on or before that day and not closed on or before it. The even line goes from day 1's count to zero on the last day. Failing cases come from the last test run on or before the day, and a day with no run shows the earlier number and says so. A test compares every day with a hand count.
 

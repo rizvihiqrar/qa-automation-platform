@@ -1,4 +1,4 @@
-# Desk Queue: ticket rules (made up)
+# Desk Queue: ticket rules (mock)
 
 R1. A customer must be able to open a ticket with a subject and a message.
 R2. A ticket subject must be 5 to 80 characters long.

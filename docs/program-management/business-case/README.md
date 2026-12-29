@@ -2,7 +2,7 @@
 
 [← Back to Program management](../README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
 
-**At a glance:** Self-serve password reset beats a better help article on the base figures. All figures are invented. **Worth CAD 19,848 over 36 months.**
+**At a glance:** Self-serve password reset beats a better help article on the base figures. All figures are mock. **Worth CAD 19,848 over 36 months.**
 
 <details>
 <summary>About this page</summary>
@@ -11,7 +11,7 @@ Three ways to cut the agent time spent on password resets, their cost, benefit a
 
 **Overview:** Is it worth building a button that resets a forgotten password, or would a better help page do? The answer depends on a few guesses, and this page shows which guesses matter.
 
-Every figure is invented. Claude, an AI assistant, chose them and wrote the page, and Iqrar Rizvi has reviewed them. No such feature has been priced or built for this case.
+Every figure is mock. Claude, an AI assistant, chose them and wrote the page, and Iqrar Rizvi has reviewed them. No such feature has been priced or built for this case.
 
 </details>
 

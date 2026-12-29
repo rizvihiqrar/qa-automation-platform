@@ -10,7 +10,7 @@ Checks a bulk-upload file (tab-delimited or CSV) against a column spec and lists
 
 [![Console output of a scan-only check: a table of Row, Data and Problem with 10 problems, then a summary by rule](docs/console.svg)](docs/console.svg)
 
-*A scan-only check of a made-up parts file: 25 rows, 10 problems, nothing written. Row numbers are line numbers in the file, with the header as line 1.*
+*A scan-only check of a mock parts file: 25 rows, 10 problems, nothing written. Row numbers are line numbers in the file, with the header as line 1.*
 
 ## Installation
 
@@ -56,7 +56,7 @@ npm run check -- examples/data/weekly-timesheet.problems.csv --spec examples/spe
 - `import-docs` writes one Markdown page per spec, with the exact error sentences the checker prints.
 - `npm run docs:check` fails CI when a generated page is missing, extra or different from its spec.
 - A runbook template and two worked examples, with the error sentences in them tested against the checker.
-- 261 tests, including a test that the checker reports exactly the 10 and 5 seeded problems in the two example files.
+- 261 tests, including a test that the checker reports exactly the 10 and 5 built-in problems in the two example files.
 
 ## Features
 
@@ -98,7 +98,7 @@ Each page has the title, a column table, a sample line and a Common Errors table
 | Proof | Number |
 |---|---|
 | Tests | 261, run three times in a row with no failure |
-| Problems seeded in the example files | 10 in the parts file, 5 in the timesheet file, reported exactly and no others |
+| Problems built into the example files | 10 in the parts file, 5 in the timesheet file, reported exactly and no others |
 | Generated pages checked in CI | 2, by `npm run docs:check` |
 
 ## License

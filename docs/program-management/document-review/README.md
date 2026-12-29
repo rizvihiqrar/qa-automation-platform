@@ -2,7 +2,7 @@
 
 [← Back to Program management](../README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
 
-**At a glance:** A checklist script finds documents that disagree with each other. Documents and figures are invented. **6 of 6 planted mistakes caught.**
+**At a glance:** A checklist script finds documents that disagree with each other. Documents and figures are mock. **6 of 6 planted mistakes caught.**
 
 <details>
 <summary>About this page</summary>
@@ -11,7 +11,7 @@ A short checklist for a set of documents that must agree with each other, and a 
 
 **Overview:** When a product has a specification, a guide and an installation sheet, a change in one often has to be made in the others, and it is easy to miss one. This page lists what to check, runs the checks that can be run by a script, and counts how many planted mistakes it finds.
 
-Every document, figure and date is invented. Claude, an AI assistant, wrote the checklist, made up the set and planted six mistakes in it, and Iqrar Rizvi has reviewed them. The set is generic on purpose: the same checks apply to any group of documents that state the same things.
+Every document, figure and date is mock. Claude, an AI assistant, wrote the checklist, wrote the mock set and planted six mistakes in it, and Iqrar Rizvi has reviewed them. The set is generic on purpose: the same checks apply to any group of documents that state the same things.
 
 </details>
 
@@ -50,7 +50,7 @@ Do the script's checks first, then the by-eye ones. A document is not ready to i
 
 </details>
 
-## The invented set
+## The mock set
 
 <details>
 <summary>Show details</summary>
@@ -129,7 +129,7 @@ The first document to state a figure owns it, so the other documents are compare
 - It does not read the text. A reference to an existing section passes even when that section is about something else (check 7).
 - It compares only the figures that were typed into the data. A figure that appears in a document and was never entered is invisible to it.
 - It cannot tell which of two disagreeing figures is right, only that they disagree.
-- The dates and revisions are invented, so the page says nothing about how often real documents drift apart.
+- The dates and revisions are mock, so the page says nothing about how often real documents drift apart.
 
 ## Run it
 

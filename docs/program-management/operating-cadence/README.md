@@ -1,8 +1,8 @@
-# Operating cadence: an invented three-team program
+# Operating cadence: a mock three-team program
 
 [← Back to Program management](../README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
 
-**At a glance:** A script finds decisions with no written record and gates with no evidence. The program and people are invented. **2 of 14 decisions have no record; 2 of 9 gates have no evidence.**
+**At a glance:** A script finds decisions with no written record and gates with no evidence. The program and people are mock. **2 of 14 decisions have no record; 2 of 9 gates have no evidence.**
 
 <details>
 <summary>About this page</summary>
@@ -11,7 +11,7 @@ A one-page cadence for three teams: who meets, who decides what, which gates a c
 
 **Overview:** Teams lose time when nobody can say who decided something or where it is written. This page sets that out and shows a script finding the gaps in a sample that has them on purpose.
 
-The program, its teams, people and decisions are invented. Claude, an AI assistant, wrote the page and its sample, and Iqrar Rizvi has reviewed them. It does not describe a program anyone has run. The CI jobs it links to are real jobs in this repository, borrowed as stand-ins.
+The program, its teams, people and decisions are mock. Claude, an AI assistant, wrote the page and its sample, and Iqrar Rizvi has reviewed them. It does not describe a program anyone has run. The CI jobs it links to are real jobs in this repository, borrowed as stand-ins.
 
 </details>
 
@@ -113,7 +113,7 @@ A gate with no evidence is not passed by saying so: it is listed as a gap until 
 ## What this does not show
 
 - **A planted test.** The same author wrote the faults and the rules that find them. The result shows that the checklist works, not that any real program keeps good records.
-- **Presence, not quality.** A record that exists passes even if nobody could act on it, and the script cannot open the invented records.
+- **Presence, not quality.** A record that exists passes even if nobody could act on it, and the script cannot open the mock records.
 - **A job, not a result.** A gate's link proves the CI job is still defined, not that it passed for a given release.
 
 ## Keeping it honest

@@ -94,7 +94,7 @@ A `.dockerignore` that is not named and is not beside the Dockerfile is not an e
 | `test/app.test.ts` | the service, in process |
 | `test/lint.test.ts` | every rule on both sides |
 | `test/cli.test.ts` | options and exit codes |
-| `test/files.test.ts` | the real Dockerfile passes, the seeded one fails as stated |
+| `test/files.test.ts` | the real Dockerfile passes, the built-in one fails as stated |
 | `test/image.test.ts` | builds and runs the real image |
 | `test/docs.test.ts` | the docs match the code |
 

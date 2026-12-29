@@ -49,7 +49,7 @@ legacy/ (CSV + payroll.sql) ─ fixes/cycleN.yaml ─▶ extract ─▶ mapping.
 
 Names come from Faker's fr_CA and en_CA locales, emails are `@example.com`, and national IDs start with 0 (no real SIN does). The payroll database is committed as a SQL dump and built into SQLite in memory when it is read: a `.db` file's bytes change with the SQLite version, and the extract is compared byte for byte with a fresh run of the generator in every test run. [.gitattributes](.gitattributes) keeps git from changing its line endings.
 
-### The seeded defects
+### The built-in defects
 
 | ID | Kind | Rule | Where |
 |---|---|---|---|
@@ -71,7 +71,7 @@ Names come from Faker's fr_CA and en_CA locales, emails are `@example.com`, and 
 
 [![The pytest run: D-01 to D-20 each found by its own rule, and the summary line](docs/hcm-tests.png)](docs/hcm-tests.png)
 
-*Each seeded defect is a test case of its own. ([dark version](docs/hcm-tests-dark.png))*
+*Each built-in defect is a test case of its own. ([dark version](docs/hcm-tests-dark.png))*
 
 ### The Workday-style mock API
 
@@ -181,7 +181,7 @@ explained:
 | 1 | as built | 690, on 44 workers | 94 | 8,007.26 to 8,066.48 short | FAIL |
 | 2 | PP-01 and PP-02 changed | 0 | 118 | 0.00, 0.04 and 0.03 short | PASS |
 
-Run 1 finds the two seeded setup mistakes and nothing else (a test works out the expected workers straight from the data): PP-01 pays every semimonthly worker 24/26 of their regular pay, and PP-02 drops the overtime of every weekly worker who had some. `reports/parallel_runN.xlsx` has a Summary sheet (the checks, net pay per period, the setup changes) and a Differences sheet (worker, period, item, legacy, new, gap, and the explanation or UNEXPLAINED, unexplained first).
+Run 1 finds the two built-in setup mistakes and nothing else (a test works out the expected workers straight from the data): PP-01 pays every semimonthly worker 24/26 of their regular pay, and PP-02 drops the overtime of every weekly worker who had some. `reports/parallel_runN.xlsx` has a Summary sheet (the checks, net pay per period, the setup changes) and a Differences sheet (worker, period, item, legacy, new, gap, and the explanation or UNEXPLAINED, unexplained first).
 
 ### Masking
 
@@ -252,7 +252,7 @@ The loader's bulk load retry assumes the target handles loads of the same keys o
 | Integration faults | FS-01 to FS-06 | One per fault, plus the clean line |
 | Quality records | QR-01 to QR-05 | The plan, the matrix, the defect log and the readiness report themselves |
 
-Each test names its requirements with a marker. A parametrized test can mark each case: the seeded defect cases take the requirement of the rule in the answer key, so D-04 is MR-03.
+Each test names its requirements with a marker. A parametrized test can mark each case: the built-in defect cases take the requirement of the rule in the answer key, so D-04 is MR-03.
 
 ```python
 @pytest.mark.req("RC-04", "RC-07")
@@ -298,7 +298,7 @@ Building the matrix found two gaps. RC-03 (`Hash total: worker IDs`) was only ev
 | PP-01, PP-02 | The setup changes in fixes/parallel.yaml | Parallel run 1 (it has unexplained differences) | A later run, with the change, whose `Every difference is explained` passes |
 | EX-01 | The signed-off explanations | Parallel run 1 | Accepted: the count of differences it explains in the last run |
 
-Status is Open, Closed or Accepted. A seeded defect that no cycle ever reports is Open with "the rule never reported it", so a rule that goes quiet fails go. `python -m hcm_conv readiness` also writes `reports/defect-log.xlsx`.
+Status is Open, Closed or Accepted. A built-in defect that no cycle ever reports is Open with "the rule never reported it", so a rule that goes quiet fails go. `python -m hcm_conv readiness` also writes `reports/defect-log.xlsx`.
 
 | Checkpoint | Defects | Open | Closed | Accepted |
 |---|---:|---:|---:|---:|
@@ -395,7 +395,7 @@ A list in the plan goes stale the day someone adds a test. A marker lives on the
 Results change with every run, and a committed file with results can only be checked by a run that already passed. So the committed file holds what changes with the code (the requirements and their tests) and a test keeps it current; the results go into the CI report.
 
 ### Why work the defect log out instead of keeping it by hand?
-A hand-kept log says what someone remembered to write. This one is worked out from what the rules and checks report at each checkpoint, so a defect cannot be marked closed while a rule still finds it, and a seeded defect the rules stop finding shows up as open.
+A hand-kept log says what someone remembered to write. This one is worked out from what the rules and checks report at each checkpoint, so a defect cannot be marked closed while a rule still finds it, and a built-in defect the rules stop finding shows up as open.
 
 ### Is this the real Workday API?
 No. It is a small mock shaped after public descriptions of such interfaces, with its own names. No vendor code, documents or data are used.
@@ -439,4 +439,4 @@ HCM_MASK_KEY=dev-key .venv/bin/python -m hcm_conv mask
 
 The platform's [technical guide](../../TECHNICAL.md#package-reference) now carries one sentence per package. This is the longer description that used to sit in that table row.
 
-Tests an HR and payroll data conversion (fake data, not affiliated with any HR vendor). A generated legacy extract (CSV plus a SQLite payroll history, 200 workers) has 20 seeded defects of 8 kinds; mapping and validation rules (payroll totals in SQL) find each one, hold its rows back, and the rest load through a Workday-style mock API's spreadsheet bulk load with a per-row error report. Row counts, hash totals, a SHA-256 hash of every record and a rerun prove the target holds exactly what was sent. Three mock cycles with fixes in between take the exceptions from 22 to 0, with new, fixed and still-open deltas in an Excel exception report. A payroll parallel re-pays the last three pay periods from the converted compensation and compares every line to the cent; a difference is explained only if replaying it with a signed-off setting gives the legacy amount, so run 1 finds two seeded setup mistakes and run 2 passes with 118 proven rounding gaps. Masking (HMAC-SHA256, key in an environment variable) changes names, birth dates, emails and national IDs, keeps their shape, and is checked for leaks and for the same 68 findings. Integration faults: Toxiproxy (Docker, testcontainers) between the loader and the mock API puts one fault on one call (latency, reset_peer mid-upload, a silent line, a reply cut after the save) and cycle 3 must still pass every check; the loader times out every call and retries only reads, the bulk load and the reset, up to 3 tries. Stage 3: a test plan (63 requirements); every test names its requirements with a pytest marker and the run refuses one without; a traceability matrix from the JUnit XML of both suites (own CI job); a defect log of 24 defects worked out from the cycles and parallel runs; a go or no-go readiness report on 7 exit criteria against fresh evidence, also written in release-gate's check shape. Checks: 194 + 6 fault tests.
+Tests an HR and payroll data conversion (fake data, not affiliated with any HR vendor). A generated legacy extract (CSV plus a SQLite payroll history, 200 workers) has 20 built-in defects of 8 kinds; mapping and validation rules (payroll totals in SQL) find each one, hold its rows back, and the rest load through a Workday-style mock API's spreadsheet bulk load with a per-row error report. Row counts, hash totals, a SHA-256 hash of every record and a rerun prove the target holds exactly what was sent. Three mock cycles with fixes in between take the exceptions from 22 to 0, with new, fixed and still-open deltas in an Excel exception report. A payroll parallel re-pays the last three pay periods from the converted compensation and compares every line to the cent; a difference is explained only if replaying it with a signed-off setting gives the legacy amount, so run 1 finds two built-in setup mistakes and run 2 passes with 118 proven rounding gaps. Masking (HMAC-SHA256, key in an environment variable) changes names, birth dates, emails and national IDs, keeps their shape, and is checked for leaks and for the same 68 findings. Integration faults: Toxiproxy (Docker, testcontainers) between the loader and the mock API puts one fault on one call (latency, reset_peer mid-upload, a silent line, a reply cut after the save) and cycle 3 must still pass every check; the loader times out every call and retries only reads, the bulk load and the reset, up to 3 tries. Stage 3: a test plan (63 requirements); every test names its requirements with a pytest marker and the run refuses one without; a traceability matrix from the JUnit XML of both suites (own CI job); a defect log of 24 defects worked out from the cycles and parallel runs; a go or no-go readiness report on 7 exit criteria against fresh evidence, also written in release-gate's check shape. Checks: 194 + 6 fault tests.

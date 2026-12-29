@@ -1,10 +1,10 @@
-[![llm-run-report: right answers, made-up claims, speed and cost on one page](docs/banner.svg)](docs/banner.svg)
+[![llm-run-report: right answers, mock claims, speed and cost on one page](docs/banner.svg)](docs/banner.svg)
 
 # llm-run-report
 
 A readable report for one run of an LLM question set. Each answer is checked against what it should say and against the source text it was allowed to use. Each question gets its latency and token cost. The run fails, with an exit code a build can read, when cost, speed or accuracy passes a limit you set.
 
-**Overview:** when a team puts an AI assistant in front of customers, "it seemed fine" is not a result. This package takes a fixed list of questions with the right answers written down, a recorded run of a model on them, and a budget. It says which answers are right, which state something the source never said, what each answer cost, and whether the run is inside the budget. A stub model that needs no key or network makes the whole thing runnable and testable for free. The questions, source and company (Tasklane, an imaginary to-do app) are made up.
+**Overview:** when a team puts an AI assistant in front of customers, "it seemed fine" is not a result. This package takes a fixed list of questions with the right answers written down, a recorded run of a model on them, and a budget. It says which answers are right, which state something the source never said, what each answer cost, and whether the run is inside the budget. A stub model that needs no key or network makes the whole thing runnable and testable for free. The questions, source and company (Tasklane, an imaginary to-do app) are mock.
 
 **[Technical guide →](TECHNICAL.md)**
 
@@ -39,7 +39,7 @@ The JSON above is a budget. Every limit is optional; one you leave out is not ch
 - One run in, one page out: `report.html` is a single file with the verdict first, four totals, and a row for every question.
 - Three files per run: `report.html`, `results.json` for other tools and `results.csv` for a spreadsheet (formulas in answers are defused).
 - Correctness: every phrase in a question's `expect` list must be in the answer. A question marked unanswerable is only answered correctly by saying the source does not have it.
-- Made-up statements: a sentence is flagged when it has a number the source and the question do not have, a name they do not have, or too few of its words in any one source sentence. The reason is named on the row.
+- Mock statements: a sentence is flagged when it has a number the source and the question do not have, a name they do not have, or too few of its words in any one source sentence. The reason is named on the row.
 - Latency and tokens per question, and cost in whole microdollars from a price you set, so sums have no rounding error.
 - Eight limits: slowest question, average speed, longest answer, one question's cost, total cost, cost per correct answer, flagged answers, and correct answers.
 - Cost per correct answer: the total cost divided by the correct answers, so a cheap run that is often wrong shows up as the dearer one. A run with no correct answer has no figure and fails that limit. Exactly at a limit is fine; one over fails and names the questions behind it.
@@ -60,11 +60,11 @@ Every number comes from `npm run demo` and is checked by the tests. The stub's l
 
 ## Limits
 
-- The made-up-statement check finds a new number, a new name, or a claim with little overlap with the source. It cannot find a wrong fact built only from words the source has, such as a swapped pair of numbers that both appear in it. The `expect` phrases catch that case when the question has them. A test shows this blind spot on purpose.
+- The unsupported-statement check finds a new number, a new name, or a claim with little overlap with the source. It cannot find a wrong fact built only from words the source has, such as a swapped pair of numbers that both appear in it. The `expect` phrases catch that case when the question has them. A test shows this blind spot on purpose.
 - It judges by plain rules, not by asking another model. That keeps it free and repeatable, and means a clever paraphrase of a true fact can be flagged.
 - It reads a recorded run. It does not call a model; the stub is a stand-in. Put a real run in the run file format (see the technical guide) to use it on one.
 - Latency in a real run depends on the network and the day. Set limits with room, and expect some noise.
-- Everything is invented: the company, the help text and the questions.
+- Everything is mock: the company, the help text and the questions.
 
 ## Development
 

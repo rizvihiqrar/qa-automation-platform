@@ -10,7 +10,7 @@ Three small trackers for an enablement or operations team, run on plain files. T
 
 [![Console output of the demo: the onboarding findings, what blocks the month-end close and the process health result](docs/console.svg)](docs/console.svg)
 
-*The demo on a made-up company, Tamarack Row Goods: 8 onboarding findings, 7 close findings and 1 flagged process, 16 problems in all. The problems are seeded on purpose and listed in `examples/seeded-problems.json`; the checks find all of them and nothing else.*
+*The demo on a mock company, Tamarack Row Goods: 8 onboarding findings, 7 close findings and 1 flagged process, 16 problems in all. The problems are built in on purpose and listed in `examples/seeded-problems.json`; the checks find all of them and nothing else.*
 
 ## Installation
 
@@ -25,7 +25,7 @@ Node 24 or later. Node runs the TypeScript directly, so there is no build step. 
 One command per tracker, or `all` for the three together with the pages.
 
 ```bash
-npm run demo          # makes the sample files, runs all three, writes the pages to output/report; exits 1 on purpose because it finds the seeded problems
+npm run demo          # makes the sample files, runs all three, writes the pages to output/report; exits 1 on purpose because it finds the built-in problems
 # or on your own files:
 node src/cli.ts onboarding --onboarding onboarding.json
 node src/cli.ts close --tasks tasks.csv --calendar calendar.json --as-of 2027-01-08
@@ -48,14 +48,14 @@ The checked-in sample pages are in [examples/report](examples/report/index.html)
 - Console tables, `--json` for other tools, and `--out <folder>` for the pages and `report.json`.
 - Read only: it never changes an input file and writes nothing unless `--out` is given.
 - Exit code 0 when clean, 1 when problems or flags are found, 2 when the input is bad. A missing file, a bad number or an operating system error stops the run and never looks like a clean one.
-- Everything is invented: the company, people, steps and tasks. A generator builds the sample with 16 seeded problems and 4 boundary cases that must stay clean.
-- Total tests: 625, including one that checks the checks find exactly the seeded problems and nothing else, for five different seeds.
+- Everything is mock: the company, people, steps and tasks. A generator builds the sample with 16 built-in problems and 4 boundary cases that must stay clean.
+- Total tests: 625, including one that checks the checks find exactly the built-in problems and nothing else, for five different seeds.
 
 ## Features
 
 ### The Onboarding Tracker
 
-| Check | Seeded in the demo |
+| Check | Built into the demo |
 |---|---|
 | Step with no owner | 1 step |
 | Due day out of order | 2 steps |
@@ -67,7 +67,7 @@ The page shows progress per person, the skills matrix with a Gap label where som
 
 ### The Month-End Close Checklist
 
-| Check | Seeded in the demo |
+| Check | Built into the demo |
 |---|---|
 | Dependency that does not exist | 1 task |
 | Circular dependency | 1 pair of tasks |
@@ -110,7 +110,7 @@ The questions are in a file you can change, as long as there are exactly 8. The 
 | Proof | Number |
 |---|---|
 | Tests | Total tests: 625, run three times in a row with no failure |
-| Seeded problems found | 16 of 16, and 0 extra, for the default seed and 4 other seeds |
+| Built-in problems found | 16 of 16, and 0 extra, for the default seed and 4 other seeds |
 | Boundary cases kept clean | 4 of 4 |
 | Deliberate breaks | 42 bugs put in one at a time; all 42 made tests fail (see the technical guide) |
 

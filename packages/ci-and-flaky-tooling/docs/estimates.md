@@ -1,6 +1,6 @@
 # Estimates Against Actuals
 
-Sample data, not real hour logs: six invented releases, chosen so the numbers can be worked out by hand.
+Sample data, not real hour logs: six mock releases, chosen so the numbers can be worked out by hand.
 
 Made from `data/releases.json` by `npm run planning`. Variance is actual hours minus estimated hours; the percent is that divided by the estimate, so above zero means the release took longer than planned. A release is flagged when it is more than 10% over. A test compares the numbers with a hand calculation.
 

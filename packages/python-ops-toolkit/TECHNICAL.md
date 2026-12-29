@@ -70,12 +70,12 @@ Findings, in file order: `missing-column`, `unexpected-column`, `ragged-row`, `e
 | `ops/render_docs.py` | writes `docs/console.svg` and `docs/banner.svg` |
 | `ops/__main__.py` | lets `python -m ops` run the command line |
 | `ops/__init__.py` | marks the package |
-| `make_examples.py` | writes the seeded files in `examples/` |
+| `make_examples.py` | writes the built-in files in `examples/` |
 | `tests/test_logparse.py` | parsing, grouping, percentiles, every limit on both sides |
 | `tests/test_datacheck.py` | each finding, the spec errors, line numbers |
 | `tests/test_reportbuild.py` | the Markdown and HTML pages |
 | `tests/test_cli.py` | options, exit codes, real processes, files written |
-| `tests/test_examples.py` | the seeded files and what they must give |
+| `tests/test_examples.py` | the built-in files and what they must give |
 | `tests/test_docs.py` | the docs match the code |
 
 ## Tests

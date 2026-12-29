@@ -2,7 +2,7 @@
 
 [← Back to Program management](../README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
 
-**At a glance:** The team with the best readiness score shown still adopted least. Teams, answers and figures are invented. **Adoption line in week 4: 70%, missed by Billing and Escalations.**
+**At a glance:** The team with the best readiness score shown still adopted least. Teams, answers and figures are mock. **Adoption line in week 4: 70%, missed by Billing and Escalations.**
 
 <details>
 <summary>About this page</summary>
@@ -11,7 +11,7 @@ A survey and interview guide used before a rollout, scores by team, a plan for t
 
 **Overview:** Before changing how people work, ask whether they are ready, help the team that is least ready, and then look at whether the new way is being used.
 
-The rollout, teams, answers and figures are invented. Claude, an AI assistant, wrote them and the page, and Iqrar Rizvi has reviewed them. No survey was sent to anyone, and nothing here shows that readiness scores predict adoption.
+The rollout, teams, answers and figures are mock. Claude, an AI assistant, wrote them and the page, and Iqrar Rizvi has reviewed them. No survey was sent to anyone, and nothing here shows that readiness scores predict adoption.
 
 </details>
 
@@ -189,7 +189,7 @@ Share of each team's tickets handled in the new workflow, rounded down.
 ## What this does not show
 
 - **No prediction.** The scores and the adoption figures were written by the same author. Any pattern between them was chosen.
-- **The answers are public here.** The data file holds every answer, the hidden team's too, only because they are invented. A real survey would keep raw answers private and publish the scored tables alone.
+- **The answers are public here.** The data file holds every answer, the hidden team's too, only because they are mock. A real survey would keep raw answers private and publish the scored tables alone.
 - **Small groups.** With around ten answers a team, one person moves a score by a visible amount.
 - **No migration playbook.** Moving customers or tools from one system to another is a separate idea, not covered here.
 

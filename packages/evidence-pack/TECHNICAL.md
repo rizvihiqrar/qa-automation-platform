@@ -15,7 +15,7 @@ folder -> verifyPack -> { ok, problems[] }
 
 | File | Job |
 |---|---|
-| `src/page.ts` | The page under test (an invented expense claim form) and the seeded defect switch |
+| `src/page.ts` | The page under test (a mock expense claim form) and the built-in defect switch |
 | `src/scenarios.ts` | The 3 scenarios and 10 steps |
 | `src/capture.ts` | Runs a scenario, takes the pictures, stops at the first failed step |
 | `src/results.ts` | `toPlaywrightJson`: the results file the Release Gate reads |
@@ -34,14 +34,14 @@ folder -> verifyPack -> { ok, problems[] }
 
 ## Tests
 
-25 tests: 17 in `tests/evidence.spec.ts`, 3 in `tests/cli.spec.ts` (Chromium only, because the command line always uses Chromium) and 5 in `tests/docs.spec.ts`. A shared clean capture and a shared capture with the seeded defect are made once in the first file.
+25 tests: 17 in `tests/evidence.spec.ts`, 3 in `tests/cli.spec.ts` (Chromium only, because the command line always uses Chromium) and 5 in `tests/docs.spec.ts`. A shared clean capture and a shared capture with the built-in defect are made once in the first file.
 
 | ID | What it proves |
 |---|---|
 | EP-01 | The page refuses an empty claim and accepts a valid one |
 | EP-02 | A clean run passes 3 scenarios and 10 steps |
 | EP-03 | Every step that ran has a real PNG; 7 distinct pictures for 10 steps |
-| EP-04 | The seeded defect fails exactly one scenario at step 4, with the reason and a picture |
+| EP-04 | The built-in defect fails exactly one scenario at step 4, with the reason and a picture |
 | EP-05 | After a failed step the rest are not-run and have no picture; a page that closes mid-step fails that step |
 | EP-06 | The results file has the Playwright shape and the right counts |
 | EP-07 | The Release Gate adapter passes a clean pack, blocks a failing one and blocks an empty one |
@@ -59,9 +59,9 @@ folder -> verifyPack -> { ok, problems[] }
 | EP-19 | `build --seeded-bug` exits 1 and still writes a pack that shows the failure |
 | EP-20 | `verify` exits 1 on a changed pack or a wrong `--expect`, and 2 with nothing to check or an option with no value |
 | EP-21 | The README links its pictures and guide, and they exist |
-| EP-22 | The console picture shows what a seeded build prints |
+| EP-22 | The console picture shows what a built-in build prints |
 | EP-23 | Test ids, the guide table and the counts agree, including the platform README row |
-| EP-24 | `examples/seeded-results.json` is what the seeded build writes |
+| EP-24 | `examples/seeded-results.json` is what the built-in build writes |
 | EP-25 | Every command and option in the README exists |
 
 
@@ -75,7 +75,7 @@ Each of these was put into the code once and the named test failed; the code was
 | The report stops escaping `<` | EP-12 |
 | The results file counts a failed scenario as passed | EP-06 |
 | The scenario keeps running after a failed step | EP-05 |
-| The seeded defect also hits small claims | EP-04 |
+| The built-in defect also hits small claims | EP-04 |
 | A rebuild stops clearing the earlier pack | EP-14 |
 | `verify` stops checking paths outside the folder | EP-17 |
 | `verify` stops comparing the kept manifest hash | EP-17 |

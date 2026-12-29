@@ -15,7 +15,7 @@
 | `src/report.ts` | The console table and the JSON report. |
 | `src/cli.ts` | `shadow-compare`: arguments, exit codes. |
 | `src/demo.ts` | `shadow-demo`: starts the two example services, replays, prints, stops them. |
-| `examples/services.ts` | The two made-up services (plain `node:http`, ephemeral ports on 127.0.0.1). |
+| `examples/services.ts` | The two mock services (plain `node:http`, ephemeral ports on 127.0.0.1). |
 
 For each request, in file order: skip it if sampling leaves it out or a safety default forbids it, send it to both services at the same time, then call `compare`. A request is never retried and the next one waits for both answers.
 
@@ -122,9 +122,9 @@ A 4xx or 5xx answer is an answer, not an unreachable service: it is compared lik
 
 ## The Example Services
 
-`examples/services.ts` starts the made-up Tasklane quote service twice: v1 (live) and v2 (candidate), each on a free port of 127.0.0.1, stopped by the code that started them. Six endpoints: `GET /health`, `GET /quotes/:id`, `GET /quotes?customer=`, `POST /quotes`, `GET /prices/:sku`, `GET /customers/:id`. `examples/seeded-differences.json` lists the 8 seeded differences; `test/demo.test.ts` fails if the demo reports any more or any fewer.
+`examples/services.ts` starts the mock Tasklane quote service twice: v1 (live) and v2 (candidate), each on a free port of 127.0.0.1, stopped by the code that started them. Six endpoints: `GET /health`, `GET /quotes/:id`, `GET /quotes?customer=`, `POST /quotes`, `GET /prices/:sku`, `GET /customers/:id`. `examples/seeded-differences.json` lists the 8 built-in differences; `test/demo.test.ts` fails if the demo reports any more or any fewer.
 
-| Seeded difference | Request | Kind |
+| Built-in difference | Request | Kind |
 |---|---|---|
 | v2 rounds the total down | `GET /quotes/q-1001` | changed |
 | v2 drops `phone` | `GET /customers/c-17` | missing |
@@ -158,7 +158,7 @@ The harmless noise the rules ignore: `requestId`, `generatedAt` and `fetchedAt` 
 - { package: shadow-compare, browsers: false, command: npm test }
 ```
 
-The row is in the test matrix of [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml). The demo is not in CI because it exits 1 by design; the test that runs it and checks the 8 seeded differences is. The package is also in `scripts/typecheck.mjs`.
+The row is in the test matrix of [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml). The demo is not in CI because it exits 1 by design; the test that runs it and checks the 8 built-in differences is. The package is also in `scripts/typecheck.mjs`.
 
 ## Limits
 
@@ -178,7 +178,7 @@ Known limits: the first request that gets no answer from a service ends the run 
 - No streaming or binary bodies; a body is read as text.
 - Latency from one sample is noisy, so use a generous limit. It is a tripwire, not a benchmark.
 - It does not fix anything: it reports.
-- All data in the examples is invented.
+- All data in the examples is mock.
 
 ## Troubleshooting
 

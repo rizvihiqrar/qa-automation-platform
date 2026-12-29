@@ -105,7 +105,7 @@ The page has no data of its own to keep up to date: `examples/build-memos.js` bu
 | A bad or missing plan file is a failed `release-plan` check | The decision is still made and says why; no report is written |
 | A quote or a line break in a name cannot break the diagram, a pipe cannot break the risk table | Names are free text from the file |
 
-The seeded set is in `test/plan.test.js`: each of the 23 faults is a small function that changes the good plan once, and the test names the code that has to appear. `examples/plans/status-1.4.1.md` is built by `examples/build-memos.js` and a test fails when it differs from what the code builds.
+The built-in set is in `test/plan.test.js`: each of the 23 faults is a small function that changes the good plan once, and the test names the code that has to appear. `examples/plans/status-1.4.1.md` is built by `examples/build-memos.js` and a test fails when it differs from what the code builds.
 
 ## Release notes check
 
@@ -131,7 +131,7 @@ The seeded set is in `test/plan.test.js`: each of the 23 faults is a small funct
 | A missing or unreadable file is a failed `release-notes` check | The decision is still made and says which file |
 | The criteria file is an excerpt in the example | `examples/criteria-banking.md` is copied word for word from the banking API, and a test fails when a row differs from `banking-api/SPEC.md` |
 
-The seeded set is in `test/notes.test.js`: each of the 16 faults is a small function that changes the good notes or the evidence once, and the test names the code that has to appear. 31 deliberate breaks of the code itself (a flaky result counted as a pass, figures compared with commas left in, the best result standing instead of the worst, customer notes written for a blocked release, an old copy left standing, the version never compared) were each put back once and each failed a test; the first run missed one (a missing result reported with the wrong words), so a test now pins the message. The code review found one real fault (the customer notes were written whenever the notes check passed, even when another check blocked the gate) and two the tests now pin (a quantity such as 400 flagged as a status code, and a report that repeated a problem code).
+The built-in set is in `test/notes.test.js`: each of the 16 faults is a small function that changes the good notes or the evidence once, and the test names the code that has to appear. 31 deliberate breaks of the code itself (a flaky result counted as a pass, figures compared with commas left in, the best result standing instead of the worst, customer notes written for a blocked release, an old copy left standing, the version never compared) were each put back once and each failed a test; the first run missed one (a missing result reported with the wrong words), so a test now pins the message. The code review found one real fault (the customer notes were written whenever the notes check passed, even when another check blocked the gate) and two the tests now pin (a quantity such as 400 flagged as a status code, and a report that repeated a problem code).
 
 ## Drift check
 
@@ -212,7 +212,7 @@ The gate is a yes or no on fixed rules. Drift needs a history, so it runs on its
 ### Why not push to GitHub's container registry in CI?
 It would publish an image under the account, and the package visibility is a repository setting. The registry in CI is a container that disappears with the job; the promotion rules and the digest checks are the same. Only the `--registry` value changes.
 
-### Why are the memo examples about a made-up release?
+### Why are the memo examples about a mock release?
 The portfolio has no product releases. The inputs are real (a Playwright smoke report, a k6 summary) and the gate decision is computed from them; only the change list and the sign-off roles are written by hand.
 
 ## Troubleshooting

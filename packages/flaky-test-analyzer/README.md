@@ -185,7 +185,7 @@ npm test   # 37 tests, Node built-in test runner
 
 The tests cover nested suites, the project name in each row, each label, skipped results, sorting, the Markdown output, every rule in the issue lifecycle table, and the API calls (paging, skipping pull requests, comment before close, error handling). Four deliberate breaks to the lifecycle rules (close after one clean run, close broken tests, touch manual issues, edit unchanged issues) each made a test fail.
 
-The statistics are checked against published values (Wilson 0/10, 5/10, 9/10), against each other (`runsToDetect` and `zeroFailureUpperBound` are the same rule read both ways), and by seeded simulation (interval coverage; a 1-in-10 flaky test passing 14 runs in a row about 23% of the time). Seven deliberate breaks (a dropped term in the Wilson formula, rounding instead of rounding up, the rule of three instead of the exact bound, a too-wide interval, quoting the strongest claim instead of the weakest, not counting retries as failures, test IDs without describe titles) each made tests fail.
+The statistics are checked against published values (Wilson 0/10, 5/10, 9/10), against each other (`runsToDetect` and `zeroFailureUpperBound` are the same rule read both ways), and by simulation with a fixed seed (interval coverage; a 1-in-10 flaky test passing 14 runs in a row about 23% of the time). Seven deliberate breaks (a dropped term in the Wilson formula, rounding instead of rounding up, the rule of three instead of the exact bound, a too-wide interval, quoting the strongest claim instead of the weakest, not counting retries as failures, test IDs without describe titles) each made tests fail.
 
 ---
 

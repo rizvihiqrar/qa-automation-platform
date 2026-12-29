@@ -2,7 +2,7 @@
 
 [← Back to Product and support work](../README.md) · Drafted with Claude, an AI assistant. No person has reviewed it yet.
 
-**At a glance:** Checking AI answers to product tasks finds errors in each one. The tasks use invented or already public text. **10, 4 and 5 errors found in the 3 answers.**
+**At a glance:** Checking AI answers to product tasks finds errors in each one. The tasks use mock or already public text. **10, 4 and 5 errors found in the 3 answers.**
 
 <details>
 <summary>About this page</summary>
@@ -24,7 +24,7 @@ Three product tasks given to free AI models, each answer saved exactly as return
 | Produced the answers | Free models through [OpenCode](https://opencode.ai), each in an empty folder, given only the prompt |
 | Checked the answers | A script for the summary, and reading by Claude. No person has reviewed the findings yet |
 
-Only invented or already public text was sent to a model.
+Only mock or already public text was sent to a model.
 
 **The prototype was judged by reading and never run.** Its checks were first written as scripted scenarios, committed before the answer arrived. Running them meant executing a model's code on every test run, with a sandbox that is not a security boundary, so they were removed and each check was judged from the code instead. The [answer](03-prototype-flow/output.txt) is kept as a text file.
 

@@ -2,7 +2,7 @@
 
 [← Back to Program management](../README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
 
-**At a glance:** Checking each AI-drafted theme against its items exposes the wrong ones. Tickets and reviews are invented. **3 of 5 themes failed the check.**
+**At a glance:** Checking each AI-drafted theme against its items exposes the wrong ones. Tickets and reviews are mock. **3 of 5 themes failed the check.**
 
 <details>
 <summary>About this page</summary>
@@ -11,7 +11,7 @@ An AI draft groups customer feedback into themes. This page checks each theme ag
 
 **Overview:** An AI tool can read forty messages and hand back five tidy themes in seconds, and the themes will sound right. This page shows how to find out whether they are: count what each theme claims, look up each quote in the message it came from, and see how many messages ended up in the wrong place.
 
-Every ticket and review is invented, written in the short style of real ones. Claude, an AI assistant, wrote them, wrote the draft grouping with three wrong themes and four misplaced items planted in it, and wrote the check. In real use a person does the check, reading each message; here that second reading was done by Claude as well, and Iqrar Rizvi has reviewed it. No customer said any of these things.
+Every ticket and review is mock, written in the short style of real ones. Claude, an AI assistant, wrote them, wrote the draft grouping with three wrong themes and four misplaced items planted in it, and wrote the check. In real use a person does the check, reading each message; here that second reading was done by Claude as well, and Iqrar Rizvi has reviewed it. No customer said any of these things.
 
 </details>
 

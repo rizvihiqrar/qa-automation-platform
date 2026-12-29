@@ -8,9 +8,9 @@ The Desk Queue practice stack written as Terraform code, with no cloud account: 
 
 **[Technical guide →](TECHNICAL.md)**
 
-[![Console output of the plan checker: the real stack passes 8 of 8, a destroy plan fails 1 and a seeded stack fails 7](docs/console.svg)](docs/console.svg)
+[![Console output of the plan checker: the real stack passes 8 of 8, a destroy plan fails 1 and a built-in stack fails 7](docs/console.svg)](docs/console.svg)
 
-*The checker on three plans: the real stack, the plan to destroy it, and a seeded stack (seven rules broken on purpose). The plans are saved from real Terraform runs, and the picture is written by `npm run docs`.*
+*The checker on three plans: the real stack, the plan to destroy it, and a built-in stack (seven rules broken on purpose). The plans are saved from real Terraform runs, and the picture is written by `npm run docs`.*
 
 ## Installation
 
@@ -77,7 +77,7 @@ FAIL TF-2  The plan deletes or replaces nothing and finds nothing changed outsid
 ## Results
 
 - 76 tests: the rules on both sides (44), the stack files and saved plans (9), the command line (7), the docs (6), 9 that run the real Terraform, and 1 that fails the run in CI if Terraform is missing.
-- The seeded stack fails exactly TF-1 and TF-3 to TF-8, and keeps TF-2, so a fix that breaks a good habit shows up.
+- The built-in stack fails exactly TF-1 and TF-3 to TF-8, and keeps TF-2, so a fix that breaks a good habit shows up.
 - The saved plans are compared with a fresh real plan on every run, so they cannot go stale.
 
 ## Development

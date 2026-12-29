@@ -4,7 +4,7 @@
 
 A Playwright reporter you add with one line of config. After a run it writes one page: failures grouped by cause with a plain hint, the tests that passed only on a retry, the slowest tests, and what changed since the last run.
 
-**Overview:** a long list of red tests hides the fact that ten of them failed for the same reason. This reporter groups failures by their cause (the message with numbers, quoted values and paths taken out), says what to check first, and remembers the last runs in a small history file. It spots a test that passed only on a retry, and says how often that test has been flaky before. It opens no browser itself, needs no network and sends nothing anywhere. The shop checkout tests in the fixture suite are made up.
+**Overview:** a long list of red tests hides the fact that ten of them failed for the same reason. This reporter groups failures by their cause (the message with numbers, quoted values and paths taken out), says what to check first, and remembers the last runs in a small history file. It spots a test that passed only on a retry, and says how often that test has been flaky before. It opens no browser itself, needs no network and sends nothing anywhere. The shop checkout tests in the fixture suite are mock.
 
 **[Technical guide →](TECHNICAL.md)**
 
@@ -60,7 +60,7 @@ In the second run the flaky test fails because it has no retry, so the page name
 - A sharded run writes one page per shard into the folder it is given, and a filtered run (`--grep`, `--last-failed`) is kept in the history as a full run. Give each shard its own folder, and do not trust the trend of a filtered run.
 - A flaky history needs the same folder between runs. In CI, keep `history.json` with a cache or an artifact, or each run is the first.
 - It reads Playwright's reporter events. It does not read a finished `results.json` from another tool.
-- Everything is invented: the checkout tests and their failures.
+- Everything is mock: the checkout tests and their failures.
 
 ## Development
 

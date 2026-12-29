@@ -33,7 +33,7 @@ def base_url():
     server.terminate()
 ```
 
-- `base_url` starts the API on a free port with the admin account seeded, waits until it answers, and stops it at the end. Set `BASE_URL` to skip this and use a running API.
+- `base_url` starts the API on a free port with the admin account set up, waits until it answers, and stops it at the end. Set `BASE_URL` to skip this and use a running API.
 - `api` is `requests` with a base URL and a 10-second timeout on every call. `requests` has no timeout by default, so without one a hung server stalls the whole job until CI gives up.
 - `admin` signs in once for the session. Sign-in is rate limited per email, so each test signing in as the admin would trip the limit.
 
@@ -56,7 +56,7 @@ FAILED tests/test_boundaries.py::test_price_is_at_least_zero[TC-BVA-01 price -0.
 | Setting | Default | What it does |
 |---|---|---|
 | `BASE_URL` | not set | Test this API instead of starting one. It must have the admin account below |
-| `QA_PRACTICE_ADMIN_PASSWORD` | a throwaway test-only value | The seeded admin's password, on a server this suite starts |
+| `QA_PRACTICE_ADMIN_PASSWORD` | a throwaway test-only value | The mock admin's password, on a server this suite starts |
 | `QA_PRACTICE_PASSWORD` | a throwaway test-only value | The password of the customer accounts the tests register |
 | `pytest.ini` | `--junitxml=reports/junit.xml` | Writes JUnit XML; `--strict-markers` makes a mistyped marker an error |
 
@@ -112,7 +112,7 @@ They are the usual pair for API tests in Python: plain functions, fixtures and p
 |---|---|---|
 | `the API exited with code 1 before it was ready` | `qa-practice-api` dependencies not installed, or Node older than 24 | `npm ci --prefix ../qa-practice-api`, and check `node --version` |
 | `the API was not ready after 30 seconds` | The server is very slow to start | Start it yourself and set `BASE_URL` |
-| `admin sign-in failed` with `BASE_URL` | That server wasn't seeded with the admin account | Start it with `ADMIN_EMAIL` and `ADMIN_PASSWORD` as in [conftest.py](conftest.py) |
+| `admin sign-in failed` with `BASE_URL` | That server wasn't set up with the admin account | Start it with `ADMIN_EMAIL` and `ADMIN_PASSWORD` as in [conftest.py](conftest.py) |
 | `python` not found on Windows | The Microsoft Store shortcut is first on the path | Install Python 3.12 and use `.venv\Scripts\python` |
 
 ## Development

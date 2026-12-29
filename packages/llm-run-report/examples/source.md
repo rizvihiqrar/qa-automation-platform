@@ -1,4 +1,4 @@
-# Tasklane Help Centre (made-up source text)
+# Tasklane Help Centre (mock source text)
 
 Tasklane lets each person keep up to 200 open tasks.
 A reminder can be set up to 30 days ahead.

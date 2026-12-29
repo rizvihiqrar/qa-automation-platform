@@ -2,7 +2,7 @@
 
 [← Back to overview](README.md)
 
-**Contents:** [How It Works](#how-it-works) · [The Made-Up Database](#the-made-up-database) · [How Each Check Decides](#how-each-check-decides) · [Safety Defaults](#safety-defaults) · [Query File Format](#query-file-format) · [Output Files](#output-files) · [The Dashboard](#the-dashboard) · [Exit Codes](#exit-codes) · [Configuration](#configuration) · [CI Integration](#ci-integration) · [Limits](#limits) · [What It Does Not Do](#what-it-does-not-do) · [Troubleshooting](#troubleshooting) · [Deliberate Breaks](#deliberate-breaks) · [Development](#development)
+**Contents:** [How It Works](#how-it-works) · [The Mock Database](#the-mock-database) · [How Each Check Decides](#how-each-check-decides) · [Safety Defaults](#safety-defaults) · [Query File Format](#query-file-format) · [Output Files](#output-files) · [The Dashboard](#the-dashboard) · [Exit Codes](#exit-codes) · [Configuration](#configuration) · [CI Integration](#ci-integration) · [Limits](#limits) · [What It Does Not Do](#what-it-does-not-do) · [Troubleshooting](#troubleshooting) · [Deliberate Breaks](#deliberate-breaks) · [Development](#development)
 
 ## How It Works
 
@@ -14,20 +14,20 @@
 | `src/csv.ts` | Writes CSV (and reads it back for the dashboard). |
 | `src/report.ts` | The console table. |
 | `src/dashboard.ts` | Builds the HTML page from the CSV files. |
-| `src/generate.ts`, `src/schema.ts`, `src/rng.ts`, `src/dates.ts` | The made-up database, built from a fixed seed. |
+| `src/generate.ts`, `src/schema.ts`, `src/rng.ts`, `src/dates.ts` | The mock database, built from a fixed seed. |
 | `src/cli.ts` | `upload-audit generate`, `run` and `dashboard`. `execute(argv)` returns the exit code and text, so tests call it without a process. |
 | `src/demo.ts` | `npm run demo`: the three commands in order, into `output/`. |
-| `examples/seeded-problems.json` | The 20 seeded problems of the default seed. A test fails if the generator and this file disagree. |
+| `examples/seeded-problems.json` | The 20 built-in problems of the default seed. A test fails if the generator and this file disagree. |
 
 The order of a run: load and check every query file, open the database read-only, run each query, then write the files. The files are written only after every query has run, so a failed query leaves no half-written output.
 
-## The Made-Up Database
+## The Mock Database
 
-Tasklane Field Services is invented, like every name, part and amount here. It is a small field-service company: it sends crews to customers and uploads what they did each evening. Money is whole cents. Times are local text, `YYYY-MM-DD HH:MM:SS`.
+Tasklane Field Services is mock, like every name, part and amount here. It is a small field-service company: it sends crews to customers and uploads what they did each evening. Money is whole cents. Times are local text, `YYYY-MM-DD HH:MM:SS`.
 
 | Table | Holds |
 |---|---|
-| `customers` | 24 invented businesses in 4 invented towns. |
+| `customers` | 24 mock businesses in 4 mock towns. |
 | `catalogue` | 10 parts with a baseline cost in cents (`part_code`, `baseline_cost_cents`). |
 | `work_orders` | `work_date`, `status` (`open` or `closed`) and `closed_at`. A check constraint makes `closed_at` present exactly when the order is closed. |
 | `uploads` | One file per working day: `file_name`, `uploaded_at`, the `rows` it says it holds, `uploaded_by`. |
@@ -37,9 +37,9 @@ Tasklane Field Services is invented, like every name, part and amount here. It i
 
 The default seed (2026) builds 305 work orders, 65 uploads and 584 lines over the 68 working days from 2026-01-05 to 2026-04-10. The base data is made first with one random stream and the faults are applied afterwards with a second stream, so a clean database has the same orders as one with problems.
 
-### The Seeded Problems
+### The Built-in Problems
 
-| Problem | How it is seeded | Count |
+| Problem | How it is built in | Count |
 |---|---|---|
 | Upload gap | The upload and its lines are removed for 2026-01-22, 2026-02-26 and 2026-03-19. The orders of those days stay. | 3 |
 | Late entry | A line for a long-running open order is added 8 to 20 days after its work date, moved on to the next upload day (the demo ones are 9, 9, 19, 19 and 20 days late). | 5 |
@@ -137,10 +137,10 @@ The tests check this in the HTML text and run the filter script against a small 
 
 | Command or option | What it does |
 |---|---|
-| `generate --db <file>` | Builds the made-up database. Refuses an existing file unless `--force`. |
+| `generate --db <file>` | Builds the mock database. Refuses an existing file unless `--force`. |
 | `--seed <n>` | Another seed, 0 to 999999999. Default 2026. |
-| `--clean` | No seeded problems. The seeded list is written as `[]`. |
-| `--seeded <file>` | Where to write the seeded list. Default `seeded-problems.json` beside the database. |
+| `--clean` | No built-in problems. The built-in list is written as `[]`. |
+| `--seeded <file>` | Where to write the built-in list. Default `seeded-problems.json` beside the database. |
 | `run --db <file>` | Runs the pack. Required. |
 | `--sql <folder>` | Another folder of queries. Default `sql/` in the package. |
 | `--out <folder>` | Write the CSV files and `index.json` there. Without it nothing is written. |
@@ -164,16 +164,16 @@ The row is in the test matrix of [`.github/workflows/ci.yml`](../../.github/work
 - `duplicate-lines` flags two real lines that match to the second, and misses a copy that changed any field.
 - `cost-drift` compares with the catalogue baseline, not with last month, and ignores a part with fewer than 5 lines in a month.
 - `closed-order-charges` does not know about an order that was closed and then reopened.
-- The seeded data has one upload per working day and orders that are all worked on one date. A real system with several uploads a day or multi-day jobs would need these checks adjusted.
+- The mock data has one upload per working day and orders that are all worked on one date. A real system with several uploads a day or multi-day jobs would need these checks adjusted.
 - A query that returns many thousands of rows is all held in memory and written as one CSV.
 - It audits one database file. It does not connect to a server.
 
 ## What It Does Not Do
 
 - It does not fix anything. It reports.
-- It does not copy any real system's tables, field names or messages. The schema is invented for this package.
+- It does not copy any real system's tables, field names or messages. The schema is mock for this package.
 - It does not email or alert. Run it from a schedule and read the exit code.
-- All data is invented.
+- All data is mock.
 
 ## Troubleshooting
 

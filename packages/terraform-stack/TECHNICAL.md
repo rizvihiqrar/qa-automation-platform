@@ -45,7 +45,7 @@ The checker (`src/plan.ts`) reads the JSON from `terraform show -json PLANFILE`:
 
 The environments come from one map variable (`dev` and `staging`, with a port and a memory limit each). The `image` variable refuses `latest` and no tag with a validation rule. `infra/.terraform.lock.hcl` holds checksums for Linux, Windows and macOS (Apple silicon), so a laptop and CI install the same providers.
 
-The seeded stack in `examples/seeded/main.tf` is what a stack written in a hurry looks like: no provider version, `latest`, ports on every interface, no health check, a password in a variable with a default and in a plain world-writable file, a stray extra file in one environment, and five environments.
+The built-in stack in `examples/seeded/main.tf` is what a stack written in a hurry looks like: no provider version, `latest`, ports on every interface, no health check, a password in a variable with a default and in a plain world-writable file, a stray extra file in one environment, and five environments.
 
 ## The live tests
 
@@ -61,7 +61,7 @@ Each run copies `infra/` to a temp folder, so no state, plugin or output file la
 | Drift | After a hand edit the plan exits 2, the checker fails TF-2 and names the file as changed outside Terraform, and apply puts the file back exactly. |
 | Image check | `-var image=desk-queue:latest` is refused with the validation message. |
 | Destroy | `plan -destroy` fails TF-2 only, and so does the committed destroy fixture. |
-| Seeded | The seeded stack fails the same seven rules as its committed fixture. |
+| Built-in | The built-in stack fails the same seven rules as its committed fixture. |
 
 ## Exit codes
 

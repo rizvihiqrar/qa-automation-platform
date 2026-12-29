@@ -1,6 +1,6 @@
 # Security policy
 
-This repository is a personal practice project. Its APIs hold invented data and none of them is run as a service for anyone. It is still public code, and a real weakness in it is worth hearing about.
+This repository is a personal practice project. Its APIs hold mock data and none of them is run as a service for anyone. It is still public code, and a real weakness in it is worth hearing about.
 
 ## What is covered
 

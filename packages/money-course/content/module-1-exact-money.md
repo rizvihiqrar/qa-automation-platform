@@ -31,7 +31,7 @@ curl -s -X POST localhost:4100/accounts/1/deposits -H 'Content-Type: application
 curl -s -X POST localhost:4100/accounts/1/deposits -H 'Content-Type: application/json' -d '{"amount":"1.005","currency":"CAD"}'
 ```
 
-You should see `201`, then `400 invalid_amount`, then `400 invalid_amount`. If the third were accepted, a half cent would have been rounded, or invented.
+You should see `201`, then `400 invalid_amount`, then `400 invalid_amount`. If the third were accepted, a half cent would have been rounded, or mock.
 
 ## Lab 2 (O2): one deposit per currency
 

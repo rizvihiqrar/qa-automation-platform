@@ -1,8 +1,8 @@
-# Strategic account review: invented customers
+# Strategic account review: mock customers
 
 [← Back to Program management](../README.md) · Drafted with Claude, an AI assistant, and reviewed by Iqrar Rizvi.
 
-**At a glance:** A monthly review of three numbers gives notice of some escalations, not all. Accounts and figures are invented. **3 of 5 escalations had an earlier warning.**
+**At a glance:** A monthly review of three numbers gives notice of some escalations, not all. Accounts and figures are mock. **3 of 5 escalations had an earlier warning.**
 
 <details>
 <summary>About this page</summary>
@@ -11,7 +11,7 @@ A written review for one customer account, filled in each month: how usage is mo
 
 **Overview:** An escalation is a customer saying something is wrong loudly enough that managers get involved. This page asks whether a monthly look at three numbers would have given notice, and shows where it would not.
 
-Every account and number is invented. Claude, an AI assistant, wrote the histories, the rules and the page, and Iqrar Rizvi has reviewed them. No real customer or account review is behind it.
+Every account and number is mock. Claude, an AI assistant, wrote the histories, the rules and the page, and Iqrar Rizvi has reviewed them. No real customer or account review is behind it.
 
 </details>
 

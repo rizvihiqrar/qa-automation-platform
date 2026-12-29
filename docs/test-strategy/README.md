@@ -146,7 +146,7 @@ It **can merge** when:
 
 ## Test data and environments
 
-Each designed test signs up its own user and creates its own products, with unique emails and a unique category where it counts items. The one shared account is the admin, which the test server is seeded with (`ADMIN_EMAIL`, `ADMIN_PASSWORD` in `playwright.config.ts`) and which global setup signs in once, so parallel sign-ins can't trip the sign-in limit. Nothing depends on another test having run, so the 165 tests run in parallel (about 6 seconds locally). CI runs them on Ubuntu with Node 24 against a fresh in-memory server.
+Each designed test signs up its own user and creates its own products, with unique emails and a unique category where it counts items. The one shared account is the admin, which the test server is set up with (`ADMIN_EMAIL`, `ADMIN_PASSWORD` in `playwright.config.ts`) and which global setup signs in once, so parallel sign-ins can't trip the sign-in limit. Nothing depends on another test having run, so the 165 tests run in parallel (about 6 seconds locally). CI runs them on Ubuntu with Node 24 against a fresh in-memory server.
 
 ## Results
 
@@ -203,6 +203,6 @@ Testing who may do what found 8 defects, all fixed. The access-control matrix fo
 | The role copied from the request body | TC-AC-21, 22 |
 | No algorithm list on `jwt.verify` | Nothing fails: the library already refuses `alg: none` when given a secret, so TC-AC-20 guards against a library change, not this line |
 
-Running all the Day 36 cases against the code before the fixes (seeded with an admin so they can run): 51 of the 161 tests fail and 1 is skipped after a failure in its serial group. That count is inflated: 29 state-transition cases fail there only because the old code wouldn't let the admin move a customer's order, which is why each fix was checked on its own as above.
+Running all the Day 36 cases against the code before the fixes (set up with an admin so they can run): 51 of the 161 tests fail and 1 is skipped after a failure in its serial group. That count is inflated: 29 state-transition cases fail there only because the old code wouldn't let the admin move a customer's order, which is why each fix was checked on its own as above.
 
 **The scan found a gap in itself.** On its first run, ZAP reached only 5 of the 13 operations with a real request. The OpenAPI spec described responses but not request bodies or path parameters, so ZAP sent empty bodies and requested `/products/{id}` with the braces in the URL; those 8 operations only ever answered 400 or 404. The spec now has both, with examples, and the drift checker had to learn that a path's `parameters` entry isn't an operation (it reported "PARAMETERS /products/{id}" as never called).

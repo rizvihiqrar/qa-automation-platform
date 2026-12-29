@@ -17,7 +17,7 @@
 
 | File | What it holds |
 |---|---|
-| `examples/source.md` | The only text the assistant may use. Made-up Tasklane help text, one fact per sentence. |
+| `examples/source.md` | The only text the assistant may use. Mock Tasklane help text, one fact per sentence. |
 | `examples/questions.json` | The fixed question set: 12 questions, 10 with an `expect` list and 2 marked `unanswerable`. |
 | `examples/runs/<profile>.json` | A recorded run: the model name and, for each question, the answer, `latency_ms`, `tokens_in` and `tokens_out`. |
 | `examples/budget.json` | The limits and the price per 1,000 tokens. |
@@ -43,7 +43,7 @@ Two separate checks, both plain rules. The same text always gives the same resul
 
 Content words are the words left after dropping common words such as `the`, `can` and `how`, with one ending removed so `locked`, `locks` and `lock` match. Half is the constant `MIN_BACKED` in `src/judge.ts`.
 
-The verdict on a row is one of **correct**, **wrong** (an expected phrase is missing), **unsupported** (right but with a made-up extra) or **wrong and unsupported**. The page shows a tick or a cross and the word, so the verdict never relies on colour.
+The verdict on a row is one of **correct**, **wrong** (an expected phrase is missing), **unsupported** (right but with a mock extra) or **wrong and unsupported**. The page shows a tick or a cross and the word, so the verdict never relies on colour.
 
 What it cannot see: a wrong fact built only from words the source contains. The test `a swapped pair of numbers that are both in the source` documents it.
 
@@ -109,7 +109,7 @@ The step fails the job on exit 1, and `if: always()` keeps the report when it do
 - **Recorded runs.** Reading a file makes the report repeatable, and lets a real model's output be dropped in without changing any code.
 - **Whole numbers for money.** Microdollars are integers, so adding 12 costs never gives 0.30000000000000004.
 - **A typo must not pass.** Unknown budget names and mismatched runs are errors, because a limit that is silently ignored looks exactly like a pass.
-- **Not a prompt gate.** [ai-eval-gate](../ai-eval-gate/README.md) blocks a prompt change that makes answers worse across many recorded runs. This package reports one run, and adds the made-up-statement flag and the cost and speed limits.
+- **Not a prompt gate.** [ai-eval-gate](../ai-eval-gate/README.md) blocks a prompt change that makes answers worse across many recorded runs. This package reports one run, and adds the unsupported-statement flag and the cost and speed limits.
 
 ## FAQ
 

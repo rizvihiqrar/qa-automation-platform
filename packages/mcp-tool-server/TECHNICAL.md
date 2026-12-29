@@ -17,7 +17,7 @@
 | `src/stdio.ts` | The real process: reads lines from standard input, writes replies to standard output |
 | `src/cli.ts` | The scripted `demo` session and the call-log page |
 | `data/files/` | The two note files the tool may read |
-| `data/orders.json` | Four made-up orders |
+| `data/orders.json` | Four mock orders |
 | `data/secret.txt` | A file outside the notes folder that must never be readable |
 
 ## Messages

@@ -4,13 +4,13 @@
 
 A pack of small shell scripts that check four things on a practice Linux VM: disk, logs, services and permissions. Each of the 13 checks prints one `PASS` or `FAIL` line with the number it saw and the limit, and the exit code says whether everything passed. The VM is a folder of plain text files (a snapshot of `df`, `ls -l`, `systemctl` and `find` output), so the drill runs the same on any computer, and a snapshot of a real VM can be dropped in the same way. It is for support engineers, junior operations staff and anyone who has to answer "is this server healthy?" from a terminal.
 
-**In plain English:** a server can look fine and still be about to fall over: a disk nearly full, a service that quietly stopped, a password file anyone can read. These scripts are the checklist a careful person would walk through, written down so it runs the same way every time. Two practice machines come with it: a healthy one, and one with eight problems seeded on purpose for you to find.
+**In plain English:** a server can look fine and still be about to fall over: a disk nearly full, a service that quietly stopped, a password file anyone can read. These scripts are the checklist a careful person would walk through, written down so it runs the same way every time. Two practice machines come with it: a healthy one, and one with eight built-in problems on purpose for you to find.
 
 **[Technical guide →](TECHNICAL.md)**
 
-[![Console output of the drill: the healthy VM passes 13 of 13 checks, the seeded VM fails 8](docs/console.svg)](docs/console.svg)
+[![Console output of the drill: the healthy VM passes 13 of 13 checks, the faulty VM fails 8](docs/console.svg)](docs/console.svg)
 
-*The drill on both practice VMs. The 8 failures on the second are seeded on purpose, in `snapshots/seeded`; the tests check that exactly those 8 checks fail.*
+*The drill on both practice VMs. The 8 failures on the second are built in on purpose, in `snapshots/seeded`; the tests check that exactly those 8 checks fail.*
 
 ## Installation
 
@@ -79,7 +79,7 @@ A snapshot is a folder of six small text files that any Linux machine can make w
 
 - 146 tests, run in a clean shell for every snapshot they build.
 - Every check has a pass case and a fail case right on its limit (89% and 90%, 50 MB and one byte over, 24 hours and 24 hours 1 minute, mode 640 and 641).
-- The seeded VM fails exactly the 8 seeded checks, and nothing else.
+- The faulty VM fails exactly the 8 built-in checks, and nothing else.
 
 ## Development
 

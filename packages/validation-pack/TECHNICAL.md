@@ -9,7 +9,7 @@
 - [The approvals gateway](#the-approvals-gateway)
 - [The audit trail](#the-audit-trail)
 - [The summary report](#the-summary-report)
-- [Seeded faults](#seeded-faults)
+- [Built-in faults](#built-in-faults)
 - [Command line](#command-line)
 - [CI integration](#ci-integration)
 - [FAQ](#faq)
@@ -97,11 +97,11 @@ A copy cut short at the end shows no finding on its own, because every remaining
 
 ## The summary report
 
-`summary.md` and `summary.html` hold the conclusion, what was tested (system, version, interface, run time, Node version, seeded fault), the traceability table, every script with every step's expected and actual result, the deviations, and a sign-off block for a person. The HTML says the verdict in words and with a mark as well as colour, in a status region, and escapes everything. It is marked AI-drafted. The run time comes from a counter that starts at 2026-12-28 09:00:00 and moves one second per reading, so the same run writes the same files.
+`summary.md` and `summary.html` hold the conclusion, what was tested (system, version, interface, run time, Node version, built-in fault), the traceability table, every script with every step's expected and actual result, the deviations, and a sign-off block for a person. The HTML says the verdict in words and with a mark as well as colour, in a status region, and escapes everything. It is marked AI-drafted. The run time comes from a counter that starts at 2026-12-28 09:00:00 and moves one second per reading, so the same run writes the same files.
 
 Files written to `--out`: `execution.json`, `trace.json`, `summary.md`, `summary.html` and `audit-trail.jsonl`.
 
-## Seeded faults
+## Built-in faults
 
 `--defect <name>` switches on one fault in the gateway, to show the scripts catch it.
 
@@ -127,7 +127,7 @@ node src/cli.ts verify-trail --file <audit-trail.jsonl> [--head <hash>]
 | 1 | not qualified, or gaps, or findings in the trail |
 | 2 | bad input: a missing or unknown option, an unreadable or invalid file, an API that cannot be reached |
 
-With `--api`, the account must already be an administrator on that API. With `--start-api` the package starts `../qa-practice-api` with a made-up administrator, a made-up secret and a free port, and stops it afterwards.
+With `--api`, the account must already be an administrator on that API. With `--start-api` the package starts `../qa-practice-api` with a mock administrator, a mock secret and a free port, and stops it afterwards.
 
 ## CI integration
 
@@ -141,7 +141,7 @@ See [ci.yml](../../.github/workflows/ci.yml). To gate a release on a qualificati
 
 ## FAQ
 
-**Is this a compliant system?** No. It shows how the pieces fit together on a made-up system. Compliance needs real procedures, a quality reviewer and signatures from people.
+**Is this a compliant system?** No. It shows how the pieces fit together on a mock system. Compliance needs real procedures, a quality reviewer and signatures from people.
 
 **Why is the audit trail in a gateway and not in the API?** The practice API has none, and changing it would change what other packages test. The gateway puts the trail and the signature in front of it, and the API's own rules still apply through the signer's token.
 
@@ -161,4 +161,4 @@ See [ci.yml](../../.github/workflows/ci.yml). To gate a release on a qualificati
 
 ## Tests
 
-66 tests. They cover the audit chain (every kind of change, including an edit with a recalculated hash), the gateway against a small fake API (each refusal, the relays, simultaneous approvals, each seeded fault), the matrix and every kind of gap, the summary in Markdown and HTML (escaping, verdict wording), strict reading of every input and the command line exit codes. Nine real runs start the practice API at the same time: seven through the code (one clean, one repeat to check the evidence is identical, one with a script removed, four with a seeded fault) and two through the command line. Each rule was also broken once on purpose and a named test failed; the list is in the pull request.
+66 tests. They cover the audit chain (every kind of change, including an edit with a recalculated hash), the gateway against a small fake API (each refusal, the relays, simultaneous approvals, each built-in fault), the matrix and every kind of gap, the summary in Markdown and HTML (escaping, verdict wording), strict reading of every input and the command line exit codes. Nine real runs start the practice API at the same time: seven through the code (one clean, one repeat to check the evidence is identical, one with a script removed, four with a built-in fault) and two through the command line. Each rule was also broken once on purpose and a named test failed; the list is in the pull request.

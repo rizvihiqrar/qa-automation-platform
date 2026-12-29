@@ -8,9 +8,9 @@ Checks each stage of a progressive rollout (5%, 25%, 50%, 100% of the traffic) a
 
 **[Technical guide →](TECHNICAL.md)**
 
-[![Console output of the demo: a list of the 6 seeded scenarios with their outcomes, then the stage table of the error spike that rolls back at 25%](docs/console.svg)](docs/console.svg)
+[![Console output of the demo: a list of the 6 built-in scenarios with their outcomes, then the stage table of the error spike that rolls back at 25%](docs/console.svg)](docs/console.svg)
 
-*The demo on a made-up service, Lantern Freight Tracking API, release 2.8.0. The 6 scenarios are seeded on purpose in `examples/seeded-scenarios.json`; the engine gives the expected answer for every one.*
+*The demo on a mock service, Lantern Freight Tracking API, release 2.8.0. The 6 scenarios are built in on purpose in `examples/seeded-scenarios.json`; the engine gives the expected answer for every one.*
 
 ## Installation
 
@@ -35,7 +35,7 @@ List the stages and their gates, then give the numbers seen at each stage.
 
 ```bash
 npm run check -- --config rollout.json --observations observations.csv
-npm run check -- --scenario error-spike-at-25     # a seeded scenario (exits 1 on purpose)
+npm run check -- --scenario error-spike-at-25     # a built-in scenario (exits 1 on purpose)
 npm run demo                                      # all 6 scenarios (exits 1 on purpose)
 ```
 
@@ -48,11 +48,11 @@ npm run demo                                      # all 6 scenarios (exits 1 on 
 - A rollback records the stage, the gate, what was seen against the limit, and that traffic on the new version is back to 0%.
 - A rollback is final: later stages are not reached, and clean numbers for them are ignored and counted.
 - Stages must go up in order and end at 100%. A stage cannot be skipped.
-- Reads the numbers from a JSON or CSV file, one row per stage, or makes them with a seeded simulator.
+- Reads the numbers from a JSON or CSV file, one row per stage, or makes them with a built-in simulator.
 - Console table, or `--json` for another tool.
 - Exit code 0 when the rollout completed, 1 when it was rolled back or is on hold, 2 when the input is bad.
 - Works as a library too: `evaluateStage` is a pure function and `RolloutState` refuses any stage after a rollback.
-- 494 tests, including a test that the engine gives the expected answer for each of the 6 seeded scenarios.
+- 494 tests, including a test that the engine gives the expected answer for each of the 6 built-in scenarios.
 
 ## Features
 
@@ -91,7 +91,7 @@ After a rollback the later stages are not reached. If their numbers look clean, 
 
 Each stage can change any of them under `gates`, and `null` switches a default off for that stage. The full list is in the [technical guide](TECHNICAL.md#config-file-reference).
 
-### Practise With Seeded Scenarios
+### Practise With Built-in Scenarios
 
 | Scenario | What it shows | Result |
 |---|---|---|
@@ -107,7 +107,7 @@ Each stage can change any of them under `gates`, and `null` switches a default o
 | Proof | Number |
 |---|---|
 | Tests | 494, run three times in a row with no failure |
-| Seeded scenarios | 6, each checked against the engine by a test |
+| Built-in scenarios | 6, each checked against the engine by a test |
 | Boundary tests | 70, one at the limit and one over for 35 combinations of requests and limit |
 | Deliberate breaks | 21 fixed bugs put back, each failing 1 to 59 tests |
 

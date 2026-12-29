@@ -4,7 +4,7 @@
 
 A small tool server that an AI assistant can call: it reads a note file, looks up orders and gives an order's status. Every call has its inputs checked, every call is logged, and every result says plainly whether it worked.
 
-**Overview:** an assistant that can use tools needs a server that tells it what tools exist and answers its calls. This one speaks JSON-RPC 2.0 over standard input and output, one message per line, which is the style the Model Context Protocol (MCP) uses for local servers. It is a **minimal subset** written for learning and testing, not the full protocol: it has `initialize`, `ping`, `tools/list` and `tools/call`, and no resources, prompts or streaming. The tests start the real server as a separate process and talk to it the way a client would. The shop, the notes and the orders are made up, and nothing leaves the computer.
+**Overview:** an assistant that can use tools needs a server that tells it what tools exist and answers its calls. This one speaks JSON-RPC 2.0 over standard input and output, one message per line, which is the style the Model Context Protocol (MCP) uses for local servers. It is a **minimal subset** written for learning and testing, not the full protocol: it has `initialize`, `ping`, `tools/list` and `tools/call`, and no resources, prompts or streaming. The tests start the real server as a separate process and talk to it the way a client would. The shop, the notes and the orders are mock, and nothing leaves the computer.
 
 **[Technical guide →](TECHNICAL.md)**
 
@@ -52,7 +52,7 @@ npm run serve                 # the real server: type one JSON message per line
 - There is no write tool on purpose. A tool that changes things needs an approval step; see [agent-limits-check](../agent-limits-check) for that rule.
 - The schema checker covers flat inputs only: no nested objects or lists.
 - The call log is in memory for one connection. A real server would store it.
-- The shop, files and orders are invented.
+- The shop, files and orders are mock.
 
 ## Development
 
