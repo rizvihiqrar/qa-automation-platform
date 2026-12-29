@@ -1,0 +1,35 @@
+groups:
+  - name: desk-queue
+    rules:
+      # The service stopped answering the scrape.
+      - alert: DeskQueueDown
+        expr: up{job="desk-queue"} == 0
+        for: 15s
+        labels:
+          severity: page
+        annotations:
+          summary: Desk Queue is not answering scrapes
+          runbook: Check the container with docker ps, then its logs, then restart it.
+
+      # More than one request in twenty fails with a 5xx over the last minute.
+      - alert: DeskQueueHighErrorRate
+        expr: |
+          sum(rate(deskqueue_http_requests_total{status=~"5.."}[1m]))
+            / sum(rate(deskqueue_http_requests_total[1m])) > 0.05
+        for: 15s
+        labels:
+          severity: page
+        annotations:
+          summary: More than 5 percent of Desk Queue requests are failing
+          runbook: Look at the 5xx panel, then the logs for the first error, then roll back the last release.
+
+      # The slowest 5 percent of requests take over half a second.
+      - alert: DeskQueueSlowResponses
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(deskqueue_http_request_duration_seconds_bucket[1m]))) > 0.5
+        for: 15s
+        labels:
+          severity: ticket
+        annotations:
+          summary: The slowest 5 percent of Desk Queue requests take over half a second
+          runbook: Check the latency panel, then CPU and memory, then recent changes.

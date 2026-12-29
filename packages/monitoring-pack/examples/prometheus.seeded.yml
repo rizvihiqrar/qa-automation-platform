@@ -1,0 +1,5 @@
+scrape_configs:
+  - job_name: desk
+    metrics_path: /prom
+    static_configs:
+      - targets: ["desk-queue:9100"]

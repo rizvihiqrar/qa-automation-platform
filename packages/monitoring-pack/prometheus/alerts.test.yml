@@ -1,0 +1,72 @@
+# promtool test rules: each case feeds made-up numbers and says which alerts must be firing, and which must not.
+rule_files:
+  - alerts.yml
+evaluation_interval: 5s
+tests:
+  - interval: 5s
+    input_series:
+      - series: 'up{job="desk-queue"}'
+        values: "1 1 1 0 0 0 0 0 0"
+    alert_rule_test:
+      - eval_time: 10s
+        alertname: DeskQueueDown
+        exp_alerts: []
+      - eval_time: 40s
+        alertname: DeskQueueDown
+        exp_alerts:
+          - exp_labels: { severity: page, job: desk-queue }
+            exp_annotations:
+              summary: Desk Queue is not answering scrapes
+              runbook: Check the container with docker ps, then its logs, then restart it.
+  - interval: 5s
+    input_series:
+      - series: 'deskqueue_http_requests_total{route="/tickets",status="200"}'
+        values: "0+10x30"
+      - series: 'deskqueue_http_requests_total{route="/tickets",status="500"}'
+        values: "0+2x30"
+    alert_rule_test:
+      - eval_time: 120s
+        alertname: DeskQueueHighErrorRate
+        exp_alerts:
+          - exp_labels: { severity: page }
+            exp_annotations:
+              summary: More than 5 percent of Desk Queue requests are failing
+              runbook: Look at the 5xx panel, then the logs for the first error, then roll back the last release.
+  - interval: 5s
+    input_series:
+      - series: 'deskqueue_http_requests_total{route="/tickets",status="200"}'
+        values: "0+10x30"
+      - series: 'deskqueue_http_requests_total{route="/tickets",status="500"}'
+        values: "0+0x30"
+    alert_rule_test:
+      - eval_time: 120s
+        alertname: DeskQueueHighErrorRate
+        exp_alerts: []
+  - interval: 5s
+    input_series:
+      - series: 'deskqueue_http_request_duration_seconds_bucket{route="/tickets",le="0.5"}'
+        values: "0+5x30"
+      - series: 'deskqueue_http_request_duration_seconds_bucket{route="/tickets",le="1"}'
+        values: "0+10x30"
+      - series: 'deskqueue_http_request_duration_seconds_bucket{route="/tickets",le="+Inf"}'
+        values: "0+10x30"
+    alert_rule_test:
+      - eval_time: 120s
+        alertname: DeskQueueSlowResponses
+        exp_alerts:
+          - exp_labels: { severity: ticket }
+            exp_annotations:
+              summary: The slowest 5 percent of Desk Queue requests take over half a second
+              runbook: Check the latency panel, then CPU and memory, then recent changes.
+  - interval: 5s
+    input_series:
+      - series: 'deskqueue_http_request_duration_seconds_bucket{route="/tickets",le="0.5"}'
+        values: "0+10x30"
+      - series: 'deskqueue_http_request_duration_seconds_bucket{route="/tickets",le="1"}'
+        values: "0+10x30"
+      - series: 'deskqueue_http_request_duration_seconds_bucket{route="/tickets",le="+Inf"}'
+        values: "0+10x30"
+    alert_rule_test:
+      - eval_time: 120s
+        alertname: DeskQueueSlowResponses
+        exp_alerts: []

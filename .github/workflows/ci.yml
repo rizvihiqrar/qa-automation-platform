@@ -162,6 +162,8 @@ jobs:
           - { package: kubernetes-starter, browsers: false, kind: true, command: npm test }
           # Terraform stack: the Desk Queue practice stack as code with no cloud account, eight rules that read its plan, and tests that run real plan, apply, drift and destroy (Terraform is installed by the job; a missing Terraform fails the run)
           - { package: terraform-stack, browsers: false, terraform: true, command: npm test }
+          # Monitoring pack: Prometheus and Grafana for the Desk Queue service, seven rules that read the alerts and dashboard against the metrics it really exports, and tests that run the real stack and fire the alerts (Docker is on the runner; a missing Docker fails the run)
+          - { package: monitoring-pack, browsers: false, command: npm test }
           - { package: schema-docs,              browsers: false, command: npm test }
           # Evidence pack: numbered step screenshots, one self-contained report and a results file the Release Gate reads, in Chromium and Firefox
           - { package: evidence-pack,            browsers: true,  browserList: chromium firefox, command: npm test }

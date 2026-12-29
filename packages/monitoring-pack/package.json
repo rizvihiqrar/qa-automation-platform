@@ -1,0 +1,26 @@
+{
+  "name": "monitoring-pack",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Prometheus and Grafana for the Desk Queue service: three alert rules, a dashboard, seven checks that read them against the metrics the service really exports, and tests that run the real stack",
+  "bin": {
+    "monitor-check": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=600000 \"test/*.test.ts\"",
+    "check": "node src/cli.ts",
+    "start": "node app/server.mjs",
+    "demo": "node src/demo.ts",
+    "docs": "node src/render-docs.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "yaml": "2.8.3"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}
