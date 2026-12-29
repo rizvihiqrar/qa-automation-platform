@@ -153,3 +153,30 @@ test('seeded fault weak-chain: lines are written but the chain check fails', asy
   assert.ok(verifyTrail(s.gw.trail()).some((f) => f.kind === 'link-broken'));
 
 });
+
+test('two approvals on the same order at once are logged one after the other, each with the true old status', async () => {
+  const s = await setup();
+  const rs = await Promise.all([s.approve(), s.approve()]);
+  assert.deepEqual(rs.map((r) => r.status).sort(), [200, 409]);
+  const t = s.gw.trail();
+  assert.deepEqual(t.map((e) => [e.from, e.outcome]).sort(), [['pending', 'done'], ['processing', 'refused']]);
+});
+
+test('a body that is too big is refused, and a long reason is cut before it is stored', async () => {
+  const s = await setup();
+  const big = await call(s.gw.url, 'POST', '/approvals', { order_id: '1', status: 'processing', email: 'boss@x.test', password: 'boss-pw', reason: 'x'.repeat(40000), meaning: 'approved' });
+  assert.equal(big.status, 400);
+  assert.equal(s.gw.trail().length, 0);
+  const r = await s.approve({ reason: 'y'.repeat(3000) });
+  assert.equal(r.status, 200);
+  assert.equal(s.gw.trail()[0]!.reason.length, 500);
+});
+
+test('if the audit line cannot be written, the reply says the change was made but not recorded', async () => {
+  const s = await setup();
+  fs.rmSync(s.file); fs.mkdirSync(s.file); // the trail file can no longer be read or written
+  const r = await s.approve();
+  assert.equal(r.status, 500);
+  assert.equal(r.body.code, 'change-not-recorded');
+  assert.equal(s.api.orders.get('1')!.status, 'processing');
+});

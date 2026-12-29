@@ -48,10 +48,11 @@ async function startApi(admin: { email: string; password: string }): Promise<{ u
   });
   const url = `http://127.0.0.1:${port}`;
   const stop = () => { child.kill(); };
-  let exited = false;
+  let exited = false; let spawnError = '';
   child.once('exit', () => { exited = true; });
+  child.once('error', (e) => { exited = true; spawnError = e.message; });
   for (let i = 0; i < 150; i += 1) {
-    if (exited) throw new InputError('The practice API stopped before it was ready. Run npm ci in packages/qa-practice-api.');
+    if (exited) throw new InputError(spawnError ? `The practice API could not be started: ${spawnError}` : 'The practice API stopped before it was ready. Run npm ci in packages/qa-practice-api.');
     try { if ((await call(url, 'GET', '/health')).status === 200) return { url, stop }; } catch { /* not listening yet */ }
     await new Promise((r) => setTimeout(r, 200));
   }
@@ -74,12 +75,13 @@ export async function qualify(opts: QualifyOptions): Promise<Qualification> {
     try { login = await call(api.url, 'POST', '/auth/login', admin); } catch { throw new InputError(`Could not reach the API at ${api.url}`); }
     if (login.status !== 200) throw new InputError(`Could not sign in to the API as the qualification administrator (status ${login.status})`);
     const adminToken: string = login.body.token;
+    const adminName: string = login.body.user?.name ?? '';
     const trailFile = path.join(opts.outDir, 'audit-trail.jsonl');
     gateway = await startGateway({ apiUrl: api.url, trailFile, now, defect: opts.defect, weakToken: adminToken });
 
     let n = 0;
     const ctx: Ctx = {
-      api: api.url, gateway: gateway.url, admin, adminToken, memo: {},
+      api: api.url, gateway: gateway.url, admin, adminToken, adminName, memo: {},
       customer: async (label) => {
         n += 1;
         const email = `${label}-${n}@harbourline.test`; const password = `Customer-${n}-Pack!`;
@@ -109,10 +111,13 @@ export async function qualify(opts: QualifyOptions): Promise<Qualification> {
       const steps = [];
       for (const [i, step] of s.steps.entries()) {
         let ok = false; let actual: string;
-        try { ({ ok, actual } = await step.run(ctx)); } catch (e) { actual = `error: ${(e as Error).message}`; }
+        try { ({ ok, actual } = await step.run(ctx)); } catch (e) {
+          // A step that needs what an earlier step set up cannot run if that step failed: say so, not a bare TypeError.
+          actual = steps.some((x) => !x.ok) ? `blocked: an earlier step in ${s.id} did not pass (${(e as Error).message})` : `error: ${(e as Error).message}`;
+        }
         steps.push({ n: i + 1, text: step.text, expected: step.expected, actual, ok, negative: step.negative === true });
       }
-      records.push({ id: s.id, phase: s.phase, title: s.title, requirements: s.requirements, ok: steps.every((x) => x.ok), steps });
+      records.push({ id: s.id, phase: s.phase, title: s.title, requirements: s.requirements, ok: steps.length > 0 && steps.every((x) => x.ok), steps });
     }
     const execution: Execution = { system: opts.requirements.system, version: opts.requirements.version, started_at, finished_at: now(), defect: opts.defect ?? null, node: process.version, api: opts.startApi ? 'the practice API, started for this run' : api.url, scripts: records };
     const rows = buildMatrix(opts.requirements, scripts, execution);

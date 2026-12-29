@@ -190,7 +190,7 @@ One sentence per package, with its check count. A longer description, where ther
 | [schema-docs](packages/schema-docs) | Read-only SQLite catalogue to a Markdown and HTML data dictionary, with masked sample rows, a docs-up-to-date check and a 7-rule schema lint | 716 |
 | [evidence-pack](packages/evidence-pack) | Scripted checks with a numbered screenshot per step, one self-contained HTML report, a Playwright-style results file the Release Gate reads, and a SHA-256 manifest that shows later edits | 25 |
 | [llm-run-report](packages/llm-run-report) | One readable report for a recorded LLM run: each answer checked against its expected phrases and the source text (a made-up number, name or unsupported claim is flagged), plus latency and token cost per question; exits 1 when a set limit is passed | 60 |
-| [validation-pack](packages/validation-pack) | A computer system validation pack on the practice API: numbered requirements, installation, operation and performance scripts, a traceability matrix, an approvals gateway with a hash-chained audit trail and signature checks, and a summary that says Qualified or Not qualified | 60 |
+| [validation-pack](packages/validation-pack) | A computer system validation pack on the practice API: numbered requirements, installation, operation and performance scripts, a traceability matrix, an approvals gateway with a hash-chained audit trail and signature checks, and a summary that says Qualified or Not qualified | 66 |
 | [enablement-trackers](packages/enablement-trackers) | Three small trackers on plain files: onboarding paths with a skills matrix, a month-end close with business-day maths and a critical path, and an eight-question health check | 625 |
 | [ap-controls](packages/ap-controls) | Two read-only accounts payable checks on CSV files: a three-way match of order, receipt and invoice lines with tolerances, and a vendor compliance gate that holds payments | 577 |
 | [rollout-gate](packages/rollout-gate) | Quality-gated progressive rollout checker: per-stage gates decide continue, hold or roll back, and a rollback is final | 494 |
@@ -210,7 +210,7 @@ One sentence per package, with its check count. A longer description, where ther
 | [matrix-build-demo](packages/matrix-build-demo) | Runs the same tests across several Node versions and operating systems | 99 |
 | [money-course](packages/money-course) | A short course on testing money: 6 objectives, quizzes and 6 seeded bugs. | 30 |
 
-50 packages, about 7,080 automated tests and checks in total. Live CI health: **[CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/)**. Latest test reports: **[reports](https://rizvihiqrar.github.io/qa-automation-platform/reports/)**. Requirement by requirement: **[traceability matrix](https://rizvihiqrar.github.io/qa-automation-platform/reports/traceability/)**. AI test by AI test: **[Langfuse traces](https://rizvihiqrar.github.io/qa-automation-platform/reports/langfuse-traces/)**.
+50 packages, about 7,090 automated tests and checks in total. Live CI health: **[CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/)**. Latest test reports: **[reports](https://rizvihiqrar.github.io/qa-automation-platform/reports/)**. Requirement by requirement: **[traceability matrix](https://rizvihiqrar.github.io/qa-automation-platform/reports/traceability/)**. AI test by AI test: **[Langfuse traces](https://rizvihiqrar.github.io/qa-automation-platform/reports/langfuse-traces/)**.
 
 ## Running locally
 

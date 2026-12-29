@@ -92,3 +92,9 @@ test('lines round-trip, and a line that is not JSON is an error with its line nu
   assert.equal(toLines([]), '');
   assert.throws(() => parseTrail(`${toLines(t.slice(0, 1))}{broken\n`), /line 2 of the trail is not valid JSON/);
 });
+
+test('a bad line is one finding, and the line after it is not blamed for it', () => {
+  const t = build(3);
+  const cut = t.map((e, i) => (i === 1 ? ({ ...e, reason: undefined } as unknown as Entry) : e));
+  assert.deepEqual(kinds(cut), ['shape']);
+});

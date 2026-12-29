@@ -44,7 +44,7 @@ export function verifyTrail(trail: readonly Entry[], expectHead?: string): Findi
   let prev = GENESIS;
   let lastAt = '';
   trail.forEach((e, i) => {
-    if (KEYS.some((k) => e?.[k] === undefined) || typeof e.seq !== 'number') { out.push({ seq: i + 1, kind: 'shape', message: `line ${i + 1} is missing a field` }); return; }
+    if (KEYS.some((k) => e?.[k] === undefined) || typeof e.seq !== 'number') { out.push({ seq: i + 1, kind: 'shape', message: `line ${i + 1} is missing a field` }); if (typeof e?.hash === 'string') prev = e.hash; return; }
     if (e.seq !== i + 1) out.push({ seq: e.seq, kind: 'sequence', message: `line ${i + 1} is numbered ${e.seq}` });
     if (hashEntry(e) !== e.hash) out.push({ seq: e.seq, kind: 'edited', message: `entry ${e.seq} does not match its hash` });
     if (e.prev !== prev) out.push({ seq: e.seq, kind: 'link-broken', message: `entry ${e.seq} does not follow the entry before it` });

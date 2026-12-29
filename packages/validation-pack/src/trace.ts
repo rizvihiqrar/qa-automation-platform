@@ -7,7 +7,7 @@ export type RequirementsDoc = { system: string; version: string; requirements: R
 export type StepRecord = { n: number; text: string; expected: string; actual: string; ok: boolean; negative: boolean };
 export type ScriptRecord = { id: string; phase: string; title: string; requirements: string[]; ok: boolean; steps: StepRecord[] };
 export type Execution = { system: string; version: string; started_at: string; finished_at: string; defect: string | null; node: string; api: string; scripts: ScriptRecord[] };
-export type Finding = { kind: 'no-script' | 'unknown-requirement' | 'high-risk-thin' | 'duplicate-script' | 'failed' | 'not-run'; id: string; message: string };
+export type Finding = { kind: 'no-script' | 'unknown-requirement' | 'high-risk-thin' | 'duplicate-script' | 'empty-script' | 'failed' | 'not-run'; id: string; message: string };
 export type Result = 'pass' | 'fail' | 'not run' | 'not tested';
 export type Row = { id: string; text: string; risk: Risk; scripts: string[]; steps: number; negatives: number; result: Result };
 
@@ -37,6 +37,7 @@ export function staticFindings(doc: RequirementsDoc, scripts: readonly Script[])
   for (const s of scripts) {
     if (seen.has(s.id)) out.push({ kind: 'duplicate-script', id: s.id, message: `script ${s.id} appears twice` });
     seen.add(s.id);
+    if (!s.steps.length) out.push({ kind: 'empty-script', id: s.id, message: `script ${s.id} has no steps, so it proves nothing` });
     for (const r of s.requirements) if (!ids.has(r)) out.push({ kind: 'unknown-requirement', id: s.id, message: `${s.id} cites ${r}, which is not a requirement` });
   }
   for (const r of doc.requirements) {

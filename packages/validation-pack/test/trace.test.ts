@@ -78,3 +78,8 @@ test('a requirements file is read strictly', () => {
   bad({ ...ok, requirements: [{ id: 'URS-01', text: 't', risk: 'severe' }] });
   bad({ ...ok, requirements: [ok.requirements[0], ok.requirements[0]] });
 });
+
+test('a script with no steps is a gap, because it would pass without proving anything', () => {
+  const d = doc([{ id: 'URS-01', text: 'x', risk: 'low' }]);
+  assert.deepEqual(kinds(d, [script('OQ-01', ['URS-01'], [])]), ['empty-script:OQ-01']);
+});

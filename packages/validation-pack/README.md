@@ -41,7 +41,7 @@ Open `output/qualification/summary.html` for the report a reviewer reads, or `su
 - Four seeded faults in the gateway, each caught by the scripts that should catch it and by no others.
 - The run is repeatable: the clock is a counter, so the same run writes the same evidence, byte for byte, apart from the Node version.
 - Exit code 0 when qualified, 1 when not, 2 for bad input. A requirements file with a bad id, a missing option or an unreachable API stops with 2.
-- Total tests: 60, including real runs that start the practice API (about 15 seconds, all at the same time).
+- Total tests: 66, including real runs that start the practice API (about 15 seconds, all at the same time).
 
 ## Results
 
@@ -67,7 +67,7 @@ Every row is checked by the tests, which start the practice API and run the whol
 ## Development
 
 ```bash
-npm test      # 60 tests; starts the practice API for the runs
+npm test      # 66 tests; starts the practice API for the runs
 node ../../node_modules/typescript/bin/tsc -p tsconfig.json    # type check (CI runs this for every package)
 ```
 

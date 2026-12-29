@@ -22,13 +22,15 @@ const plural = (n: number, one: string, many = `${one}s`): string => `${n} ${n =
 export function parseArgs(argv: string[], known: string[], flags: string[] = []): Map<string, string> {
   const got = new Map<string, string>();
   for (let i = 0; i < argv.length; i += 1) {
-    const name = argv[i] ?? '';
+    const eq = (argv[i] ?? '').startsWith('--') ? (argv[i] ?? '').indexOf('=') : -1;
+    const name = eq > 0 ? (argv[i] ?? '').slice(0, eq) : argv[i] ?? '';
     if (flags.includes(name)) { got.set(name, 'true'); continue; }
     if (!known.includes(name)) throw new InputError(`Unknown option ${name}. Use ${[...known, ...flags].join(', ')}.`);
-    const value = argv[i + 1];
-    if (value === undefined || value.startsWith('--')) throw new InputError(`${name} needs a value`);
+    // `--name=value` lets a value start with dashes (a password can).
+    const value = eq > 0 ? (argv[i] ?? '').slice(eq + 1) : argv[i + 1];
+    if (value === undefined || (eq < 0 && value.startsWith('--'))) throw new InputError(`${name} needs a value`);
     got.set(name, value);
-    i += 1;
+    if (eq < 0) i += 1;
   }
   return got;
 }

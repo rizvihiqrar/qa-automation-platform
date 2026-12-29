@@ -90,3 +90,9 @@ test('options come in pairs, flags stand alone, and an option name is looked up 
   assert.throws(() => parseArgs(['--constructor', 'x'], ['--out']), /Unknown option/);
   assert.throws(() => parseArgs(['--out', '--start-api'], ['--out'], ['--start-api']), /needs a value/);
 });
+
+test('--name=value lets a value start with dashes, such as a password', () => {
+  const got = parseArgs(['--admin-password=--odd-pass', '--out', 'x'], ['--admin-password', '--out']);
+  assert.equal(got.get('--admin-password'), '--odd-pass');
+  assert.equal(got.get('--out'), 'x');
+});

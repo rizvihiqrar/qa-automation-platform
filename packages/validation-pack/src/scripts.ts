@@ -23,6 +23,7 @@ export type Ctx = {
   trail: () => Promise<{ entries: Entry[]; head: string }>;
   stock: (productId: number) => Promise<number>;
   orderStatus: (orderId: string) => Promise<string>;
+  adminName: string;
   memo: Record<string, any>;
 };
 
@@ -236,7 +237,7 @@ export const SCRIPTS: Script[] = [
         const r = await c.approve(o.id, 'processing', { meaning: 'released', reason: 'Packed and checked' });
         const entries = (await c.trail()).entries; const e = entries[entries.length - 1]!;
         const s = r.body?.signature;
-        const ok = r.status === 200 && s?.printed_name === 'Admin' && typeof s.signed_at === 'string' && s.meaning === 'released' && e.meaning === 'released' && e.user === c.admin.email && r.body.entry.hash === e.hash && s.signed_at === e.at;
+        const ok = r.status === 200 && s?.printed_name === c.adminName && c.adminName !== '' && typeof s.signed_at === 'string' && s.meaning === 'released' && e.meaning === 'released' && e.user === c.admin.email && r.body.entry.hash === e.hash && s.signed_at === e.at;
         return yes(ok, `name ${s?.printed_name}, meaning ${s?.meaning}, same hash and time in reply and trail: ${r.body?.entry?.hash === e.hash && s?.signed_at === e.at}`);
       } },
     ],
