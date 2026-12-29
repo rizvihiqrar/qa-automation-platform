@@ -1,0 +1,25 @@
+import { spawnSync } from 'node:child_process';
+
+export interface Result {
+  code: number;
+  out: string;
+  err: string;
+}
+
+export function run(cmd: string, args: string[], timeoutMs = 240000, input?: string): Result {
+  const r = spawnSync(cmd, args, { encoding: 'utf8', timeout: timeoutMs, input });
+  return { code: r.status ?? 1, out: (r.stdout ?? '').trim(), err: ((r.stderr ?? '') + (r.error ? String(r.error) : '')).trim() };
+}
+
+function works(cmd: string, args: string[]): boolean {
+  const r = spawnSync(cmd, args, { encoding: 'utf8', timeout: 20000 });
+  return r.status === 0;
+}
+
+export const kubectlAvailable = (): boolean => works('kubectl', ['version', '--client']);
+export const dockerAvailable = (): boolean => works('docker', ['info', '--format', '{{.ServerVersion}}']);
+export const kindAvailable = (): boolean => works('kind', ['version']);
+
+export function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}

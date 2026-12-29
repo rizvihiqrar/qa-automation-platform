@@ -1,0 +1,36 @@
+# A deployment written in a hurry. It breaks ten of the eleven rules on purpose (K8-9 stays green).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: desk-queue
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: desk-queue
+  template:
+    metadata:
+      labels:
+        app: desk-queue
+    spec:
+      containers:
+        - name: desk-queue
+          image: desk-queue:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DB_PASSWORD
+              value: hunter2
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: desk-queue
+  namespace: default
+spec:
+  selector:
+    app: desk-queue
+  ports:
+    - port: 80
+      targetPort: 8080

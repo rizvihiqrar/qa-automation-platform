@@ -158,6 +158,8 @@ jobs:
           - { package: docker-packaging,         browsers: false, command: npm test }
           # Release pipeline: build, test, scan, a Release Gate verdict and a release-folder deploy for a made-up service, plus a checker for its GitHub Actions workflow
           - { package: release-pipeline,         browsers: false, command: npm test }
+          # Kubernetes starter: Desk Queue manifests, eleven rules that read them, and tests that run the real thing on a kind cluster (skipped, with a message, where Docker, kind or kubectl is missing)
+          - { package: kubernetes-starter, browsers: false, kind: true, command: npm test }
           - { package: schema-docs,              browsers: false, command: npm test }
           # Evidence pack: numbered step screenshots, one self-contained report and a results file the Release Gate reads, in Chromium and Firefox
           - { package: evidence-pack,            browsers: true,  browserList: chromium firefox, command: npm test }
@@ -272,6 +274,14 @@ jobs:
       - name: Install k6
         if: matrix.k6
         uses: grafana/setup-k6-action@v1
+
+      # kind makes the practice cluster for kubernetes-starter. The version is pinned and the download is checked against its checksum.
+      - name: Install kind
+        if: matrix.kind
+        run: |
+          curl -sSLo kind https://kind.sigs.k8s.io/dl/v0.30.0/kind-linux-amd64
+          echo "517ab7fc89ddeed5fa65abf71530d90648d9638ef0c4cde22c2c11f8097b8889  kind" | sha256sum -c -
+          sudo install -m 0755 kind /usr/local/bin/kind
 
       # JMeter needs Java; the version and its checksum are pinned in the script.
       - name: Install Java for JMeter

@@ -36,6 +36,7 @@
   "git-habits": "tools",
   "docker-packaging": "tools",
   "release-pipeline": "tools",
+  "kubernetes-starter": "tools",
   "python-ops-toolkit": "tools",
   "enablement-trackers": "tools",
   "schema-docs": "tools",

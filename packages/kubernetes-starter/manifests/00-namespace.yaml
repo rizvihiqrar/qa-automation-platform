@@ -1,0 +1,7 @@
+# Everything for Desk Queue lives in its own namespace, never in "default".
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: desk
+  labels:
+    app.kubernetes.io/part-of: desk-queue
