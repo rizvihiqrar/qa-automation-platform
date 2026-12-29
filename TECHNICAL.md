@@ -189,7 +189,7 @@ One sentence per package, with its check count. A longer description, where ther
 | [sentry-error-demo](packages/sentry-error-demo) | Reports a handled and an unhandled error to Sentry with the right release and no secrets; 29 checks send nothing. | 29 |
 | [schema-docs](packages/schema-docs) | Read-only SQLite catalogue to a Markdown and HTML data dictionary, with masked sample rows, a docs-up-to-date check and a 7-rule schema lint | 716 |
 | [evidence-pack](packages/evidence-pack) | Scripted checks with a numbered screenshot per step, one self-contained HTML report, a Playwright-style results file the Release Gate reads, and a SHA-256 manifest that shows later edits | 25 |
-| [llm-run-report](packages/llm-run-report) | One readable report for a recorded LLM run: each answer checked against its expected phrases and the source text (a made-up number, name or unsupported claim is flagged), plus latency and token cost per question; exits 1 when a set limit is passed | 65 |
+| [llm-run-report](packages/llm-run-report) | One readable report for a recorded LLM run: each answer checked against its expected phrases and the source text (a made-up number, name or unsupported claim is flagged), plus latency, token cost per question and cost per correct answer; exits 1 when a set limit is passed | 75 |
 | [linux-drill](packages/linux-drill) | Four plain-sh scripts check disk, logs, services and permissions on a practice VM snapshot: 13 pass or fail lines, two seeded VMs, limits set from the shell | 146 |
 | [git-habits](packages/git-habits) | Pull request, CODEOWNERS, branch and review templates, and an audit of 14 habits read from a repository and its branch protection settings | 186 |
 | [docker-packaging](packages/docker-packaging) | A made-up service packaged with a pinned base, non-root user and health check, a nine-rule Dockerfile checker, and tests that build and run the image | 84 |
@@ -224,7 +224,7 @@ One sentence per package, with its check count. A longer description, where ther
 | [matrix-build-demo](packages/matrix-build-demo) | Runs the same tests across several Node versions and operating systems | 99 |
 | [money-course](packages/money-course) | A short course on testing money: 6 objectives, quizzes and 6 seeded bugs. | 30 |
 
-64 packages, about 8,340 automated tests and checks in total. Live CI health: **[CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/)**. Latest test reports: **[reports](https://rizvihiqrar.github.io/qa-automation-platform/reports/)**. Requirement by requirement: **[traceability matrix](https://rizvihiqrar.github.io/qa-automation-platform/reports/traceability/)**. AI test by AI test: **[Langfuse traces](https://rizvihiqrar.github.io/qa-automation-platform/reports/langfuse-traces/)**.
+64 packages, about 8,350 automated tests and checks in total. Live CI health: **[CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/)**. Latest test reports: **[reports](https://rizvihiqrar.github.io/qa-automation-platform/reports/)**. Requirement by requirement: **[traceability matrix](https://rizvihiqrar.github.io/qa-automation-platform/reports/traceability/)**. AI test by AI test: **[Langfuse traces](https://rizvihiqrar.github.io/qa-automation-platform/reports/langfuse-traces/)**.
 
 ## Running locally
 

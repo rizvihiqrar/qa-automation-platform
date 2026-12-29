@@ -126,3 +126,12 @@ test('an output folder or file that cannot be written exits 2, not 1', () => {
   assert.equal(s.status, 2);
   assert.match(s.stderr, /Cannot write/);
 });
+
+test('the per-correct budget example passes the steady run and fails the inventive one, naming the limit', () => {
+  const args = (n: string) => ['report', '--run', ex(`runs/${n}.json`), '--questions', ex('questions.json'), '--source', ex('source.md'), '--budget', ex('budget-per-correct.json')];
+  assert.equal(go(...args('steady')).status, 0);
+  const bad = go(...args('inventive'));
+  assert.equal(bad.status, 1);
+  assert.match(bad.stdout, /max_cost_per_correct_microdollars is 536, limit 400/);
+  assert.match(bad.stdout, /\$0\.000536 per correct answer/);
+});
