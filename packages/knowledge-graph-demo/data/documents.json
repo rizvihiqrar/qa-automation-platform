@@ -1,0 +1,32 @@
+[
+  {
+    "id": "memo-01",
+    "title": "Staff Memo",
+    "text": "Marcus Webb manages the Pine Street Shop. Priya Nair works at the Pine Street Shop. Priya Nair reports to Marcus Webb."
+  },
+  {
+    "id": "memo-02",
+    "title": "Supplier Note",
+    "text": "The Pine Street Shop buys shelves from Cedar Packaging. Cedar Packaging is based in Hamilton. North Mill supplies the Pine Street Shop."
+  },
+  {
+    "id": "memo-03",
+    "title": "Mill Update",
+    "text": "Marcus Lee manages the North Mill. North Mill is based in Guelph. Marcus Lee reports to Dana Cho."
+  },
+  {
+    "id": "memo-04",
+    "title": "Handover",
+    "text": "He manages the Harbor Depot. Dana Cho manages the Harbor Depot."
+  },
+  {
+    "id": "memo-05",
+    "title": "Rumour Sheet",
+    "text": "Marcus Webb does not manage the North Mill. Priya Nair does not work at the Harbor Depot."
+  },
+  {
+    "id": "memo-06",
+    "title": "Delivery Log",
+    "text": "Cedar Packaging supplies the Harbor Depot. Harbor Depot is based in Toronto."
+  }
+]

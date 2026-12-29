@@ -59,6 +59,7 @@ export const PACKAGES = [
   'self-healing-check',
   'spec-to-tests',
   'qa-agent-skill',
+  'knowledge-graph-demo',
   'mcp-tool-server',
   'secure-rag-check',
   'agent-limits-check',
