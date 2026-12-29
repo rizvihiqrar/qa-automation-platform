@@ -152,6 +152,8 @@ jobs:
           - { package: llm-run-report,           browsers: false, command: npm test }
           # Playwright reporter: runs a real fixture suite (no browser) and reads back what the reporter wrote
           - { package: playwright-reporter,      browsers: false, command: npm test }
+          # Self-healing check: three locator strategies measured on a made-up page against 13 harmless changes and 8 real defects
+          - { package: self-healing-check,       browsers: false, command: npm test }
           # Linux drill: 13 pass or fail checks in plain sh and awk on a practice VM snapshot
           - { package: linux-drill,              browsers: false, command: npm test }
           # Git habits: branch, pull request and review templates plus an audit of 14 habits, on real throwaway Git repositories
