@@ -150,7 +150,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [playwright-reporter](packages/playwright-reporter) | A Playwright reporter: failures grouped by cause, flaky tests, slowest tests and changes since the last run (35 tests). | 35 |
 | [self-healing-check](packages/self-healing-check) | Measures three self-healing locators on 21 page changes: the guarded one heals 12 of 13, hides 1 of 8 defects. | 26 |
 | [spec-to-tests](packages/spec-to-tests) | Drafts 13 test cases from a spec and blocks release until a named person decides each one (37 tests). | 37 |
-| [qa-agent-skill](packages/qa-agent-skill) | Tests an AI skill file with a lint, a trigger check and a benchmark: 7 of 8 logs right (34 tests). | 34 |
+| [qa-agent-skill](packages/qa-agent-skill) | Tests an AI skill file with a lint, a trigger check and a benchmark: 7 of 8 right (34 tests). | 34 |
 | [validation-pack](packages/validation-pack) | Qualifies the practice API against 11 requirements in 34 scripted steps with an audit trail; 4 seeded faults fail it. | 66 |
 | [python-ops-toolkit](packages/python-ops-toolkit) | Python tools that check a web log and a CSV file, then report; find 3 and 8 seeded problems. | 186 |
 | [enablement-trackers](packages/enablement-trackers) | Three trackers for onboarding paths, month-end close and process health; the checks find all 16 seeded problems. | 625 |
