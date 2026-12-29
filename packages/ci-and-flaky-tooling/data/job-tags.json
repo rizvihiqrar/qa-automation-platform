@@ -33,6 +33,7 @@
   "validation-pack": "tools",
   "llm-run-report": "tools",
   "playwright-reporter": "tools",
+  "self-healing-check": "tools",
   "linux-drill": "tools",
   "git-habits": "tools",
   "docker-packaging": "tools",
