@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240" role="img" aria-labelledby="t d">
+  <title id="t">mcp-tool-server</title>
+  <desc id="d">A small local tool server: three tools, checked inputs, and a log of every call.</desc>
+  <rect width="1280" height="240" rx="12" fill="#0f172a"/>
+  <rect x="0" y="228" width="1280" height="12" fill="#2563eb"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="86" y="46" width="100" height="120" rx="10"/>
+    <path d="M106 80h60M106 104h60M106 128h36"/>
+    <path d="M200 106h44m-14-14 14 14-14 14"/>
+    <path d="M262 112l22 22 44-52" stroke="#f59e0b"/>
+  </g>
+  <text x="380" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="56" font-weight="700" fill="#f8fafc">mcp-tool-server</text>
+  <text x="382" y="162" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#cbd5e1">JSON-RPC over standard input and output.</text>
+</svg>

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "o-1001",
+    "customer": "c-01",
+    "item": "Cedar shelf",
+    "status": "shipped",
+    "total": 84.5
+  },
+  {
+    "id": "o-1002",
+    "customer": "c-02",
+    "item": "Pine table",
+    "status": "packed",
+    "total": 210.0
+  },
+  {
+    "id": "o-1003",
+    "customer": "c-01",
+    "item": "Oak stool",
+    "status": "delivered",
+    "total": 45.0
+  },
+  {
+    "id": "o-1004",
+    "customer": "c-03",
+    "item": "Cedar shelf",
+    "status": "cancelled",
+    "total": 84.5
+  }
+]
