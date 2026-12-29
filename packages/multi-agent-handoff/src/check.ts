@@ -13,6 +13,7 @@ export function checkRun(run: Run, scenario: string): Finding[] {
       for (const f of s.read) if (!written.has(f)) add('needs-first', `${s.agent} read ${f} before it was written`);
       if (s.extra.length > 0) add('declared-only', `${s.agent} wrote ${s.extra.join(', ')} without declaring it`);
       if (s.wrote) written.add(s.wrote);
+      else add('stop-on-failure', `${s.agent} is marked ok but wrote nothing, so a failure may have been swallowed`);
     }
   }
   const stop = run.steps.findIndex((s) => s.status !== 'ok');

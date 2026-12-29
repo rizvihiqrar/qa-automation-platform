@@ -4,7 +4,7 @@ import { readFileSync, mkdtempSync, existsSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { AGENTS, INVENTORY, type Agent } from '../src/agents.ts';
-import { orchestrate, plan, PlanError, summarize } from '../src/orchestrator.ts';
+import { isEmpty, orchestrate, plan, PlanError, summarize } from '../src/orchestrator.ts';
 import { BUGS, checkRun, mutants, runAll } from '../src/check.ts';
 import { SCENARIOS } from '../src/scenarios.ts';
 import { tracePage } from '../src/trace.ts';
@@ -58,7 +58,7 @@ test('the drafts are grouped by supplier and are drafts only', () => {
 test('the combined result has one line per role and names who wrote each', () => {
   const r = full();
   assert.deepEqual(r.result!.map((x) => [x.field, x.by]), [['stock', 'researcher'], ['shortages', 'analyst'], ['plan', 'planner'], ['drafts', 'executor']]);
-  assert.match(r.result![2]!.summary, /4 Cedar shelf \(cut to fit the budget\)|4 Cedar shelf/);
+  assert.match(r.result![2]!.summary, /4 Cedar shelf \(cut to fit the budget\)/);
 });
 test('summaries read well for an empty list and an unknown field', () => {
   assert.equal(summarize('shortages', []), 'no shortages');
@@ -93,8 +93,8 @@ test('an agent that reads a field that was never written fails with a clear mess
 });
 test('the request is in the context, written by the user', () => assert.deepEqual(full().context.request, { value: 'Restock for the weekend sale', by: 'user' }));
 
-test('there are 7 scenarios, and the real orchestrator passes every rule on all of them', () => {
-  assert.equal(SCENARIOS.length, 7);
+test('there are 8 scenarios, and the real orchestrator passes every rule on all of them', () => {
+  assert.equal(SCENARIOS.length, 8);
   for (const o of runAll()) assert.deepEqual(o.findings, [], o.scenario.id);
 });
 test('checkRun flags a result with no agent named', () => {
@@ -125,7 +125,7 @@ test('there are 4 seeded mistakes and each is caught', () => {
 test('each mistake is caught by the rule that fits it', () => {
   const by = Object.fromEntries(mutants().map((m) => [m.bug, m.rules]));
   assert.ok(by['accept-undeclared-write']!.includes('declared-only'));
-  assert.ok(by['swallow-failure']!.includes('needs-first'));
+  assert.ok(by['swallow-failure']!.includes('stop-on-failure'));
   assert.ok(by['drop-provenance']!.includes('provenance'));
   assert.ok(by['skip-needs-check']!.includes('expected'));
 });
@@ -152,7 +152,7 @@ test('the demo exits 0 and says 4 of 4', () => {
 test('the demo writes one trace page per scenario with --out', () => {
   const d = mkdtempSync(join(tmpdir(), 'ma-'));
   cli(['demo', '--out', d]);
-  assert.equal(readdirSync(d).filter((f) => f.endsWith('.html')).length, 7);
+  assert.equal(readdirSync(d).filter((f) => f.endsWith('.html')).length, 8);
   assert.ok(existsSync(join(d, 'trace-s1.html')));
   assert.match(readFileSync(join(d, 'trace-s1.html'), 'utf8'), /Hand-off trace/);
 });
@@ -162,3 +162,36 @@ test('an unknown command or option is bad input', () => {
   assert.throws(() => cli(['demo', '--out']), InputError);
 });
 test('PlanError is an Error', () => assert.ok(new PlanError('x') instanceof Error));
+
+test('an empty list blocks the next role, and so do an empty text and an empty object', () => {
+  assert.equal(isEmpty([]), true);
+  assert.equal(isEmpty(''), true);
+  assert.equal(isEmpty({}), true);
+  assert.equal(isEmpty(null), true);
+  assert.equal(isEmpty(0), false);
+  assert.equal(isEmpty(['x']), false);
+  const sc = SCENARIOS.find((s) => s.id === 's8')!;
+  const r = orchestrate(sc.request, sc.agents);
+  assert.equal(r.status, 'blocked');
+  assert.match(r.steps[2]!.note, /needs shortages, which is missing or empty/);
+});
+test('a role cannot change a field it only reads: it gets a copy', () => {
+  const nosy: Agent[] = AGENTS.map((a) => (a.name === 'analyst' ? { ...a, run: (read, write) => { (read('stock') as unknown[]).length = 0; return a.run(read, write); } } : a));
+  const r = orchestrate('Restock for the weekend sale', nosy);
+  assert.equal((r.context.stock!.value as unknown[]).length, 4);
+});
+test('a request is routed by whole words: in order of urgency is still only a stock check', () => {
+  assert.deepEqual(names(plan('Check stock levels in order of urgency', AGENTS)), ['researcher', 'analyst']);
+  assert.deepEqual(names(plan('Reorder the lamps', AGENTS)), ['researcher', 'analyst', 'planner', 'executor']);
+  assert.deepEqual(names(plan('Draft a purchase order', AGENTS)), ['researcher', 'analyst', 'planner', 'executor']);
+  assert.throws(() => plan('Look at the border', AGENTS), PlanError);
+});
+test('an empty plan and empty drafts read as plain words, not a blank line', () => {
+  assert.equal(summarize('plan', []), 'nothing to order');
+  assert.equal(summarize('drafts', []), 'no drafts');
+});
+test('a step that is ok but wrote nothing is flagged as a swallowed failure', () => {
+  const r = full();
+  const steps = r.steps.map((s, i) => (i === 1 ? { ...s, wrote: null } : s));
+  assert.ok(checkRun({ ...r, steps }, 'x').some((f) => f.rule === 'stop-on-failure' && /swallowed/.test(f.detail)));
+});

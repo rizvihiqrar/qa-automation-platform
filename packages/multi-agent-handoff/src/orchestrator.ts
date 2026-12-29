@@ -6,12 +6,15 @@ export type Run = { request: string; status: 'done' | 'blocked' | 'failed'; step
 
 export class PlanError extends Error {}
 
+// Nothing to hand over: nothing at all, an empty text, an empty list or an empty object.
+export const isEmpty = (v: Value): boolean => v == null || v === '' || (Array.isArray(v) && v.length === 0) || (typeof v === 'object' && !Array.isArray(v) && Object.keys(v as object).length === 0);
+
 // Mistakes the checks must catch. Each is a small, realistic slip in how hand-offs are handled.
 export type Bug = 'none' | 'skip-needs-check' | 'accept-undeclared-write' | 'swallow-failure' | 'drop-provenance';
 
 // Which agents a request needs, in an order where every agent comes after the agents that write what it needs.
 export function plan(request: string, agents: Agent[]): Agent[] {
-  const wanted = /restock|reorder|order/i.test(request) ? 'drafts' : /stock|shortage|short/i.test(request) ? 'shortages' : null;
+  const wanted = /\b(restock|reorder|purchase orders?)\b/i.test(request) ? 'drafts' : /\b(stock|shortages?|short)\b/i.test(request) ? 'shortages' : null;
   if (wanted === null) throw new PlanError('I do not know how to split that request. Try "restock for the weekend sale" or "check stock".');
   const writers = new Map(agents.map((a) => [a.writes, a]));
   const order: Agent[] = [];
@@ -35,8 +38,8 @@ export function summarize(field: string, value: Value): string {
   const list = Array.isArray(value) ? value : [];
   if (field === 'stock') return `${list.length} items checked`;
   if (field === 'shortages') return list.length ? `${list.length} short: ${list.map((s: { name: string; need: number }) => `${s.name} (${s.need})`).join(', ')}` : 'no shortages';
-  if (field === 'plan') return list.map((o: { qty: number; name: string; partial: boolean }) => `${o.qty} ${o.name}${o.partial ? ' (cut to fit the budget)' : ''}`).join(', ');
-  if (field === 'drafts') return list.map((d: { supplier: string; total: number }) => `${d.supplier} $${d.total}`).join(', ');
+  if (field === 'plan') return list.length === 0 ? 'nothing to order' : list.map((o: { qty: number; name: string; partial: boolean }) => `${o.qty} ${o.name}${o.partial ? ' (cut to fit the budget)' : ''}`).join(', ');
+  if (field === 'drafts') return list.length === 0 ? 'no drafts' : list.map((d: { supplier: string; total: number }) => `${d.supplier} $${d.total}`).join(', ');
   return String(value);
 }
 
@@ -52,7 +55,7 @@ export function orchestrate(request: string, agents: Agent[], bug: Bug = 'none')
   }
   const fail = (status: 'blocked' | 'failed'): Run => ({ request, status, steps, context, result: null, order: order.map((a) => a.name) });
   for (const a of order) {
-    const missing = a.needs.filter((f) => !(f in context) || context[f]!.value == null);
+    const missing = a.needs.filter((f) => !(f in context) || isEmpty(context[f]!.value));
     if (missing.length > 0 && bug !== 'skip-needs-check') {
       steps.push({ n: steps.length + 1, agent: a.name, role: a.role, read: [], wrote: null, extra: [], status: 'blocked', note: `needs ${missing.join(', ')}, which is missing or empty` });
       return fail('blocked');
@@ -63,7 +66,7 @@ export function orchestrate(request: string, agents: Agent[], bug: Bug = 'none')
       const value = a.run((f) => {
         read.push(f);
         if (!(f in context)) throw new PlanError(`${a.name} read "${f}" before it was written`);
-        return context[f]!.value;
+        return structuredClone(context[f]!.value); // a copy, so a role cannot change a field it only reads
       }, (f, v) => {
         // An agent may write only the one field it declared. A write to anything else would let it change work it was not given.
         if (f !== a.writes && bug !== 'accept-undeclared-write') throw new PlanError(`${a.name} tried to write "${f}", but it only declared "${a.writes}"`);

@@ -14,4 +14,5 @@ export const SCENARIOS: Scenario[] = [
   { id: 's5', title: 'An agent that writes a field it did not declare is stopped', request: 'Restock for the weekend sale', agents: swap('analyst', { run: (read, write) => { write('plan', ['sneaky']); return read('stock'); } }), expect: { status: 'failed', steps: 2, failedAgent: 'analyst' } },
   { id: 's6', title: 'An agent that reads a field nobody wrote fails, and nothing after it runs', request: 'Restock for the weekend sale', agents: swap('planner', { needs: [] }), expect: { status: 'failed', steps: 1, failedAgent: 'planner' } },
   { id: 's7', title: 'An agent that hands over nothing blocks the next role instead of passing it an empty input', request: 'Restock for the weekend sale', agents: swap('analyst', { run: () => null }), expect: { status: 'blocked', steps: 3, failedAgent: 'planner' } },
+  { id: 's8', title: 'An agent that hands over an empty list blocks the next role', request: 'Restock for the weekend sale', agents: swap('analyst', { run: () => [] }), expect: { status: 'blocked', steps: 3, failedAgent: 'planner' } },
 ];
