@@ -38,6 +38,7 @@
   "release-pipeline": "tools",
   "kubernetes-starter": "tools",
   "terraform-stack": "tools",
+  "monitoring-pack": "tools",
   "python-ops-toolkit": "tools",
   "enablement-trackers": "tools",
   "schema-docs": "tools",

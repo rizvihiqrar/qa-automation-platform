@@ -1,0 +1,21 @@
+# Alerts written in a hurry.
+groups:
+  - name: desk-queue
+    rules:
+      - alert: desk_queue_down
+        expr: up{job="deskqueue"} == 0
+        labels:
+          severity: urgent
+      - alert: DeskQueueErrors
+        expr: sum(rate(deskqueue_requests_total{status=~"5.."}[1m])) > 0
+        for: 1s
+        annotations:
+          summary: Errors
+      - alert: DeskQueueErrors
+        expr: deskqueue_tickets_open > 100
+        for: 5m
+        labels:
+          severity: ticket
+        annotations:
+          summary: Many open tickets
+          runbook: Triage the queue.

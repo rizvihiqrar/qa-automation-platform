@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1026" height="518" viewBox="0 0 1026 518" role="img" aria-labelledby="t">
+  <title id="t">Console output of the monitoring checker: the real files pass 7 of 7 and a seeded set fails all 7.</title>
+  <rect width="1026" height="518" rx="10" fill="#0f172a"/>
+  <rect width="1026" height="26" rx="10" fill="#1e293b"/>
+  <g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14">
+  <text x="24" y="54" xml:space="preserve" fill="#94a3b8">$ monitor-check</text>
+  <text x="24" y="76" xml:space="preserve" fill="#4ade80">PASS MP-1  Every alert waits at least 10 seconds before it fires</text>
+  <text x="24" y="98" xml:space="preserve" fill="#4ade80">PASS MP-2  Every alert has a severity of page or ticket</text>
+  <text x="24" y="120" xml:space="preserve" fill="#4ade80">PASS MP-3  Every alert has a summary and a runbook</text>
+  <text x="24" y="142" xml:space="preserve" fill="#4ade80">PASS MP-4  Every metric an alert uses is one the service exports</text>
+  <text x="24" y="164" xml:space="preserve" fill="#4ade80">PASS MP-5  Every dashboard panel has a title, a unit and a query on a metric the service exports</text>
+  <text x="24" y="186" xml:space="preserve" fill="#4ade80">PASS MP-6  Alerts use a job that is scraped, and the scrape finds the service and its metrics path</text>
+  <text x="24" y="208" xml:space="preserve" fill="#4ade80">PASS MP-7  Alert names are unique and written in CamelCase</text>
+  <text x="24" y="230" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="252" xml:space="preserve" fill="#e2e8f0">7 of 7 rules passed</text>
+  <text x="24" y="274" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="296" xml:space="preserve" fill="#94a3b8">$ monitor-check --alerts examples/alerts.seeded.yml --prometheus examples/prometheus.seeded.yml --dashboard examples/dashboard.seeded.json</text>
+  <text x="24" y="318" xml:space="preserve" fill="#f87171">FAIL MP-1  Every alert waits at least 10 seconds before it fires: desk_queue_down: waits no time, so one bad scrape f…</text>
+  <text x="24" y="340" xml:space="preserve" fill="#f87171">FAIL MP-2  Every alert has a severity of page or ticket: desk_queue_down: severity is urgent; DeskQueueErrors: severi…</text>
+  <text x="24" y="362" xml:space="preserve" fill="#f87171">FAIL MP-3  Every alert has a summary and a runbook: desk_queue_down: no summary; desk_queue_down: no runbook; DeskQue…</text>
+  <text x="24" y="384" xml:space="preserve" fill="#f87171">FAIL MP-4  Every metric an alert uses is one the service exports: DeskQueueErrors uses deskqueue_requests_total, whic…</text>
+  <text x="24" y="406" xml:space="preserve" fill="#f87171">FAIL MP-5  Every dashboard panel has a title, a unit and a query on a metric the service exports: panel Requests: no …</text>
+  <text x="24" y="428" xml:space="preserve" fill="#f87171">FAIL MP-6  Alerts use a job that is scraped, and the scrape finds the service and its metrics path: desk_queue_down: …</text>
+  <text x="24" y="450" xml:space="preserve" fill="#f87171">FAIL MP-7  Alert names are unique and written in CamelCase: DeskQueueErrors appears 2 times; desk_queue_down is not C…</text>
+  <text x="24" y="472" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="494" xml:space="preserve" fill="#e2e8f0">0 of 7 rules passed, 7 failed</text>
+  </g>
+</svg>

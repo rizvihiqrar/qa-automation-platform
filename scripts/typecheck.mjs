@@ -53,6 +53,7 @@ export const PACKAGES = [
   'release-pipeline',
   'kubernetes-starter',
   'terraform-stack',
+  'monitoring-pack',
   // CI demos: plain JavaScript checked with checkJs (they exist to show CI patterns)
   'contract-testing-demo',
   'mutation-testing-demo',

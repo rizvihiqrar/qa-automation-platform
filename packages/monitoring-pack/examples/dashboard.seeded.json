@@ -1,0 +1,7 @@
+{
+  "title": "Desk Queue (draft)",
+  "panels": [
+    { "title": "Requests", "type": "timeseries", "targets": [{ "expr": "rate(deskqueue_requests_total[1m])" }] },
+    { "type": "stat", "fieldConfig": { "defaults": { "unit": "none" } }, "targets": [] }
+  ]
+}
