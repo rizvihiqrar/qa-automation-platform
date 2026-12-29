@@ -11,7 +11,7 @@ export type TestRecord = {
   attempts: Attempt[];
 };
 export type HistoryEntry = { at: string; total: number; failed: number; flaky: number; durationMs: number; tests: Record<string, string> };
-export type Options = { slowMs?: number; slowest?: number; keepRuns?: number };
+export type Options = { slowMs?: number; slowest?: number; keepRuns?: number; runStatus?: string };
 
 export type FailureGroup = { signature: string; example: string; hint: string; count: number; tests: string[] };
 export type FlakyTest = { id: string; signature: string; hint: string; failedAttempts: number; flakyRuns: number; runsSeen: number };
@@ -29,6 +29,7 @@ export type Analysis = {
   flaky: FlakyTest[];
   slowest: Array<{ id: string; duration: number; slow: boolean }>;
   trend: Trend | null;
+  incomplete: string | null; // the status of a run that ended before its tests finished, otherwise null
 };
 
 const lastError = (t: TestRecord): string => {
@@ -93,13 +94,15 @@ export function analyze(tests: TestRecord[], history: HistoryEntry[] = [], optio
       previousAt: prev.at,
       failedDelta: totals.failed - prev.failed,
       durationPercent: prev.durationMs === 0 ? 0 : Math.round(((totals.durationMs - prev.durationMs) / prev.durationMs) * 100),
-      newlyFailing: Object.keys(now).filter((id) => now[id] === 'failed' && prev.tests[id] !== undefined && prev.tests[id] !== 'failed'),
+      newlyFailing: Object.keys(now).filter((id) => now[id] === 'failed' && prev.tests[id] !== 'failed'),
       fixed: Object.keys(now).filter((id) => now[id] !== 'failed' && prev.tests[id] === 'failed'),
     };
   }
 
-  const verdict = totals.failed > 0 ? 'fail' : totals.flaky > 0 ? 'flaky' : 'pass';
-  return { totals, verdict, failures, flaky, slowest, trend };
+  // A run that ended badly (a setup error, a global timeout, an interrupt) can have no failed test.
+  const incomplete = options.runStatus && options.runStatus !== 'passed' && totals.failed === 0 && totals.flaky === 0 ? options.runStatus : null;
+  const verdict = totals.failed > 0 || incomplete ? 'fail' : totals.flaky > 0 ? 'flaky' : 'pass';
+  return { totals, verdict, failures, flaky, slowest, trend, incomplete };
 }
 
 export function nextHistory(history: HistoryEntry[], tests: TestRecord[], at: string, keepRuns = 20): HistoryEntry[] {

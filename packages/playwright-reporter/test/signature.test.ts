@@ -21,6 +21,22 @@ test('colour codes and leading blank lines are ignored; an empty message has an 
   assert.equal(signatureOf(''), '');
 });
 
+test('the Received line tells apart two failures that begin with the same words', () => {
+  const hidden = 'expect(locator).toBeVisible() failed\n\nLocator: #a\nExpected: visible\nReceived: hidden';
+  const missing = 'expect(locator).toBeVisible() failed\n\nLocator: #b\nExpected: visible\nReceived: <element(s) not found>';
+  assert.notEqual(signatureOf(hidden), signatureOf(missing));
+  assert.equal(signatureOf('expect(received).toBe(expected)\n\nExpected: 42\nReceived: 41'), signatureOf('expect(received).toBe(expected)\n\nExpected: 8\nReceived: 7'));
+});
+
+test('the Expected line is used when there is no Received line', () => {
+  assert.notEqual(signatureOf('expect(x).toHaveText failed\nExpected: "a"'), signatureOf('expect(x).toHaveText failed\nExpected pattern: /b/'));
+});
+
+test('text before a file name is not swallowed into the path', () => {
+  assert.equal(signatureOf('Timeout/retry exceeded in helpers.ts:5'), 'Timeout/retry exceeded in helpers.ts:<n>');
+  assert.equal(signatureOf('Failed at /home/ci/my tests/a.spec.ts:9:3'), 'Failed at /home/ci/my <path>');
+});
+
 test('a long message is cut to 160 characters', () => {
   assert.equal(signatureOf('x'.repeat(500)).length, 160);
 });

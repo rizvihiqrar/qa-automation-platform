@@ -147,7 +147,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [terraform-stack](packages/terraform-stack) | The Desk Queue stack as Terraform; 8 plan rules checked and real apply, drift and destroy run in 76 tests. | 76 |
 | [monitoring-pack](packages/monitoring-pack) | Prometheus alerts and a Grafana dashboard checked by 7 rules; the real stack fires them in 72 tests. | 72 |
 | [gitops-demo](packages/gitops-demo) | A Git-to-cluster sync loop; 5 kinds of hand-made drift caught and healed on a real kind cluster in 65 tests. | 65 |
-| [playwright-reporter](packages/playwright-reporter) | A Playwright reporter: failures grouped by cause, flaky tests, slowest tests and changes since the last run (27 tests). | 27 |
+| [playwright-reporter](packages/playwright-reporter) | A Playwright reporter: failures grouped by cause, flaky tests, slowest tests and changes since the last run (35 tests). | 35 |
 | [validation-pack](packages/validation-pack) | Qualifies the practice API against 11 requirements in 34 scripted steps with an audit trail; 4 seeded faults fail it. | 66 |
 | [python-ops-toolkit](packages/python-ops-toolkit) | Python tools that check a web log and a CSV file, then report; find 3 and 8 seeded problems. | 186 |
 | [enablement-trackers](packages/enablement-trackers) | Three trackers for onboarding paths, month-end close and process health; the checks find all 16 seeded problems. | 625 |

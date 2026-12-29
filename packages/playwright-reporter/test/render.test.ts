@@ -34,6 +34,13 @@ test('an empty run says so in plain words, for failures, flaky tests and the fir
   assert.match(html, /Verdict: Pass</);
 });
 
+test('an early end is said in words under the verdict', () => {
+  const html = renderHtml(analyze([], [], { runStatus: 'timedout' }));
+  assert.match(html, /Verdict: Fail/);
+  assert.match(html, /ended with status timedout before every test finished/);
+  assert.ok(!/ended with status/.test(renderHtml(analyze([]))));
+});
+
 test('colour is never the only signal: the verdict and each speed are words', () => {
   const html = renderHtml(analyze([{ ...failing('t', 'x'), outcome: 'flaky', attempts: [{ status: 'failed', duration: 5000, error: 'x' }, { status: 'passed', duration: 5 }], duration: 5005 }], [], { slowMs: 100 }));
   assert.match(html, /Verdict: Pass with flaky tests</);

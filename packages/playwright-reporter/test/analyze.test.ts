@@ -65,7 +65,7 @@ test('with no history there is no trend', () => {
 test('the trend names what is newly failing and what was fixed, and compares time', () => {
   const now = [rec('a', 'failed'), rec('b', 'passed'), rec('c', 'passed'), rec('new', 'failed')];
   const t = analyze(now, [hist()]).trend!;
-  assert.deepEqual(t.newlyFailing, ['a']); // a new test with no earlier result is not "newly failing"
+  assert.deepEqual(t.newlyFailing, ['a', 'new']); // a new test that fails is newly failing too
   assert.deepEqual(t.fixed, ['b']);
   assert.equal(t.failedDelta, 1);
   assert.equal(t.durationPercent, -33); // 200 ms now against 300 ms before
@@ -79,6 +79,17 @@ test('a test that was flaky before and fails now is newly failing', () => {
 
 test('an earlier run of zero milliseconds does not divide by zero', () => {
   assert.equal(analyze([rec('a', 'passed')], [hist({ durationMs: 0 })]).trend!.durationPercent, 0);
+});
+
+test('a run that ended early is a fail even when no test failed, and a flaky or failed run keeps its own verdict', () => {
+  const a = analyze([rec('a', 'passed')], [], { runStatus: 'failed' });
+  assert.equal(a.verdict, 'fail');
+  assert.equal(a.incomplete, 'failed');
+  assert.equal(analyze([rec('a', 'passed')], [], { runStatus: 'passed' }).incomplete, null);
+  assert.equal(analyze([rec('a', 'passed')]).incomplete, null);
+  const flaky = analyze([rec('a', 'flaky')], [], { runStatus: 'failed' }); // failOnFlakyTests makes the run status failed
+  assert.deepEqual([flaky.verdict, flaky.incomplete], ['flaky', null]);
+  assert.equal(analyze([rec('a', 'failed')], [], { runStatus: 'interrupted' }).incomplete, null);
 });
 
 test('the analysis does not depend on the order the tests arrive in', () => {

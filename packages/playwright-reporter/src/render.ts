@@ -22,7 +22,7 @@ export function renderHtml(a: Analysis, title = 'Playwright Run Report'): string
 <style>:root{color-scheme:light dark;--bg:#fff;--fg:#1a1a1a;--line:#d6d6d6;--ok:#146c2e;--warn:#8a5a00;--bad:#b3261e}@media(prefers-color-scheme:dark){:root{--bg:#161616;--fg:#eee;--line:#3a3a3a;--ok:#6fdc8c;--warn:#f0b84a;--bad:#ff8a80}}
 body{font-family:Roboto,system-ui,sans-serif;background:var(--bg);color:var(--fg);margin:0 auto;max-width:56rem;padding:1.5rem}h1{margin:0 0 .5rem}.v{font-size:1.25rem;font-weight:700}.v.pass{color:var(--ok)}.v.flaky{color:var(--warn)}.v.fail{color:var(--bad)}
 .tot{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}.tot div{border:1px solid var(--line);border-radius:6px;padding:.5rem .75rem}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:.4rem;text-align:left}.card{border:1px solid var(--line);border-radius:6px;padding:.5rem 1rem;margin:.5rem 0}</style></head><body>
-<h1>${esc(title)}</h1><p class="v ${a.verdict}" role="status">Verdict: ${WORDS[a.verdict]}</p>
+<h1>${esc(title)}</h1><p class="v ${a.verdict}" role="status">Verdict: ${WORDS[a.verdict]}</p>${a.incomplete ? `<p>The run ended with status ${esc(a.incomplete)} before every test finished, so it is counted as a fail even though no test failed.</p>` : ''}
 <div class="tot"><div>Total ${t.total}</div><div>Passed ${t.passed}</div><div>Failed ${t.failed}</div><div>Flaky ${t.flaky}</div><div>Skipped ${t.skipped}</div><div>Time ${ms(t.durationMs)}</div></div>
 <h2>Failures By Cause</h2>${failures || '<p>No failures.</p>'}
 <h2>Passed Only On A Retry</h2>${flaky ? `<table><thead><tr><th>Test</th><th>First failure</th><th>History</th></tr></thead><tbody>${flaky}</tbody></table>` : '<p>No flaky tests.</p>'}

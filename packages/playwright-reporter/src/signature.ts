@@ -12,15 +12,27 @@ export function firstLine(message: string): string {
   return '';
 }
 
+// Playwright puts the details of a failed assertion on later lines. The first Received line (or
+// the first Expected line when there is none) tells "hidden" from "element not found".
+function detailLine(message: string): string {
+  const lines = message.replace(ANSI, '').split('\n').map((l) => l.trim());
+  return lines.find((l) => /^Received\b/.test(l)) ?? lines.find((l) => /^Expected\b/.test(l)) ?? '';
+}
+
 export function signatureOf(message: string): string {
-  return firstLine(message)
+  const first = firstLine(message);
+  const detail = detailLine(message);
+  return normalize(detail && detail !== first ? `${first} | ${detail}` : first).slice(0, 160);
+}
+
+function normalize(text: string): string {
+  return text
     .replace(/^Error:\s*/, '')
     .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, '<id>')
-    .replace(/(?:[A-Za-z]:)?[\\/][\w .\\/@-]+\.(?:ts|js|mjs|tsx):\d+(?::\d+)?/g, '<path>')
+    .replace(/(?:[A-Za-z]:)?[^\s:'"()]*[\\/][^\s:'"()]*\.(?:ts|js|mjs|tsx):\d+(?::\d+)?/g, '<path>')
     .replace(/"[^"]*"|'[^']*'|`[^`]*`/g, '<value>')
     .replace(/\b\d+(?:\.\d+)?/g, '<n>')
-    .replace(/\s+/g, ' ')
-    .slice(0, 160);
+    .replace(/\s+/g, ' ');
 }
 
 const HINTS: Array<[RegExp, string]> = [

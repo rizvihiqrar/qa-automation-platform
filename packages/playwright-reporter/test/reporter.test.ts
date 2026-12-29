@@ -30,6 +30,7 @@ test('a real Playwright run is read correctly: counts, flaky, grouped failures, 
   assert.equal(a.slowest[0]!.id, 'checkout.fixture.ts › payment page opens');
   assert.ok(a.slowest.some((s) => s.slow));
   assert.equal(a.trend, null);
+  assert.equal(a.incomplete, null);
   const html = readFileSync(join(dir, 'report.html'), 'utf8');
   assert.match(html, /Verdict: Fail/);
   assert.match(html, /2 tests with this cause/);
@@ -45,6 +46,37 @@ test('a second run in the same folder is compared with the first, and the histor
   assert.equal(b.trend!.previousAt, '2026-01-01T00:00:00.000Z');
   const history = readHistory(join(dir, 'history.json'));
   assert.deepEqual(history.map((h) => h.at), ['2026-01-01T00:00:00.000Z', '2026-01-02T00:00:00.000Z']);
+});
+
+test('two runs of one test under one title (repeatEach) stay two entries, so one cannot hide the other', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'pwr-'));
+  const r = spawnSync(process.execPath, [cli, 'test', '-c', 'repeat.config.ts'], { cwd: join(root, 'fixtures'), encoding: 'utf8', env: { ...process.env, REPORT_DIR: dir } });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  const a: Analysis = JSON.parse(readFileSync(join(dir, 'results.json'), 'utf8'));
+  assert.deepEqual([a.totals.total, a.totals.passed, a.totals.skipped], [4, 2, 2]);
+  const ids = Object.keys(readHistory(join(dir, 'history.json'))[0]!.tests).filter((id) => id.includes('shows the name'));
+  assert.deepEqual(ids.sort(), ['stable.fixture.ts › profile › shows the name', 'stable.fixture.ts › profile › shows the name (2)']);
+});
+
+test('a run that stops before any test is a fail, and is not kept in the history', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'pwr-'));
+  const r = spawnSync(process.execPath, [cli, 'test', '-c', 'broken.config.ts'], { cwd: join(root, 'fixtures'), encoding: 'utf8', env: { ...process.env, REPORT_DIR: dir } });
+  assert.equal(r.status, 1);
+  const a: Analysis = JSON.parse(readFileSync(join(dir, 'results.json'), 'utf8'));
+  assert.equal(a.verdict, 'fail');
+  assert.equal(a.totals.failed, 0);
+  assert.equal(a.incomplete, 'failed');
+  assert.equal(readHistory(join(dir, 'history.json')).length, 0);
+});
+
+test('history entries of the wrong shape are dropped, so an old or edited file cannot crash a run', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'pwr-'));
+  const good = { at: 't', total: 1, failed: 0, flaky: 0, durationMs: 5, tests: { a: 'passed' } };
+  writeFileSync(join(dir, 'history.json'), JSON.stringify([1, {}, { at: 'x' }, { ...good, tests: [] }, null, good]));
+  assert.deepEqual(readHistory(join(dir, 'history.json')), [good]);
+  writeFileSync(join(dir, 'history.json'), JSON.stringify([{ at: 'x' }]));
+  const a = run(dir); // does not throw
+  assert.equal(a.trend, null);
 });
 
 test('a history file that is not valid is replaced, not trusted', () => {

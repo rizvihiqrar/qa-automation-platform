@@ -24,7 +24,7 @@
 
 ## How a failure is grouped
 
-The signature is the first non-empty line of the error with the colour codes removed, then, in this order: ids (UUIDs) become `<id>`, file paths with line numbers become `<path>`, quoted values become `<value>`, numbers become `<n>`, spaces are collapsed, and the result is cut to 160 characters. A group is every failed test with the same signature, biggest group first, ties by signature. The message of the last attempt is used for a failed test, and the first failing attempt for a flaky one, because that is the one that went wrong.
+The signature is the first non-empty line of the error with the colour codes removed, plus the first `Received` line of an assertion (or the first `Expected` line when there is none), joined by ` | `. Then, in this order: ids (UUIDs) become `<id>`, file paths with line numbers become `<path>`, quoted values become `<value>`, numbers become `<n>`, spaces are collapsed, and the result is cut to 160 characters. The detail line is what tells a hidden element from a missing one when both fail the same assertion. A group is every failed test with the same signature, biggest group first, ties by signature. The message of the last attempt is used for a failed test, and the first failing attempt for a flaky one, because that is the one that went wrong.
 
 ## The hints
 
@@ -34,11 +34,17 @@ Five rules, tried in order on the first line: more than one element matched, a w
 
 Playwright says a test is flaky when it failed and then passed on a retry. The report lists it with the signature of its first failure. `history.json` keeps one entry per run (time, totals, and each test's outcome), newest 20. "Flaky in 3 of 6 runs" counts the earlier runs that held the test, plus this one.
 
-A run that is not valid JSON in `history.json` is dropped and a fresh history starts, because a broken history file must never stop a report.
+A `history.json` that is not valid JSON, or holds entries of the wrong shape, is dropped (the good entries are kept) and the report is written, because a broken history file must never stop a report.
+
+Two tests with one title (`repeatEach` does this) get ` (2)`, ` (3)` after their id, so each keeps its own result in the history.
+
+## A run that ended early
+
+The reporter reads the status Playwright gives the whole run. If it is not `passed` and no test failed and none was flaky (a setup error, a global timeout, an interrupt), the verdict is Fail, the page says the run ended early, and the run is not written to the history. A flaky run that Playwright fails because of `failOnFlakyTests` keeps the verdict Pass with flaky tests.
 
 ## Since the last run
 
-Compared with the newest history entry: the change in failures, the change in run time in percent (0 when the earlier run took no time), the tests that failed now and did not fail then, and the tests that failed then and do not fail now. A test with no earlier result is not newly failing.
+Compared with the newest history entry: the change in failures, the change in run time in percent (0 when the earlier run took no time), the tests that fail now and did not fail then (a new test that fails is included), and the tests that failed then and do not fail now. A test with no earlier result is not newly failing.
 
 ## Design choices
 
@@ -61,9 +67,9 @@ Compared with the newest history entry: the change in failures, the change in ru
 
 ## Tests
 
-27 tests, run with `npm test`:
+35 tests, run with `npm test`:
 
-- `test/signature.test.ts`: the signature and the hints.
-- `test/analyze.test.ts`: totals, verdict, grouping, flaky history, slowest ordering, the trend, empty runs and history length.
+- `test/signature.test.ts`: the signature (including the Received line and paths with spaces) and the hints.
+- `test/analyze.test.ts`: totals, verdict, grouping, flaky history, slowest ordering, the trend, early-ended runs, empty runs and history length.
 - `test/render.test.ts`: the verdict first, escaping, one file with no outside loads, empty sections, words not colour.
-- `test/reporter.test.ts`: a real Playwright run in a child process, read back; a second run compared with the first; a broken history file.
+- `test/reporter.test.ts`: a real Playwright run in a child process, read back; a second run compared with the first; `repeatEach` entries kept apart; a setup error that stops the run; a broken or wrong-shaped history file.

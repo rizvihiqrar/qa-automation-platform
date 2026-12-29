@@ -35,14 +35,14 @@ reporter: [['list'], ['./path/to/playwright-reporter/src/reporter.ts', { outputD
 ## At A Glance
 
 - One run in, one page out: `report.html` is a single file with the verdict first, the totals, then each section. It loads nothing from anywhere and escapes everything it shows.
-- Failures by cause: two failures with the same cause are one group, whatever the numbers, quoted values or file paths in the message. Each group names its tests and gives a one-sentence hint.
+- Failures by cause: two failures with the same cause are one group, whatever the numbers, quoted values or file paths in the message. The first Received line of an assertion tells "hidden" from "element not found". Each group names its tests and gives a one-sentence hint.
 - Flaky tests: a test that failed and then passed on a retry is listed with its first failure and "Flaky in 3 of 6 runs" from the history.
 - Slowest tests: the five slowest, each marked Slow or Fine against the limit you set. A test exactly at the limit is Fine.
-- Since the last run: failures up or down, run time in percent, the tests that are newly failing and the tests that are fixed. A test that is new has no earlier result, so it is not called newly failing.
-- A history file (`history.json`) keeps the newest 20 runs. A file that is missing or not valid starts a fresh history; it never stops the report.
+- Since the last run: failures up or down, run time in percent, the tests that are newly failing (including a new test that fails) and the tests that are fixed.
+- A history file (`history.json`) keeps the newest 20 runs. A file that is missing, not valid, or holding entries of the wrong shape is dropped; it never stops the report. A run that ended early (a setup error, a global timeout, an interrupt) with no failed test is counted as a fail, says so on the page, and is not kept in the history.
 - `results.json` holds the same analysis for other tools.
 - Read only: it never changes a test, a result or a config. It prints nothing to the console, so it sits beside the `list` reporter.
-- Total tests: 27. The reporter tests run a real Playwright suite in a child process and read what it wrote.
+- Total tests: 35. The reporter tests run a real Playwright suite in a child process and read what it wrote.
 
 ## Results
 
@@ -57,6 +57,7 @@ In the second run the flaky test fails because it has no retry, so the page name
 
 - Grouping uses the first line of the message. Two different problems that start the same way land in one group, and the same problem worded two ways lands in two. The full error stays in Playwright's own report.
 - The hints are plain rules about the first line, not a diagnosis. They say what to check first.
+- A sharded run writes one page per shard into the folder it is given, and a filtered run (`--grep`, `--last-failed`) is kept in the history as a full run. Give each shard its own folder, and do not trust the trend of a filtered run.
 - A flaky history needs the same folder between runs. In CI, keep `history.json` with a cache or an artifact, or each run is the first.
 - It reads Playwright's reporter events. It does not read a finished `results.json` from another tool.
 - Everything is invented: the checkout tests and their failures.
@@ -64,7 +65,7 @@ In the second run the flaky test fails because it has no retry, so the page name
 ## Development
 
 ```bash
-npm test                                   # 27 tests, no browser, no network
+npm test                                   # 35 tests, no browser, no network
 node ../../node_modules/typescript/bin/tsc -p tsconfig.json    # type check (CI runs this for every package)
 ```
 

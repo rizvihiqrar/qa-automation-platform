@@ -11,7 +11,11 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const cli = join(dirname(createRequire(import.meta.url).resolve('@playwright/test/package.json')), 'cli.js');
 const out = join(root, 'output', 'demo');
 rmSync(out, { recursive: true, force: true });
-spawnSync(process.execPath, [cli, 'test', '-c', 'run.config.ts'], { cwd: join(root, 'fixtures'), stdio: 'ignore', env: { ...process.env, REPORT_DIR: out } });
+const r = spawnSync(process.execPath, [cli, 'test', '-c', 'run.config.ts'], { cwd: join(root, 'fixtures'), stdio: 'ignore', env: { ...process.env, REPORT_DIR: out } });
+if (r.error || r.status === null) {
+  console.error('Could not start Playwright. Run npm ci in this package first.');
+  process.exit(2);
+}
 const a: Analysis = JSON.parse(readFileSync(join(out, 'results.json'), 'utf8'));
 console.log(`Verdict: ${a.verdict}. ${a.totals.total} tests: ${a.totals.passed} passed, ${a.totals.failed} failed, ${a.totals.flaky} flaky, ${a.totals.skipped} skipped.`);
 for (const g of a.failures) console.log(`  ${g.count} x ${g.example}`);
