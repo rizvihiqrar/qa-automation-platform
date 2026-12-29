@@ -1,0 +1,17 @@
+{
+  "name": "agent-limits-check",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Tests for the limits and the approval gate of a tool-calling research helper: a step limit, a spend limit, approval before any write, and state kept across a failed tool call, using a deterministic stand-in so no key or account is needed",
+  "scripts": {
+    "test": "node --test --test-timeout=60000 \"test/*.test.ts\"",
+    "demo": "node src/cli.ts demo"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}

@@ -156,6 +156,8 @@ jobs:
           - { package: self-healing-check,       browsers: false, command: npm test }
           # Spec to tests: a drafting step, a human approval gate that blocks until every case is decided, and the approval log
           - { package: spec-to-tests,            browsers: false, command: npm test && npm run demo }
+          # Agent limits: step and spend limits, approval before writes, state across a failed call
+          - { package: agent-limits-check,       browsers: false, command: npm test && npm run demo }
           # Agent skill: a skill file with a lint, a trigger check and a with-and-without benchmark
           - { package: qa-agent-skill,           browsers: false, command: npm test && npm run demo }
           # Linux drill: 13 pass or fail checks in plain sh and awk on a practice VM snapshot
