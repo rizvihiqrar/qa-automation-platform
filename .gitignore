@@ -28,3 +28,4 @@ packages/ai-test-generator/eval/runs/env-check-*/
 .venv/
 __pycache__/
 .pytest_cache/
+!packages/linux-drill/snapshots/**/*.log

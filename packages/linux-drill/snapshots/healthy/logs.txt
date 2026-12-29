@@ -1,0 +1,5 @@
+-rw-r----- 1 app app   18874368 2026-12-29 09:12 app.log
+-rw-r----- 1 app app   20971520 2026-12-28 00:00 app.log.1
+-rw-r----- 1 app app    3145728 2026-12-27 00:00 app.log.2.gz
+-rw-r----- 1 root adm    524288 2026-12-29 09:20 auth.log
+-rw-r----- 1 root adm   9437184 2026-12-29 09:25 syslog

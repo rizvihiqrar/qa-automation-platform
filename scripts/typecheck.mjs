@@ -46,6 +46,7 @@ export const PACKAGES = [
   'schema-docs',
   'evidence-pack',
   'llm-run-report',
+  'linux-drill',
   // CI demos: plain JavaScript checked with checkJs (they exist to show CI patterns)
   'contract-testing-demo',
   'mutation-testing-demo',

@@ -1,0 +1,5 @@
+cron.service            loaded active running Regular background program processing daemon
+sshd.service            loaded active running OpenBSD Secure Shell server
+app-api.service         loaded active running Cedar Lane practice API
+nginx.service           loaded active running A high performance web server
+backup.service          loaded inactive dead  Nightly backup of the practice database

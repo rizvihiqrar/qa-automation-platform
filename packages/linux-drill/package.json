@@ -1,0 +1,19 @@
+{
+  "name": "linux-drill",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A shell script pack that checks disk, logs, services and permissions on a practice VM snapshot, with a pass or fail line for each of 13 checks",
+  "scripts": {
+    "test": "node --test --test-timeout=120000 \"test/*.test.ts\"",
+    "drill": "sh bin/drill.sh",
+    "demo": "node src/demo.ts",
+    "docs": "node src/render-docs.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}
