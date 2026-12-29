@@ -32,6 +32,7 @@
   "ap-controls": "tools",
   "enablement-trackers": "tools",
   "schema-docs": "tools",
+  "evidence-pack": "tools",
   "log-signature-grouper": "tools",
   "matrix-build-demo": "tools",
   "money-course": "browser",

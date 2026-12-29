@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="268" viewBox="0 0 860 268" role="img" aria-labelledby="t">
+  <title id="t">Console output: a pack built with the seeded defect (2 of 3 scenarios pass), verified as intact, then verified again after the report was edited, which names the changed file.</title>
+  <rect width="860" height="268" rx="10" fill="#0f172a"/>
+  <rect width="860" height="26" rx="10" fill="#1e293b"/>
+  <g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14">
+  <text x="24" y="54" xml:space="preserve" fill="#94a3b8">$ npm run build -- --out pack --seeded-bug</text>
+  <text x="24" y="76" xml:space="preserve" fill="#e2e8f0">Pack written to pack: 3 scenarios (2 passed, 1 failed), 10 screenshots, 12 files.</text>
+  <text x="24" y="98" xml:space="preserve" fill="#94a3b8">Manifest SHA-256: abed2eeb74feba78b595406afdfe22c7dad8be727df1cb24e4f2160a869c1681</text>
+  <text x="24" y="120" xml:space="preserve" fill="#94a3b8">$ npm run verify -- --dir pack</text>
+  <text x="24" y="142" xml:space="preserve" fill="#4ade80">Pack verified: every file is present and unchanged.</text>
+  <text x="24" y="164" xml:space="preserve" fill="#94a3b8">$ echo edited &gt;&gt; pack/evidence.html</text>
+  <text x="24" y="186" xml:space="preserve" fill="#94a3b8">$ npm run verify -- --dir pack</text>
+  <text x="24" y="208" xml:space="preserve" fill="#f87171">Pack NOT verified:</text>
+  <text x="24" y="230" xml:space="preserve" fill="#f87171">  - evidence.html: changed since the pack was made</text>
+  </g>
+</svg>

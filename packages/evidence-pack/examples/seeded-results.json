@@ -1,0 +1,61 @@
+{
+  "stats": {
+    "expected": 2,
+    "unexpected": 1,
+    "flaky": 0,
+    "skipped": 0
+  },
+  "errors": [],
+  "suites": [
+    {
+      "title": "evidence-pack",
+      "specs": [
+        {
+          "title": "small-claim A small claim is accepted",
+          "ok": true,
+          "tests": [
+            {
+              "status": "expected",
+              "results": [
+                {
+                  "status": "passed"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "empty-form An empty form is refused with the reasons",
+          "ok": true,
+          "tests": [
+            {
+              "status": "expected",
+              "results": [
+                {
+                  "status": "passed"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "large-claim-needs-approver A claim over $500 needs an approver",
+          "ok": false,
+          "tests": [
+            {
+              "status": "unexpected",
+              "results": [
+                {
+                  "status": "failed",
+                  "error": {
+                    "message": "Step 4 (Name an approver and submit: accepted with the exact total): Expected [role=status] to show $1250.50, but it showed \"Claim received: Tomas Reyes, $1250, Equipment, approver Priya Nair.\""
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

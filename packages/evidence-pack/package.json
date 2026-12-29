@@ -1,0 +1,19 @@
+{
+  "name": "evidence-pack",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Test evidence pack builder: runs scripted checks on a made-up page, takes a numbered screenshot at every step, and writes one self-contained HTML report, a Playwright-style results file the Release Gate reads, and a manifest of file hashes that shows whether the pack was changed afterwards",
+  "scripts": {
+    "test": "playwright test",
+    "build": "node src/cli.ts build",
+    "verify": "node src/cli.ts verify"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5"
+  }
+}
