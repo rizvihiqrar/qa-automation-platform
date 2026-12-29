@@ -1,0 +1,22 @@
+{
+  "name": "git-habits",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Branch, pull-request and review templates, a protected-branch checklist and a script that audits a repository against them with a pass or fail line for each of 14 habits",
+  "bin": {
+    "git-habits": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=120000 \"test/*.test.ts\"",
+    "audit": "node src/cli.ts",
+    "demo": "node src/demo.ts",
+    "docs": "node src/render-docs.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}
