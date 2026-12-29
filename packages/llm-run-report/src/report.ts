@@ -64,15 +64,17 @@ export function buildReport(run: Run, questions: Question[], source: string, bud
     return { id: q.id, question: q.question, answer: a.answer, verdict, missing: j.missing, flags: j.flags, flagged, correct: verdict === 'correct', latency_ms: a.latency_ms, tokens_in: a.tokens_in, tokens_out: a.tokens_out, cost_microdollars: costOf(a.tokens_in, a.tokens_out, budget.pricing) };
   });
   const breaches = checkBudget(lines, budget);
+  const totalCost = lines.reduce((a, l) => a + l.cost_microdollars, 0);
+  const correct = lines.filter((l) => l.correct).length;
   return {
     model: run.model,
     questions: lines.length,
-    correct: lines.filter((l) => l.correct).length,
+    correct,
     flagged: lines.filter((l) => l.flagged).length,
     average_latency_ms: Math.round(lines.reduce((a, l) => a + l.latency_ms, 0) / lines.length),
     max_latency_ms: Math.max(...lines.map((l) => l.latency_ms)),
-    total_cost_microdollars: lines.reduce((a, l) => a + l.cost_microdollars, 0),
-    cost_per_correct_microdollars: costPerCorrect(lines.reduce((a, l) => a + l.cost_microdollars, 0), lines.filter((l) => l.correct).length),
+    total_cost_microdollars: totalCost,
+    cost_per_correct_microdollars: costPerCorrect(totalCost, correct),
     budget_passed: breaches.length === 0,
     breaches,
     lines,
@@ -100,7 +102,7 @@ export function toCsv(r: Report): string {
 export function toHtml(r: Report): string {
   const state = r.budget_passed ? 'Within budget' : `Over budget: ${r.breaches.length} ${r.breaches.length === 1 ? 'limit' : 'limits'}`;
   const rows = r.lines.map((l) => `<tr class="${l.correct ? 'ok' : 'bad'}"><td>${esc(l.id)}</td><td>${esc(l.question)}</td><td>${esc(l.answer)}${l.flags.length ? `<ul class="flags">${l.flags.map((f) => `<li><b>${esc(f.reason)}</b>: ${esc(f.detail)}</li>`).join('')}</ul>` : ''}${l.missing.length ? `<p class="flags">Missing: ${esc(l.missing.join(', '))}</p>` : ''}</td><td><span class="pill ${l.correct ? 'p-ok' : 'p-bad'}">${l.correct ? '&#10003; ' : '&#10007; '}${esc(l.verdict)}</span></td><td class="n">${l.latency_ms}</td><td class="n">${l.tokens_in} / ${l.tokens_out}</td><td class="n">${dollars(l.cost_microdollars)}</td></tr>`).join('\n');
-  const breaches = r.breaches.length ? `<ul>${r.breaches.map((b) => `<li><b>${esc(b.rule)}</b>: ${b.actual} against a limit of ${b.limit}${b.ids.length ? ` (${esc(b.ids.join(', '))})` : ''}</li>`).join('')}</ul>` : '';
+  const breaches = r.breaches.length ? `<ul>${r.breaches.map((b) => `<li><b>${esc(b.rule)}</b>: ${b.note ? esc(b.note) : b.actual} against a limit of ${b.limit}${b.ids.length ? ` (${esc(b.ids.join(', '))})` : ''}</li>`).join('')}</ul>` : '';
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LLM run report: ${esc(r.model)}</title>

@@ -68,7 +68,7 @@ export function writePack(report: Report, out: string): void {
 
 export function summary(r: Report): string {
   const lines = [`${r.model}: ${r.correct} of ${r.questions} correct, ${r.flagged} with an unsupported statement, average ${r.average_latency_ms} ms (slowest ${r.max_latency_ms} ms), cost ${dollars(r.total_cost_microdollars)} (${r.cost_per_correct_microdollars === null ? 'no correct answer' : `${dollarsFine(r.cost_per_correct_microdollars)} per correct answer`})`];
-  for (const b of r.breaches) lines.push(`  over budget: ${b.rule} is ${b.actual}, limit ${b.limit}${b.ids.length ? ` (${b.ids.join(', ')})` : ''}`);
+  for (const b of r.breaches) lines.push(`  over budget: ${b.rule} ${b.note ? `has ${b.note}` : `is ${b.actual}`}, limit ${b.limit}${b.ids.length ? ` (${b.ids.join(', ')})` : ''}`);
   lines.push(r.budget_passed ? '  within budget' : `  ${r.breaches.length} ${r.breaches.length === 1 ? 'limit' : 'limits'} exceeded`);
   return lines.join('\n');
 }

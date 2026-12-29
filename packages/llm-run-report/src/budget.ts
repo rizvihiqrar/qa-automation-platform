@@ -11,7 +11,7 @@ export type Budget = {
   min_correct?: number;
   pricing?: { input_per_1k: number; output_per_1k: number }; // microdollars per 1,000 tokens
 };
-export type Breach = { rule: string; limit: number; actual: number; ids: string[] };
+export type Breach = { rule: string; limit: number; actual: number; ids: string[]; note?: string };
 export type Row = { id: string; latency_ms: number; tokens_out: number; cost_microdollars: number; flagged: boolean; correct: boolean };
 
 export class InputError extends Error {}
@@ -63,8 +63,10 @@ export function checkBudget(rows: Row[], budget: Budget): Breach[] {
   const totalCost = rows.reduce((a, r) => a + r.cost_microdollars, 0);
   const rightCount = rows.filter((r) => r.correct).length;
   if (budget.max_cost_per_correct_microdollars !== undefined) {
-    if (rightCount === 0) breaches.push({ rule: 'max_cost_per_correct_microdollars', limit: budget.max_cost_per_correct_microdollars, actual: totalCost, ids: rows.map((r) => r.id) });
-    else over('max_cost_per_correct_microdollars', budget.max_cost_per_correct_microdollars, costPerCorrect(totalCost, rightCount) ?? 0);
+    const limit = budget.max_cost_per_correct_microdollars;
+    if (rightCount === 0) breaches.push({ rule: 'max_cost_per_correct_microdollars', limit, actual: totalCost, ids: rows.map((r) => r.id), note: 'no answer is correct' });
+    // Compared without rounding, so 400.4 against a limit of 400 is over. The figure shown is rounded up, so it always reads above the limit.
+    else if (totalCost > limit * rightCount) breaches.push({ rule: 'max_cost_per_correct_microdollars', limit, actual: Math.ceil(totalCost / rightCount), ids: [] });
   }
   const flagged = rows.filter((r) => r.flagged);
   over('max_flagged_answers', budget.max_flagged_answers, flagged.length, flagged.map((r) => r.id));
