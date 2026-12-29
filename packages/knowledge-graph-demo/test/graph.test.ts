@@ -140,3 +140,30 @@ test('a source that names only one end is a provenance finding, for either end',
   assert.ok(checkGraph(only(`${e0.from} is mentioned.`)).some((f) => f.rule === 'provenance'));
   assert.ok(checkGraph(only(`${e0.to} is mentioned.`)).some((f) => f.rule === 'provenance'));
 });
+import { negatedTriples } from '../src/graph.ts';
+
+test('a wrong verb form is not read: a typo or a plural subject is left out', () => {
+  assert.equal(buildGraph(doc('Marcus Webb manage the Big Shop.')).edges.length, 0);
+  assert.equal(buildGraph(doc('Ann Lee does not manages the Big Shop.')).edges.length, 0);
+  assert.equal(buildGraph(doc('Ann Lee does not manage the Big Shop.')).edges.length, 0);
+  assert.equal(buildGraph(doc('Ann Lee manages the Big Shop.')).edges.length, 1);
+});
+test('negated statements are read from the documents, so the check follows the data', () => {
+  assert.deepEqual(negatedTriples(), [['Marcus Webb', 'manages', 'North Mill'], ['Priya Nair', 'works at', 'Harbor Depot']]);
+  const bad = { ...g, edges: [...g.edges, { from: 'Priya Nair', rel: 'works at', to: 'Harbor Depot', sources: [{ doc: 'x', sentence: 'Priya Nair works at Harbor Depot.' }] }] };
+  assert.ok(checkGraph(bad).some((f) => f.rule === 'negation' && /Priya Nair works at Harbor Depot/.test(f.detail)));
+});
+test('the pronoun rule fires on an edge that starts at a pronoun or at nobody', () => {
+  const edge = (from: string) => ({ ...g, edges: [...g.edges, { from, rel: 'manages', to: 'Harbor Depot', sources: [{ doc: 'x', sentence: 'x' }] }] });
+  assert.ok(checkGraph(edge('He')).some((f) => f.rule === 'pronoun'));
+  assert.ok(checkGraph(edge('')).some((f) => f.rule === 'pronoun'));
+});
+test('the identity rule fires when two people with one first name become one node', () => {
+  const merged = { ...g, nodes: g.nodes.filter((n) => n !== 'Marcus Lee') };
+  assert.ok(checkGraph(merged).some((f) => f.rule === 'identity'));
+});
+test('a pronoun in the very first sentence is left out even when guessing is on', () => {
+  const x = buildGraph(doc('He manages the Big Shop.'), 'guess-pronoun');
+  assert.equal(x.edges.length, 0);
+  assert.match(x.skipped[0]!.reason, /nobody came before/);
+});

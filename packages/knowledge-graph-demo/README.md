@@ -33,7 +33,7 @@ node src/cli.ts demo --out output     # also writes output/knowledge-graph-repor
 - **Checked against an answer key** of 12 labelled relationships: precision 1.00 and recall 1.00 on this data.
 - **Four seeded mistakes**, each caught: reading a negated sentence as a fact, guessing a pronoun, merging people by first name, and dropping the sources.
 - Exit codes of the demo: 0 no findings and every mistake caught, 1 otherwise, 2 bad input.
-- Total tests: 29. Each rule was put back once broken to show a test fails.
+- Total tests: 34. Each rule was put back once broken to show a test fails.
 
 ## Results
 
@@ -48,13 +48,14 @@ node src/cli.ts demo --out output     # also writes output/knowledge-graph-repor
 
 - Extraction reads six fixed sentence shapes. Real text has many more, and real extraction would use a model; the answer key, the provenance rule and the "do not guess" rules would stay the same.
 - The perfect score is on a small set written to match the rules. It shows the checks work, not that extraction is easy.
+- Names are plain capitalised words. A title such as "Dr.", a hyphen, an apostrophe or a digit splits or breaks a name, and the sentence is then left out as having no known shape.
 - Entities are matched by full name. Real documents use nicknames and abbreviations, which need an explicit alias list.
 - Everything is invented: the people, the shops and the documents.
 
 ## Development
 
 ```bash
-npm test                                   # 29 tests, no network, no key
+npm test                                   # 34 tests, no network, no key
 node ../../node_modules/typescript/bin/tsc -p tsconfig.json    # type check (CI runs this for every package)
 ```
 

@@ -1,4 +1,4 @@
-import { GOLD, buildGraph, type Bug, type Graph, type Triple } from './graph.ts';
+import { DOCS, GOLD, buildGraph, negatedTriples, type Bug, type Graph, type Triple } from './graph.ts';
 
 export type Finding = { rule: 'precision' | 'recall' | 'provenance' | 'negation' | 'pronoun' | 'identity'; detail: string };
 
@@ -25,9 +25,14 @@ export function checkGraph(g: Graph, gold: Triple[] = GOLD): Finding[] {
       if (!t.includes(e.from.toLowerCase()) || !t.includes(e.to.toLowerCase())) add('provenance', `the source of ${e.from} ${e.rel} ${e.to} does not name both ends: "${src.sentence}"`);
     }
   }
-  if (g.edges.some((e) => e.from === 'Marcus Webb' && e.rel === 'manages' && e.to === 'North Mill')) add('negation', 'a sentence saying Marcus Webb does not manage North Mill became a relationship');
-  if (g.edges.some((e) => /^(He|She|They|It)$/.test(e.from) || e.from === '' )) add('pronoun', 'an edge starts at a pronoun or at nobody');
-  if (g.nodes.includes('Marcus') || g.nodes.filter((n) => n.startsWith('Marcus')).length < 2) add('identity', 'Marcus Webb and Marcus Lee were merged into one person');
+  for (const n of negatedTriples(DOCS)) if (g.edges.some((e) => tkey(e) === tkey(n))) add('negation', `a sentence saying "${n.join(' ')}" is not true, but it became a relationship`);
+  if (g.edges.some((e) => /^(He|She|They|It)$/.test(e.from) || e.from === '')) add('pronoun', 'an edge starts at a pronoun or at nobody');
+  // People who share a first name in the answer key must still be separate nodes.
+  const people = [...new Set(gold.flatMap((t) => [t[0], t[2]]).filter((n) => /^[A-Z][a-z]+ [A-Z][a-z]+$/.test(n)))];
+  for (const first of new Set(people.map((p) => p.split(' ')[0]!))) {
+    const full = people.filter((p) => p.startsWith(`${first} `));
+    if (full.length > 1 && (g.nodes.includes(first) || full.some((p) => !g.nodes.includes(p)))) add('identity', `${full.join(' and ')} were merged into one person`);
+  }
   return out;
 }
 

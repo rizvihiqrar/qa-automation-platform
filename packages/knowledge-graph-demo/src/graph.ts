@@ -15,15 +15,17 @@ export const DOCS = load<Doc[]>('documents.json');
 export const GOLD = load<Triple[]>('gold.json');
 
 const NAME = '((?:The )?[A-Z][a-z]+(?: [A-Z][a-z]+)*|He|She|They|It)';
-// Each rule is one plain sentence shape. A sentence that fits none is left alone.
-const RULES: Array<{ rel: string; re: RegExp }> = [
-  { rel: 'manages', re: new RegExp(`^${NAME} (does not )?manages? (?:the )?([A-Z][a-z]+(?: [A-Z][a-z]+)*)\\.$`) },
-  { rel: 'works at', re: new RegExp(`^${NAME} (does not )?works? at (?:the )?([A-Z][a-z]+(?: [A-Z][a-z]+)*)\\.$`) },
-  { rel: 'reports to', re: new RegExp(`^${NAME} (does not )?reports? to (?:the )?([A-Z][a-z]+(?: [A-Z][a-z]+)*)\\.$`) },
-  { rel: 'buys from', re: new RegExp(`^${NAME} (does not )?buys? [a-z]+ from (?:the )?([A-Z][a-z]+(?: [A-Z][a-z]+)*)\\.$`) },
-  { rel: 'supplies', re: new RegExp(`^${NAME} (does not )?supplies (?:the )?([A-Z][a-z]+(?: [A-Z][a-z]+)*)\\.$`) },
-  { rel: 'based in', re: new RegExp(`^${NAME} (does not )?(?:is|are) based in ([A-Z][a-z]+(?: [A-Z][a-z]+)*)\\.$`) },
+const OBJECT = '(?:the )?([A-Z][a-z]+(?: [A-Z][a-z]+)*)';
+// Each rule is one plain sentence shape with an exact affirmative form and an exact negated form. A sentence that fits neither is left alone.
+const SHAPES: Array<{ rel: string; pos: string; neg: string }> = [
+  { rel: 'manages', pos: 'manages', neg: 'does not manage' },
+  { rel: 'works at', pos: 'works at', neg: 'does not work at' },
+  { rel: 'reports to', pos: 'reports to', neg: 'does not report to' },
+  { rel: 'buys from', pos: 'buys [a-z]+ from', neg: 'does not buy [a-z]+ from' },
+  { rel: 'supplies', pos: 'supplies', neg: 'does not supply' },
+  { rel: 'based in', pos: 'is based in', neg: 'is not based in' },
 ];
+const RULES = SHAPES.map((s) => ({ rel: s.rel, re: new RegExp(`^${NAME} (?:(${s.pos})|(${s.neg})) ${OBJECT}\\.$`) }));
 const normal = (s: string): string => s.replace(/^The /, '').trim();
 const PRONOUN = /^(He|She|They|It)$/;
 
@@ -50,10 +52,14 @@ export function buildGraph(docs: Doc[] = DOCS, bug: Bug = 'none'): Graph {
         continue;
       }
       let subject = rule.m[1]!;
-      const negated = rule.m[2] !== undefined;
+      const negated = rule.m[3] !== undefined;
       if (PRONOUN.test(subject)) {
         if (bug !== 'guess-pronoun') {
           skipped.push({ doc: d.id, sentence, reason: 'the subject is a pronoun, and guessing who it means could join the wrong people' });
+          continue;
+        }
+        if (lastSubject === '') {
+          skipped.push({ doc: d.id, sentence, reason: 'the subject is a pronoun and nobody came before it' });
           continue;
         }
         subject = lastSubject;
@@ -63,7 +69,7 @@ export function buildGraph(docs: Doc[] = DOCS, bug: Bug = 'none'): Graph {
         continue;
       }
       const from = name(subject);
-      const to = name(rule.m[3]!);
+      const to = name(rule.m[4]!);
       lastSubject = from;
       nodes.add(from);
       nodes.add(to);
@@ -75,6 +81,18 @@ export function buildGraph(docs: Doc[] = DOCS, bug: Bug = 'none'): Graph {
     }
   }
   return { nodes: [...nodes].sort(), edges: [...edges.values()], skipped };
+}
+
+// The relationships that documents say are NOT true, read with the same sentence shapes.
+export function negatedTriples(docs: Doc[] = DOCS): Triple[] {
+  const out: Triple[] = [];
+  for (const d of docs) for (const sentence of sentences(d.text)) {
+    for (const r of RULES) {
+      const m = r.re.exec(sentence);
+      if (m && m[3] !== undefined && !PRONOUN.test(m[1]!)) out.push([normal(m[1]!), r.rel, m[4]!]);
+    }
+  }
+  return out;
 }
 
 export type Step = { edge: Edge; forward: boolean };
