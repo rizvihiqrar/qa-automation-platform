@@ -1,0 +1,23 @@
+{
+  "name": "docker-packaging",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A small made-up service packaged as a Docker image: a pinned base, a non-root user, a health check, a Dockerfile checker with nine rules, and tests that build and run the real image",
+  "bin": {
+    "dockerfile-check": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=300000 \"test/*.test.ts\"",
+    "check": "node src/cli.ts",
+    "start": "node app/server.mjs",
+    "demo": "node src/demo.ts",
+    "docs": "node src/render-docs.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}

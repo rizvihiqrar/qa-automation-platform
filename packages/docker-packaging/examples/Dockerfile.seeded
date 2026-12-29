@@ -1,0 +1,7 @@
+FROM node
+ENV API_TOKEN=abc123-not-a-real-token
+ADD https://example.invalid/install.sh /tmp/install.sh
+RUN curl -sSL https://example.invalid/setup.sh | sh
+COPY . .
+EXPOSE 8080
+CMD node server.mjs
