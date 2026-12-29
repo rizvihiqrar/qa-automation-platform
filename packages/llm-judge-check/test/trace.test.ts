@@ -106,6 +106,16 @@ test('sending fails loudly on a refused request', async () => {
   await assert.rejects(sendSpans(fake.lf, [generationSpan(call, 0, 1, {})]), /HTTP 503/);
 });
 
+test('a dropped connection is tried again, and the repeat does not add a second copy', async () => {
+  fake.observations.clear();
+  fake.failNext(2, 0);
+  await sendSpans(fake.lf, [generationSpan(call, 0, 1, {})]);
+  assert.equal((await listObservations(fake.lf)).length, 1);
+  fake.failNext(3, 0);
+  await assert.rejects(sendSpans(fake.lf, [generationSpan(call, 0, 1, {})]), /fetch failed/);
+  fake.failNext(0, 500);
+});
+
 test('reading pages through every observation', async () => {
   const small = await startFake(7);
   const spans = Array.from({ length: 20 }, (_, i) => generationSpan({ ...call, caseId: `J${i}` }, 0, 1, {}));
