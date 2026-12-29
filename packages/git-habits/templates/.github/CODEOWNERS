@@ -1,0 +1,4 @@
+# Every path needs an owner. The last matching line wins, so keep the catch-all first.
+*                @your-team/maintainers
+/docs/           @your-team/docs
+/.github/        @your-team/maintainers

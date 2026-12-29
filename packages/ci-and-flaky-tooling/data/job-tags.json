@@ -33,6 +33,7 @@
   "validation-pack": "tools",
   "llm-run-report": "tools",
   "linux-drill": "tools",
+  "git-habits": "tools",
   "enablement-trackers": "tools",
   "schema-docs": "tools",
   "evidence-pack": "tools",
