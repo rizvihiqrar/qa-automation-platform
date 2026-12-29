@@ -159,9 +159,16 @@ export function langfuseFromEnv(env: NodeJS.ProcessEnv = process.env): Langfuse 
 
 const auth = (lf: Langfuse): string => `Basic ${Buffer.from(`${lf.publicKey}:${lf.secretKey}`).toString('base64')}`;
 
-/** Throws unless Langfuse accepted every span. */
+/** How often a send is tried when the connection itself fails (not when Langfuse answers with an error). */
+const SEND_ATTEMPTS = 3;
+
+/**
+ * Throws unless Langfuse accepted every span. A dropped connection ("fetch failed") is tried again:
+ * span IDs are derived from the case, so a repeat overwrites the first copy instead of adding one.
+ * CI run 52546996309 lost one trace of 900 to a single dropped connection and failed the whole job.
+ */
 export async function sendSpans(lf: Langfuse, spans: Span[]): Promise<void> {
-  const res = await fetch(`${lf.baseUrl}/api/public/otel/v1/traces`, {
+  const init = {
     method: 'POST',
     headers: {
       Authorization: auth(lf),
@@ -171,7 +178,16 @@ export async function sendSpans(lf: Langfuse, spans: Span[]): Promise<void> {
       'x-langfuse-ingestion-version': '4',
     },
     body: JSON.stringify(otlpPayload(spans)),
-  });
+  };
+  let res: Response | undefined;
+  for (let attempt = 1; !res; attempt++) {
+    try {
+      res = await fetch(`${lf.baseUrl}/api/public/otel/v1/traces`, init);
+    } catch (err) {
+      if (attempt >= SEND_ATTEMPTS) throw err;
+      await new Promise((r) => setTimeout(r, 250 * attempt));
+    }
+  }
   const text = await res.text();
   if (!res.ok) throw new Error(`Langfuse refused ${spans.length} span(s): HTTP ${res.status} ${text.slice(0, 300)}`);
   // OTLP reports spans it dropped in a 200 response.
