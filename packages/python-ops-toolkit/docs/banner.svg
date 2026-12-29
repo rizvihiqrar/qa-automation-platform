@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240" role="img" aria-labelledby="t d">
+  <title id="t">python-ops-toolkit</title>
+  <desc id="d">Three small tools: read the log, check the data, build the report.</desc>
+  <rect width="1280" height="240" rx="12" fill="#0f172a"/>
+  <rect x="0" y="228" width="1280" height="12" fill="#2563eb"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 70h120M70 110h90M70 150h120"/>
+    <path d="M200 175l25-25 25 25" stroke="#f59e0b"/>
+  </g>
+  <text x="290" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="60" font-weight="700" fill="#f8fafc">python-ops-toolkit</text>
+  <text x="292" y="162" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#cbd5e1">Three small tools: read the log, check the data, build the report.</text>
+</svg>

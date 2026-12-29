@@ -1,0 +1,11 @@
+{
+  "name": "orders",
+  "columns": {
+    "order_id": { "type": "int", "unique": true, "min": 1000 },
+    "customer": { "type": "str" },
+    "status": { "type": "enum", "values": ["open", "shipped", "delivered"] },
+    "amount": { "type": "float", "min": 0, "max": 100000 },
+    "placed_on": { "type": "date", "min": "2026-01-01", "max": "2026-12-31" },
+    "email": { "type": "str", "pattern": "[^@\\s]+@[^@\\s]+\\.[a-z]+" }
+  }
+}
