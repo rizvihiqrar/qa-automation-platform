@@ -68,10 +68,12 @@ test('latency and tokens in the report are the run file numbers, and the cost fo
   assert.equal(r.max_latency_ms, Math.max(...r.lines.map((l) => l.latency_ms)));
 });
 
-test('without pricing the cost is 0 and a cost limit is never over', () => {
-  const r = buildReport(parseRun(run('slow'), questions), questions, SOURCE, { max_total_cost_microdollars: 1 });
+test('without pricing the cost is 0, so a cost limit without pricing is refused instead of silently passing', () => {
+  const r = buildReport(parseRun(run('slow'), questions), questions, SOURCE, {});
   assert.equal(r.total_cost_microdollars, 0);
-  assert.equal(r.budget_passed, true);
+  assert.throws(() => parseBudget({ max_total_cost_microdollars: 1 }), /needs a pricing setting/);
+  assert.throws(() => parseBudget({ max_question_cost_microdollars: 1 }), InputError);
+  assert.deepEqual(parseBudget({ max_total_cost_microdollars: 1, pricing: { input_per_1k: 1, output_per_1k: 1 } }).max_total_cost_microdollars, 1);
 });
 
 test('dollars shows four decimals', () => {
@@ -95,7 +97,8 @@ test('a run that does not match the questions is refused', () => {
 test('a question set is read strictly', () => {
   const ok = { id: 'a', question: 'Q?', expect: ['x'] };
   assert.equal(parseQuestions({ questions: [ok] }).length, 1);
-  for (const bad of [{}, { questions: [] }, { questions: [{ id: 'a' }] }, { questions: [ok, ok] }, { questions: [{ id: 'a', question: 'Q?' }] }, { questions: [{ id: 'a', question: 'Q?', expect: [] }] }, { questions: [{ id: 'a', question: 'Q?', expect: [''] }] }]) {
+  const strange = { id: 'a', question: 'Q?', expect: ['x'], unanswerable: 'false' };
+  for (const bad of [{ questions: [strange] }, {}, { questions: [] }, { questions: [{ id: 'a' }] }, { questions: [ok, ok] }, { questions: [{ id: 'a', question: 'Q?' }] }, { questions: [{ id: 'a', question: 'Q?', expect: [] }] }, { questions: [{ id: 'a', question: 'Q?', expect: [''] }] }]) {
     assert.throws(() => parseQuestions(bad), InputError, JSON.stringify(bad));
   }
 });
@@ -109,6 +112,8 @@ test('the CSV has one line per question, quotes commas, and defuses a spreadshee
   const csv = toCsv(hostile);
   assert.ok(csv.includes('"\'=HYPERLINK(""http://x""),b"'), csv);
   assert.ok(csv.includes('"Q, with comma?"'));
+  const bare = buildReport({ model: 'm', answers: [{ id: 'a', answer: 'a\rb', latency_ms: 1, tokens_in: 1, tokens_out: 1 }] }, [{ id: 'a', question: 'Q?', expect: ['b'] }], 'b.', {});
+  assert.ok(toCsv(bare).includes('"a\rb"'));
 });
 
 test('the HTML is one page, says the verdict in words as well as colour, and escapes the answer text', () => {

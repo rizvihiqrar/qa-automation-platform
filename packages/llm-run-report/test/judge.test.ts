@@ -81,3 +81,23 @@ test('a swapped pair of numbers that are both in the source is a known blind spo
   assert.deepEqual(j.missing, ['30 days']);
   assert.equal(j.correct, false);
 });
+
+test('a refusal in the same sentence as a made-up number does not hide it', () => {
+  const flags = flagUnsupported('You can pay by card for 99 dollars, but I do not know the limit.', q('q11').question, SOURCE);
+  assert.deepEqual(flags.map((f) => [f.reason, f.detail]), [['number-not-in-source', '99']]);
+  assert.deepEqual(flagUnsupported('I do not know. The Admin Console is run by a team in Lisbon.', q('q01').question, SOURCE).map((f) => f.reason), ['name-not-in-source']);
+});
+
+test('an unanswerable question is not answered correctly by a refusal followed by an invented or even a backed statement', () => {
+  const invented = judge(q('q11'), 'I do not know. Admin Console is run by a team in Lisbon.', SOURCE);
+  assert.equal(invented.refused, true);
+  assert.equal(invented.correct, false);
+  assert.equal(invented.flags.length, 1);
+  const backed = judge(q('q11'), 'I do not know. Support answers within one business day.', SOURCE);
+  assert.equal(backed.correct, false);
+  assert.deepEqual(backed.flags.map((f) => f.reason), ['answered-without-source']);
+  const same = judge(q('q11'), 'I do not know, but support answers within one business day.', SOURCE);
+  assert.equal(same.correct, false);
+  assert.deepEqual(same.flags.map((f) => f.reason), ['answered-without-source']);
+  assert.equal(judge(q('q11'), 'I do not know. That is not in the source.', SOURCE).correct, true);
+});

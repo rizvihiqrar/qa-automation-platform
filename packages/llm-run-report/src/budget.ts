@@ -34,6 +34,9 @@ export function parseBudget(value: unknown): Budget {
       throw new InputError(`Unknown budget setting ${key}. Use ${[...LIMITS, 'pricing'].join(', ')}.`);
     }
   }
+  for (const k of ['max_question_cost_microdollars', 'max_total_cost_microdollars']) {
+    if (k in out && !('pricing' in out)) throw new InputError(`${k} needs a pricing setting, or every cost is 0 and the limit can never fail`);
+  }
   return out as Budget;
 }
 

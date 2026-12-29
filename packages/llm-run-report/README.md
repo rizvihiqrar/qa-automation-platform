@@ -45,7 +45,7 @@ The JSON above is a budget. Every limit is optional; one you leave out is not ch
 - Exit code 0 within budget, 1 over budget, 2 bad input. A run that does not match the questions, an unknown option and a misspelled budget setting all stop with 2, so a typo can never look like a pass.
 - A deterministic stub model with three profiles (steady, inventive, slow) so the demo and the tests need no key, no network and no clock. The three recorded runs are tested to match what the stub writes.
 - Read only: it never changes an input file. The report page loads nothing from anywhere and escapes everything it shows.
-- Total tests: 55, including three recorded runs that must equal what the stub writes now, so the examples cannot drift.
+- Total tests: 60, including three recorded runs that must equal what the stub writes now, so the examples cannot drift.
 
 ## Results
 
@@ -68,7 +68,7 @@ Every number comes from `npm run demo` and is checked by the tests. The stub's l
 ## Development
 
 ```bash
-npm test                                   # 55 tests, no network, no key
+npm test                                   # 60 tests, no network, no key
 node ../../node_modules/typescript/bin/tsc -p tsconfig.json    # type check (CI runs this for every package)
 ```
 

@@ -138,7 +138,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [test-management-kit](packages/test-management-kit) | 52 test cases as plain data, sent to TestRail and Jira, each tested against a local mock. | 128 |
 | [schema-docs](packages/schema-docs) | Writes a data dictionary from a database, fails when it goes stale, and finds 11 seeded problems. | 716 |
 | [evidence-pack](packages/evidence-pack) | Saves a screenshot per step into one report the Release Gate reads, and shows later edits (25 tests). | 25 |
-| [llm-run-report](packages/llm-run-report) | Reports one LLM run: right answers, made-up claims, speed and cost per question; fails over budget (3 stub runs). | 55 |
+| [llm-run-report](packages/llm-run-report) | Reports one LLM run: right answers, made-up claims, speed and cost per question; fails over budget (3 stub runs). | 60 |
 | [enablement-trackers](packages/enablement-trackers) | Three trackers for onboarding paths, month-end close and process health; the checks find all 16 seeded problems. | 625 |
 | [ap-controls](packages/ap-controls) | Three-way match of orders, receipts and invoices plus a vendor payment-hold gate, finding all 16 seeded problems. | 577 |
 | [rollout-gate](packages/rollout-gate) | Checks each rollout stage against 4 gates, and a breach rolls back for good (6 seeded scenarios). | 494 |

@@ -6,6 +6,7 @@
 // an unknown option or budget setting). Nothing is written to an input file.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { InputError, parseBudget } from './budget.ts';
 import type { Budget } from './budget.ts';
 import { buildReport, dollars, parseQuestions, parseRun, toCsv, toHtml } from './report.ts';
@@ -47,11 +48,22 @@ const need = (got: Map<string, string>, name: string): string => {
   return v;
 };
 
+// A folder or file that cannot be written is bad input (exit 2), never "over budget" (exit 1).
+function writing<T>(target: string, work: () => T): T {
+  try {
+    return work();
+  } catch (e) {
+    throw new InputError(`Cannot write ${target}: ${(e as NodeJS.ErrnoException).code ?? (e as Error).message}`);
+  }
+}
+
 export function writePack(report: Report, out: string): void {
-  fs.mkdirSync(out, { recursive: true });
-  fs.writeFileSync(path.join(out, 'results.json'), `${JSON.stringify(report, null, 2)}\n`);
-  fs.writeFileSync(path.join(out, 'results.csv'), toCsv(report));
-  fs.writeFileSync(path.join(out, 'report.html'), toHtml(report));
+  writing(out, () => {
+    fs.mkdirSync(out, { recursive: true });
+    fs.writeFileSync(path.join(out, 'results.json'), `${JSON.stringify(report, null, 2)}\n`);
+    fs.writeFileSync(path.join(out, 'results.csv'), toCsv(report));
+    fs.writeFileSync(path.join(out, 'report.html'), toHtml(report));
+  });
 }
 
 export function summary(r: Report): string {
@@ -80,8 +92,11 @@ export function main(argv: string[]): number {
       if (!(PROFILES as readonly string[]).includes(profile)) throw new InputError(`--profile must be one of ${PROFILES.join(', ')}`);
       const questions = parseQuestions(readJson(need(got, '--questions')));
       const run = stubRun(questions, readFile(need(got, '--source')), profile as Profile);
-      fs.mkdirSync(path.dirname(path.resolve(need(got, '--out'))), { recursive: true });
-      fs.writeFileSync(need(got, '--out'), `${JSON.stringify(run, null, 2)}\n`);
+      const target = need(got, '--out');
+      writing(target, () => {
+        fs.mkdirSync(path.dirname(path.resolve(target)), { recursive: true });
+        fs.writeFileSync(target, `${JSON.stringify(run, null, 2)}\n`);
+      });
       console.log(`Wrote ${run.answers.length} answers from ${run.model} to ${got.get('--out')}`);
       return 0;
     }
@@ -93,4 +108,4 @@ export function main(argv: string[]): number {
   }
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'))) process.exitCode = main(process.argv.slice(2));
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) process.exitCode = main(process.argv.slice(2));

@@ -106,3 +106,23 @@ test('the demo exits 0 only when steady passes and the other two fail', () => {
   assert.match(r.stdout, /stub-inventive: .*\n/);
   assert.match(r.stdout, /stub-slow: .*\n/);
 });
+
+test('it runs from a folder whose name has a space in it', () => {
+  const dir = path.join(tmp(), 'my projects');
+  fs.cpSync(path.join(ROOT, 'src'), path.join(dir, 'src'), { recursive: true });
+  const r = spawnSync(process.execPath, [path.join(dir, 'src', 'cli.ts'), ...standard('steady')], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /12 of 12 correct/);
+});
+
+test('an output folder or file that cannot be written exits 2, not 1', () => {
+  const dir = tmp();
+  const blocker = path.join(dir, 'a-file');
+  fs.writeFileSync(blocker, 'x');
+  const r = go(...standard('steady', '--out', blocker));
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /Cannot write .*a-file/);
+  const s = go('stub', '--profile', 'steady', '--questions', ex('questions.json'), '--source', ex('source.md'), '--out', path.join(blocker, 'run.json'));
+  assert.equal(s.status, 2);
+  assert.match(s.stderr, /Cannot write/);
+});

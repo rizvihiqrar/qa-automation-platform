@@ -47,3 +47,8 @@ test('phrases match whole words, ignoring case and punctuation', () => {
   assert.ok(!containsPhrase('It locks for 150 minutes', '15 minutes'));
   assert.ok(containsPhrase('on MONDAY at 8 am', 'monday'));
 });
+
+test('a list item and a blank line each start a new sentence, and the list marks come off', () => {
+  assert.deepEqual(sentences('- Alpha is here\n- Beta is there\n1. Gamma too\n\nDelta stands alone'), ['Alpha is here', 'Beta is there', 'Gamma too', 'Delta stands alone']);
+  assert.deepEqual(sentences('A line that\nwraps over two lines.'), ['A line that wraps over two lines.']);
+});

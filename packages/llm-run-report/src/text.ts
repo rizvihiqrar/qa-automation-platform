@@ -22,12 +22,17 @@ export function contentStems(text: string): string[] {
 
 // A text as sentences. A full stop between two digits ("3.5") is not a sentence end.
 export function sentences(text: string): string[] {
+  // A blank line and a list item each start a new sentence, so a list of facts is never merged into one long sentence.
   return text
     .replace(/\r\n?/g, '\n')
     .split('\n')
     .filter((l) => !/^\s*#/.test(l))
-    .join(' ')
-    .split(/(?<=[.!?])\s+(?=[A-Z0-9"'])/)
+    .join('\n')
+    .replace(/\n(?=\s*\n|\s*(?:[-*+]|\d+[.)])\s)/g, '\n\n')
+    .split(/\n\s*\n/)
+    .map((block) => block.replace(/\n/g, ' '))
+    .map((block) => block.replace(/^\s*(?:[-*+]|\d+[.)])\s+/, ''))
+    .flatMap((block) => block.split(/(?<=[.!?])\s+(?=[A-Z0-9"'])/))
     .map((s) => s.replace(/\s+/g, ' ').trim())
     .filter(Boolean);
 }

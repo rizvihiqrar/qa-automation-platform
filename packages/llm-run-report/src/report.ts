@@ -29,6 +29,7 @@ export function parseQuestions(value: unknown): Question[] {
     if (typeof x?.id !== 'string' || !x.id || typeof x.question !== 'string' || !x.question) throw new InputError(`Question ${i + 1} needs an id and a question`);
     if (seen.has(x.id)) throw new InputError(`Question id ${x.id} is used twice`);
     seen.add(x.id);
+    if (x.unanswerable !== undefined && typeof x.unanswerable !== 'boolean') throw new InputError(`Question ${x.id}: unanswerable must be true or false`);
     const expect = x.expect;
     if (!x.unanswerable && (!Array.isArray(expect) || !expect.length || expect.some((e) => typeof e !== 'string' || !e.trim()))) throw new InputError(`Question ${x.id} needs an "expect" list of phrases, or "unanswerable": true`);
     return x.unanswerable ? { id: x.id, question: x.question, unanswerable: true } : { id: x.id, question: x.question, expect: expect as string[] };
@@ -83,7 +84,7 @@ const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'
 const cell = (s: string | number): string => {
   const t = String(s);
   const safe = /^[=+\-@\t\r]/.test(t) ? `'${t}` : t;
-  return /[",\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
+  return /[",\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 };
 
 export function toCsv(r: Report): string {
