@@ -1,0 +1,38 @@
+{
+  "shop": "Pine Street Shop",
+  "budget": 250,
+  "items": [
+    {
+      "sku": "shelf",
+      "name": "Cedar shelf",
+      "stock": 4,
+      "weekly_sales": 6,
+      "price": 28,
+      "supplier": "Cedar Packaging"
+    },
+    {
+      "sku": "table",
+      "name": "Pine table",
+      "stock": 9,
+      "weekly_sales": 3,
+      "price": 70,
+      "supplier": "North Mill"
+    },
+    {
+      "sku": "stool",
+      "name": "Oak stool",
+      "stock": 2,
+      "weekly_sales": 5,
+      "price": 15,
+      "supplier": "North Mill"
+    },
+    {
+      "sku": "lamp",
+      "name": "Desk lamp",
+      "stock": 1,
+      "weekly_sales": 2,
+      "price": 22,
+      "supplier": "Bright Co"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 // Turns one run into rows, totals, a budget result and three files: results.json, results.csv and report.html.
-import { InputError, checkBudget, costOf } from './budget.ts';
+import { InputError, checkBudget, costOf, costPerCorrect } from './budget.ts';
 import type { Breach, Budget, Row } from './budget.ts';
 import { judge } from './judge.ts';
 import type { Flag, Question } from './judge.ts';
@@ -15,6 +15,7 @@ export type Report = {
   average_latency_ms: number;
   max_latency_ms: number;
   total_cost_microdollars: number;
+  cost_per_correct_microdollars: number | null;
   budget_passed: boolean;
   breaches: Breach[];
   lines: Line[];
@@ -63,14 +64,17 @@ export function buildReport(run: Run, questions: Question[], source: string, bud
     return { id: q.id, question: q.question, answer: a.answer, verdict, missing: j.missing, flags: j.flags, flagged, correct: verdict === 'correct', latency_ms: a.latency_ms, tokens_in: a.tokens_in, tokens_out: a.tokens_out, cost_microdollars: costOf(a.tokens_in, a.tokens_out, budget.pricing) };
   });
   const breaches = checkBudget(lines, budget);
+  const totalCost = lines.reduce((a, l) => a + l.cost_microdollars, 0);
+  const correct = lines.filter((l) => l.correct).length;
   return {
     model: run.model,
     questions: lines.length,
-    correct: lines.filter((l) => l.correct).length,
+    correct,
     flagged: lines.filter((l) => l.flagged).length,
     average_latency_ms: Math.round(lines.reduce((a, l) => a + l.latency_ms, 0) / lines.length),
     max_latency_ms: Math.max(...lines.map((l) => l.latency_ms)),
-    total_cost_microdollars: lines.reduce((a, l) => a + l.cost_microdollars, 0),
+    total_cost_microdollars: totalCost,
+    cost_per_correct_microdollars: costPerCorrect(totalCost, correct),
     budget_passed: breaches.length === 0,
     breaches,
     lines,
@@ -78,6 +82,8 @@ export function buildReport(run: Run, questions: Question[], source: string, bud
 }
 
 export const dollars = (microdollars: number): string => `$${(microdollars / 1e6).toFixed(4)}`;
+// Per-answer sums are small, so the cost per correct answer shows six decimals.
+export const dollarsFine = (microdollars: number): string => `$${(microdollars / 1e6).toFixed(6)}`;
 
 const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 // A spreadsheet runs a cell that starts with = + - or @ as a formula, so such a cell gets a quote in front of it.
@@ -96,7 +102,7 @@ export function toCsv(r: Report): string {
 export function toHtml(r: Report): string {
   const state = r.budget_passed ? 'Within budget' : `Over budget: ${r.breaches.length} ${r.breaches.length === 1 ? 'limit' : 'limits'}`;
   const rows = r.lines.map((l) => `<tr class="${l.correct ? 'ok' : 'bad'}"><td>${esc(l.id)}</td><td>${esc(l.question)}</td><td>${esc(l.answer)}${l.flags.length ? `<ul class="flags">${l.flags.map((f) => `<li><b>${esc(f.reason)}</b>: ${esc(f.detail)}</li>`).join('')}</ul>` : ''}${l.missing.length ? `<p class="flags">Missing: ${esc(l.missing.join(', '))}</p>` : ''}</td><td><span class="pill ${l.correct ? 'p-ok' : 'p-bad'}">${l.correct ? '&#10003; ' : '&#10007; '}${esc(l.verdict)}</span></td><td class="n">${l.latency_ms}</td><td class="n">${l.tokens_in} / ${l.tokens_out}</td><td class="n">${dollars(l.cost_microdollars)}</td></tr>`).join('\n');
-  const breaches = r.breaches.length ? `<ul>${r.breaches.map((b) => `<li><b>${esc(b.rule)}</b>: ${b.actual} against a limit of ${b.limit}${b.ids.length ? ` (${esc(b.ids.join(', '))})` : ''}</li>`).join('')}</ul>` : '';
+  const breaches = r.breaches.length ? `<ul>${r.breaches.map((b) => `<li><b>${esc(b.rule)}</b>: ${b.note ? esc(b.note) : b.actual} against a limit of ${b.limit}${b.ids.length ? ` (${esc(b.ids.join(', '))})` : ''}</li>`).join('')}</ul>` : '';
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LLM run report: ${esc(r.model)}</title>
@@ -118,6 +124,7 @@ table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--li
 <div class="card"><b>${r.flagged}</b>answers with an unsupported statement</div>
 <div class="card"><b>${r.average_latency_ms} ms</b>average, slowest ${r.max_latency_ms} ms</div>
 <div class="card"><b>${dollars(r.total_cost_microdollars)}</b>total cost</div>
+<div class="card"><b>${r.cost_per_correct_microdollars === null ? 'none correct' : dollarsFine(r.cost_per_correct_microdollars)}</b>per correct answer</div>
 </div>
 <table><thead><tr><th>Id</th><th>Question</th><th>Answer</th><th>Verdict</th><th>Latency (ms)</th><th>Tokens in / out</th><th>Cost</th></tr></thead><tbody>
 ${rows}

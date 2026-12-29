@@ -13,7 +13,7 @@ export interface Fake {
   lf: Langfuse;
   observations: Map<string, Observation>;
   requests: { path: string; headers: http.IncomingHttpHeaders }[];
-  /** Answer the next n OTLP posts with this status instead of storing them. */
+  /** Answer the next n OTLP posts with this status instead of storing them; status 0 drops the connection. */
   failNext(n: number, status: number): void;
   close(): Promise<void>;
 }
@@ -38,7 +38,7 @@ export async function startFake(pageSize = 250): Promise<Fake> {
       let body = '';
       req.on('data', (c) => { body += c; });
       req.on('end', () => {
-        if (failing > 0) { failing -= 1; return send(failStatus, { message: 'fake failure' }); }
+        if (failing > 0) { failing -= 1; if (failStatus === 0) return void req.socket.destroy(); return send(failStatus, { message: 'fake failure' }); }
         const payload = JSON.parse(body) as { resourceSpans: { scopeSpans: { spans: OtlpSpan[] }[] }[] };
         for (const span of payload.resourceSpans.flatMap((r) => r.scopeSpans.flatMap((s) => s.spans))) {
           const a = Object.fromEntries(span.attributes.map((x) => [x.key, x.value.stringValue ?? x.value.arrayValue]));

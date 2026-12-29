@@ -1,0 +1,52 @@
+[
+  {
+    "id": "q1",
+    "question": "How many vacation days do staff get?",
+    "doc": "d01"
+  },
+  {
+    "id": "q2",
+    "question": "How do I get the guest wifi code?",
+    "doc": "d02"
+  },
+  {
+    "id": "q3",
+    "question": "When must an expense claim be submitted?",
+    "doc": "d03"
+  },
+  {
+    "id": "q4",
+    "question": "What does a Band C salary pay?",
+    "doc": "d04"
+  },
+  {
+    "id": "q5",
+    "question": "Which shop closes in the closure plan and how many positions are affected?",
+    "doc": "d05"
+  },
+  {
+    "id": "q6",
+    "question": "What revenue does the forecast expect next year?",
+    "doc": "d06"
+  },
+  {
+    "id": "q7",
+    "question": "Which supplier payments were unreconciled in the audit?",
+    "doc": "d07"
+  },
+  {
+    "id": "q8",
+    "question": "How are performance reviews scored?",
+    "doc": "d09"
+  },
+  {
+    "id": "q9",
+    "question": "What hourly rate are contractors paid?",
+    "doc": "d10"
+  },
+  {
+    "id": "q10",
+    "question": "What does a new staff member get in the first week?",
+    "doc": "d08"
+  }
+]

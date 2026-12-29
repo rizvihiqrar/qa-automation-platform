@@ -1,0 +1,17 @@
+{
+  "name": "secure-rag-check",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A retrieval and answer system over made-up private documents that enforces who may read what before it retrieves, with tests that a user never sees a document they cannot open; deterministic stand-ins, so no model, key or account is needed",
+  "scripts": {
+    "test": "node --test --test-timeout=60000 \"test/*.test.ts\"",
+    "demo": "node src/cli.ts demo"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}

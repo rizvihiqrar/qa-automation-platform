@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkBudget, costOf, InputError, parseBudget } from '../src/budget.ts';
+import { checkBudget, costOf, costPerCorrect, InputError, parseBudget } from '../src/budget.ts';
 import type { Row } from '../src/budget.ts';
 
 const row = (id: string, o: Partial<Row> = {}): Row => ({ id, latency_ms: 100, tokens_out: 10, cost_microdollars: 50, flagged: false, correct: true, ...o });
@@ -49,4 +49,41 @@ test('a budget is read strictly: unknown settings, negative or non-number limits
   for (const bad of [[], null, 'x', { max_latnecy_ms: 5 }, { max_latency_ms: -1 }, { max_latency_ms: '5' }, { max_latency_ms: NaN }, { constructor: 1 }, { pricing: { input_per_1k: 1 } }, { pricing: { input_per_1k: 1.5, output_per_1k: 1 } }]) {
     assert.throws(() => parseBudget(bad), InputError, JSON.stringify(bad));
   }
+});
+
+test('cost per correct answer is the total divided by the correct count, rounded to a whole microdollar', () => {
+  assert.equal(costPerCorrect(4300, 8), 538);
+  assert.equal(costPerCorrect(4000, 12), 333);
+  assert.equal(costPerCorrect(0, 5), 0);
+});
+test('with no correct answer there is no cost per correct answer', () => assert.equal(costPerCorrect(900, 0), null));
+test('the cost per correct limit: exactly at it is fine, one over is a breach', () => {
+  const rows = [
+    { id: 'a', latency_ms: 1, tokens_out: 1, cost_microdollars: 300, flagged: false, correct: true },
+    { id: 'b', latency_ms: 1, tokens_out: 1, cost_microdollars: 300, flagged: false, correct: false },
+  ];
+  assert.deepEqual(checkBudget(rows, { max_cost_per_correct_microdollars: 600 }), []);
+  assert.equal(checkBudget(rows, { max_cost_per_correct_microdollars: 599 })[0]!.actual, 600);
+});
+test('a run with no correct answer breaks the cost per correct limit and names every question', () => {
+  const rows = [{ id: 'a', latency_ms: 1, tokens_out: 1, cost_microdollars: 100, flagged: false, correct: false }];
+  const b = checkBudget(rows, { max_cost_per_correct_microdollars: 1000000 });
+  assert.equal(b.length, 1);
+  assert.deepEqual(b[0]!.ids, ['a']);
+});
+test('the cost per correct limit needs a pricing setting', () => {
+  assert.throws(() => parseBudget({ max_cost_per_correct_microdollars: 5 }), /needs a pricing setting/);
+  assert.equal(parseBudget({ max_cost_per_correct_microdollars: 5, pricing: { input_per_1k: 1, output_per_1k: 1 } }).max_cost_per_correct_microdollars, 5);
+});
+
+test('the cost per correct limit compares the unrounded figure: 400.4 against 400 is over, and shows as 401', () => {
+  const rows = [{ id: 'a', latency_ms: 1, tokens_out: 1, cost_microdollars: 4805, flagged: false, correct: true }, ...Array.from({ length: 11 }, (_, i) => ({ id: `r${i}`, latency_ms: 1, tokens_out: 1, cost_microdollars: 0, flagged: false, correct: true }))];
+  const b = checkBudget(rows, { max_cost_per_correct_microdollars: 400 });
+  assert.equal(b.length, 1);
+  assert.equal(b[0]!.actual, 401);
+  assert.deepEqual(checkBudget(rows, { max_cost_per_correct_microdollars: 401 }), []);
+});
+test('with no correct answer the breach says so instead of showing a cost', () => {
+  const b = checkBudget([{ id: 'a', latency_ms: 1, tokens_out: 1, cost_microdollars: 900, flagged: false, correct: false }], { max_cost_per_correct_microdollars: 1000000 });
+  assert.equal(b[0]!.note, 'no answer is correct');
 });

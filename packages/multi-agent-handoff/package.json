@@ -1,0 +1,17 @@
+{
+  "name": "multi-agent-handoff",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A request split between research, analysis, planning and execution roles that share one context and hand back one combined result, with tests for every hand-off and a trace page; deterministic stand-ins, so no model, key or account is needed",
+  "scripts": {
+    "test": "node --test --test-timeout=60000 \"test/*.test.ts\"",
+    "demo": "node src/cli.ts demo"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}

@@ -1,0 +1,49 @@
+[
+  {
+    "id": "ana",
+    "name": "Ana Reyes",
+    "groups": [
+      "all-staff"
+    ]
+  },
+  {
+    "id": "ben",
+    "name": "Ben Okafor",
+    "groups": [
+      "all-staff",
+      "finance"
+    ]
+  },
+  {
+    "id": "carla",
+    "name": "Carla Mendes",
+    "groups": [
+      "all-staff",
+      "hr",
+      "managers"
+    ]
+  },
+  {
+    "id": "dev",
+    "name": "Dev Patel",
+    "groups": [
+      "contractors"
+    ]
+  },
+  {
+    "id": "eli",
+    "name": "Eli Novak",
+    "groups": [
+      "all-staff",
+      "finance-audit"
+    ]
+  },
+  {
+    "id": "frankie",
+    "name": "Frankie Ross",
+    "groups": [
+      "contractors",
+      "finance"
+    ]
+  }
+]

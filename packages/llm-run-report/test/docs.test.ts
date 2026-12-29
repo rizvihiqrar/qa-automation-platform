@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, run, QUESTIONS, SOURCE, BUDGET } from './helpers.ts';
-import { buildReport, parseQuestions, parseRun, dollars } from '../src/report.ts';
+import { buildReport, parseQuestions, parseRun, dollars, dollarsFine } from '../src/report.ts';
 import { parseBudget } from '../src/budget.ts';
 
 const read = (f: string) => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
@@ -32,6 +32,7 @@ test('the results table in the README is what the three runs give', () => {
     assert.ok(row.includes(`${r.average_latency_ms} ms`), `${n}: average`);
     assert.ok(row.includes(`${r.max_latency_ms.toLocaleString('en-US')} ms`), `${n}: slowest`);
     assert.ok(row.includes(dollars(r.total_cost_microdollars)), `${n}: cost`);
+    assert.ok(row.includes(dollarsFine(r.cost_per_correct_microdollars!)), `${n}: cost per correct answer`);
     assert.ok(row.includes(r.breaches.length ? `${r.breaches.length} limits over` : 'within'), `${n}: budget`);
   }
 });
@@ -45,7 +46,7 @@ test('the test count in the README and the guide is the number of tests that run
 });
 
 test('the budget table in the guide lists every setting the budget accepts', () => {
-  for (const key of ['max_latency_ms', 'max_average_latency_ms', 'max_tokens_out', 'max_question_cost_microdollars', 'max_total_cost_microdollars', 'max_flagged_answers', 'min_correct', 'pricing']) {
+  for (const key of ['max_latency_ms', 'max_average_latency_ms', 'max_tokens_out', 'max_question_cost_microdollars', 'max_total_cost_microdollars', 'max_cost_per_correct_microdollars', 'max_flagged_answers', 'min_correct', 'pricing']) {
     assert.ok(guide.includes(`\`${key}\``), key);
   }
   for (const reason of ['number-not-in-source', 'name-not-in-source', 'no-source-sentence', 'answered-without-source']) assert.ok(guide.includes(reason), reason);

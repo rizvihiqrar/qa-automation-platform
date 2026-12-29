@@ -1,0 +1,62 @@
+[
+  [
+    "Marcus Webb",
+    "manages",
+    "Pine Street Shop"
+  ],
+  [
+    "Priya Nair",
+    "works at",
+    "Pine Street Shop"
+  ],
+  [
+    "Priya Nair",
+    "reports to",
+    "Marcus Webb"
+  ],
+  [
+    "Pine Street Shop",
+    "buys from",
+    "Cedar Packaging"
+  ],
+  [
+    "Cedar Packaging",
+    "based in",
+    "Hamilton"
+  ],
+  [
+    "North Mill",
+    "supplies",
+    "Pine Street Shop"
+  ],
+  [
+    "Marcus Lee",
+    "manages",
+    "North Mill"
+  ],
+  [
+    "North Mill",
+    "based in",
+    "Guelph"
+  ],
+  [
+    "Marcus Lee",
+    "reports to",
+    "Dana Cho"
+  ],
+  [
+    "Dana Cho",
+    "manages",
+    "Harbor Depot"
+  ],
+  [
+    "Cedar Packaging",
+    "supplies",
+    "Harbor Depot"
+  ],
+  [
+    "Harbor Depot",
+    "based in",
+    "Toronto"
+  ]
+]

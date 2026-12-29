@@ -1,0 +1,18 @@
+{
+  "name": "mcp-tool-server",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A small local tool server that speaks JSON-RPC over standard input and output (a minimal subset of the Model Context Protocol) and exposes a file reader, a table lookup and an order-status call as tools, with input checks, a call log and tests that every call returns a checked result",
+  "scripts": {
+    "test": "node --test --test-timeout=60000 \"test/*.test.ts\"",
+    "demo": "node src/cli.ts demo",
+    "serve": "node src/stdio.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}
