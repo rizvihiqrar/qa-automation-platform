@@ -1,0 +1,16 @@
+# One stable address in front of the copies. It only sends traffic to copies that report ready.
+apiVersion: v1
+kind: Service
+metadata:
+  name: desk-queue
+  namespace: desk
+  labels:
+    app: desk-queue
+spec:
+  type: ClusterIP
+  selector:
+    app: desk-queue
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

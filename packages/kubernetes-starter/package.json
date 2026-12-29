@@ -1,0 +1,25 @@
+{
+  "name": "kubernetes-starter",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Desk Queue on a local Kubernetes cluster: four manifests, eleven rules that read them, and tests that run the real thing on a kind cluster",
+  "bin": {
+    "k8s-check": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=600000 \"test/*.test.ts\"",
+    "check": "node src/cli.ts",
+    "demo": "node src/demo.ts",
+    "docs": "node src/render-docs.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "yaml": "2.8.3"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}
