@@ -16,7 +16,7 @@ services:
       retries: 20
 
   broker:
-    image: pactfoundation/pact-broker:latest
+    image: pactfoundation/pact-broker:3.3.1-pactbroker2.125.0
     depends_on:
       postgres:
         condition: service_healthy

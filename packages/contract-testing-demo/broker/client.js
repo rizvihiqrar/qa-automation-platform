@@ -46,6 +46,7 @@ async function publishVerification({ brokerUrl, consumer, provider, version, pro
   const pact = await call(pactUrl, { headers });
   const link = pact.body?._links?.['pb:publish-verification-results']?.href;
   if (pact.status !== 200 || !link) throw new BrokerError(`No published pact found for ${consumer} ${version} (HTTP ${pact.status})`);
+  if (new URL(link).origin !== new URL(brokerUrl).origin) throw new BrokerError(`The broker sent a link to another host (${new URL(link).origin}); the sign-in was not sent there`);
   const res = await call(link, { method: 'POST', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify({ success, providerApplicationVersion: providerVersion }) });
   if (res.status !== 200 && res.status !== 201) throw new BrokerError(`The broker refused the verification result (HTTP ${res.status})`);
   return { consumer, provider, version, providerVersion, success };
@@ -55,7 +56,7 @@ async function publishVerification({ brokerUrl, consumer, provider, version, pro
 // deployable true means every pact it takes part in has a passing verification. null means no result yet.
 async function canIDeploy({ brokerUrl, pacticipant, version, user, password }) {
   if (!pacticipant || !version) throw new BrokerError('A pacticipant name and a version are needed');
-  const q = `q[]pacticipant=${encodeURIComponent(pacticipant)}&q[]version=${encodeURIComponent(version)}&latestby=cvp`;
+  const q = `q[][pacticipant]=${encodeURIComponent(pacticipant)}&q[][version]=${encodeURIComponent(version)}&latestby=cvp`;
   const res = await call(`${brokerUrl}/matrix?${q}`, { headers: auth(user, password) });
   if (res.status !== 200 || !res.body) throw new BrokerError(`The broker could not answer (HTTP ${res.status})`);
   const s = res.body.summary ?? {};

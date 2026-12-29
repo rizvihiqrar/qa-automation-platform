@@ -35,7 +35,7 @@ npm run test:broker         # the broker steps below, against an in-process stan
 npm run repro:slow-connect   # shows the CI network failure fixed below
 ```
 
-**34 tests:** 3 consumer interactions, 1 provider verification covering all three, 1 check of the network setting, 4 of the rate limit pass-through below and 25 of the broker steps.
+**36 tests:** 3 consumer interactions, 1 provider verification covering all three, 1 check of the network setting, 4 of the rate limit pass-through below and 27 of the broker steps.
 
 ---
 
@@ -61,7 +61,7 @@ docker compose -f broker/docker-compose.yml down -v      # stop it and throw the
 
 An answer of "unknown" (nothing has been verified yet) counts as not safe, never as a pass. The `--out` file is `{ "passed": …, "summary": … }`, which the Release Gate reads as a check.
 
-I ran this against a real broker in Docker: publish, then unknown (exit 1), then a passing result and yes (exit 0), then a failing result on another version and no (exit 1), and the Release Gate returned GO on the yes file. The 25 tests do not need Docker: they use a small stand-in for the broker that answers the same four calls.
+I ran this against a real broker in Docker (image pinned to 3.3.1): publish, then unknown (exit 1), then a passing result and yes (exit 0), then a failing result on another version and no (exit 1), and the Release Gate returned GO on the yes file. The 27 tests do not need Docker: they use a small stand-in for the broker that answers the same four calls.
 
 ---
 

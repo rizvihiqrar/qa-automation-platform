@@ -106,7 +106,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [graphql-test-suite](packages/graphql-test-suite) | Tests a GraphQL API: queries, errors and partial results, in 33 tests. | 33 |
 | [postman-api-collection](packages/postman-api-collection) | API checks in Postman, runnable from the command line: 12 requests, 25 checks. | 25 |
 | [food-truck-postman](packages/food-truck-postman) | Payments and order flows tested from Postman and Newman; 9 seeded bugs must fail every run. | 305 |
-| [contract-testing-demo](packages/contract-testing-demo) | Checks a live API matches what the app expects; asks a Pact Broker if it can ship (34 tests). | 34 |
+| [contract-testing-demo](packages/contract-testing-demo) | Checks a live API matches what the app expects; asks a Pact Broker if it can ship (36 tests). | 36 |
 | [sql-data-integrity](packages/sql-data-integrity) | 15 SQL rules over an orders database that list the exact rows breaking them. | 35 |
 | [test-data-factory](packages/test-data-factory) | Generates realistic, repeatable test data as JSON, CSV or SQL, with 36 tests. | 36 |
 

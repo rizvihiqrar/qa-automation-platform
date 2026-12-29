@@ -31,7 +31,7 @@ function startFakeBroker({ verifications = {}, requireAuth = null } = {}) {
       if (req.method === 'PUT' && pact) { state.pacts.push({ provider: decodeURIComponent(pact[1]), consumer: decodeURIComponent(pact[2]), version: decodeURIComponent(pact[3]), body: JSON.parse(body) }); return send(201, {}); }
       if (req.method === 'PUT' && tag) { state.tags.push({ pacticipant: decodeURIComponent(tag[1]), version: decodeURIComponent(tag[2]), tag: decodeURIComponent(tag[3]) }); return send(201, {}); }
       if (req.method === 'GET' && url.pathname === '/matrix') {
-        const key = `${url.searchParams.get('q[]pacticipant')}@${url.searchParams.get('q[]version')}`;
+        const key = `${url.searchParams.get('q[][pacticipant]')}@${url.searchParams.get('q[][version]')}`;
         const v = state.verifications[key];
         if (v === undefined) return send(200, { summary: { deployable: null, reason: 'There is no verified pact between this version and the providers it needs' } });
         return send(200, { summary: { deployable: v, reason: v ? 'All required verification results are published and successful' : 'The provider verification failed' } });

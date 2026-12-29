@@ -68,7 +68,7 @@ describe('can-i-deploy', () => {
   test('asks the broker about the right version and a service name with spaces', async () => {
     broker = await startFakeBroker();
     await canIDeploy({ brokerUrl: broker.url, pacticipant: 'Front End', version: '1' });
-    expect(broker.state.requests[0].url).toContain('q[]pacticipant=Front%20End');
+    expect(broker.state.requests[0].url).toContain('q[][pacticipant]=Front%20End');
   });
 });
 
@@ -150,4 +150,32 @@ describe('record a verification', () => {
 
 test('a reason with line breaks becomes one line, so the gate table stays intact', () => {
   expect(toGateCheck({ pacticipant: 'A', version: '1', deployable: true, known: true, reason: 'one\ntwo\n\nthree' }).summary).toBe('can-i-deploy A 1: yes. one two three');
+});
+
+describe('safety and errors', () => {
+  test('a link to another host is refused and the sign-in is not sent', async () => {
+    const other = await startFakeBroker();
+    broker = await startFakeBroker();
+    await main(['publish', '--url', broker.url, '--version', '7.0.0']);
+    const realFetch = global.fetch;
+    global.fetch = (u, o) => realFetch(u, o).then(async (r) => {
+      const text = await r.text();
+      return new Response(text.replace(broker.url, other.url), { status: r.status, headers: r.headers });
+    });
+    try {
+      await expect(main(['record', '--url', broker.url, '--version', '7.0.0', '--provider-version', 'p', '--success', 'true'], { PACT_BROKER_USERNAME: 'u', PACT_BROKER_PASSWORD: 'p' })).rejects.toThrow(/another host/);
+    } finally {
+      global.fetch = realFetch;
+    }
+    expect(other.state.requests).toHaveLength(0);
+    await other.close();
+  });
+  test('record uses the names in the pact file it is given', async () => {
+    broker = await startFakeBroker();
+    const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'pact-')), 'other.json');
+    fs.writeFileSync(f, JSON.stringify({ consumer: { name: 'Mobile' }, provider: { name: 'Orders' }, interactions: [] }));
+    await main(['publish', '--url', broker.url, '--version', '8', '--pact', f]);
+    const r = await main(['record', '--url', broker.url, '--version', '8', '--provider-version', 'p', '--success', 'true', '--pact', f]);
+    expect(r.out).toMatch(/Orders p against Mobile 8/);
+  });
 });
