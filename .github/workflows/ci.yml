@@ -156,6 +156,7 @@ jobs:
           - { package: self-healing-check,       browsers: false, command: npm test }
           # Spec to tests: a drafting step, a human approval gate that blocks until every case is decided, and the approval log
           - { package: spec-to-tests,            browsers: false, command: npm test && npm run demo }
+          - { package: qa-agent-skill,           browsers: false, command: npm test && npm run demo }
           # Linux drill: 13 pass or fail checks in plain sh and awk on a practice VM snapshot
           - { package: linux-drill,              browsers: false, command: npm test }
           # Git habits: branch, pull request and review templates plus an audit of 14 habits, on real throwaway Git repositories

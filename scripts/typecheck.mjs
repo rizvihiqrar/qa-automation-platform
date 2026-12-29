@@ -58,6 +58,7 @@ export const PACKAGES = [
   'playwright-reporter',
   'self-healing-check',
   'spec-to-tests',
+  'qa-agent-skill',
   // CI demos: plain JavaScript checked with checkJs (they exist to show CI patterns)
   'contract-testing-demo',
   'mutation-testing-demo',

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "c1",
+    "log": "checkout.spec.ts > pays with a saved card\nError: Test timeout of 30000ms exceeded.\n    at checkout.spec.ts:41",
+    "truth": "timeout",
+    "evidence": "Error: Test timeout of 30000ms exceeded."
+  },
+  {
+    "id": "c2",
+    "log": "login.spec.ts > shows the account menu\nError: strict mode violation: locator('button.menu') resolved to 3 elements\n    at login.spec.ts:18",
+    "truth": "selector",
+    "evidence": "Error: strict mode violation: locator('button.menu') resolved to 3 elements"
+  },
+  {
+    "id": "c3",
+    "log": "cart.spec.ts > totals two items\nError: expect(received).toBe(expected)\nExpected: 25.98\nReceived: 26.98",
+    "truth": "assertion",
+    "evidence": "Error: expect(received).toBe(expected)"
+  },
+  {
+    "id": "c4",
+    "log": "orders.spec.ts > lists recent orders\nError: fetch failed\nCause: connect ECONNREFUSED 127.0.0.1:3000",
+    "truth": "network",
+    "evidence": "Error: fetch failed"
+  },
+  {
+    "id": "c5",
+    "log": "signup.spec.ts > creates a new user\nError: duplicate key value violates unique constraint users_email_key",
+    "truth": "data",
+    "evidence": "Error: duplicate key value violates unique constraint users_email_key"
+  },
+  {
+    "id": "c6",
+    "log": "search.spec.ts > finds a product by name\nError: Timeout 5000ms exceeded.\nCall log: waiting for getByRole('button', { name: 'Search' })",
+    "truth": "timeout",
+    "evidence": "Error: Timeout 5000ms exceeded."
+  },
+  {
+    "id": "c7",
+    "log": "profile.spec.ts > saves the display name\nError: Timeout 30000ms exceeded while waiting for locator('#save-name')\nElement not found",
+    "truth": "selector",
+    "evidence": "Error: Timeout 30000ms exceeded while waiting for locator('#save-name')"
+  },
+  {
+    "id": "c8",
+    "log": "reports.spec.ts > downloads the weekly report\nError: page.goto: net::ERR_CONNECTION_RESET at https://staging.example.test/reports",
+    "truth": "network",
+    "evidence": "Error: page.goto: net::ERR_CONNECTION_RESET at https://staging.example.test/reports"
+  }
+]
