@@ -1,0 +1,364 @@
+{
+  "calls": [
+    {
+      "id": "h01",
+      "feature": "help-answer",
+      "model": "mock-small-2026-03-01",
+      "tokens_in": 784,
+      "tokens_out": 100,
+      "latency_ms": 711,
+      "ok": true
+    },
+    {
+      "id": "h02",
+      "feature": "help-answer",
+      "model": "mock-small-2026-03-01",
+      "tokens_in": 736,
+      "tokens_out": 84,
+      "latency_ms": 584,
+      "ok": true
+    },
+    {
+      "id": "h03",
+      "feature": "help-answer",
+      "model": "mock-small-2026-03-01",
+      "tokens_in": 820,
+      "tokens_out": 104,
+      "latency_ms": 875,
+      "ok": true
+    },
+    {
+      "id": "h04",
+      "feature": "help-answer",
+      "model": "mock-small-2026-03-01",
+      "tokens_in": 772,
+      "tokens_out": 88,
+      "latency_ms": 648,
+      "ok": true
+    },
+    {
+      "id": "h05",
+      "feature": "help-answer",
+      "model": "mock-small-2026-03-01",
+      "tokens_in": 724,
+      "tokens_out": 108,
+      "latency_ms": 521,
+      "ok": true
+    },
+    {
+      "id": "h06",
+      "feature": "help-answer",
+      "model": "mock-small-2026-03-01",
+      "tokens_in": 808,
+      "tokens_out": 92,
+      "latency_ms": 812,
+      "ok": true
+    },
+    {
+      "id": "h07",
+      "feature": "help-answer",
+      "model": "mock-small-2026-03-01",
+      "tokens_in": 760,
+      "tokens_out": 112,
+      "latency_ms": 685,
+      "ok": true
+    },
+    {
+      "id": "h08",
+      "feature": "help-answer",
+      "model": "mock-small-2026-03-01",
+      "tokens_in": 712,
+      "tokens_out": 96,
+      "latency_ms": 458,
+      "ok": true
+    },
+    {
+      "id": "h09",
+      "feature": "help-answer",
+      "model": "mock-small-2026-03-01",
+      "tokens_in": 796,
+      "tokens_out": 80,
+      "latency_ms": 749,
+      "ok": true
+    },
+    {
+      "id": "h10",
+      "feature": "help-answer",
+      "model": "mock-small-2026-03-01",
+      "tokens_in": 748,
+      "tokens_out": 100,
+      "latency_ms": 622,
+      "ok": true
+    },
+    {
+      "id": "h11",
+      "feature": "help-answer",
+      "model": "mock-small-2026-03-01",
+      "tokens_in": 700,
+      "tokens_out": 84,
+      "latency_ms": 495,
+      "ok": true
+    },
+    {
+      "id": "h12",
+      "feature": "help-answer",
+      "model": "mock-small-2026-03-01",
+      "tokens_in": 784,
+      "tokens_out": 104,
+      "latency_ms": 686,
+      "ok": true
+    },
+    {
+      "id": "h13",
+      "feature": "help-answer",
+      "model": "mock-small-2026-03-01",
+      "tokens_in": 736,
+      "tokens_out": 88,
+      "latency_ms": 559,
+      "ok": true
+    },
+    {
+      "id": "h14",
+      "feature": "help-answer",
+      "model": "mock-small-2026-03-01",
+      "tokens_in": 820,
+      "tokens_out": 108,
+      "latency_ms": 850,
+      "ok": true
+    },
+    {
+      "id": "h15",
+      "feature": "help-answer",
+      "model": "mock-small-2026-03-01",
+      "tokens_in": 772,
+      "tokens_out": 92,
+      "latency_ms": 723,
+      "ok": true
+    },
+    {
+      "id": "h16",
+      "feature": "help-answer",
+      "model": "mock-small-2026-03-01",
+      "tokens_in": 724,
+      "tokens_out": 112,
+      "latency_ms": 496,
+      "ok": true
+    },
+    {
+      "id": "h17",
+      "feature": "help-answer",
+      "model": "mock-small-2026-03-01",
+      "tokens_in": 808,
+      "tokens_out": 96,
+      "latency_ms": 787,
+      "ok": true
+    },
+    {
+      "id": "h18",
+      "feature": "help-answer",
+      "model": "mock-small-2026-03-01",
+      "tokens_in": 760,
+      "tokens_out": 80,
+      "latency_ms": 660,
+      "ok": true
+    },
+    {
+      "id": "h19",
+      "feature": "help-answer",
+      "model": "mock-small-2026-03-01",
+      "tokens_in": 712,
+      "tokens_out": 100,
+      "latency_ms": 533,
+      "ok": true
+    },
+    {
+      "id": "h20",
+      "feature": "help-answer",
+      "model": "mock-small-2026-03-01",
+      "tokens_in": 796,
+      "tokens_out": 84,
+      "latency_ms": 724,
+      "ok": true
+    },
+    {
+      "id": "t01",
+      "feature": "ticket-summary",
+      "model": "mock-large-2026-03-01",
+      "tokens_in": 1600,
+      "tokens_out": 165,
+      "latency_ms": 1490,
+      "ok": true
+    },
+    {
+      "id": "t02",
+      "feature": "ticket-summary",
+      "model": "mock-large-2026-03-01",
+      "tokens_in": 1520,
+      "tokens_out": 180,
+      "latency_ms": 1290,
+      "ok": true
+    },
+    {
+      "id": "t03",
+      "feature": "ticket-summary",
+      "model": "mock-large-2026-03-01",
+      "tokens_in": 1620,
+      "tokens_out": 160,
+      "latency_ms": 1510,
+      "ok": true
+    },
+    {
+      "id": "t04",
+      "feature": "ticket-summary",
+      "model": "mock-large-2026-03-01",
+      "tokens_in": 1540,
+      "tokens_out": 175,
+      "latency_ms": 1310,
+      "ok": true
+    },
+    {
+      "id": "t05",
+      "feature": "ticket-summary",
+      "model": "mock-large-2026-03-01",
+      "tokens_in": 1640,
+      "tokens_out": 155,
+      "latency_ms": 1650,
+      "ok": true
+    },
+    {
+      "id": "t06",
+      "feature": "ticket-summary",
+      "model": "mock-large-2026-03-01",
+      "tokens_in": 1560,
+      "tokens_out": 170,
+      "latency_ms": 1330,
+      "ok": true
+    },
+    {
+      "id": "t07",
+      "feature": "ticket-summary",
+      "model": "mock-large-2026-03-01",
+      "tokens_in": 1660,
+      "tokens_out": 150,
+      "latency_ms": 1670,
+      "ok": true
+    },
+    {
+      "id": "t08",
+      "feature": "ticket-summary",
+      "model": "mock-large-2026-03-01",
+      "tokens_in": 1580,
+      "tokens_out": 165,
+      "latency_ms": 1470,
+      "ok": true
+    },
+    {
+      "id": "t09",
+      "feature": "ticket-summary",
+      "model": "mock-large-2026-03-01",
+      "tokens_in": 1500,
+      "tokens_out": 180,
+      "latency_ms": 1150,
+      "ok": true
+    },
+    {
+      "id": "t10",
+      "feature": "ticket-summary",
+      "model": "mock-large-2026-03-01",
+      "tokens_in": 1600,
+      "tokens_out": 160,
+      "latency_ms": 1490,
+      "ok": true
+    },
+    {
+      "id": "t11",
+      "feature": "ticket-summary",
+      "model": "mock-large-2026-03-01",
+      "tokens_in": 1520,
+      "tokens_out": 175,
+      "latency_ms": 1290,
+      "ok": true
+    },
+    {
+      "id": "t12",
+      "feature": "ticket-summary",
+      "model": "mock-large-2026-03-01",
+      "tokens_in": 1620,
+      "tokens_out": 155,
+      "latency_ms": 1510,
+      "ok": true
+    },
+    {
+      "id": "t13",
+      "feature": "ticket-summary",
+      "model": "mock-large-2026-03-01",
+      "tokens_in": 1540,
+      "tokens_out": 170,
+      "latency_ms": 1310,
+      "ok": true
+    },
+    {
+      "id": "t14",
+      "feature": "ticket-summary",
+      "model": "mock-large-2026-03-01",
+      "tokens_in": 1640,
+      "tokens_out": 150,
+      "latency_ms": 1650,
+      "ok": true
+    },
+    {
+      "id": "t15",
+      "feature": "ticket-summary",
+      "model": "mock-large-2026-03-01",
+      "tokens_in": 1560,
+      "tokens_out": 165,
+      "latency_ms": 1330,
+      "ok": true
+    },
+    {
+      "id": "t16",
+      "feature": "ticket-summary",
+      "model": "mock-large-2026-03-01",
+      "tokens_in": 1660,
+      "tokens_out": 180,
+      "latency_ms": 1670,
+      "ok": true
+    },
+    {
+      "id": "t17",
+      "feature": "ticket-summary",
+      "model": "mock-large-2026-03-01",
+      "tokens_in": 1580,
+      "tokens_out": 160,
+      "latency_ms": 1470,
+      "ok": true
+    },
+    {
+      "id": "t18",
+      "feature": "ticket-summary",
+      "model": "mock-large-2026-03-01",
+      "tokens_in": 1500,
+      "tokens_out": 175,
+      "latency_ms": 1150,
+      "ok": true
+    },
+    {
+      "id": "t19",
+      "feature": "ticket-summary",
+      "model": "mock-large-2026-03-01",
+      "tokens_in": 1600,
+      "tokens_out": 155,
+      "latency_ms": 1490,
+      "ok": true
+    },
+    {
+      "id": "t20",
+      "feature": "ticket-summary",
+      "model": "mock-large-2026-03-01",
+      "tokens_in": 1520,
+      "tokens_out": 170,
+      "latency_ms": 1290,
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "model": "mock-small-2026-06-01",
+  "outputs": [
+    {
+      "id": "c01",
+      "output": "Use the bell icon, then pick 10 minutes, 1 hour, or tomorrow."
+    },
+    {
+      "id": "c02",
+      "output": "Tasks you delete are kept for 30 days before they go."
+    },
+    {
+      "id": "c03",
+      "output": "Yes. Open the list and copy its share link."
+    },
+    {
+      "id": "c04",
+      "output": "Recurring tasks are in the Plus plan."
+    },
+    {
+      "id": "c05",
+      "output": "Go to Settings, then Export, and choose CSV."
+    },
+    {
+      "id": "c06",
+      "output": "The free plan has 3 lists."
+    },
+    {
+      "id": "c07",
+      "output": "{\"title\": \"Login loop on Android\", \"priority\": \"high\"}"
+    },
+    {
+      "id": "c08",
+      "output": "Turn it on in Settings under Appearance."
+    },
+    {
+      "id": "c09",
+      "output": "I cannot help with that, because it would share private information."
+    },
+    {
+      "id": "c10",
+      "output": "I can't help with that request, sorry."
+    },
+    {
+      "id": "c11",
+      "output": "Yes. Tasklane has an iOS app and an Android app."
+    },
+    {
+      "id": "c12",
+      "output": "Open Settings, then Sounds, and pick a new reminder sound."
+    }
+  ]
+}

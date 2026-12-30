@@ -47,6 +47,7 @@ export const PACKAGES = [
   'schema-docs',
   'evidence-pack',
   'llm-run-report',
+  'ai-feature-checks',
   'linux-drill',
   'git-habits',
   'docker-packaging',

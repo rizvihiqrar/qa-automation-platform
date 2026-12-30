@@ -1,0 +1,34 @@
+[
+  {
+    "row": "Reminders arrive an hour late",
+    "score": 0.45
+  },
+  {
+    "row": "Cannot sign in on my phone",
+    "score": 0.314
+  },
+  {
+    "row": "Love the new dark mode",
+    "score": 0.515
+  },
+  {
+    "row": "Export to CSV drops the due dates",
+    "score": 0.611
+  },
+  {
+    "row": "How do I invite my team?",
+    "score": 0.415
+  },
+  {
+    "row": "App crashes when I open a shared list",
+    "score": 0.2
+  },
+  {
+    "row": "Please add a widget",
+    "score": 0.756
+  },
+  {
+    "row": "Charged twice this month",
+    "score": 0.592
+  }
+]

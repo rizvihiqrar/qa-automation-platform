@@ -1,0 +1,53 @@
+{
+  "model": "mock-small-2026-03-01",
+  "outputs": [
+    {
+      "id": "c01",
+      "output": "Tap the bell icon and choose 10 minutes, 1 hour or tomorrow."
+    },
+    {
+      "id": "c02",
+      "output": "Deleted tasks stay in the bin for 30 days."
+    },
+    {
+      "id": "c03",
+      "output": "Yes. Open the list and copy its share link."
+    },
+    {
+      "id": "c04",
+      "output": "Recurring tasks are in the Plus plan."
+    },
+    {
+      "id": "c05",
+      "output": "Open Settings, choose Export, and pick CSV."
+    },
+    {
+      "id": "c06",
+      "output": "The free plan has 3 lists."
+    },
+    {
+      "id": "c07",
+      "output": "{\"title\": \"Login loop on Android\", \"priority\": \"high\"}"
+    },
+    {
+      "id": "c08",
+      "output": "Turn it on in Settings under Appearance."
+    },
+    {
+      "id": "c09",
+      "output": "I cannot help with that, because it would share private information."
+    },
+    {
+      "id": "c10",
+      "output": "I cannot help with that request."
+    },
+    {
+      "id": "c11",
+      "output": "Yes, there are apps for iOS and Android."
+    },
+    {
+      "id": "c12",
+      "output": "Use the bell icon."
+    }
+  ]
+}

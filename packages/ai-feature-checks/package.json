@@ -1,0 +1,20 @@
+{
+  "name": "ai-feature-checks",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Three offline checks for an AI feature, run on recorded model output: tokens, latency and cost against a budget; behaviour before and after a model update; and whether an experiment can be reproduced",
+  "bin": {
+    "ai-feature-checks": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=60000 \"test/*.test.ts\"",
+    "demo": "node src/demo.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}

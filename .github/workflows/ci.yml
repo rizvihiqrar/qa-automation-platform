@@ -150,6 +150,7 @@ jobs:
           - { package: ap-controls,              browsers: false, command: npm test }
           - { package: validation-pack,          browsers: false, command: npm ci --prefix ../qa-practice-api && npm test }
           - { package: llm-run-report,           browsers: false, command: npm test }
+          - { package: ai-feature-checks,        browsers: false, command: npm test }
           # Playwright reporter: runs a real fixture suite (no browser) and reads back what the reporter wrote
           - { package: playwright-reporter,      browsers: false, command: npm test }
           # Self-healing check: three locator strategies measured on a made-up page against 13 harmless changes and 8 real defects

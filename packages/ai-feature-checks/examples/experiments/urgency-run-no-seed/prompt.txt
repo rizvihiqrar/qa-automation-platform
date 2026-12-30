@@ -1,0 +1,1 @@
+Score how urgent each support comment is, from 0 (can wait) to 1 (needs a person now).

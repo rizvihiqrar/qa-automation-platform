@@ -13,7 +13,7 @@ One repository of test automation work, run by one CI pipeline: browser tests, A
 
 ## Start here
 
-- **What it is:** One repository of 68 test projects run by one CI pipeline, with a live page of the results.
+- **What it is:** One repository of 69 test projects run by one CI pipeline, with a live page of the results.
 - **Open first:** [the live CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/)
 - **Run it:** `npm ci`, then `cd packages/qa-practice-api && npm ci && npm test`
 
@@ -42,7 +42,7 @@ Each folder under `packages/` is a small project that either tests something (a 
 
 ## At a glance
 
-- **Scale:** 68 packages, about 8,490 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
+- **Scale:** 69 packages, about 8,570 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
 - **Live:** a [CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/) of pass rate, run time and flaky jobs, rebuilt after every run on main
 - **Flaky tests:** tracked across the last 14 runs, one GitHub issue each, opened and closed automatically
 - **AI tests reviewed** before they count, and an AI grader checked against a person’s answers
@@ -123,6 +123,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 |---|---|---:|
 | [qa-for-ai-features](packages/qa-for-ai-features) | Tests an AI feature’s response format, response time and safety refusals in 12 tests. | 12 |
 | [ai-eval-gate](packages/ai-eval-gate) | Blocks a prompt change that makes an AI worse; 2 eval sets, 40 real log windows, every quote checked. | 67 |
+| [ai-feature-checks](packages/ai-feature-checks) | Checks an AI feature's cost, speed and model updates, and repeatable experiments; a risky update is blocked on 4 regressions. | 76 |
 
 ### CI tooling and helpers
 
