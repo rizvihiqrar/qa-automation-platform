@@ -50,6 +50,7 @@
   "terraform-stack": "tools",
   "monitoring-pack": "tools",
   "gitops-demo": "tools",
+  "access-review-check": "tools",
   "python-ops-toolkit": "tools",
   "enablement-trackers": "tools",
   "schema-docs": "tools",

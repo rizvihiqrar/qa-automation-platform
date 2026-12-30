@@ -1,0 +1,33 @@
+{
+  "description": "A mock role-assignments export for an illustrative Azure subscription. Every name is built-in sample data; nothing here is a real account.",
+  "snapshotDate": "2026-12-30",
+  "lastAccessReview": "2026-11-18",
+  "reviewIntervalDays": 90,
+  "breakGlassAccounts": [
+    {
+      "name": "breakglass-1@mock-tenant.example",
+      "reason": "Emergency sign-in if single sign-on or the authenticator service is down",
+      "owner": "security-team",
+      "excludedFrom": ["conditional-access", "mfa-registration-campaign"],
+      "alertOnUse": true,
+      "lastTested": "2026-10-20"
+    },
+    {
+      "name": "breakglass-2@mock-tenant.example",
+      "reason": "Second account, held by a different person, in case the first is locked out",
+      "owner": "it-operations",
+      "excludedFrom": ["conditional-access", "mfa-registration-campaign"],
+      "alertOnUse": true,
+      "lastTested": "2026-10-20"
+    }
+  ],
+  "assignments": [
+    { "id": "ra-001", "principal": { "type": "Group", "name": "sg-platform-owners" }, "role": "Owner", "scope": "/subscriptions/mock-sub", "mode": "eligible", "expires": "2027-06-30" },
+    { "id": "ra-002", "principal": { "type": "Group", "name": "sg-platform-engineers" }, "role": "Contributor", "scope": "/subscriptions/mock-sub/resourceGroups/rg-app", "mode": "active", "expires": null },
+    { "id": "ra-003", "principal": { "type": "Group", "name": "sg-support-readers" }, "role": "Reader", "scope": "/subscriptions/mock-sub", "mode": "active", "expires": null },
+    { "id": "ra-004", "principal": { "type": "Group", "name": "sg-finance-viewers" }, "role": "Cost Management Reader", "scope": "/subscriptions/mock-sub", "mode": "active", "expires": null },
+    { "id": "ra-005", "principal": { "type": "ServicePrincipal", "name": "sp-deploy-pipeline" }, "role": "Contributor", "scope": "/subscriptions/mock-sub/resourceGroups/rg-app", "mode": "active", "expires": null },
+    { "id": "ra-006", "principal": { "type": "User", "name": "breakglass-1@mock-tenant.example" }, "role": "Owner", "scope": "/subscriptions/mock-sub", "mode": "active", "expires": null, "breakGlass": true },
+    { "id": "ra-007", "principal": { "type": "User", "name": "breakglass-2@mock-tenant.example" }, "role": "Owner", "scope": "/subscriptions/mock-sub", "mode": "active", "expires": null, "breakGlass": true }
+  ]
+}

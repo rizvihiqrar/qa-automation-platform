@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1026" height="694" viewBox="0 0 1026 694" role="img" aria-labelledby="t">
-  <title id="t">Console output of the manifest checker: the real manifests pass 11 of 11 and a seeded file fails 10.</title>
-  <rect width="1026" height="694" rx="10" fill="#0f172a"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1026" height="738" viewBox="0 0 1026 738" role="img" aria-labelledby="t">
+  <title id="t">Console output of the manifest checker: the real manifests pass 12 of 12 and a seeded file fails 11.</title>
+  <rect width="1026" height="738" rx="10" fill="#0f172a"/>
   <rect width="1026" height="26" rx="10" fill="#1e293b"/>
   <g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14">
   <text x="24" y="54" xml:space="preserve" fill="#94a3b8">$ k8s-check</text>
@@ -15,22 +15,24 @@
   <text x="24" y="252" xml:space="preserve" fill="#4ade80">PASS K8-9  Every Service finds its pods and reaches a port they open</text>
   <text x="24" y="274" xml:space="preserve" fill="#4ade80">PASS K8-10 Everything lives in a namespace of its own, not default</text>
   <text x="24" y="296" xml:space="preserve" fill="#4ade80">PASS K8-11 No secret value is written into an env entry</text>
-  <text x="24" y="318" xml:space="preserve" fill="#e2e8f0"></text>
-  <text x="24" y="340" xml:space="preserve" fill="#e2e8f0">11 of 11 rules passed</text>
-  <text x="24" y="362" xml:space="preserve" fill="#e2e8f0"></text>
-  <text x="24" y="384" xml:space="preserve" fill="#94a3b8">$ k8s-check --file examples/deployment.seeded.yaml</text>
-  <text x="24" y="406" xml:space="preserve" fill="#f87171">FAIL K8-1  Every image has a pinned tag, not latest: Deployment/desk-queue container desk-queue: desk-queue:latest uses the latest tag</text>
-  <text x="24" y="428" xml:space="preserve" fill="#f87171">FAIL K8-2  Every container has a readiness probe: Deployment/desk-queue container desk-queue: no readiness probe, so traffic can reach it before it is ready</text>
-  <text x="24" y="450" xml:space="preserve" fill="#f87171">FAIL K8-3  Every container has a liveness probe: Deployment/desk-queue container desk-queue: no liveness probe, so a stuck process is never restarted</text>
-  <text x="24" y="472" xml:space="preserve" fill="#f87171">FAIL K8-4  Every container sets CPU and memory requests and limits: Deployment/desk-queue container desk-queue: no CPU and memory requests or limits</text>
-  <text x="24" y="494" xml:space="preserve" fill="#f87171">FAIL K8-5  Every container runs as a user that is not root: Deployment/desk-queue container desk-queue: nothing stops it running as root</text>
-  <text x="24" y="516" xml:space="preserve" fill="#f87171">FAIL K8-6  No container is privileged or can gain more privileges: Deployment/desk-queue container desk-queue: allowPrivilegeEscalation is not false</text>
-  <text x="24" y="538" xml:space="preserve" fill="#f87171">FAIL K8-7  Every container has a read-only root filesystem: Deployment/desk-queue container desk-queue: root filesystem is writable</text>
-  <text x="24" y="560" xml:space="preserve" fill="#f87171">FAIL K8-8  Every Deployment runs at least two copies: Deployment/desk-queue: replicas is 1</text>
-  <text x="24" y="582" xml:space="preserve" fill="#4ade80">PASS K8-9  Every Service finds its pods and reaches a port they open</text>
-  <text x="24" y="604" xml:space="preserve" fill="#f87171">FAIL K8-10 Everything lives in a namespace of its own, not default: Deployment/desk-queue: namespace is default; Service/desk-queue: namespace is default</text>
-  <text x="24" y="626" xml:space="preserve" fill="#f87171">FAIL K8-11 No secret value is written into an env entry: Deployment/desk-queue container desk-queue: DB_PASSWORD has its value written in the file (use a Secret and valueFrom)</text>
-  <text x="24" y="648" xml:space="preserve" fill="#e2e8f0"></text>
-  <text x="24" y="670" xml:space="preserve" fill="#e2e8f0">1 of 11 rules passed, 10 failed</text>
+  <text x="24" y="318" xml:space="preserve" fill="#4ade80">PASS K8-12 Every namespace that runs workloads has a policy that denies all traffic by default</text>
+  <text x="24" y="340" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="362" xml:space="preserve" fill="#e2e8f0">12 of 12 rules passed</text>
+  <text x="24" y="384" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="406" xml:space="preserve" fill="#94a3b8">$ k8s-check --file examples/deployment.seeded.yaml</text>
+  <text x="24" y="428" xml:space="preserve" fill="#f87171">FAIL K8-1  Every image has a pinned tag, not latest: Deployment/desk-queue container desk-queue: desk-queue:latest uses the latest tag</text>
+  <text x="24" y="450" xml:space="preserve" fill="#f87171">FAIL K8-2  Every container has a readiness probe: Deployment/desk-queue container desk-queue: no readiness probe, so traffic can reach it before it is ready</text>
+  <text x="24" y="472" xml:space="preserve" fill="#f87171">FAIL K8-3  Every container has a liveness probe: Deployment/desk-queue container desk-queue: no liveness probe, so a stuck process is never restarted</text>
+  <text x="24" y="494" xml:space="preserve" fill="#f87171">FAIL K8-4  Every container sets CPU and memory requests and limits: Deployment/desk-queue container desk-queue: no CPU and memory requests or limits</text>
+  <text x="24" y="516" xml:space="preserve" fill="#f87171">FAIL K8-5  Every container runs as a user that is not root: Deployment/desk-queue container desk-queue: nothing stops it running as root</text>
+  <text x="24" y="538" xml:space="preserve" fill="#f87171">FAIL K8-6  No container is privileged or can gain more privileges: Deployment/desk-queue container desk-queue: allowPrivilegeEscalation is not false</text>
+  <text x="24" y="560" xml:space="preserve" fill="#f87171">FAIL K8-7  Every container has a read-only root filesystem: Deployment/desk-queue container desk-queue: root filesystem is writable</text>
+  <text x="24" y="582" xml:space="preserve" fill="#f87171">FAIL K8-8  Every Deployment runs at least two copies: Deployment/desk-queue: replicas is 1</text>
+  <text x="24" y="604" xml:space="preserve" fill="#4ade80">PASS K8-9  Every Service finds its pods and reaches a port they open</text>
+  <text x="24" y="626" xml:space="preserve" fill="#f87171">FAIL K8-10 Everything lives in a namespace of its own, not default: Deployment/desk-queue: namespace is default; Service/desk-queue: namespace is default</text>
+  <text x="24" y="648" xml:space="preserve" fill="#f87171">FAIL K8-11 No secret value is written into an env entry: Deployment/desk-queue container desk-queue: DB_PASSWORD has its value written in the file (use a Secret and valueFrom)</text>
+  <text x="24" y="670" xml:space="preserve" fill="#f87171">FAIL K8-12 Every namespace that runs workloads has a policy that denies all traffic by default: namespace default: no NetworkPolicy, so every pod can talk to every other</text>
+  <text x="24" y="692" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="714" xml:space="preserve" fill="#e2e8f0">1 of 12 rules passed, 11 failed</text>
   </g>
 </svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="518" viewBox="0 0 1500 518" role="img" aria-labelledby="t">
+  <title id="t">Console output of the access checker: the real file passes 6 of 6 rules and a built-in flawed file fails all 6.</title>
+  <rect width="1500" height="518" rx="10" fill="#0f172a"/>
+  <rect width="1500" height="26" rx="10" fill="#1e293b"/>
+  <g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14">
+  <text x="24" y="54" xml:space="preserve" fill="#94a3b8">$ access-check</text>
+  <text x="24" y="76" xml:space="preserve" fill="#e2e8f0">as of 2026-12-30</text>
+  <text x="24" y="98" xml:space="preserve" fill="#4ade80">PASS AR-1 Nobody holds Owner all the time (standing), except listed break-glass accounts</text>
+  <text x="24" y="120" xml:space="preserve" fill="#4ade80">PASS AR-2 Roles go to groups or service principals, not to people</text>
+  <text x="24" y="142" xml:space="preserve" fill="#4ade80">PASS AR-3 Break-glass accounts are listed, with a reason, an owner, an alert and a recent test</text>
+  <text x="24" y="164" xml:space="preserve" fill="#4ade80">PASS AR-4 Only listed break-glass accounts are left out of the other rules</text>
+  <text x="24" y="186" xml:space="preserve" fill="#4ade80">PASS AR-5 The last access review is under 90 days old</text>
+  <text x="24" y="208" xml:space="preserve" fill="#4ade80">PASS AR-6 No assignment is past its end date</text>
+  <text x="24" y="230" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="252" xml:space="preserve" fill="#e2e8f0">6 of 6 rules passed</text>
+  <text x="24" y="274" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="296" xml:space="preserve" fill="#94a3b8">$ access-check --file examples/role-assignments.flawed.json</text>
+  <text x="24" y="318" xml:space="preserve" fill="#e2e8f0">as of 2026-12-30</text>
+  <text x="24" y="340" xml:space="preserve" fill="#f87171">FAIL AR-1 Nobody holds Owner all the time (standing), except listed break-glass accounts: ra-101 sg-platform-owners (Owner) is a standing Owner; ra-104 emergency-admin@mock-tenant.example (Owner) is a standing Owner</text>
+  <text x="24" y="362" xml:space="preserve" fill="#f87171">FAIL AR-2 Roles go to groups or service principals, not to people: ra-102 sam.lee@mock-tenant.example (Contributor) is given to a person; ra-104 emergency-admin@mock-tenant.example (Owner) is given to a person</text>
+  <text x="24" y="384" xml:space="preserve" fill="#f87171">FAIL AR-3 Break-glass accounts are listed, with a reason, an owner, an alert and a recent test: 1 break-glass account listed, at least 2 are needed so one lockout cannot lose access; breakglass-1@mock-tenant.example: no reason, no alert when it is used, last tested 719 days ago (limit 180)</text>
+  <text x="24" y="406" xml:space="preserve" fill="#f87171">FAIL AR-4 Only listed break-glass accounts are left out of the other rules: ra-104 emergency-admin@mock-tenant.example (Owner) looks like a break-glass account but is not in the list</text>
+  <text x="24" y="428" xml:space="preserve" fill="#f87171">FAIL AR-5 The last access review is under 90 days old: the last review was 212 days ago (limit: under 90)</text>
+  <text x="24" y="450" xml:space="preserve" fill="#f87171">FAIL AR-6 No assignment is past its end date: ra-105 sg-contractors (Reader) ended 2026-09-30 and is still listed</text>
+  <text x="24" y="472" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="494" xml:space="preserve" fill="#e2e8f0">0 of 6 rules passed, 6 failed</text>
+  </g>
+</svg>

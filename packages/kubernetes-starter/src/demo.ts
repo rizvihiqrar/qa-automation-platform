@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { run } from './cli.ts';
 import { PKG } from './paths.ts';
 
-// Prints the checker on the real manifests and on a seeded file that breaks ten of the eleven rules.
+// Prints the checker on the real manifests and on a seeded file that breaks eleven of the twelve rules.
 export function demoText(): string {
   const out: string[] = [];
   const real = run([], PKG);

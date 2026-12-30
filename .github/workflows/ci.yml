@@ -177,7 +177,7 @@ jobs:
           - { package: docker-packaging,         browsers: false, command: npm test }
           # Release pipeline: build, test, scan, a Release Gate verdict and a release-folder deploy for a made-up service, plus a checker for its GitHub Actions workflow
           - { package: release-pipeline,         browsers: false, command: npm test }
-          # Kubernetes starter: Desk Queue manifests, eleven rules that read them, and tests that run the real thing on a kind cluster (skipped, with a message, where Docker, kind or kubectl is missing)
+          # Kubernetes starter: Desk Queue manifests, twelve rules that read them, and tests that run the real thing on a kind cluster (skipped, with a message, where Docker, kind or kubectl is missing)
           - { package: kubernetes-starter, browsers: false, kind: true, command: npm test }
           # Terraform stack: the Desk Queue practice stack as code with no cloud account, eight rules that read its plan, and tests that run real plan, apply, drift and destroy (Terraform is installed by the job; a missing Terraform fails the run)
           - { package: terraform-stack, browsers: false, terraform: true, command: npm test }
@@ -185,6 +185,8 @@ jobs:
           - { package: monitoring-pack, browsers: false, command: npm test }
           # GitOps demo: a Git folder for Desk Queue, a sync command that compares it with a real cluster, six rules, and tests that catch five kinds of drift and heal them on a kind cluster (a missing tool fails the run)
           - { package: gitops-demo, browsers: false, kind: true, command: npm test }
+          # Access review check: a mock role-assignments file and six rules (no standing Owner, groups not people, break-glass accounts, review age); plain files, no cloud
+          - { package: access-review-check,      browsers: false, command: npm test }
           - { package: schema-docs,              browsers: false, command: npm test }
           # Evidence pack: numbered step screenshots, one self-contained report and a results file the Release Gate reads, in Chromium and Firefox
           - { package: evidence-pack,            browsers: true,  browserList: chromium firefox, command: npm test }

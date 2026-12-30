@@ -1,0 +1,29 @@
+# Nothing talks to the desk namespace, and nothing in it talks out, unless a policy below says so.
+# The first policy is the default: it selects every pod, lists both directions, and allows nothing.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all
+  namespace: desk
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+---
+# The one hole: the Desk Queue pods accept traffic on their own port, 8080, and on no other.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-http-to-desk-queue
+  namespace: desk
+spec:
+  podSelector:
+    matchLabels:
+      app: desk-queue
+  policyTypes:
+    - Ingress
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 8080

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240" role="img" aria-labelledby="t d">
   <title id="t">kubernetes-starter</title>
-  <desc id="d">Desk Queue on a local Kubernetes cluster, and eleven rules that read its manifests.</desc>
+  <desc id="d">Desk Queue on a local Kubernetes cluster, and twelve rules that read its manifests.</desc>
   <rect width="1280" height="240" rx="12" fill="#0f172a"/>
   <rect x="0" y="228" width="1280" height="12" fill="#2563eb"/>
   <g fill="none" stroke="#38bdf8" stroke-width="6" stroke-linejoin="round">
@@ -9,5 +9,5 @@
   </g>
   <path d="M50 184c30 12 60 12 90 0s60-12 90 0" fill="none" stroke="#f8fafc" stroke-opacity="0.7" stroke-width="6" stroke-linecap="round"/>
   <text x="260" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#f8fafc">kubernetes-starter</text>
-  <text x="262" y="162" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#cbd5e1">Desk Queue on a local Kubernetes cluster, and eleven rules that read its manifests.</text>
+  <text x="262" y="162" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#cbd5e1">Desk Queue on a local Kubernetes cluster, and twelve rules that read its manifests.</text>
 </svg>

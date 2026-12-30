@@ -13,7 +13,7 @@ One repository of test automation work, run by one CI pipeline: browser tests, A
 
 ## Start here
 
-- **What it is:** One repository of 69 test projects run by one CI pipeline, with a live page of the results.
+- **What it is:** One repository of 70 test projects run by one CI pipeline, with a live page of the results.
 - **Open first:** [the live CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/)
 - **Run it:** `npm ci`, then `cd packages/qa-practice-api && npm ci && npm test`
 
@@ -42,7 +42,7 @@ Each folder under `packages/` is a small project that either tests something (a 
 
 ## At a glance
 
-- **Scale:** 69 packages, about 8,570 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
+- **Scale:** 70 packages, about 8,640 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
 - **Live:** a [CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/) of pass rate, run time and flaky jobs, rebuilt after every run on main
 - **Flaky tests:** tracked across the last 14 runs, one GitHub issue each, opened and closed automatically
 - **AI tests reviewed** before they count, and an AI grader checked against a person’s answers
@@ -144,12 +144,13 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [git-habits](packages/git-habits) | Git templates and an audit of 14 habits, 6 from a repository and 8 from branch protection (186 tests). | 186 |
 | [docker-packaging](packages/docker-packaging) | A small service in a Docker image with 9 Dockerfile rules checked and tests that build and run it. | 84 |
 | [release-pipeline](packages/release-pipeline) | A release pipeline where the Release Gate must say go before deploy; 7 workflow rules checked (135 tests). | 135 |
-| [kubernetes-starter](packages/kubernetes-starter) | Desk Queue on a local kind cluster; 11 manifest rules checked and 7 cluster tests run it for real. | 94 |
+| [kubernetes-starter](packages/kubernetes-starter) | Desk Queue on a local kind cluster; 12 manifest rules checked and 9 cluster tests run it for real. | 110 |
 | [terraform-stack](packages/terraform-stack) | The Desk Queue stack as Terraform; 8 plan rules checked and real apply, drift and destroy run in 76 tests. | 76 |
 | [monitoring-pack](packages/monitoring-pack) | Prometheus alerts and a Grafana dashboard checked by 7 rules; the real stack fires them in 72 tests. | 72 |
 | [gitops-demo](packages/gitops-demo) | A Git-to-cluster sync loop; 5 kinds of hand-made drift caught and healed on a real kind cluster in 65 tests. | 65 |
 | [playwright-reporter](packages/playwright-reporter) | A Playwright reporter: failures grouped by cause, flaky tests, slowest tests and changes since the last run (35 tests). | 35 |
 | [self-healing-check](packages/self-healing-check) | Measures three self-healing locators on 21 page changes: the guarded one heals 12 of 13, hides 1 of 8 defects. | 26 |
+| [access-review-check](packages/access-review-check) | A mock role-assignments file checked by 6 rules: no standing Owner, groups not people, break-glass accounts listed. | 63 |
 | [spec-to-tests](packages/spec-to-tests) | Drafts 13 test cases from a spec and blocks release until a named person decides each one (37 tests). | 37 |
 | [qa-agent-skill](packages/qa-agent-skill) | Tests an AI skill file with a lint, a trigger check and a benchmark: 7 of 8 right (42 tests). | 42 |
 | [multi-agent-handoff](packages/multi-agent-handoff) | Four assistant roles share one context and every hand-off is checked: 4 of 4 built-in mistakes caught. | 34 |

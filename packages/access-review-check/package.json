@@ -1,0 +1,22 @@
+{
+  "name": "access-review-check",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A role-assignments file for a mock Azure subscription and six rules that read it: no standing Owner, groups not people, break-glass accounts listed on purpose, and an access review under 90 days old",
+  "bin": {
+    "access-check": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=600000 \"test/*.test.ts\"",
+    "check": "node src/cli.ts",
+    "demo": "node src/demo.ts",
+    "docs": "node src/render-docs.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}

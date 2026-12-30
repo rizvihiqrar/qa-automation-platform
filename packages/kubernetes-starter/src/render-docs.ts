@@ -5,8 +5,8 @@ import { demoText } from './demo.ts';
 import { PKG } from './paths.ts';
 
 const NAME = 'kubernetes-starter';
-const TAGLINE = 'Desk Queue on a local Kubernetes cluster, and eleven rules that read its manifests.';
-const ALT = 'Console output of the manifest checker: the real manifests pass 11 of 11 and a seeded file fails 10.';
+const TAGLINE = 'Desk Queue on a local Kubernetes cluster, and twelve rules that read its manifests.';
+const ALT = 'Console output of the manifest checker: the real manifests pass 12 of 12 and a seeded file fails 11.';
 
 const xml = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 

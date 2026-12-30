@@ -1,4 +1,4 @@
-# A deployment written in a hurry. It breaks ten of the eleven rules on purpose (K8-9 stays green).
+# A deployment written in a hurry. It breaks eleven of the twelve rules on purpose (K8-9 stays green).
 apiVersion: apps/v1
 kind: Deployment
 metadata:
