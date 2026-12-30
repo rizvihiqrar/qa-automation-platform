@@ -32,6 +32,7 @@
   "ap-controls": "tools",
   "validation-pack": "tools",
   "llm-run-report": "tools",
+  "ai-feature-checks": "tools",
   "playwright-reporter": "tools",
   "self-healing-check": "tools",
   "spec-to-tests": "tools",

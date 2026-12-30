@@ -1,0 +1,33 @@
+{
+  "pricing": {
+    "mock-small-2026-03-01": {
+      "in_per_million": 3,
+      "out_per_million": 15
+    },
+    "mock-large-2026-03-01": {
+      "in_per_million": 5,
+      "out_per_million": 25
+    }
+  },
+  "calls_per_day": {
+    "help-answer": 2000,
+    "ticket-summary": 300
+  },
+  "limits": {
+    "help-answer": {
+      "max_p95_latency_ms": 1000,
+      "max_tokens_out_per_call": 400,
+      "max_avg_cost_per_call_microdollars": 4500,
+      "max_monthly_cost_dollars": 250,
+      "max_error_rate_percent": 5
+    },
+    "ticket-summary": {
+      "max_p95_latency_ms": 2200,
+      "max_tokens_out_per_call": 400,
+      "max_avg_cost_per_call_microdollars": 13000,
+      "max_monthly_cost_dollars": 150,
+      "max_error_rate_percent": 5
+    }
+  },
+  "max_increase_percent": 25
+}

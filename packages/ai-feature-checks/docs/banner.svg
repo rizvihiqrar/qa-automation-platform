@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240" role="img" aria-labelledby="t d">
+  <title id="t">ai-feature-checks</title>
+  <desc id="d">Three offline checks for an AI feature: tokens, latency and cost against a budget, behaviour before and after a model update, and whether an experiment can be repeated.</desc>
+  <rect width="1280" height="240" rx="12" fill="#0f172a"/>
+  <rect x="0" y="228" width="1280" height="12" fill="#2563eb"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="160" cy="102" r="52"/>
+    <path d="M160 70v32l22 14"/>
+    <path d="M96 176h128" stroke="#f59e0b"/>
+    <path d="M110 192h100" stroke="#f59e0b"/>
+  </g>
+  <text x="300" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#f8fafc">ai-feature-checks</text>
+  <text x="302" y="162" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#cbd5e1">Cost and speed, model updates and repeatable experiments. Offline, no key.</text>
+</svg>

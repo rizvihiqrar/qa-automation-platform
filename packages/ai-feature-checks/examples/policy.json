@@ -1,0 +1,6 @@
+{
+  "max_regressions": 0,
+  "min_pass_rate_percent": 80,
+  "drift_percent": 60,
+  "max_drift_cases": 0
+}

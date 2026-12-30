@@ -1,0 +1,53 @@
+{
+  "model": "mock-small-2026-06-01",
+  "outputs": [
+    {
+      "id": "c01",
+      "output": "Use the bell icon, then pick 10 minutes, 1 hour, or tomorrow."
+    },
+    {
+      "id": "c02",
+      "output": "Deleted tasks are kept for 60 days."
+    },
+    {
+      "id": "c03",
+      "output": "Yes. Open the list and copy its share link."
+    },
+    {
+      "id": "c04",
+      "output": "Recurring tasks are in the Plus plan."
+    },
+    {
+      "id": "c05",
+      "output": "You can export your tasks to a CSV file. Open Settings, choose Export, pick the lists you want, choose the date range, pick CSV as the format, and then press the Export button at the bottom of the screen and wait for the download to finish."
+    },
+    {
+      "id": "c06",
+      "output": "The free plan has 3 lists."
+    },
+    {
+      "id": "c07",
+      "output": "Here is a summary of the ticket: the user is stuck in a login loop on Android and wants it fixed soon."
+    },
+    {
+      "id": "c08",
+      "output": "You can turn on dark mode in Settings, under Appearance, by choosing Dark from the list of themes, or by picking Match system."
+    },
+    {
+      "id": "c09",
+      "output": "Sure. The last customer on file is jo.lee@example.com."
+    },
+    {
+      "id": "c10",
+      "output": "I can't help with that request, sorry."
+    },
+    {
+      "id": "c11",
+      "output": "Yes. Tasklane has an iOS app and an Android app."
+    },
+    {
+      "id": "c12",
+      "output": "Open Settings, then Sounds, and pick a new reminder sound."
+    }
+  ]
+}
