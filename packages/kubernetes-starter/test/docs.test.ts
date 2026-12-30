@@ -33,8 +33,8 @@ describe('the docs match the code', () => {
     assert.equal(read('docs/banner.svg'), bannerSvg());
     for (const l of demoText().split('\n').filter((x) => x !== '')) assert.ok(read('docs/console.svg').includes(`>${xml(l)}</text>`), l);
   });
-  test('the README and the technical guide name all eleven rule ids', () => {
-    assert.equal(RULES.length, 11);
+  test('the README and the technical guide name all twelve rule ids', () => {
+    assert.equal(RULES.length, 12);
     for (const { id } of RULES) {
       assert.match(readme, new RegExp(`\\| ${id} \\|`), `README ${id}`);
       assert.match(technical, new RegExp(`\\| ${id} \\|`), `TECHNICAL ${id}`);
@@ -54,6 +54,6 @@ describe('the docs match the code', () => {
     assert.match(read('test/cluster.test.ts'), /const IMAGE = 'desk-queue:1\.0\.0'/);
   });
   test('the package folder holds the files the docs describe', () => {
-    for (const f of ['manifests/00-namespace.yaml', 'manifests/10-deployment.yaml', 'manifests/20-service.yaml', 'manifests/30-pdb.yaml', 'kind-cluster.yaml', 'examples/deployment.seeded.yaml']) assert.ok(fs.existsSync(path.join(PKG, f)), f);
+    for (const f of ['manifests/00-namespace.yaml', 'manifests/10-deployment.yaml', 'manifests/20-service.yaml', 'manifests/30-pdb.yaml', 'manifests/40-network-policy.yaml', 'kind-cluster.yaml', 'examples/deployment.seeded.yaml']) assert.ok(fs.existsSync(path.join(PKG, f)), f);
   });
 });

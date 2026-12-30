@@ -91,4 +91,15 @@ describe('Desk Queue on a real kind cluster', { skip }, () => {
     assert.equal(kubectl(['apply', '-f', MANIFESTS]).code, 0);
     assert.equal(kubectl(['diff', '-f', MANIFESTS]).code, 0, 'gone again');
   });
+  test('the cluster itself accepts every manifest (a server-side schema check) and rejects a broken one', () => {
+    assert.equal(kubectl(['apply', '--dry-run=server', '-f', MANIFESTS]).code, 0);
+    const broken = 'apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: broken\n  namespace: desk\nspec:\n  replicas: two\n  selector:\n    matchLabels: {app: broken}\n  template:\n    metadata:\n      labels: {app: broken}\n    spec:\n      containers:\n        - name: b\n          image: b:1\n';
+    const r = run('kubectl', ['--kubeconfig', kubeconfig, 'apply', '--dry-run=server', '-f', '-'], 60000, broken);
+    assert.notEqual(r.code, 0);
+    assert.match(r.err, /replicas/i);
+  });
+  test('both network policies are in the cluster', () => {
+    const names = kubectl(['get', 'networkpolicy', '-n', 'desk', '-o', 'name']).out.split('\n').sort();
+    assert.deepEqual(names, ['networkpolicy.networking.k8s.io/allow-http-to-desk-queue', 'networkpolicy.networking.k8s.io/default-deny-all']);
+  });
 });

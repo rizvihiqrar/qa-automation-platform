@@ -12,16 +12,17 @@ describe('the command line', () => {
   test('with no options it checks the manifests folder and exits 0', () => {
     const r = run([], PKG);
     assert.equal(r.code, 0);
-    assert.match(r.out, /11 of 11 rules passed/);
+    assert.match(r.out, /12 of 12 rules passed/);
   });
-  test('the seeded file exits 1 and lists ten failures', () => {
+  test('the seeded file exits 1 and lists eleven failures', () => {
     const r = run(['--file', 'examples/deployment.seeded.yaml'], PKG);
     assert.equal(r.code, 1);
-    assert.match(r.out, /1 of 11 rules passed, 10 failed/);
+    assert.match(r.out, /1 of 12 rules passed, 11 failed/);
   });
   test('--dir checks any folder, taking every yaml file in it together', () => {
     const d = tmp();
     fs.copyFileSync(path.join(PKG, 'manifests/20-service.yaml'), path.join(d, 'a.yaml'));
+    fs.copyFileSync(path.join(PKG, 'manifests/40-network-policy.yaml'), path.join(d, 'm.yaml'));
     fs.copyFileSync(path.join(PKG, 'manifests/10-deployment.yaml'), path.join(d, 'z.yaml'));
     assert.equal(run(['--dir', d], PKG).code, 0);
     fs.copyFileSync(path.join(PKG, 'examples/deployment.seeded.yaml'), path.join(d, 'z.yaml'));

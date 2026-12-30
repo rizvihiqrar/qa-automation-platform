@@ -5,7 +5,7 @@
 How the platform is built and run: the CI design, every workflow, how to run a package locally, the configuration that exists, and the problems seen so far. For what it is and what it has found, start with the [overview](README.md).
 
 > **In 30 seconds**
-> - **What:** 69 packages of QA work in one repo (API, browser, performance, accessibility, CI tooling), each runnable on its own.
+> - **What:** 70 packages of QA work in one repo (API, browser, performance, accessibility, CI tooling), each runnable on its own.
 > - **CI shape:** one job per package. A pull request runs 16 of the 65 live-site browser tests; main, nightly and manual runs run all of them ([`scripts/test-scope.mjs`](scripts/test-scope.mjs)).
 > - **Flaky rule:** in CI a test that passes only on a retry fails the job, and new specs run 3 times before merge.
 > - **After main:** the Dashboard publishes reports, Flaky tests keeps one issue per flaky test, CI health keeps one `ci-health` issue while anything is red.
@@ -195,12 +195,13 @@ One sentence per package, with its check count. A longer description, where ther
 | [git-habits](packages/git-habits) | Pull request, CODEOWNERS, branch and review templates, and an audit of 14 habits read from a repository and its branch protection settings | 186 |
 | [docker-packaging](packages/docker-packaging) | A mock service packaged with a pinned base, non-root user and health check, a nine-rule Dockerfile checker, and tests that build and run the image | 84 |
 | [release-pipeline](packages/release-pipeline) | Build, test, scan, Release Gate verdict and a release-folder deploy with smoke test and rollback, plus a checker for the GitHub Actions workflow that runs it | 135 |
-| [kubernetes-starter](packages/kubernetes-starter) | Four manifests for the Desk Queue service, an eleven-rule manifest checker, and tests that start a real kind cluster, roll out a bad tag and show drift | 94 |
+| [kubernetes-starter](packages/kubernetes-starter) | Six manifests for the Desk Queue service, a twelve-rule manifest checker with a deny-all network policy rule, and tests that start a real kind cluster, roll out a bad tag, show drift and check the schema on the cluster itself | 110 |
 | [terraform-stack](packages/terraform-stack) | Two environments written as Terraform files, an eight-rule plan checker, and tests that run a real plan, apply, drift and destroy | 76 |
 | [monitoring-pack](packages/monitoring-pack) | Three alert rules, a six-panel dashboard, a seven-rule checker that reads the service's real metrics, and tests that run the Prometheus and Grafana stack | 72 |
 | [gitops-demo](packages/gitops-demo) | A Git folder, a sync command with six rules and a heal mode, and tests that drift a real kind cluster five ways and heal it | 65 |
 | [playwright-reporter](packages/playwright-reporter) | A Playwright reporter class that groups failures by a signature of the error, lists tests that passed only on a retry with their flaky history, ranks the slowest tests and compares with the last run, in one page with no outside loads | 35 |
 | [self-healing-check](packages/self-healing-check) | Three ways of finding a button (id only, best look-alike, and a guarded heal) measured on 13 harmless page changes and 8 real defects, so a healed locator that hides a bug is counted | 26 |
+| [access-review-check](packages/access-review-check) | A mock role-assignments file and six rules: no standing Owner, roles to groups not people, break-glass accounts listed and tested, access review under 90 days old, no expired assignments | 63 |
 | [spec-to-tests](packages/spec-to-tests) | A spec parsed into requirements, test cases drafted by rules, and a gate that blocks until a named person approves or rejects every case, with an approval log and a plan that names who approved each | 37 |
 | [qa-agent-skill](packages/qa-agent-skill) | A skill file that teaches an AI helper to triage a failing test, tested like code: a lint of the file, 24 prompts for when it fires (22 right) and a benchmark of 8 failure logs (7 right with the skill, 0 without), using plain stand-ins so no key is needed. | 42 |
 | [multi-agent-handoff](packages/multi-agent-handoff) | A request split between research, analysis, planning and execution roles that share one context, with checks that each role has its input, writes only its own field, stops the run on failure and names itself in the combined result, plus a trace page and 4 built-in mistakes. | 34 |
@@ -229,7 +230,7 @@ One sentence per package, with its check count. A longer description, where ther
 | [matrix-build-demo](packages/matrix-build-demo) | Runs the same tests across several Node versions and operating systems | 99 |
 | [money-course](packages/money-course) | A short course on testing money: 6 objectives, quizzes and 6 built-in bugs. | 30 |
 
-69 packages, about 8,570 automated tests and checks in total. Live CI health: **[CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/)**. Latest test reports: **[reports](https://rizvihiqrar.github.io/qa-automation-platform/reports/)**. Requirement by requirement: **[traceability matrix](https://rizvihiqrar.github.io/qa-automation-platform/reports/traceability/)**. AI test by AI test: **[Langfuse traces](https://rizvihiqrar.github.io/qa-automation-platform/reports/langfuse-traces/)**.
+70 packages, about 8,640 automated tests and checks in total. Live CI health: **[CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/)**. Latest test reports: **[reports](https://rizvihiqrar.github.io/qa-automation-platform/reports/)**. Requirement by requirement: **[traceability matrix](https://rizvihiqrar.github.io/qa-automation-platform/reports/traceability/)**. AI test by AI test: **[Langfuse traces](https://rizvihiqrar.github.io/qa-automation-platform/reports/langfuse-traces/)**.
 
 ## Running locally
 
@@ -343,7 +344,7 @@ Re-running until green would hide real failures. A pass on the re-run is counted
 
 ### The dashboard counts more packages than the repo has. Which is right?
 
-Both. There are 69 packages. The dashboard counts CI jobs, which also include the type-check, the ZAP scan, the Langfuse traces job, the regression report and similar.
+Both. There are 70 packages. The dashboard counts CI jobs, which also include the type-check, the ZAP scan, the Langfuse traces job, the regression report and similar.
 
 ### Does running the tests call a paid AI service?
 

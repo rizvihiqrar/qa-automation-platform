@@ -66,8 +66,8 @@ describe('the real manifests', () => {
 
 describe('the seeded file', () => {
   const findings = checkManifests(parseManifests(read('examples/deployment.seeded.yaml')));
-  test('fails exactly ten rules and keeps K8-9', () => {
-    assert.deepEqual(findings.filter((f) => !f.pass).map((f) => f.id), ['K8-1', 'K8-2', 'K8-3', 'K8-4', 'K8-5', 'K8-6', 'K8-7', 'K8-8', 'K8-10', 'K8-11']);
+  test('fails exactly eleven rules and keeps K8-9', () => {
+    assert.deepEqual(findings.filter((f) => !f.pass).map((f) => f.id), ['K8-1', 'K8-2', 'K8-3', 'K8-4', 'K8-5', 'K8-6', 'K8-7', 'K8-8', 'K8-10', 'K8-11', 'K8-12']);
     assert.equal(findings.find((f) => f.id === 'K8-9')?.pass, true);
   });
 });

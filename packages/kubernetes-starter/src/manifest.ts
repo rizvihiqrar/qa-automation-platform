@@ -1,4 +1,4 @@
-// Eleven checks on Kubernetes manifests. YAML text in, findings out: no cluster and no kubectl needed.
+// Twelve checks on Kubernetes manifests. YAML text in, findings out: no cluster and no kubectl needed.
 import { parseAllDocuments } from 'yaml';
 
 export interface Finding {
@@ -20,6 +20,7 @@ export const RULES: ReadonlyArray<{ id: string; title: string }> = [
   { id: 'K8-9', title: 'Every Service finds its pods and reaches a port they open' },
   { id: 'K8-10', title: 'Everything lives in a namespace of its own, not default' },
   { id: 'K8-11', title: 'No secret value is written into an env entry' },
+  { id: 'K8-12', title: 'Every namespace that runs workloads has a policy that denies all traffic by default' },
 ];
 
 type Obj = Record<string, unknown>;
@@ -133,6 +134,20 @@ function containerPorts(r: Resource): Array<{ name: string; port: number }> {
   return out;
 }
 
+// A default-deny policy selects every pod (no selector, or an empty one), names both Ingress and Egress, and lists no allow rules.
+// Returns null when the policy is a real deny-all, or the reason it is not.
+export function denyAllProblem(r: Resource): string | null {
+  const spec = asObj(r.body.spec);
+  const selector = asObj(spec.podSelector);
+  // An empty selector selects every pod. So do matchLabels: {} and matchExpressions: [].
+  if (Object.keys(asObj(selector.matchLabels)).length > 0 || asArr(selector.matchExpressions).length > 0 || Object.keys(selector).some((k) => k !== 'matchLabels' && k !== 'matchExpressions')) return 'it selects only some pods';
+  const types = asArr(spec.policyTypes).map(str);
+  if (!types.includes('Ingress')) return 'it does not list Ingress';
+  if (!types.includes('Egress')) return 'it does not list Egress, so outbound traffic stays open';
+  if (asArr(spec.ingress).length > 0 || asArr(spec.egress).length > 0) return 'it has allow rules';
+  return null;
+}
+
 function fail(list: string[], ok: string): { pass: boolean; detail: string } {
   return list.length === 0 ? { pass: true, detail: ok } : { pass: false, detail: list.join('; ') };
 }
@@ -227,6 +242,18 @@ export function checkManifests(resources: Resource[]): Finding[] {
         .map((e) => `${u.owner}: ${str(e.name)} has its value written in the file (use a Secret and valueFrom)`),
     ),
     'no secret written into env',
+  );
+
+  const podOwners = resources.filter((r) => WORKLOADS.has(r.kind) || ['Pod', 'Job', 'CronJob'].includes(r.kind));
+  const spaces = [...new Set(podOwners.map((r) => r.namespace ?? 'default'))].sort();
+  results['K8-12'] = fail(
+    spaces.flatMap((ns) => {
+      const policies = resources.filter((r) => r.kind === 'NetworkPolicy' && (r.namespace ?? 'default') === ns);
+      if (policies.some((p) => denyAllProblem(p) === null)) return [];
+      if (policies.length === 0) return [`namespace ${ns}: no NetworkPolicy, so every pod can talk to every other`];
+      return [`namespace ${ns}: no deny-all policy (${policies.map((p) => `${p.name}: ${denyAllProblem(p)}`).join(', ')})`];
+    }),
+    spaces.length === 0 ? 'nothing that runs pods, nothing to isolate' : `${spaces.length} namespace${spaces.length === 1 ? '' : 's'} deny all traffic by default`,
   );
 
   return RULES.map((r) => ({ ...r, ...results[r.id]! }));

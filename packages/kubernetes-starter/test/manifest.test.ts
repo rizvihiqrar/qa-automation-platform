@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { imageProblem, ManifestError, parseManifests, RULES } from '../src/manifest.ts';
+import { denyAllProblem, imageProblem, ManifestError, parseManifests, RULES } from '../src/manifest.ts';
 import { byId, changed, check, realResources } from './helpers.ts';
 
 const failedIds = (r: ReturnType<typeof changed>): string[] => check(r).filter((f) => !f.pass).map((f) => f.id);
@@ -23,17 +23,17 @@ describe('reading manifests', () => {
     assert.throws(() => parseManifests('kind: Service\nmetadata: {}\n'), /no metadata.name/);
     assert.throws(() => parseManifests('- a\n- b\n'), /not a mapping/);
   });
-  test('the real manifests are a namespace, a deployment, a service and a pod disruption budget', () => {
-    assert.deepEqual(realResources().map((r) => r.kind).sort(), ['Deployment', 'Namespace', 'PodDisruptionBudget', 'Service']);
+  test('the real manifests are a namespace, a deployment, a service, a pod disruption budget and two network policies', () => {
+    assert.deepEqual(realResources().map((r) => r.kind).sort(), ['Deployment', 'Namespace', 'NetworkPolicy', 'NetworkPolicy', 'PodDisruptionBudget', 'Service']);
   });
 });
 
 describe('the rule list', () => {
-  test('has eleven rules numbered K8-1 to K8-11 and every finding carries its rule', () => {
-    assert.deepEqual(RULES.map((r) => r.id), Array.from({ length: 11 }, (_, i) => `K8-${i + 1}`));
+  test('has twelve rules numbered K8-1 to K8-12 and every finding carries its rule', () => {
+    assert.deepEqual(RULES.map((r) => r.id), Array.from({ length: 12 }, (_, i) => `K8-${i + 1}`));
     assert.deepEqual(check(realResources()).map((f) => f.id), RULES.map((r) => r.id));
   });
-  test('the real manifests pass all eleven', () => {
+  test('the real manifests pass all twelve', () => {
     for (const f of check(realResources())) assert.ok(f.pass, `${f.id}: ${f.detail}`);
   });
 });
@@ -251,6 +251,85 @@ describe('K8-11 secrets in env', () => {
       const r = changed(({ container }) => { container.env.push({ name, value: 'x' }); });
       assert.equal(byId(check(r), 'K8-11').pass, false, name);
     }
+  });
+});
+
+describe('K8-12 deny-all network policy', () => {
+  const policies = (r: ReturnType<typeof changed>) => r.filter((x) => x.kind === 'NetworkPolicy');
+  const denyAll = (r: ReturnType<typeof changed>) => policies(r).find((x) => x.name === 'default-deny-all')!;
+  const without = (r: ReturnType<typeof changed>, name: string): ReturnType<typeof changed> => r.filter((x) => !(x.kind === 'NetworkPolicy' && x.name === name));
+
+  test('no network policy at all fails and names the namespace', () => {
+    const r = changed(({ resources }) => { for (const p of policies(resources)) resources.splice(resources.indexOf(p), 1); });
+    assert.deepEqual(failedIds(r), ['K8-12']);
+    assert.match(byId(check(r), 'K8-12').detail, /namespace desk: no NetworkPolicy/);
+  });
+  test('only the allow policy is not enough, and the finding says why', () => {
+    const r = without(realResources(), 'default-deny-all');
+    assert.deepEqual(failedIds(r), ['K8-12']);
+    assert.match(byId(check(r), 'K8-12').detail, /allow-http-to-desk-queue: it selects only some pods/);
+  });
+  test('a deny policy that leaves Egress out fails, because outbound traffic stays open', () => {
+    const r = changed(({ resources }) => { (denyAll(resources).body.spec as any).policyTypes = ['Ingress']; }); // eslint-disable-line @typescript-eslint/no-explicit-any
+    assert.match(byId(check(r), 'K8-12').detail, /does not list Egress/);
+  });
+  test('a deny policy that leaves Ingress out fails', () => {
+    const r = changed(({ resources }) => { (denyAll(resources).body.spec as any).policyTypes = ['Egress']; }); // eslint-disable-line @typescript-eslint/no-explicit-any
+    assert.match(byId(check(r), 'K8-12').detail, /does not list Ingress/);
+  });
+  test('a deny policy with an allow rule in it fails', () => {
+    const r = changed(({ resources }) => { (denyAll(resources).body.spec as any).egress = [{ to: [{ ipBlock: { cidr: '0.0.0.0/0' } }] }]; }); // eslint-disable-line @typescript-eslint/no-explicit-any
+    assert.match(byId(check(r), 'K8-12').detail, /it has allow rules/);
+  });
+  test('a policy that selects pods by label is not a default', () => {
+    const r = changed(({ resources }) => { (denyAll(resources).body.spec as any).podSelector = { matchLabels: { app: 'desk-queue' } }; }); // eslint-disable-line @typescript-eslint/no-explicit-any
+    assert.match(byId(check(r), 'K8-12').detail, /selects only some pods/);
+  });
+  test('a missing podSelector, an empty one and empty allow lists all count as deny-all', () => {
+    const r = changed(({ resources }) => {
+      const spec = denyAll(resources).body.spec as any; // eslint-disable-line @typescript-eslint/no-explicit-any
+      delete spec.podSelector;
+      spec.ingress = [];
+      spec.egress = [];
+    });
+    assert.deepEqual(failedIds(r), []);
+    assert.equal(denyAllProblem(denyAll(r)), null);
+  });
+  test('a deny-all policy in another namespace does not cover this one', () => {
+    const r = changed(({ resources }) => { denyAll(resources).namespace = 'other'; });
+    assert.match(byId(check(r), 'K8-12').detail, /namespace desk: no deny-all policy/);
+  });
+  test('every namespace that runs a workload needs its own, and only the bare one is named', () => {
+    const extra = parseManifests('kind: Deployment\nmetadata:\n  name: other\n  namespace: lab\nspec:\n  replicas: 2\n  template:\n    metadata:\n      labels: {app: other}\n    spec:\n      containers:\n        - name: o\n          image: o:1\n');
+    const f = byId(check([...realResources(), ...extra]), 'K8-12');
+    assert.equal(f.pass, false);
+    assert.match(f.detail, /^namespace lab: no NetworkPolicy/);
+    assert.doesNotMatch(f.detail, /desk/);
+  });
+  test('a workload with no namespace is judged as default', () => {
+    const f = byId(check(parseManifests('kind: Deployment\nmetadata:\n  name: x\nspec:\n  template:\n    spec:\n      containers:\n        - name: x\n          image: x:1\n')), 'K8-12');
+    assert.match(f.detail, /namespace default/);
+  });
+  test('a namespace with nothing that runs pods needs no policy', () => {
+    const f = byId(check(parseManifests('kind: Namespace\nmetadata:\n  name: a\n')), 'K8-12');
+    assert.equal(f.pass, true);
+    assert.match(f.detail, /nothing to isolate/);
+  });
+  test('a CronJob, Job or Pod in a namespace with no policy fails too', () => {
+    for (const kind of ['CronJob', 'Job', 'Pod']) {
+      const f = byId(check(parseManifests(`kind: ${kind}\nmetadata:\n  name: x\n  namespace: batch\n`)), 'K8-12');
+      assert.match(f.detail, /namespace batch: no NetworkPolicy/, kind);
+    }
+  });
+  test('an empty selector written as matchLabels {} or matchExpressions [] still selects every pod', () => {
+    for (const selector of [{ matchLabels: {} }, { matchExpressions: [] }, { matchLabels: {}, matchExpressions: [] }]) {
+      const r = changed(({ resources }) => { (denyAll(resources).body.spec as any).podSelector = selector; }); // eslint-disable-line @typescript-eslint/no-explicit-any
+      assert.deepEqual(failedIds(r), [], JSON.stringify(selector));
+    }
+  });
+  test('a selector with a label or an expression selects only some pods', () => {
+    const r = changed(({ resources }) => { (denyAll(resources).body.spec as any).podSelector = { matchExpressions: [{ key: 'app', operator: 'Exists' }] }; }); // eslint-disable-line @typescript-eslint/no-explicit-any
+    assert.match(byId(check(r), 'K8-12').detail, /selects only some pods/);
   });
 });
 

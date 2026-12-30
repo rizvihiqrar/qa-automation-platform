@@ -56,6 +56,7 @@ export const PACKAGES = [
   'terraform-stack',
   'monitoring-pack',
   'gitops-demo',
+  'access-review-check',
   'playwright-reporter',
   'self-healing-check',
   'spec-to-tests',
