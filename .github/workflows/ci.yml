@@ -191,6 +191,10 @@ jobs:
           - { package: alert-budget-check,       browsers: false, command: npm test }
           # Gateway fallback test: a gateway that falls back when the primary upstream is cut, slow, reset or failing, proved with real Toxiproxy faults in Docker (the Toxiproxy tests skip, with a message, where Docker is not running)
           - { package: gateway-fallback-test,    browsers: false, command: npm test }
+          # Azure architecture: six project drawings in Mermaid, one README each, and a checker that keeps the drawings, the claims and the links honest (plain files, no cloud)
+          - { package: azure-architecture,       browsers: false, command: npm test }
+          # Quality gate check: a SonarCloud-style gate for new code, a policy that stops it being loosened, and a runner that judges a saved scanner report (plain files, no account; the workflow in sonarcloud.yml is a separate file)
+          - { package: quality-gate-check,       browsers: false, command: npm test }
           - { package: schema-docs,              browsers: false, command: npm test }
           # Evidence pack: numbered step screenshots, one self-contained report and a results file the Release Gate reads, in Chromium and Firefox
           - { package: evidence-pack,            browsers: true,  browserList: chromium firefox, command: npm test }

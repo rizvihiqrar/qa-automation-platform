@@ -68,6 +68,18 @@ On `SIGTERM` or `SIGINT` it stops accepting connections, lets open ones finish a
 
 The tests use a random host port (`-p 127.0.0.1::8080`), so they never clash with anything already running. If `docker info` fails the whole group is skipped and the test report says so.
 
+## The compose file
+
+[`compose.yaml`](compose.yaml) runs the same image with run-time limits, so one command starts it the careful way: `docker compose up -d --wait`. The health check comes from the Dockerfile, and `--wait` returns only when it says healthy. `test/compose.test.ts` has three groups.
+
+| Group | What it proves |
+|---|---|
+| the file as text | the project name, `build: .`, the image name `desk-queue-compose:1.0.0` (a different name from the other packages, so they never overwrite each other), every hardening line present, and no secret, privileged mode or Docker socket |
+| resolved by Docker (`docker compose config --format json`) | builds from this folder, publishes only on `127.0.0.1`, read-only, `cap_drop: [ALL]`, `no-new-privileges`, not privileged, no host folder mounted, no `user` that would override the image user, a memory limit of at most 256 MB, restart `unless-stopped` |
+| running | `up --wait` reaches healthy on a free port, answers `/health`, runs as a user that is not root, cannot write to the file system, has no Linux powers left (`CapEff` is zero), the built image is under 250 MB, the container carries the Dockerfile health check, the 128 MB limit and a read-only root, and `down` removes it |
+
+The port is `DESK_QUEUE_PORT` (8080 if not set). The groups that need Docker are skipped, with a message, when no engine answers; the text group always runs.
+
 ## Exit codes
 
 | Code | Meaning |
@@ -95,13 +107,15 @@ A `.dockerignore` that is not named and is not beside the Dockerfile is not an e
 | `test/lint.test.ts` | every rule on both sides |
 | `test/cli.test.ts` | options and exit codes |
 | `test/files.test.ts` | the real Dockerfile passes, the built-in one fails as stated |
+| `compose.yaml` | the run-time limits: read-only, no Linux powers, local port, memory limit |
 | `test/image.test.ts` | builds and runs the real image |
+| `test/compose.test.ts` | the compose file as text, as Docker resolves it, and running |
 | `test/docs.test.ts` | the docs match the code |
 
 ## Tests
 
 ```bash
-npm test            # 84 tests
+npm test            # 101 tests
 ```
 
 The service tests start the server on port 0 inside the test process. The lint tests are plain text in, findings out. Only the image tests need Docker.

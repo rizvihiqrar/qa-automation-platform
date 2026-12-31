@@ -1,0 +1,19 @@
+# Desk Queue, run the careful way with one command: docker compose up -d --wait
+# The image and its health check come from the Dockerfile; this file adds the run-time limits.
+name: desk-queue
+
+services:
+  desk-queue:
+    build: .
+    image: desk-queue-compose:1.0.0
+    # Reachable from this computer only. Change the port with DESK_QUEUE_PORT=9090 docker compose up -d --wait
+    ports:
+      - "127.0.0.1:${DESK_QUEUE_PORT:-8080}:8080"
+    read_only: true            # the service writes nothing to disk
+    cap_drop:
+      - ALL                    # no extra Linux powers
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    pids_limit: 100
+    restart: unless-stopped

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="562" viewBox="0 0 1500 562" role="img" aria-labelledby="t">
+  <title id="t">Console output of the drawing checker: the six real drawings pass 8 of 8 rules and a built-in folder with problems fails all 8.</title>
+  <rect width="1500" height="562" rx="10" fill="#0f172a"/>
+  <rect width="1500" height="26" rx="10" fill="#1e293b"/>
+  <g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14">
+  <text x="24" y="54" xml:space="preserve" fill="#94a3b8">$ arch-check</text>
+  <text x="24" y="76" xml:space="preserve" fill="#4ade80">PASS AD-1 There are exactly six project folders, numbered 01 to 06, each with a README and a diagram</text>
+  <text x="24" y="98" xml:space="preserve" fill="#4ade80">PASS AD-2 Each README has a status and the five sections, in order</text>
+  <text x="24" y="120" xml:space="preserve" fill="#4ade80">PASS AD-3 Each diagram reads cleanly: every arrow joins declared boxes and no box floats alone</text>
+  <text x="24" y="142" xml:space="preserve" fill="#4ade80">PASS AD-4 The drawing in the README is the drawing in diagram.mmd</text>
+  <text x="24" y="164" xml:space="preserve" fill="#4ade80">PASS AD-5 Every drawn-only box is listed under "not deployed", and nothing else is</text>
+  <text x="24" y="186" xml:space="preserve" fill="#4ade80">PASS AD-6 A built project names where it lives and a test count; a planned one claims no tests</text>
+  <text x="24" y="208" xml:space="preserve" fill="#4ade80">PASS AD-7 Every relative link in a README points at a file that exists</text>
+  <text x="24" y="230" xml:space="preserve" fill="#4ade80">PASS AD-8 Only mock names: no tenant or subscription ids, no real addresses</text>
+  <text x="24" y="252" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="274" xml:space="preserve" fill="#e2e8f0">8 of 8 rules passed</text>
+  <text x="24" y="296" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="318" xml:space="preserve" fill="#94a3b8">$ arch-check --dir examples/broken</text>
+  <text x="24" y="340" xml:space="preserve" fill="#f87171">FAIL AD-1 There are exactly six project folders, numbered 01 to 06, each with a README and a diagram: 2 folders, expected 6</text>
+  <text x="24" y="362" xml:space="preserve" fill="#f87171">FAIL AD-2 Each README has a status and the five sections, in order: 02-planned-but-claims-tests: sections are [Where it lives, What it shows, What ...</text>
+  <text x="24" y="384" xml:space="preserve" fill="#f87171">FAIL AD-3 Each diagram reads cleanly: every arrow joins declared boxes and no box floats alone: 01-broken-drawing: an arrow uses cache, which is ne...</text>
+  <text x="24" y="406" xml:space="preserve" fill="#f87171">FAIL AD-4 The drawing in the README is the drawing in diagram.mmd: 01-broken-drawing: the README drawing differs from diagram.mmd</text>
+  <text x="24" y="428" xml:space="preserve" fill="#f87171">FAIL AD-5 Every drawn-only box is listed under "not deployed", and nothing else is: 01-broken-drawing: "Azure Firewall" is drawn only but not liste...</text>
+  <text x="24" y="450" xml:space="preserve" fill="#f87171">FAIL AD-6 A built project names where it lives and a test count; a planned one claims no tests: 01-broken-drawing: built, but "Where it lives" has ...</text>
+  <text x="24" y="472" xml:space="preserve" fill="#f87171">FAIL AD-7 Every relative link in a README points at a file that exists: 01-broken-drawing: notes/missing.md does not exist; 02-planned-but-claims-t...</text>
+  <text x="24" y="494" xml:space="preserve" fill="#f87171">FAIL AD-8 Only mock names: no tenant or subscription ids, no real addresses: 01-broken-drawing: holds an id that looks like a real tenant or subscr...</text>
+  <text x="24" y="516" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="538" xml:space="preserve" fill="#e2e8f0">0 of 8 rules passed, 8 failed</text>
+  </g>
+</svg>

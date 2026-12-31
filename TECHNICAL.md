@@ -5,7 +5,7 @@
 How the platform is built and run: the CI design, every workflow, how to run a package locally, the configuration that exists, and the problems seen so far. For what it is and what it has found, start with the [overview](README.md).
 
 > **In 30 seconds**
-> - **What:** 72 packages of QA work in one repo (API, browser, performance, accessibility, CI tooling), each runnable on its own.
+> - **What:** 74 packages of QA work in one repo (API, browser, performance, accessibility, CI tooling), each runnable on its own.
 > - **CI shape:** one job per package. A pull request runs 16 of the 65 live-site browser tests; main, nightly and manual runs run all of them ([`scripts/test-scope.mjs`](scripts/test-scope.mjs)).
 > - **Flaky rule:** in CI a test that passes only on a retry fails the job, and new specs run 3 times before merge.
 > - **After main:** the Dashboard publishes reports, Flaky tests keeps one issue per flaky test, CI health keeps one `ci-health` issue while anything is red.
@@ -193,7 +193,7 @@ One sentence per package, with its check count. A longer description, where ther
 | [llm-run-report](packages/llm-run-report) | One readable report for a recorded LLM run: each answer checked against its expected phrases and the source text (an illustrative number, name or unsupported claim is flagged), plus latency, token cost per question and cost per correct answer; exits 1 when a set limit is passed | 75 |
 | [linux-drill](packages/linux-drill) | Four plain-sh scripts check disk, logs, services and permissions on a practice VM snapshot: 13 pass or fail lines, two practice VMs, one with built-in faults, limits set from the shell | 146 |
 | [git-habits](packages/git-habits) | Pull request, CODEOWNERS, branch and review templates, and an audit of 14 habits read from a repository and its branch protection settings | 186 |
-| [docker-packaging](packages/docker-packaging) | A mock service packaged with a pinned base, non-root user and health check, a nine-rule Dockerfile checker, and tests that build and run the image | 84 |
+| [docker-packaging](packages/docker-packaging) | A mock service packaged with a pinned base, non-root user and health check, a nine-rule Dockerfile checker, and tests that build and run the image, plus a hardened compose file that is built, run and checked | 101 |
 | [release-pipeline](packages/release-pipeline) | Build, test, scan, Release Gate verdict and a release-folder deploy with smoke test and rollback, plus a checker for the GitHub Actions workflow that runs it | 135 |
 | [kubernetes-starter](packages/kubernetes-starter) | Six manifests for the Desk Queue service, a twelve-rule manifest checker with a deny-all network policy rule, and tests that start a real kind cluster, roll out a bad tag, show drift and check the schema on the cluster itself | 110 |
 | [terraform-stack](packages/terraform-stack) | Two environments written as Terraform files, an eight-rule plan checker, and tests that run a real plan, apply, drift and destroy | 76 |
@@ -204,6 +204,8 @@ One sentence per package, with its check count. A longer description, where ther
 | [access-review-check](packages/access-review-check) | A mock role-assignments file and eight rules: no standing Owner, roles to groups not people, break-glass accounts listed and tested, access review under 90 days old, no expired assignments, a blast radius of at most two resource groups, and least privilege | 81 |
 | [alert-budget-check](packages/alert-budget-check) | Alert rules, action groups, budgets and runbooks held as files, and seven rules: every resource type has an alert, every alert has an action group and a runbook file, budgets warn at 50, 80 and 100 percent, a cost tag is set, dev machines shut down at night | 65 |
 | [gateway-fallback-test](packages/gateway-fallback-test) | A small gateway that asks a primary and then a fallback, and tests that cut, slow, reset and cut off the primary with real Toxiproxy faults in Docker and check the fallback answers within the time limit | 47 |
+| [azure-architecture](packages/azure-architecture) | Six Azure projects drawn as Mermaid in the repository, one README each with what was tested and what was not deployed on purpose, and an eight-rule checker that keeps the drawings, the claims and the links honest | 52 |
+| [quality-gate-check](packages/quality-gate-check) | A SonarCloud-style quality gate for new code (nine conditions), nine policy checks that stop it being loosened, a runner that judges a saved scanner report, and a workflow that stays switched off until a token is added | 57 |
 | [spec-to-tests](packages/spec-to-tests) | A spec parsed into requirements, test cases drafted by rules, and a gate that blocks until a named person approves or rejects every case, with an approval log and a plan that names who approved each | 37 |
 | [qa-agent-skill](packages/qa-agent-skill) | A skill file that teaches an AI helper to triage a failing test, tested like code: a lint of the file, 24 prompts for when it fires (22 right) and a benchmark of 8 failure logs (7 right with the skill, 0 without), using plain stand-ins so no key is needed. | 42 |
 | [multi-agent-handoff](packages/multi-agent-handoff) | A request split between research, analysis, planning and execution roles that share one context, with checks that each role has its input, writes only its own field, stops the run on failure and names itself in the combined result, plus a trace page and 4 built-in mistakes. | 34 |
@@ -232,7 +234,7 @@ One sentence per package, with its check count. A longer description, where ther
 | [matrix-build-demo](packages/matrix-build-demo) | Runs the same tests across several Node versions and operating systems | 99 |
 | [money-course](packages/money-course) | A short course on testing money: 6 objectives, quizzes and 6 built-in bugs. | 30 |
 
-72 packages, about 8,770 automated tests and checks in total. Live CI health: **[CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/)**. Latest test reports: **[reports](https://rizvihiqrar.github.io/qa-automation-platform/reports/)**. Requirement by requirement: **[traceability matrix](https://rizvihiqrar.github.io/qa-automation-platform/reports/traceability/)**. AI test by AI test: **[Langfuse traces](https://rizvihiqrar.github.io/qa-automation-platform/reports/langfuse-traces/)**.
+74 packages, about 8,890 automated tests and checks in total. Live CI health: **[CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/)**. Latest test reports: **[reports](https://rizvihiqrar.github.io/qa-automation-platform/reports/)**. Requirement by requirement: **[traceability matrix](https://rizvihiqrar.github.io/qa-automation-platform/reports/traceability/)**. AI test by AI test: **[Langfuse traces](https://rizvihiqrar.github.io/qa-automation-platform/reports/langfuse-traces/)**.
 
 ## Running locally
 
@@ -346,7 +348,7 @@ Re-running until green would hide real failures. A pass on the re-run is counted
 
 ### The dashboard counts more packages than the repo has. Which is right?
 
-Both. There are 72 packages. The dashboard counts CI jobs, which also include the type-check, the ZAP scan, the Langfuse traces job, the regression report and similar.
+Both. There are 74 packages. The dashboard counts CI jobs, which also include the type-check, the ZAP scan, the Langfuse traces job, the regression report and similar.
 
 ### Does running the tests call a paid AI service?
 

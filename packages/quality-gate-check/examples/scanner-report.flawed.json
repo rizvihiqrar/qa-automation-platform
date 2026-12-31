@@ -1,0 +1,18 @@
+{
+  "description": "A built-in flawed report that breaks all nine conditions. Mock project, mock numbers.",
+  "component": {
+    "key": "mock-org_mock-platform",
+    "name": "mock-platform",
+    "measures": [
+      { "metric": "new_coverage", "period": { "index": 1, "value": "61.0" } },
+      { "metric": "new_duplicated_lines_density", "period": { "index": 1, "value": "7.4" } },
+      { "metric": "new_blocker_violations", "period": { "index": 1, "value": "1" } },
+      { "metric": "new_critical_violations", "period": { "index": 1, "value": "2" } },
+      { "metric": "new_violations", "period": { "index": 1, "value": "9" } },
+      { "metric": "new_security_hotspots_reviewed", "period": { "index": 1, "value": "50.0" } },
+      { "metric": "new_reliability_rating", "period": { "index": 1, "value": "3.0" } },
+      { "metric": "new_security_rating", "period": { "index": 1, "value": "2.0" } },
+      { "metric": "new_maintainability_rating", "period": { "index": 1, "value": "2.0" } }
+    ]
+  }
+}

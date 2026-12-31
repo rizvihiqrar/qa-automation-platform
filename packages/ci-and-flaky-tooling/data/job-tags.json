@@ -53,6 +53,8 @@
   "access-review-check": "tools",
   "alert-budget-check": "tools",
   "gateway-fallback-test": "tools",
+  "azure-architecture": "tools",
+  "quality-gate-check": "tools",
   "python-ops-toolkit": "tools",
   "enablement-trackers": "tools",
   "schema-docs": "tools",

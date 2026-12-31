@@ -1,0 +1,15 @@
+{
+  "description": "The quality gate for new code: the conditions a pull request must meet. A condition fails the gate when the value is on the wrong side of the limit (LT: value below the limit; GT: value above it). Metric names are SonarCloud metric keys.",
+  "name": "Portfolio gate",
+  "conditions": [
+    { "id": "QG-1", "metric": "new_coverage", "op": "LT", "error": 80 },
+    { "id": "QG-2", "metric": "new_duplicated_lines_density", "op": "GT", "error": 3 },
+    { "id": "QG-3", "metric": "new_blocker_violations", "op": "GT", "error": 0 },
+    { "id": "QG-4", "metric": "new_critical_violations", "op": "GT", "error": 0 },
+    { "id": "QG-5", "metric": "new_violations", "op": "GT", "error": 3 },
+    { "id": "QG-6", "metric": "new_security_hotspots_reviewed", "op": "LT", "error": 100 },
+    { "id": "QG-7", "metric": "new_reliability_rating", "op": "GT", "error": 1 },
+    { "id": "QG-8", "metric": "new_security_rating", "op": "GT", "error": 1 },
+    { "id": "QG-9", "metric": "new_maintainability_rating", "op": "GT", "error": 1 }
+  ]
+}

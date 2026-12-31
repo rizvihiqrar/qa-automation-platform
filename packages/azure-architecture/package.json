@@ -1,0 +1,22 @@
+{
+  "name": "azure-architecture",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Architecture drawings for six Azure infrastructure projects as Mermaid in the repository, one README each saying what was tested and what was not deployed on purpose, and a checker that keeps the drawings, the claims and the links honest",
+  "bin": {
+    "arch-check": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=600000 \"test/*.test.ts\"",
+    "check": "node src/cli.ts",
+    "demo": "node src/demo.ts",
+    "docs": "node src/render-docs.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}

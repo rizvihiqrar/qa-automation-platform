@@ -1,0 +1,8 @@
+flowchart LR
+  app["App service"]
+  db["Database"]
+  gateway["Azure Firewall"]:::drawn
+  alone["Floating box"]
+  app --> db
+  db --> cache
+  classDef drawn stroke-dasharray: 5 3,fill:#f1f5f9,stroke:#64748b,color:#334155

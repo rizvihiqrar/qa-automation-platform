@@ -59,6 +59,8 @@ export const PACKAGES = [
   'access-review-check',
   'alert-budget-check',
   'gateway-fallback-test',
+  'azure-architecture',
+  'quality-gate-check',
   'playwright-reporter',
   'self-healing-check',
   'spec-to-tests',

@@ -1,0 +1,19 @@
+flowchart LR
+  manifests["4 to 6 manifest files"]
+  checker["k8s-check: 12 rules"]
+  subgraph kind["kind cluster on this computer"]
+    ns["Namespace: desk-queue"]
+    deploy["Deployment: 2 replicas, probes, limits"]
+    svc["Service"]
+    deny["Network policy: deny all"]
+  end
+  aks["Azure Kubernetes Service"]:::drawn
+  tests["Cluster tests: rollout, bad tag, drift, schema"]
+  manifests --> checker
+  manifests --> kind
+  ns --> deploy
+  deploy --> svc
+  ns --> deny
+  tests --> kind
+  kind -.-> aks
+  classDef drawn stroke-dasharray: 5 3,fill:#f1f5f9,stroke:#64748b,color:#334155

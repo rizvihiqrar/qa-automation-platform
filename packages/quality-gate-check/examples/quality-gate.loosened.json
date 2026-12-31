@@ -1,0 +1,14 @@
+{
+  "description": "A built-in gate that was loosened so the numbers would pass: lower coverage bar, more duplication allowed, two conditions removed, one for a different metric.",
+  "name": "Loosened gate",
+  "conditions": [
+    { "id": "QG-1", "metric": "new_coverage", "op": "LT", "error": 50 },
+    { "id": "QG-2", "metric": "new_duplicated_lines_density", "op": "GT", "error": 10 },
+    { "id": "QG-3", "metric": "new_blocker_violations", "op": "GT", "error": 0 },
+    { "id": "QG-5", "metric": "new_violations", "op": "GT", "error": 20 },
+    { "id": "QG-6", "metric": "new_security_hotspots_reviewed", "op": "GT", "error": 100 },
+    { "id": "QG-7", "metric": "new_reliability_rating", "op": "GT", "error": 3 },
+    { "id": "QG-8", "metric": "security_rating", "op": "GT", "error": 1 },
+    { "id": "QG-9", "metric": "new_maintainability_rating", "op": "GT", "error": 1 }
+  ]
+}
