@@ -93,6 +93,14 @@ describe('AD-5 drawn-only boxes', () => {
   });
 });
 
+describe('AD-5 stale bullets', () => {
+  test('a drawn-only bullet that matches no drawn box fails, and a longer name does not stand in for the real one', () => {
+    const f = changed((d) => edit(path.join(d('02-hub-and-spoke-network'), 'README.md'), (t) => t.replace('- VPN Gateway (drawn only', '- VPN Gateway Premium (drawn only')));
+    assert.match(byId(f, 'AD-5').detail, /"VPN Gateway" is drawn only but not listed/);
+    assert.match(byId(f, 'AD-5').detail, /vpn gateway premium.*no drawn box has that label/);
+  });
+});
+
 describe('AD-6 status and claims agree', () => {
   test('a built project with no link or no count fails', () => {
     const noLink = changed((d) => edit(path.join(d('03-access-review'), 'README.md'), (t) => t.replace(/In this repository: \[access-review-check\]\([^)]+\)\./, 'In this repository.')));
@@ -128,6 +136,10 @@ describe('AD-7 links', () => {
   });
   test('a web link and a link inside the page are not checked on disk', () => {
     const f = changed((d) => edit(path.join(d('04-terraform-pipeline'), 'README.md'), (t) => t + '\nSee [the top](#what-it-shows) and [the web](https://example.org/x).\n'));
+    assert.equal(byId(f, 'AD-7').pass, true);
+  });
+  test('a link-shaped example inside a code block is not a link', () => {
+    const f = changed((d) => edit(path.join(d('04-terraform-pipeline'), 'README.md'), (t) => t + '\n```text\n[x](./not-a-file.md)\n```\n'));
     assert.equal(byId(f, 'AD-7').pass, true);
   });
   test('a link written as a reference definition is checked too', () => {

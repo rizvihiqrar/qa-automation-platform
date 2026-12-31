@@ -77,7 +77,7 @@ The workflow does nothing until you finish these steps. Only you can do them, be
 8. On **Variables**, choose **New repository variable** twice: `SONAR_ORGANIZATION` (the organization key) and `SONAR_PROJECT_KEY` (the project key).
 9. In SonarCloud, open your organization, **Quality Gates**, **Create**, name it `Portfolio gate`, and add the nine conditions of the table above, each on **New Code**. Make it the default. If your plan does not let you edit gates, skip this step: the runner in this package judges the same numbers on its own.
 10. In GitHub, open **Actions**, choose **SonarCloud quality gate**, then **Run workflow**. The first run scans the whole repository and takes a few minutes. In the log, look for the line `18 of 18 checks passed` or the failures that name each condition.
-11. Leave it advisory for about two weeks. Then add the repository variable `QUALITY_GATE_ENFORCE` with the value `true`, and in **Settings**, **Rules** (or **Branches**), add the check named `sonarcloud` as required on `main`.
+11. Leave it advisory for about two weeks. SonarCloud leaves out the new-code coverage figure until coverage files are imported, and this gate counts a missing figure as a failure, so enforcing it before coverage exists would block every pull request. Then add the repository variable `QUALITY_GATE_ENFORCE` with the value `true`, and in **Settings**, **Rules** (or **Branches**), add the check named `sonarcloud` as required on `main`.
 
 Coverage will read as missing, and fail QG-1, until packages write coverage files (`packages/*/coverage/lcov.info` for JavaScript, `packages/*/coverage.xml` for Python; set in [`sonar-project.properties`](sonar-project.properties)). That is why the first weeks are advisory.
 

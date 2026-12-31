@@ -51,7 +51,7 @@ Projects 1 and 2 are drawn and planned. Nothing is tested yet, and the pages say
 - The drawing in the README and the file `diagram.mmd` are the same text, checked.
 - Only the part of Mermaid the drawings use is read, so a line the checker cannot understand is an error with its line number.
 - Eight rules, AD-1 to AD-8, with exit codes 0, 1 and 2.
-- 52 tests; every rule has a test that breaks a copy of the real folder one way.
+- 54 tests; every rule has a test that breaks a copy of the real folder one way.
 
 ## Features
 
@@ -88,7 +88,7 @@ The dashed box is drawn only: it shows what the real design would trust, and it 
 
 ## Results
 
-- 52 tests: the drawing reader (8), the rules on both sides (26), the command line (5), the real projects (6) and the docs (7). The rule tests break a copy of the six real projects one way at a time.
+- 54 tests: the drawing reader (8), the rules on both sides (28), the command line (5), the real projects (6) and the docs (7). The rule tests break a copy of the six real projects one way at a time.
 - The built-in broken folder fails exactly AD-1 to AD-8.
 - Figures quoted for the three built projects in this repository are checked against the real test counts of their packages, so a stale number fails the run.
 
@@ -96,7 +96,7 @@ The dashed box is drawn only: it shows what the real design would trust, and it 
 
 ```bash
 npm ci
-npm test            # 52 tests
+npm test            # 54 tests
 npm run docs        # rewrites docs/console.svg and docs/banner.svg from the real output
 ```
 

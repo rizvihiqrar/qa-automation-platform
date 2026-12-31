@@ -25,9 +25,14 @@ interface Service {
 }
 
 const compose = (project: string, args: string[], env: Record<string, string> = {}, timeout = 600000): ReturnType<typeof docker> => {
-  // docker compose reads the environment of this process, so the setting is put there first.
+  // docker compose reads the environment of this process, so the setting is put there for this one call and put back after.
+  const before = Object.fromEntries(Object.keys(env).map((k) => [k, process.env[k]]));
   for (const [k, v] of Object.entries(env)) process.env[k] = v;
-  return docker(['compose', '-f', path.join(PKG, 'compose.yaml'), '-p', project, ...args], timeout);
+  try {
+    return docker(['compose', '-f', path.join(PKG, 'compose.yaml'), '-p', project, ...args], timeout);
+  } finally {
+    for (const [k, v] of Object.entries(before)) if (v === undefined) delete process.env[k]; else process.env[k] = v;
+  }
 };
 
 function freePort(): Promise<number> {
@@ -83,7 +88,10 @@ describe('the compose file, resolved by Docker', { skip }, () => {
     assert.equal(service.user, undefined);
   });
   test('limits memory and restarts the service unless it is stopped on purpose', () => {
-    assert.ok(Number(service.mem_limit) > 0 && Number(service.mem_limit) <= 256 * 1024 * 1024, String(service.mem_limit));
+    const m = /^(\d+)([kmg]?)b?$/i.exec(String(service.mem_limit));
+    assert.ok(m, String(service.mem_limit));
+    const bytes = Number(m[1]) * ({ '': 1, k: 1024, m: 1024 ** 2, g: 1024 ** 3 } as Record<string, number>)[m[2]!.toLowerCase()]!;
+    assert.ok(bytes > 0 && bytes <= 256 * 1024 * 1024, String(service.mem_limit));
     assert.equal(service.restart, 'unless-stopped');
   });
 });

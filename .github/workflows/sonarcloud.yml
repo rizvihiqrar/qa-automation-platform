@@ -60,6 +60,7 @@ jobs:
         continue-on-error: ${{ vars.QUALITY_GATE_ENFORCE != 'true' }}
       - name: Save the measures for new code
         if: steps.connected.outputs.enabled == 'true'
+        continue-on-error: ${{ vars.QUALITY_GATE_ENFORCE != 'true' }}
         env:
           # Passed as environment values, never pasted into the script: a branch name is chosen by whoever opens the pull request.
           EVENT: ${{ github.event_name }}
@@ -69,11 +70,14 @@ jobs:
           scope="branch=$BRANCH"
           if [ "$EVENT" = "pull_request" ]; then scope="pullRequest=$PR_NUMBER"; fi
           metrics=new_coverage,new_duplicated_lines_density,new_blocker_violations,new_critical_violations,new_violations,new_security_hotspots_reviewed,new_reliability_rating,new_security_rating,new_maintainability_rating
-          curl --fail --silent --show-error --user "$SONAR_TOKEN:" \
-            "https://sonarcloud.io/api/measures/component?component=$SONAR_PROJECT_KEY&metricKeys=$metrics&$scope" \
+          curl --fail --silent --show-error --get --user "$SONAR_TOKEN:" \
+            --data-urlencode "component=$SONAR_PROJECT_KEY" \
+            --data-urlencode "metricKeys=$metrics" \
+            --data-urlencode "$scope" \
+            "https://sonarcloud.io/api/measures/component" \
             --output scanner-report.json
       - name: Judge the report with the quality-gate rules
-        if: steps.connected.outputs.enabled == 'true'
+        if: steps.connected.outputs.enabled == 'true' && hashFiles('scanner-report.json') != ''
         run: |
           flag="--advisory"
           if [ "$ENFORCE" = "true" ]; then flag=""; fi

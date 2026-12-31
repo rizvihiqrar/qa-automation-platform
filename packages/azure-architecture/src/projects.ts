@@ -104,13 +104,17 @@ export function checkProjects(projects: Project[], projectsDir: string): Finding
 
   const a5: string[] = [];
   for (const p of projects.filter((x) => x.readme !== null && x.diagram !== null)) {
-    const bullets = (section(p.readme!, 'What was not deployed on purpose') ?? '').split('\n').filter((l) => l.startsWith('- ')).map((l) => l.slice(2).toLowerCase());
+    const raw = (section(p.readme!, 'What was not deployed on purpose') ?? '').split('\n').filter((l) => l.startsWith('- ')).map((l) => l.slice(2).toLowerCase());
+    // The label is the text before the first " (" or colon, compared whole, so a longer name never counts as a match.
+    const bullets = raw.map((b) => b.split(/ \(|:/)[0]!.trim());
     const d = parseDiagram(p.diagram!);
     for (const n of d.nodes.filter((x) => !x.isSubgraph)) {
-      const listed = bullets.some((b) => b.startsWith(n.label.toLowerCase()));
+      const listed = bullets.includes(n.label.toLowerCase());
       if (n.cls === 'drawn' && !listed) a5.push(`${p.dir}: "${n.label}" is drawn only but not listed under "not deployed"`);
       if (n.cls !== 'drawn' && listed) a5.push(`${p.dir}: "${n.label}" starts a "not deployed" bullet but is not marked drawn`);
     }
+    const labels = d.nodes.filter((x) => !x.isSubgraph && x.cls === 'drawn').map((x) => x.label.toLowerCase());
+    raw.forEach((b, i) => { if (b.includes('(drawn only') && !labels.includes(bullets[i]!)) a5.push(`${p.dir}: the bullet "${b}" says drawn only but no drawn box has that label`); });
   }
   r['AD-5'] = fail(a5, 'the drawn-only boxes and the not-deployed lists agree');
 
@@ -135,7 +139,8 @@ export function checkProjects(projects: Project[], projectsDir: string): Finding
   const a7: string[] = [];
   for (const p of withReadme) {
     // Inline links [text](target) and reference definitions [name]: target.
-    const targets = [...p.readme!.matchAll(/\]\(([^)]+)\)/g), ...p.readme!.matchAll(/^\[[^\]]+\]:\s+(\S+)/gm)];
+    const prose = p.readme!.replace(/```[\s\S]*?```/g, '');
+    const targets = [...prose.matchAll(/\]\(([^)]+)\)/g), ...prose.matchAll(/^\[[^\]]+\]:\s+(\S+)/gm)];
     for (const m of targets) {
       const target = m[1]!.split('#')[0]!;
       if (target === '' || /^[a-z]+:/i.test(target)) continue;

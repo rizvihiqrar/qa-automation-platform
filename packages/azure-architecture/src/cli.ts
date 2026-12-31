@@ -17,12 +17,14 @@ export function run(argv: string[], cwd: string): { code: number; out: string } 
     } else return { code: 2, out: `unknown option ${arg}\nusage: arch-check [--dir DIR]\n` };
   }
   const full = path.resolve(cwd, dir);
+  let projects;
   try {
-    const findings = checkProjects(loadProjects(full), full);
-    return { code: findings.every((f) => f.pass) ? 0 : 1, out: format(findings) + '\n' };
+    projects = loadProjects(full);
   } catch (e) {
     return { code: 2, out: `${(e as Error).message}\n` };
   }
+  const findings = checkProjects(projects, full);
+  return { code: findings.every((f) => f.pass) ? 0 : 1, out: format(findings) + '\n' };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

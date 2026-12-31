@@ -25,7 +25,8 @@ describe('the workflow is ready but switched off', () => {
     assert.equal(steps[0]!.if, undefined);
   });
   test('every other step runs only when SonarCloud is connected', () => {
-    for (const s of steps.slice(1)) assert.equal(s.if, gateOn, s.name ?? s.uses);
+    // The judge also waits for the saved file, so a failed download in advisory mode does not turn the run red.
+    for (const s of steps.slice(1)) assert.ok(s.if === gateOn || s.if === `${gateOn} && hashFiles('scanner-report.json') != ''`, s.name ?? s.uses);
   });
   test('the check asks for the token, the organization and the project key, and says which are missing', () => {
     const run = steps[0]!.run!;
@@ -69,6 +70,9 @@ describe('the workflow is safe to leave on', () => {
     const scan = steps.find((s) => s.uses?.startsWith('SonarSource/'))!;
     assert.equal(scan['continue-on-error'], "${{ vars.QUALITY_GATE_ENFORCE != 'true' }}");
     const judge = steps.find((s) => s.run?.includes('quality-gate-check/src/cli.ts'))!;
+    const save = steps.find((s) => s.run?.includes('measures/component'))!;
+    assert.equal(save['continue-on-error'], "${{ vars.QUALITY_GATE_ENFORCE != 'true' }}");
+    assert.match(save.run!, /--data-urlencode "\$scope"/);
     assert.match(judge.run!, /flag="--advisory"/);
     assert.match(judge.run!, /\[ "\$ENFORCE" = "true" \]; then flag=""/);
   });

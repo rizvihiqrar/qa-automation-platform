@@ -90,7 +90,7 @@ test/                drawing, rule, command line, file and docs tests
 ## Tests
 
 ```bash
-npm test            # 52 tests
+npm test            # 54 tests
 ```
 
 The rule tests copy the six real projects to a temporary folder, change one thing, and check which rule fails and what it says. Links from the copy still reach stand-ins for the three packages the built projects point at. The file tests check that the quoted test counts match the real packages. The docs tests rewrite the pictures from the real output and compare.

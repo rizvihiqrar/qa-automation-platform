@@ -153,7 +153,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [access-review-check](packages/access-review-check) | A mock role-assignments file checked by 8 rules: no standing Owner, small blast radius, least privilege. | 81 |
 | [alert-budget-check](packages/alert-budget-check) | Alert and budget files checked by 7 rules: every resource type alerted, budgets warn at 50, 80 and 100 percent. | 65 |
 | [gateway-fallback-test](packages/gateway-fallback-test) | A gateway that falls back when the primary is cut, slow or reset, proved with 12 real Toxiproxy faults. | 47 |
-| [azure-architecture](packages/azure-architecture) | Six Azure projects drawn in Mermaid, each saying what was tested and not deployed; 8 rules check the claims. | 52 |
+| [azure-architecture](packages/azure-architecture) | Six Azure projects drawn in Mermaid, each saying what was tested and not deployed; 8 rules check the claims. | 54 |
 | [quality-gate-check](packages/quality-gate-check) | A new-code quality gate of 9 conditions, 9 checks against loosening it, and a workflow that skips until connected. | 57 |
 | [spec-to-tests](packages/spec-to-tests) | Drafts 13 test cases from a spec and blocks release until a named person decides each one (37 tests). | 37 |
 | [qa-agent-skill](packages/qa-agent-skill) | Tests an AI skill file with a lint, a trigger check and a benchmark: 7 of 8 right (42 tests). | 42 |

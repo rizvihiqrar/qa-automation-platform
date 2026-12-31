@@ -49,6 +49,6 @@ flowchart LR
 ## What was not deployed on purpose
 
 - Azure itself: the plan and apply run against a free local provider, so there is no Azure bill
-- Azure federated credential that would trust the repository (drawn only)
+- Azure federated credential (drawn only: it would trust the repository)
 
 [← All six projects](../../README.md)
