@@ -30,11 +30,11 @@ describe('reading the file', () => {
 });
 
 describe('the rule list', () => {
-  test('has six rules AR-1 to AR-6 and every finding carries its rule', () => {
-    assert.deepEqual(RULES.map((r) => r.id), ['AR-1', 'AR-2', 'AR-3', 'AR-4', 'AR-5', 'AR-6']);
+  test('has eight rules AR-1 to AR-8 and every finding carries its rule', () => {
+    assert.deepEqual(RULES.map((r) => r.id), ['AR-1', 'AR-2', 'AR-3', 'AR-4', 'AR-5', 'AR-6', 'AR-7', 'AR-8']);
     assert.deepEqual(check(real()).map((f) => f.id), RULES.map((r) => r.id));
   });
-  test('the real file passes all six', () => {
+  test('the real file passes all eight', () => {
     for (const f of check(real())) assert.ok(f.pass, `${f.id}: ${f.detail}`);
   });
 });
@@ -42,7 +42,7 @@ describe('the rule list', () => {
 describe('AR-1 no standing Owner', () => {
   test('an active Owner on a group fails and names the assignment', () => {
     const m = changed((r) => { r.assignments[0].mode = 'active'; });
-    assert.deepEqual(failedIds(m), ['AR-1']);
+    assert.deepEqual(failedIds(m), ['AR-1', 'AR-7']); // an Owner on the whole subscription also reaches every resource group
     assert.match(byId(check(m), 'AR-1').detail, /ra-001 sg-platform-owners \(Owner\) is a standing Owner/);
   });
   test('User Access Administrator counts as Owner-level', () => {
@@ -138,7 +138,7 @@ describe('AR-4 only listed accounts are left out', () => {
     assert.equal(byId(check(m), 'AR-4').pass, true);
   });
   test('an account that looks like break-glass but is not listed fails', () => {
-    const m = changed((r) => { r.assignments.push({ id: 'ra-900', principal: { type: 'User', name: 'emergency-admin@mock-tenant.example' }, role: 'Reader', scope: '/subscriptions/mock-sub', mode: 'active', expires: null }); });
+    const m = changed((r) => { r.assignments.push({ id: 'ra-900', principal: { type: 'User', name: 'emergency-admin@mock-tenant.example' }, role: 'Reader', scope: '/subscriptions/mock-sub', mode: 'active', expires: null, needs: 'read' }); });
     assert.deepEqual(failedIds(m), ['AR-2', 'AR-4']);
     assert.match(byId(check(m), 'AR-4').detail, /ra-900.*looks like a break-glass account but is not in the list/);
   });
@@ -197,6 +197,84 @@ describe('AR-6 expired assignments', () => {
   test('an end date that is not a date fails', () => {
     const m = changed((r) => { r.assignments[1].expires = 'soon'; });
     assert.match(byId(check(m), 'AR-6').detail, /"soon" is not a date/);
+  });
+});
+
+describe('AR-7 blast radius', () => {
+  test('a write role at subscription scope reaches every resource group and fails, naming the count', () => {
+    const m = changed((r) => { r.assignments[4].scope = '/subscriptions/mock-sub'; });
+    assert.deepEqual(failedIds(m), ['AR-7']);
+    assert.match(byId(check(m), 'AR-7').detail, /sp-deploy-pipeline can change 4 of 4 resource groups \(limit 1\)/);
+  });
+  test('a read-only role at subscription scope reaches nothing it can change, so it passes', () => {
+    assert.equal(byId(check(real()), 'AR-7').pass, true);
+  });
+  test('an eligible Owner is not counted until it is activated', () => {
+    assert.equal(real().assignments[0]!.mode, 'eligible');
+    assert.equal(byId(check(real()), 'AR-7').pass, true);
+  });
+  test('reach adds up across assignments: two resource groups pass a limit of 2 and fail a limit of 1', () => {
+    const two = (r: any) => { r.assignments[1].scope = '/subscriptions/mock-sub/resourceGroups/rg-app'; r.assignments.push({ id: 'ra-020', principal: { type: 'Group', name: 'sg-platform-engineers' }, role: 'Contributor', scope: '/subscriptions/mock-sub/resourceGroups/rg-data', needs: 'write' }); }; // eslint-disable-line @typescript-eslint/no-explicit-any
+    assert.match(byId(check(changed((r) => { two(r); })), 'AR-7').detail, /sg-platform-engineers can change 2 of 4 resource groups \(limit 1\)/);
+    assert.equal(byId(check(changed((r) => { two(r); r.maxBlastRadius = 2; })), 'AR-7').pass, true);
+  });
+  test('an eligible Contributor on the whole subscription is not counted until it is activated (a stated limit of AR-7)', () => {
+    const m = changed((r) => { r.assignments.push({ id: 'ra-030', principal: { type: 'Group', name: 'sg-oncall' }, role: 'Contributor', scope: '/subscriptions/mock-sub', mode: 'eligible', needs: 'write' }); });
+    assert.equal(byId(check(m), 'AR-7').pass, true);
+  });
+  test('the file may set a stricter limit but never one looser than 2', () => {
+    const wide = (r: any) => { r.assignments[4].scope = '/subscriptions/mock-sub'; r.maxBlastRadius = 9; }; // eslint-disable-line @typescript-eslint/no-explicit-any
+    assert.match(byId(check(changed(wide)), 'AR-7').detail, /4 of 4 resource groups \(limit 2\)/);
+  });
+  test('a scope that is neither the subscription nor a listed resource group fails, so nothing is counted wrongly', () => {
+    const m = changed((r) => { r.assignments[1].scope = '/subscriptions/mock-sub/resourceGroups/rg-old'; });
+    assert.match(byId(check(m), 'AR-7').detail, /ra-002.*"\/subscriptions\/mock-sub\/resourceGroups\/rg-old", which is not/);
+  });
+  test('resource group names match without regard to capitals', () => {
+    assert.equal(byId(check(changed((r) => { r.assignments[1].scope = '/subscriptions/mock-sub/resourcegroups/RG-APP'; })), 'AR-7').pass, true);
+  });
+  test('with no resourceGroups list the reach cannot be counted, so it fails', () => {
+    assert.match(byId(check(changed((r) => { delete r.resourceGroups; })), 'AR-7').detail, /no resourceGroups list/);
+  });
+  test('a role the checker does not know is treated as able to change things', () => {
+    const m = changed((r) => { r.assignments[2].role = 'Some New Role'; });
+    assert.match(byId(check(m), 'AR-7').detail, /sg-support-readers can change 4 of 4/);
+  });
+  test('listed break-glass accounts are left out', () => {
+    assert.ok(real().assignments.some((a) => a.breakGlass && a.scope === '/subscriptions/mock-sub'));
+    assert.equal(byId(check(real()), 'AR-7').pass, true);
+  });
+  test('a limit that is not a whole number is an error', () => {
+    assert.throws(() => changed((r) => { r.maxBlastRadius = 0; }), /maxBlastRadius must be a whole number/);
+    assert.throws(() => changed((r) => { r.maxBlastRadius = 1.5; }), /maxBlastRadius must be a whole number/);
+  });
+});
+
+describe('AR-8 least privilege', () => {
+  test('a role that can change things where only read is needed fails', () => {
+    const m = changed((r) => { r.assignments[2].role = 'Contributor'; r.assignments[2].scope = '/subscriptions/mock-sub/resourceGroups/rg-app'; });
+    assert.deepEqual(failedIds(m), ['AR-8']);
+    assert.match(byId(check(m), 'AR-8').detail, /ra-003 sg-support-readers \(Contributor\) needs only read but holds a role that can change things/);
+  });
+  test('an assignment that does not say read or write fails', () => {
+    const m = changed((r) => { delete r.assignments[1].needs; });
+    assert.match(byId(check(m), 'AR-8').detail, /ra-002.*does not say whether it needs read or write/);
+    assert.match(byId(check(changed((r) => { r.assignments[1].needs = 'everything'; })), 'AR-8').detail, /ra-002/);
+  });
+  test('the word is matched without regard to capitals', () => {
+    assert.equal(byId(check(changed((r) => { r.assignments[1].needs = 'Write'; })), 'AR-8').pass, true);
+  });
+  test('a service principal that can hand out access fails, even when it is only eligible', () => {
+    const m = changed((r) => { r.assignments.push({ id: 'ra-021', principal: { type: 'ServicePrincipal', name: 'sp-x' }, role: 'User Access Administrator', scope: '/subscriptions/mock-sub', mode: 'eligible', needs: 'write' }); });
+    assert.deepEqual(failedIds(m), ['AR-8']);
+    assert.match(byId(check(m), 'AR-8').detail, /ra-021 sp-x \(User Access Administrator\) is a service principal that can hand out access/);
+  });
+  test('a group that needs write may hold a write role', () => {
+    assert.equal(byId(check(real()), 'AR-8').pass, true);
+  });
+  test('listed break-glass accounts are left out', () => {
+    assert.equal(real().assignments.filter((a) => a.breakGlass).every((a) => a.needs === 'write'), true);
+    assert.equal(byId(check(changed((r) => { delete r.assignments[5].needs; delete r.assignments[6].needs; })), 'AR-8').pass, true);
   });
 });
 

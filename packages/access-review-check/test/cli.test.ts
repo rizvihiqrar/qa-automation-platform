@@ -13,12 +13,12 @@ describe('the command line', () => {
     const r = run([], PKG);
     assert.equal(r.code, 0);
     assert.match(r.out, /^as of 2026-12-30\n/);
-    assert.match(r.out, /6 of 6 rules passed/);
+    assert.match(r.out, /8 of 8 rules passed/);
   });
-  test('the flawed file exits 1 and fails all six', () => {
+  test('the flawed file exits 1 and fails all eight', () => {
     const r = run(['--file', 'examples/role-assignments.flawed.json'], PKG);
     assert.equal(r.code, 1);
-    assert.match(r.out, /0 of 6 rules passed, 6 failed/);
+    assert.match(r.out, /0 of 8 rules passed, 8 failed/);
   });
   test('--today moves the clock: the real file fails when the review is old', () => {
     const r = run(['--today', '2027-03-01'], PKG);

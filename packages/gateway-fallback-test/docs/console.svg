@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="276" viewBox="0 0 1500 276" role="img" aria-labelledby="t">
+  <title id="t">Console output of the fallback gateway across six situations: healthy, client mistake, broken, slow, cut and both cut.</title>
+  <rect width="1500" height="276" rx="10" fill="#0f172a"/>
+  <rect width="1500" height="26" rx="10" fill="#1e293b"/>
+  <g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14">
+  <text x="24" y="54" xml:space="preserve" fill="#94a3b8">$ fallback-gateway --primary &lt;primary&gt; --fallback &lt;fallback&gt; --timeout 300</text>
+  <text x="24" y="76" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="98" xml:space="preserve" fill="#4ade80">primary healthy                    200  primary  primary</text>
+  <text x="24" y="120" xml:space="preserve" fill="#fbbf24">client mistake (404 from primary)  404  primary  primary</text>
+  <text x="24" y="142" xml:space="preserve" fill="#4ade80">primary broken (500)               200  fallback fallback  (primary answered 500)</text>
+  <text x="24" y="164" xml:space="preserve" fill="#4ade80">primary slow (2000 ms, limit 300)  200  fallback fallback  (primary failed: no complete answer in N ms)</text>
+  <text x="24" y="186" xml:space="preserve" fill="#4ade80">primary cut (connection refused)   200  fallback fallback  (primary failed: connect ECONNREFUSED 127.0.0.1:PORT)</text>
+  <text x="24" y="208" xml:space="preserve" fill="#f87171">both cut                           503  none     no upstream could answer  (primary failed: connect ECONNREFUSED 127.0.0.1:PORT)</text>
+  <text x="24" y="230" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="252" xml:space="preserve" fill="#e2e8f0">requests 6: primary 2, fallback 3, both down 1</text>
+  </g>
+</svg>

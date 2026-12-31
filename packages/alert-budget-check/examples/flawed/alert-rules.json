@@ -1,0 +1,7 @@
+{
+  "alertRules": [
+    { "id": "alr-201", "name": "VM CPU above 85 percent", "targetType": "Microsoft.Compute/virtualMachines", "actionGroup": "ag-oncall", "runbook": "runbooks/vm-cpu.md" },
+    { "id": "alr-202", "name": "VM disk full", "targetType": "Microsoft.Compute/virtualMachines", "actionGroup": "ag-missing", "runbook": "runbooks/vm-disk.md" },
+    { "id": "alr-203", "name": "VM heartbeat lost", "targetType": "Microsoft.Compute/virtualMachines", "actionGroup": "ag-oncall", "runbook": "" }
+  ]
+}

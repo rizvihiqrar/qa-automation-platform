@@ -1,0 +1,6 @@
+{
+  "actionGroups": [
+    { "name": "ag-oncall", "receivers": [ { "type": "email", "target": "oncall-at-mock-company" } ] },
+    { "name": "ag-finance", "receivers": [] }
+  ]
+}

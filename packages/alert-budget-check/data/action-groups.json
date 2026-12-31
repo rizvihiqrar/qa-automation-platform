@@ -1,0 +1,8 @@
+{
+  "description": "Mock action groups: who is told when an alert or a budget threshold fires. Addresses use the reserved .example domain.",
+  "actionGroups": [
+    { "name": "ag-oncall", "receivers": [ { "type": "email", "target": "oncall@mock-company.example" }, { "type": "sms", "target": "+1-555-0100" } ] },
+    { "name": "ag-security", "receivers": [ { "type": "email", "target": "security@mock-company.example" } ] },
+    { "name": "ag-finance", "receivers": [ { "type": "email", "target": "finance@mock-company.example" } ] }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "budgets": [
+    { "name": "budget-test", "scope": "/subscriptions/mock-sub", "amount": 500, "currency": "CAD", "timeGrain": "Monthly", "notifications": [ { "threshold": 50, "type": "Actual", "actionGroup": "ag-finance" }, { "threshold": 100, "type": "Actual", "actionGroup": "ag-nobody" } ] }
+  ]
+}

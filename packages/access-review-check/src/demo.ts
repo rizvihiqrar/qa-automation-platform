@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { run } from './cli.ts';
 import { PKG } from './paths.ts';
 
-// Prints the checker on the real file and on a built-in file that breaks all six rules.
+// Prints the checker on the real file and on a built-in file that breaks all eight rules.
 export function demoText(): string {
   const out: string[] = [];
   const good = run([], PKG);

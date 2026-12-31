@@ -1,0 +1,22 @@
+{
+  "name": "alert-budget-check",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Alert rules, action groups and budgets held as files for a mock Azure subscription, and seven rules that read them: every resource type has an alert, every alert has an action group and a runbook, budgets warn at 50, 80 and 100 percent, a cost tag is set, dev shuts down at night",
+  "bin": {
+    "alert-check": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=600000 \"test/*.test.ts\"",
+    "check": "node src/cli.ts",
+    "demo": "node src/demo.ts",
+    "docs": "node src/render-docs.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}

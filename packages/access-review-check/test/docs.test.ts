@@ -33,8 +33,8 @@ describe('the docs match the code', () => {
     assert.equal(read('docs/banner.svg'), bannerSvg());
     for (const l of demoText().split('\n').filter((x) => x !== '')) assert.ok(read('docs/console.svg').includes(`>${xml(l)}</text>`), l);
   });
-  test('the README and the technical guide name all six rule ids', () => {
-    assert.equal(RULES.length, 6);
+  test('the README and the technical guide name all eight rule ids', () => {
+    assert.equal(RULES.length, 8);
     for (const { id } of RULES) {
       assert.match(readme, new RegExp(`\\| ${id} \\|`), `README ${id}`);
       assert.match(technical, new RegExp(`\\| ${id} \\|`), `TECHNICAL ${id}`);

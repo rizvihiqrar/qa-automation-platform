@@ -1,0 +1,10 @@
+{
+  "description": "Mock alert rules: one or more per resource type. Each names its action group and a runbook file.",
+  "alertRules": [
+    { "id": "alr-vm-cpu", "name": "VM CPU above 85 percent for 10 minutes", "targetType": "Microsoft.Compute/virtualMachines", "metric": "Percentage CPU", "operator": "GreaterThan", "threshold": 85, "severity": 2, "actionGroup": "ag-oncall", "runbook": "runbooks/vm-cpu.md" },
+    { "id": "alr-sql-dtu", "name": "SQL database DTU above 90 percent", "targetType": "Microsoft.Sql/servers/databases", "metric": "dtu_consumption_percent", "operator": "GreaterThan", "threshold": 90, "severity": 2, "actionGroup": "ag-oncall", "runbook": "runbooks/sql-dtu.md" },
+    { "id": "alr-storage-avail", "name": "Storage availability below 99 percent", "targetType": "Microsoft.Storage/storageAccounts", "metric": "Availability", "operator": "LessThan", "threshold": 99, "severity": 1, "actionGroup": "ag-oncall", "runbook": "runbooks/storage-availability.md" },
+    { "id": "alr-web-5xx", "name": "Web app server errors above 5 in 5 minutes", "targetType": "Microsoft.Web/sites", "metric": "Http5xx", "operator": "GreaterThan", "threshold": 5, "severity": 1, "actionGroup": "ag-oncall", "runbook": "runbooks/web-5xx.md" },
+    { "id": "alr-kv-avail", "name": "Key vault availability below 99 percent", "targetType": "Microsoft.KeyVault/vaults", "metric": "Availability", "operator": "LessThan", "threshold": 99, "severity": 1, "actionGroup": "ag-security", "runbook": "runbooks/key-vault-availability.md" }
+  ]
+}

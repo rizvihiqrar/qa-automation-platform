@@ -31,13 +31,15 @@ describe('the real file', () => {
 
 describe('the flawed file', () => {
   const findings = checkAccess(parseAccessFile(read('examples/role-assignments.flawed.json')), TODAY);
-  test('fails exactly the six rules, each for the reason it was built to show', () => {
-    assert.deepEqual(findings.filter((f) => !f.pass).map((f) => f.id), ['AR-1', 'AR-2', 'AR-3', 'AR-4', 'AR-5', 'AR-6']);
+  test('fails exactly the eight rules, each for the reason it was built to show', () => {
+    assert.deepEqual(findings.filter((f) => !f.pass).map((f) => f.id), ['AR-1', 'AR-2', 'AR-3', 'AR-4', 'AR-5', 'AR-6', 'AR-7', 'AR-8']);
     assert.match(findings[0]!.detail, /ra-101/);
     assert.match(findings[1]!.detail, /ra-102/);
     assert.match(findings[2]!.detail, /719 days ago/);
     assert.match(findings[3]!.detail, /emergency-admin/);
     assert.match(findings[4]!.detail, /212 days ago/);
     assert.match(findings[5]!.detail, /ra-105/);
+    assert.match(findings[6]!.detail, /ra-107.*rg-old.*not the subscription.*sam\.lee.*4 of 4 resource groups/s);
+    assert.match(findings[7]!.detail, /ra-102.*needs only read.*ra-106.*hand out access/s);
   });
 });

@@ -5,8 +5,8 @@ import { demoText } from './demo.ts';
 import { PKG } from './paths.ts';
 
 const NAME = 'access-review-check';
-const TAGLINE = 'Six rules that read a role-assignments file: no standing Owner, groups not people.';
-const ALT = 'Console output of the access checker: the real file passes 6 of 6 rules and a built-in flawed file fails all 6.';
+const TAGLINE = 'Eight rules that read a role-assignments file: no standing Owner, small blast radius.';
+const ALT = 'Console output of the access checker: the real file passes 8 of 8 rules and a built-in flawed file fails all 8.';
 
 const xml = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 

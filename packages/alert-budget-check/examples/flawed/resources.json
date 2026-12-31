@@ -1,0 +1,9 @@
+{
+  "description": "A built-in flawed set that breaks all seven rules on purpose. Mock names only.",
+  "requiredTag": "cost-center",
+  "resources": [
+    { "name": "vm-test-dev", "type": "Microsoft.Compute/virtualMachines", "environment": "dev", "tags": { "cost-center": "cc-1042" } },
+    { "name": "vm-test-dev-2", "type": "Microsoft.Compute/virtualMachines", "environment": "dev", "tags": { "owner": "platform-team" }, "autoShutdown": { "time": "7pm", "timeZone": "Eastern Standard Time" } },
+    { "name": "agw-test", "type": "Microsoft.Network/applicationGateways", "environment": "prod", "tags": { "cost-center": "cc-1042" } }
+  ]
+}

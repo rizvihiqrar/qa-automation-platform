@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240" role="img" aria-labelledby="t d">
+  <title id="t">alert-budget-check</title>
+  <desc id="d">Seven rules that read alert, action group and budget files: nothing left unwatched.</desc>
+  <rect width="1280" height="240" rx="12" fill="#0f172a"/>
+  <rect x="0" y="228" width="1280" height="12" fill="#2563eb"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M125 52c-24 0-38 18-38 40v22l-12 20h100l-12-20V92c0-22-14-40-38-40z"/>
+    <path d="M110 148c3 10 10 15 15 15s12-5 15-15" stroke="#f59e0b"/>
+  </g>
+  <text x="260" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#f8fafc">alert-budget-check</text>
+  <text x="262" y="162" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#cbd5e1">Seven rules that read alert, action group and budget files: nothing left unwatched.</text>
+</svg>
