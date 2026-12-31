@@ -1,4 +1,4 @@
-// Six checks on a role-assignments file. JSON in, findings out: no Azure account and no network.
+// Eight checks on a role-assignments file. JSON in, findings out: no Azure account and no network.
 
 export interface Finding {
   id: string;
@@ -14,6 +14,8 @@ export const RULES: ReadonlyArray<{ id: string; title: string }> = [
   { id: 'AR-4', title: 'Only listed break-glass accounts are left out of the other rules' },
   { id: 'AR-5', title: 'The last access review is under 90 days old' },
   { id: 'AR-6', title: 'No assignment is past its end date' },
+  { id: 'AR-7', title: 'Blast radius: no one can change more resource groups than the limit, and every scope is a known one' },
+  { id: 'AR-8', title: 'Least privilege: each assignment states what it needs, and its role gives no more' },
 ];
 
 type Obj = Record<string, unknown>;
@@ -33,6 +35,7 @@ export interface Assignment {
   mode: string;
   expires: string | null;
   breakGlass: boolean;
+  needs: string;
 }
 
 export interface BreakGlass {
@@ -48,6 +51,8 @@ export interface Model {
   snapshotDate: string | null;
   lastAccessReview: string | null;
   reviewIntervalDays: number;
+  resourceGroups: string[];
+  maxBlastRadius: number;
   breakGlass: BreakGlass[];
   assignments: Assignment[];
 }
@@ -82,6 +87,7 @@ export function parseAccessFile(text: string, source = 'file'): Model {
       mode: str(o.mode) || 'active',
       expires: typeof o.expires === 'string' ? o.expires : null,
       breakGlass: o.breakGlass === true,
+      needs: str(o.needs).toLowerCase(),
     };
   });
   const breakGlass = asArr(raw.breakGlassAccounts).map((b): BreakGlass => {
@@ -97,10 +103,14 @@ export function parseAccessFile(text: string, source = 'file'): Model {
   });
   const interval = raw.reviewIntervalDays;
   if (interval !== undefined && (typeof interval !== 'number' || !Number.isInteger(interval) || interval < 1)) throw new AccessFileError(`${source}: reviewIntervalDays must be a whole number of days, 1 or more`);
+  const radius = raw.maxBlastRadius;
+  if (radius !== undefined && (typeof radius !== 'number' || !Number.isInteger(radius) || radius < 1)) throw new AccessFileError(`${source}: maxBlastRadius must be a whole number of resource groups, 1 or more`);
   return {
     snapshotDate: typeof raw.snapshotDate === 'string' ? raw.snapshotDate : null,
     lastAccessReview: typeof raw.lastAccessReview === 'string' ? raw.lastAccessReview : null,
     reviewIntervalDays: interval ?? MAX_REVIEW_DAYS,
+    resourceGroups: asArr(raw.resourceGroups).map(str).filter((x) => x !== ''),
+    maxBlastRadius: radius ?? MAX_BLAST_RADIUS,
     breakGlass,
     assignments,
   };
@@ -111,6 +121,13 @@ const LOOKALIKE = /(break[-_ ]?glass|emergency|firecall)/i;
 const OWNER_ROLES = new Set(['owner', 'user access administrator']);
 const NOT_A_PERSON = new Set(['group', 'serviceprincipal', 'managedidentity']);
 export const MAX_REVIEW_DAYS = 90;
+export const MAX_BLAST_RADIUS = 2; // the most resource groups one principal may change, whatever the file says
+// Roles that only read. Any other role is treated as one that can change things, so an unfamiliar role is never a free pass.
+const READ_ONLY_ROLES = new Set(['reader', 'cost management reader', 'monitoring reader', 'billing reader', 'security reader', 'log analytics reader']);
+// Roles that can hand out access to others.
+const GRANTING_ROLES = new Set(['owner', 'user access administrator', 'role based access control administrator']);
+const SUB_SCOPE = /^\/subscriptions\/[^/]+$/i;
+const RG_SCOPE = /^\/subscriptions\/[^/]+\/resourcegroups\/([^/]+)$/i;
 
 function fail(list: string[], ok: string): { pass: boolean; detail: string } {
   return list.length === 0 ? { pass: true, detail: ok } : { pass: false, detail: list.join('; ') };
@@ -180,6 +197,36 @@ export function checkAccess(model: Model, today: string): Finding[] {
     }),
     'no assignment is past its end date',
   );
+
+  // AR-7 blast radius: the resource groups a principal can change right now. Eligible assignments only count once activated, and AR-1 already limits those.
+  const groups = model.resourceGroups.map((g) => g.toLowerCase());
+  const reach = new Map<string, Set<string>>();
+  const scopeProblems: string[] = [];
+  for (const a of rest) {
+    const sub = SUB_SCOPE.test(a.scope);
+    const rg = RG_SCOPE.exec(a.scope)?.[1]?.toLowerCase();
+    if (!sub && (rg === undefined || !groups.includes(rg))) {
+      scopeProblems.push(`${label(a)} has the scope "${a.scope}", which is not the subscription or a listed resource group`);
+      continue;
+    }
+    if (READ_ONLY_ROLES.has(a.role.toLowerCase()) || a.mode.toLowerCase() === 'eligible') continue;
+    const set = reach.get(a.principal.toLowerCase()) ?? new Set<string>();
+    for (const g of sub ? groups : [rg!]) set.add(g);
+    reach.set(a.principal.toLowerCase(), set);
+  }
+  const radius = Math.min(model.maxBlastRadius, MAX_BLAST_RADIUS); // the file may be stricter than the rule, never looser
+  const wide = [...reach.entries()].filter(([, set]) => set.size > radius).map(([who, set]) => `${who} can change ${set.size} of ${groups.length} resource groups (limit ${radius})`);
+  results['AR-7'] = fail([...scopeProblems, ...(groups.length === 0 ? ['no resourceGroups list, so the reach of a subscription-wide role cannot be counted'] : []), ...wide], `no principal can change more than ${radius} of ${groups.length} resource groups`);
+
+  // AR-8 least privilege: the role must not give more than the stated need.
+  const lp: string[] = [];
+  for (const a of rest) {
+    const reads = READ_ONLY_ROLES.has(a.role.toLowerCase());
+    if (a.needs !== 'read' && a.needs !== 'write') lp.push(`${label(a)} does not say whether it needs read or write`);
+    else if (a.needs === 'read' && !reads) lp.push(`${label(a)} needs only read but holds a role that can change things`);
+    if (a.principalType.toLowerCase() === 'serviceprincipal' && GRANTING_ROLES.has(a.role.toLowerCase())) lp.push(`${label(a)} is a service principal that can hand out access`);
+  }
+  results['AR-8'] = fail(lp, `${rest.length} assignment${rest.length === 1 ? '' : 's'} give no more than they need`);
 
   return RULES.map((r) => ({ ...r, ...results[r.id]! }));
 }

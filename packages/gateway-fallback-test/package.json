@@ -1,0 +1,22 @@
+{
+  "name": "gateway-fallback-test",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A small gateway that falls back to a second upstream when the first is cut, slow, resetting or failing, and tests that prove it with real Toxiproxy faults in Docker",
+  "bin": {
+    "fallback-gateway": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=600000 \"test/*.test.ts\"",
+    "start": "node src/cli.ts",
+    "demo": "node src/demo.ts",
+    "docs": "node src/render-docs.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}

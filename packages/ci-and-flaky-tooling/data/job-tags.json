@@ -51,6 +51,8 @@
   "monitoring-pack": "tools",
   "gitops-demo": "tools",
   "access-review-check": "tools",
+  "alert-budget-check": "tools",
+  "gateway-fallback-test": "tools",
   "python-ops-toolkit": "tools",
   "enablement-trackers": "tools",
   "schema-docs": "tools",

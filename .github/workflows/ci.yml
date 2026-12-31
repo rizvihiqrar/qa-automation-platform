@@ -185,8 +185,12 @@ jobs:
           - { package: monitoring-pack, browsers: false, command: npm test }
           # GitOps demo: a Git folder for Desk Queue, a sync command that compares it with a real cluster, six rules, and tests that catch five kinds of drift and heal them on a kind cluster (a missing tool fails the run)
           - { package: gitops-demo, browsers: false, kind: true, command: npm test }
-          # Access review check: a mock role-assignments file and six rules (no standing Owner, groups not people, break-glass accounts, review age); plain files, no cloud
+          # Access review check: a mock role-assignments file and eight rules (no standing Owner, groups not people, break-glass accounts, review age, blast radius, least privilege); plain files, no cloud
           - { package: access-review-check,      browsers: false, command: npm test }
+          # Alert and budget check: alert rules, action groups, budgets and runbooks held as files, and seven rules that read them (plain files, no cloud)
+          - { package: alert-budget-check,       browsers: false, command: npm test }
+          # Gateway fallback test: a gateway that falls back when the primary upstream is cut, slow, reset or failing, proved with real Toxiproxy faults in Docker (the Toxiproxy tests skip, with a message, where Docker is not running)
+          - { package: gateway-fallback-test,    browsers: false, command: npm test }
           - { package: schema-docs,              browsers: false, command: npm test }
           # Evidence pack: numbered step screenshots, one self-contained report and a results file the Release Gate reads, in Chromium and Firefox
           - { package: evidence-pack,            browsers: true,  browserList: chromium firefox, command: npm test }

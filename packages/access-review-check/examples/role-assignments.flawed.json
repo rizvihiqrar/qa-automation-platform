@@ -1,16 +1,20 @@
 {
-  "description": "A built-in flawed file that breaks all six rules on purpose. Mock names only.",
+  "description": "A built-in flawed file that breaks all eight rules on purpose. Mock names only.",
   "snapshotDate": "2026-12-30",
   "lastAccessReview": "2026-06-01",
   "reviewIntervalDays": 90,
+  "maxBlastRadius": 1,
+  "resourceGroups": ["rg-app", "rg-data", "rg-network", "rg-shared"],
   "breakGlassAccounts": [
     { "name": "breakglass-1@mock-tenant.example", "reason": "", "owner": "security-team", "excludedFrom": ["conditional-access"], "alertOnUse": false, "lastTested": "2025-01-10" }
   ],
   "assignments": [
-    { "id": "ra-101", "principal": { "type": "Group", "name": "sg-platform-owners" }, "role": "Owner", "scope": "/subscriptions/mock-sub", "mode": "active", "expires": null },
-    { "id": "ra-102", "principal": { "type": "User", "name": "sam.lee@mock-tenant.example" }, "role": "Contributor", "scope": "/subscriptions/mock-sub", "mode": "active", "expires": null },
-    { "id": "ra-103", "principal": { "type": "User", "name": "breakglass-1@mock-tenant.example" }, "role": "Owner", "scope": "/subscriptions/mock-sub", "mode": "active", "expires": null, "breakGlass": true },
-    { "id": "ra-104", "principal": { "type": "User", "name": "emergency-admin@mock-tenant.example" }, "role": "Owner", "scope": "/subscriptions/mock-sub", "mode": "active", "expires": null },
-    { "id": "ra-105", "principal": { "type": "Group", "name": "sg-contractors" }, "role": "Reader", "scope": "/subscriptions/mock-sub", "mode": "active", "expires": "2026-09-30" }
+    { "id": "ra-101", "principal": { "type": "Group", "name": "sg-platform-owners" }, "role": "Owner", "scope": "/subscriptions/mock-sub", "mode": "active", "expires": null, "needs": "write"},
+    { "id": "ra-102", "principal": { "type": "User", "name": "sam.lee@mock-tenant.example" }, "role": "Contributor", "scope": "/subscriptions/mock-sub", "mode": "active", "expires": null, "needs": "read"},
+    { "id": "ra-103", "principal": { "type": "User", "name": "breakglass-1@mock-tenant.example" }, "role": "Owner", "scope": "/subscriptions/mock-sub", "mode": "active", "expires": null, "needs": "write", "breakGlass": true },
+    { "id": "ra-104", "principal": { "type": "User", "name": "emergency-admin@mock-tenant.example" }, "role": "Owner", "scope": "/subscriptions/mock-sub", "mode": "active", "expires": null, "needs": "write"},
+    { "id": "ra-105", "principal": { "type": "Group", "name": "sg-contractors" }, "role": "Reader", "scope": "/subscriptions/mock-sub", "mode": "active", "expires": "2026-09-30", "needs": "read"},
+    { "id": "ra-106", "principal": { "type": "ServicePrincipal", "name": "sp-legacy-deploy" }, "role": "Owner", "scope": "/subscriptions/mock-sub", "mode": "eligible", "expires": null, "needs": "write" },
+    { "id": "ra-107", "principal": { "type": "Group", "name": "sg-data-team" }, "role": "Contributor", "scope": "/subscriptions/mock-sub/resourceGroups/rg-old", "mode": "active", "expires": null, "needs": "write" }
   ]
 }

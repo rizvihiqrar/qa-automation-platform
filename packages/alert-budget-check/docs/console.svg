@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="518" viewBox="0 0 1500 518" role="img" aria-labelledby="t">
+  <title id="t">Console output of the access checker: the real file passes 8 of 8 rules and a built-in flawed file fails all 8.</title>
+  <rect width="1500" height="518" rx="10" fill="#0f172a"/>
+  <rect width="1500" height="26" rx="10" fill="#1e293b"/>
+  <g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14">
+  <text x="24" y="54" xml:space="preserve" fill="#94a3b8">$ alert-check</text>
+  <text x="24" y="76" xml:space="preserve" fill="#4ade80">PASS AB-1 Every resource type in use has at least one alert rule</text>
+  <text x="24" y="98" xml:space="preserve" fill="#4ade80">PASS AB-2 Every alert rule names an action group that exists</text>
+  <text x="24" y="120" xml:space="preserve" fill="#4ade80">PASS AB-3 Every alert rule has a runbook, and the runbook file exists</text>
+  <text x="24" y="142" xml:space="preserve" fill="#4ade80">PASS AB-4 Every action group has a receiver, and each receiver looks valid</text>
+  <text x="24" y="164" xml:space="preserve" fill="#4ade80">PASS AB-5 Budget alerts exist at 50, 80 and 100 percent, each sent to an action group that exists</text>
+  <text x="24" y="186" xml:space="preserve" fill="#4ade80">PASS AB-6 Every resource carries the required cost tag with a value</text>
+  <text x="24" y="208" xml:space="preserve" fill="#4ade80">PASS AB-7 Every dev virtual machine has an auto-shutdown time</text>
+  <text x="24" y="230" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="252" xml:space="preserve" fill="#e2e8f0">7 of 7 rules passed</text>
+  <text x="24" y="274" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="296" xml:space="preserve" fill="#94a3b8">$ alert-check --dir examples/flawed</text>
+  <text x="24" y="318" xml:space="preserve" fill="#f87171">FAIL AB-1 Every resource type in use has at least one alert rule: Microsoft.Network/applicationGateways (agw-test) has no alert rule</text>
+  <text x="24" y="340" xml:space="preserve" fill="#f87171">FAIL AB-2 Every alert rule names an action group that exists: alr-202 VM disk full names the action group ag-missing, which does not exist</text>
+  <text x="24" y="362" xml:space="preserve" fill="#f87171">FAIL AB-3 Every alert rule has a runbook, and the runbook file exists: alr-202 VM disk full points at runbooks/vm-disk.md, which is not a file; alr-203 VM heartbeat lost has no runbook</text>
+  <text x="24" y="384" xml:space="preserve" fill="#f87171">FAIL AB-4 Every action group has a receiver, and each receiver looks valid: ag-oncall has an email receiver that does not look valid ("oncall-at-mock-company"); ag-finance has no receiver</text>
+  <text x="24" y="406" xml:space="preserve" fill="#f87171">FAIL AB-5 Budget alerts exist at 50, 80 and 100 percent, each sent to an action group that exists: budget-test has no alert at 80 percent; budget-test at 100 percent names ag-nobody, which does not exist</text>
+  <text x="24" y="428" xml:space="preserve" fill="#f87171">FAIL AB-6 Every resource carries the required cost tag with a value: vm-test-dev-2 has no cost-center tag value</text>
+  <text x="24" y="450" xml:space="preserve" fill="#f87171">FAIL AB-7 Every dev virtual machine has an auto-shutdown time: vm-test-dev has no auto-shutdown; vm-test-dev-2 has the auto-shutdown time "7pm", which is not HH:MM</text>
+  <text x="24" y="472" xml:space="preserve" fill="#e2e8f0"></text>
+  <text x="24" y="494" xml:space="preserve" fill="#e2e8f0">0 of 7 rules passed, 7 failed</text>
+  </g>
+</svg>

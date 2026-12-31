@@ -3,6 +3,8 @@
   "snapshotDate": "2026-12-30",
   "lastAccessReview": "2026-11-18",
   "reviewIntervalDays": 90,
+  "maxBlastRadius": 1,
+  "resourceGroups": ["rg-app", "rg-data", "rg-network", "rg-shared"],
   "breakGlassAccounts": [
     {
       "name": "breakglass-1@mock-tenant.example",
@@ -22,12 +24,12 @@
     }
   ],
   "assignments": [
-    { "id": "ra-001", "principal": { "type": "Group", "name": "sg-platform-owners" }, "role": "Owner", "scope": "/subscriptions/mock-sub", "mode": "eligible", "expires": "2027-06-30" },
-    { "id": "ra-002", "principal": { "type": "Group", "name": "sg-platform-engineers" }, "role": "Contributor", "scope": "/subscriptions/mock-sub/resourceGroups/rg-app", "mode": "active", "expires": null },
-    { "id": "ra-003", "principal": { "type": "Group", "name": "sg-support-readers" }, "role": "Reader", "scope": "/subscriptions/mock-sub", "mode": "active", "expires": null },
-    { "id": "ra-004", "principal": { "type": "Group", "name": "sg-finance-viewers" }, "role": "Cost Management Reader", "scope": "/subscriptions/mock-sub", "mode": "active", "expires": null },
-    { "id": "ra-005", "principal": { "type": "ServicePrincipal", "name": "sp-deploy-pipeline" }, "role": "Contributor", "scope": "/subscriptions/mock-sub/resourceGroups/rg-app", "mode": "active", "expires": null },
-    { "id": "ra-006", "principal": { "type": "User", "name": "breakglass-1@mock-tenant.example" }, "role": "Owner", "scope": "/subscriptions/mock-sub", "mode": "active", "expires": null, "breakGlass": true },
-    { "id": "ra-007", "principal": { "type": "User", "name": "breakglass-2@mock-tenant.example" }, "role": "Owner", "scope": "/subscriptions/mock-sub", "mode": "active", "expires": null, "breakGlass": true }
+    { "id": "ra-001", "principal": { "type": "Group", "name": "sg-platform-owners" }, "role": "Owner", "scope": "/subscriptions/mock-sub", "mode": "eligible", "expires": "2027-06-30", "needs": "write"},
+    { "id": "ra-002", "principal": { "type": "Group", "name": "sg-platform-engineers" }, "role": "Contributor", "scope": "/subscriptions/mock-sub/resourceGroups/rg-app", "mode": "active", "expires": null, "needs": "write"},
+    { "id": "ra-003", "principal": { "type": "Group", "name": "sg-support-readers" }, "role": "Reader", "scope": "/subscriptions/mock-sub", "mode": "active", "expires": null, "needs": "read"},
+    { "id": "ra-004", "principal": { "type": "Group", "name": "sg-finance-viewers" }, "role": "Cost Management Reader", "scope": "/subscriptions/mock-sub", "mode": "active", "expires": null, "needs": "read"},
+    { "id": "ra-005", "principal": { "type": "ServicePrincipal", "name": "sp-deploy-pipeline" }, "role": "Contributor", "scope": "/subscriptions/mock-sub/resourceGroups/rg-app", "mode": "active", "expires": null, "needs": "write"},
+    { "id": "ra-006", "principal": { "type": "User", "name": "breakglass-1@mock-tenant.example" }, "role": "Owner", "scope": "/subscriptions/mock-sub", "mode": "active", "expires": null, "needs": "write", "breakGlass": true },
+    { "id": "ra-007", "principal": { "type": "User", "name": "breakglass-2@mock-tenant.example" }, "role": "Owner", "scope": "/subscriptions/mock-sub", "mode": "active", "expires": null, "needs": "write", "breakGlass": true }
   ]
 }

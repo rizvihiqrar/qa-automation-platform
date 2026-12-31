@@ -1,0 +1,12 @@
+{
+  "description": "A mock resource inventory for an illustrative Azure subscription. Every name is built-in sample data; nothing here is a real resource.",
+  "requiredTag": "cost-center",
+  "resources": [
+    { "name": "vm-desk-dev", "type": "Microsoft.Compute/virtualMachines", "environment": "dev", "tags": { "cost-center": "cc-1042", "owner": "platform-team" }, "autoShutdown": { "time": "19:00", "timeZone": "Eastern Standard Time" } },
+    { "name": "vm-desk-prod", "type": "Microsoft.Compute/virtualMachines", "environment": "prod", "tags": { "cost-center": "cc-1042", "owner": "platform-team" } },
+    { "name": "sql-desk-prod", "type": "Microsoft.Sql/servers/databases", "environment": "prod", "tags": { "cost-center": "cc-1042", "owner": "data-team" } },
+    { "name": "stdeskprod", "type": "Microsoft.Storage/storageAccounts", "environment": "prod", "tags": { "cost-center": "cc-1042", "owner": "platform-team" } },
+    { "name": "app-desk-prod", "type": "Microsoft.Web/sites", "environment": "prod", "tags": { "cost-center": "cc-1042", "owner": "platform-team" } },
+    { "name": "kv-desk-prod", "type": "Microsoft.KeyVault/vaults", "environment": "prod", "tags": { "cost-center": "cc-1042", "owner": "security-team" } }
+  ]
+}

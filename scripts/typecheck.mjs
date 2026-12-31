@@ -57,6 +57,8 @@ export const PACKAGES = [
   'monitoring-pack',
   'gitops-demo',
   'access-review-check',
+  'alert-budget-check',
+  'gateway-fallback-test',
   'playwright-reporter',
   'self-healing-check',
   'spec-to-tests',

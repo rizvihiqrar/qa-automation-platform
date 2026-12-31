@@ -1,0 +1,13 @@
+{
+  "description": "A mock monthly budget for the subscription. Thresholds are percentages of the amount; each notification names an action group.",
+  "budgets": [
+    {
+      "name": "budget-sub-monthly", "scope": "/subscriptions/mock-sub", "amount": 500, "currency": "CAD", "timeGrain": "Monthly",
+      "notifications": [
+        { "threshold": 50, "type": "Actual", "actionGroup": "ag-finance" },
+        { "threshold": 80, "type": "Actual", "actionGroup": "ag-finance" },
+        { "threshold": 100, "type": "Forecasted", "actionGroup": "ag-oncall" }
+      ]
+    }
+  ]
+}
