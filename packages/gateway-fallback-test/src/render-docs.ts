@@ -5,8 +5,8 @@ import { demoText } from './demo.ts';
 import { PKG } from './paths.ts';
 
 const NAME = 'gateway-fallback-test';
-const TAGLINE = 'Eight rules that read a role-assignments file: no standing Owner, small blast radius.';
-const ALT = 'Console output of the access checker: the real file passes 8 of 8 rules and a built-in flawed file fails all 8.';
+const TAGLINE = 'A gateway that falls back when the first upstream is cut or slow.';
+const ALT = 'Console output of the fallback gateway across six situations: healthy, client mistake, broken, slow, cut and both cut.';
 
 const xml = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 

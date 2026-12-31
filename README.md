@@ -42,7 +42,7 @@ Each folder under `packages/` is a small project that either tests something (a 
 
 ## At a glance
 
-- **Scale:** 72 packages, about 8,760 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
+- **Scale:** 72 packages, about 8,770 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
 - **Live:** a [CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/) of pass rate, run time and flaky jobs, rebuilt after every run on main
 - **Flaky tests:** tracked across the last 14 runs, one GitHub issue each, opened and closed automatically
 - **AI tests reviewed** before they count, and an AI grader checked against a person’s answers
@@ -150,9 +150,9 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [gitops-demo](packages/gitops-demo) | A Git-to-cluster sync loop; 5 kinds of hand-made drift caught and healed on a real kind cluster in 65 tests. | 65 |
 | [playwright-reporter](packages/playwright-reporter) | A Playwright reporter: failures grouped by cause, flaky tests, slowest tests and changes since the last run (35 tests). | 35 |
 | [self-healing-check](packages/self-healing-check) | Measures three self-healing locators on 21 page changes: the guarded one heals 12 of 13, hides 1 of 8 defects. | 26 |
-| [access-review-check](packages/access-review-check) | A mock role-assignments file checked by 8 rules: no standing Owner, small blast radius, least privilege. | 80 |
-| [alert-budget-check](packages/alert-budget-check) | Alert and budget files checked by 7 rules: every resource type alerted, budgets warn at 50, 80 and 100 percent. | 61 |
-| [gateway-fallback-test](packages/gateway-fallback-test) | A gateway that falls back when the primary is cut, slow or reset, proved with 12 real Toxiproxy faults. | 41 |
+| [access-review-check](packages/access-review-check) | A mock role-assignments file checked by 8 rules: no standing Owner, small blast radius, least privilege. | 81 |
+| [alert-budget-check](packages/alert-budget-check) | Alert and budget files checked by 7 rules: every resource type alerted, budgets warn at 50, 80 and 100 percent. | 65 |
+| [gateway-fallback-test](packages/gateway-fallback-test) | A gateway that falls back when the primary is cut, slow or reset, proved with 12 real Toxiproxy faults. | 47 |
 | [spec-to-tests](packages/spec-to-tests) | Drafts 13 test cases from a spec and blocks release until a named person decides each one (37 tests). | 37 |
 | [qa-agent-skill](packages/qa-agent-skill) | Tests an AI skill file with a lint, a trigger check and a benchmark: 7 of 8 right (42 tests). | 42 |
 | [multi-agent-handoff](packages/multi-agent-handoff) | Four assistant roles share one context and every hand-off is checked: 4 of 4 built-in mistakes caught. | 34 |

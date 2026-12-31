@@ -5,8 +5,8 @@ import { demoText } from './demo.ts';
 import { PKG } from './paths.ts';
 
 const NAME = 'alert-budget-check';
-const TAGLINE = 'Eight rules that read a role-assignments file: no standing Owner, small blast radius.';
-const ALT = 'Console output of the access checker: the real file passes 8 of 8 rules and a built-in flawed file fails all 8.';
+const TAGLINE = 'Seven rules that read alert, action group and budget files: nothing left unwatched.';
+const ALT = 'Console output of the alert checker: the real files pass 7 of 7 rules and a built-in flawed set fails all 7.';
 
 const xml = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 

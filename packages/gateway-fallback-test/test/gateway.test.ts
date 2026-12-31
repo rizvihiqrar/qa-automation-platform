@@ -106,7 +106,7 @@ describe('when the primary cannot answer, the fallback does', () => {
     open.push(fallback, gw);
     assert.equal((await get(`${gw.url}/x`)).by, 'fallback');
   });
-  test('a POST body is sent again to the fallback, not lost', async () => {
+  test('a PUT body is sent again to the fallback, not lost', async () => {
     let seen = '';
     const fb = http.createServer((req, res) => {
       const chunks: Buffer[] = [];
@@ -119,8 +119,56 @@ describe('when the primary cannot answer, the fallback does', () => {
     primary.setMode({ kind: 'error' });
     const gw = await startGateway(parseConfig({ primary: primary.url, fallback: `http://127.0.0.1:${(fb.address() as AddressInfo).port}`, timeoutMs: 300 }));
     open.push(primary, gw);
-    await get(`${gw.url}/orders`, { method: 'POST', body: '{"item":7}' });
+    await get(`${gw.url}/orders/7`, { method: 'PUT', body: '{"item":7}' });
     assert.equal(seen, '{"item":7}');
+  });
+});
+
+describe('a request that is not safe to repeat', () => {
+  test('a POST that finds the primary gone (connection refused) goes to the fallback, because nothing reached the primary', async () => {
+    const { primary, gw } = await setup();
+    await primary.close();
+    open.splice(open.indexOf(primary), 1);
+    const r = await get(`${gw.url}/orders`, { method: 'POST', body: '{}' });
+    assert.deepEqual([r.status, r.by], [200, 'fallback']);
+  });
+  test('a POST that times out is NOT repeated on the fallback, so the order cannot be created twice', async () => {
+    const { primary, fallback, gw } = await setup(300);
+    primary.setMode({ kind: 'slow', delayMs: 1200 });
+    const r = await get(`${gw.url}/orders`, { method: 'POST', body: '{}' });
+    assert.equal(r.status, 502);
+    assert.equal(r.by, 'none');
+    assert.match(r.body.error!, /POST is not repeated on the fallback/);
+    assert.equal(fallback.hits(), 0);
+    assert.equal(gw.stats().notRepeated, 1);
+  });
+  test('a POST that gets a 500 from the primary returns that 500 as it is, and the fallback is not asked', async () => {
+    const { primary, fallback, gw } = await setup();
+    primary.setMode({ kind: 'error' });
+    const r = await get(`${gw.url}/orders`, { method: 'POST', body: '{}' });
+    assert.deepEqual([r.status, r.by], [500, 'primary']);
+    assert.equal(fallback.hits(), 0);
+  });
+  test('a PATCH is treated like a POST, and a DELETE like a GET', async () => {
+    const { primary, gw } = await setup(300);
+    primary.setMode({ kind: 'error' });
+    assert.equal((await get(`${gw.url}/x`, { method: 'PATCH', body: '{}' })).status, 500);
+    assert.equal((await get(`${gw.url}/x`, { method: 'DELETE' })).by, 'fallback');
+  });
+});
+
+describe('a client that leaves part way', () => {
+  test('a request that is dropped mid-body does not stop the gateway', async () => {
+    const { gw } = await setup();
+    const u = new URL(gw.url);
+    await new Promise<void>((resolve) => {
+      const req = http.request({ host: u.hostname, port: u.port, method: 'POST', path: '/orders', headers: { 'content-length': '100' } });
+      req.on('error', () => resolve());
+      req.write('only a few bytes');
+      setTimeout(() => req.destroy(), 50);
+    });
+    await new Promise((r) => setTimeout(r, 100));
+    assert.equal((await get(`${gw.url}/items/1`)).by, 'primary');
   });
 });
 

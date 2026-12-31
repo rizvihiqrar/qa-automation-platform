@@ -36,7 +36,7 @@ npm run check -- --dir examples/flawed      # 0 of 7 rules passed, 7 failed
 - The required cost tag and the dev shutdown time are checked on every resource, and the report names the one that is missing.
 - Nothing reads the clock or the network: the same files always give the same answer.
 - Exit code 0 all pass, 1 a rule failed, 2 the input is bad.
-- 61 tests; every rule has a test that breaks the real files one way and a test that shows the fix passes.
+- 65 tests; every rule has a test that breaks the real files one way and a test that shows the fix passes.
 
 ## Features
 
@@ -61,7 +61,7 @@ FAIL AB-5 Budget alerts exist at 50, 80 and 100 percent, each sent to an action 
 
 ## Results
 
-- 61 tests: loading the files and the rules on both sides (40), the real files and the flawed set (7), the command line (7) and the docs (7).
+- 65 tests: loading the files and the rules on both sides (43), the real files and the flawed set (7), the command line (7) and the docs (8).
 - The flawed set fails exactly AB-1 to AB-7, each for the reason it was built to show.
 - Deleting one alert, one runbook file or one budget threshold from the real files turns exactly one rule red and names what was removed.
 
@@ -69,7 +69,7 @@ FAIL AB-5 Budget alerts exist at 50, 80 and 100 percent, each sent to an action 
 
 ```bash
 npm ci
-npm test            # 61 tests
+npm test            # 65 tests
 npm run docs        # rewrites docs/console.svg and docs/banner.svg from the real output
 ```
 

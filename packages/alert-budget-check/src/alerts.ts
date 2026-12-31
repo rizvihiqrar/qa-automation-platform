@@ -11,6 +11,7 @@ export interface Finding {
 
 export const REQUIRED_THRESHOLDS = [50, 80, 100];
 export const DEFAULT_COST_TAG = 'cost-center';
+export const BUDGET_TYPES = ['actual', 'forecasted'];
 
 export const RULES: ReadonlyArray<{ id: string; title: string }> = [
   { id: 'AB-1', title: 'Every resource type in use has at least one alert rule' },
@@ -119,10 +120,10 @@ export function checkConfig(model: Model, runbookExists: (relative: string) => b
   const alertLabel = (a: AlertRule): string => `${a.id} ${a.name || '(no name)'}`;
 
   const covered = new Set(model.alertRules.map((a) => a.targetType.toLowerCase()));
-  const types = [...new Set(model.resources.map((r) => r.type))];
-  const uncovered = types.filter((t) => !covered.has(t.toLowerCase()));
+  const types = [...new Set(model.resources.map((r) => r.type.toLowerCase()))];
+  const uncovered = types.filter((t) => !covered.has(t));
   results['AB-1'] = fail(
-    uncovered.map((t) => `${t} (${model.resources.filter((r) => r.type === t).map((r) => r.name).join(', ')}) has no alert rule`),
+    uncovered.map((t) => `${model.resources.find((r) => r.type.toLowerCase() === t)!.type} (${model.resources.filter((r) => r.type.toLowerCase() === t).map((r) => r.name).join(', ')}) has no alert rule`),
     `${types.length} resource type${types.length === 1 ? '' : 's'} in use, each with an alert rule`,
   );
 
@@ -148,8 +149,12 @@ export function checkConfig(model: Model, runbookExists: (relative: string) => b
     seen.add(g.name.toLowerCase());
     if (g.receivers.length === 0) problems.push(`${g.name || '(no name)'} has no receiver`);
     for (const r of g.receivers) {
-      const ok = r.type === 'email' ? EMAIL.test(r.target) : r.type === 'sms' || r.type === 'voice' ? PHONE.test(r.target) : r.type === 'webhook' ? /^https:\/\//.test(r.target) : false;
-      if (!ok) problems.push(`${g.name || '(no name)'} has ${r.type === 'email' ? 'an email' : `a ${r.type || 'typeless'}`} receiver that does not look valid ("${r.target}")`);
+      if (!['email', 'sms', 'voice', 'webhook'].includes(r.type)) {
+        problems.push(`${g.name || '(no name)'} has a receiver of the type "${r.type}", which is not supported (email, sms, voice or webhook)`);
+        continue;
+      }
+      const ok = r.type === 'email' ? EMAIL.test(r.target) : r.type === 'sms' || r.type === 'voice' ? PHONE.test(r.target) : /^https:\/\//.test(r.target);
+      if (!ok) problems.push(`${g.name || '(no name)'} has ${r.type === 'email' ? 'an email' : `a ${r.type}`} receiver that does not look valid ("${r.target}")`);
     }
   }
   results['AB-4'] = fail(problems, `${model.actionGroups.length} action group${model.actionGroups.length === 1 ? '' : 's'}, each with a valid receiver`);
@@ -157,11 +162,12 @@ export function checkConfig(model: Model, runbookExists: (relative: string) => b
   const b5: string[] = [];
   if (model.budgets.length === 0) b5.push('no budget is defined');
   for (const b of model.budgets) {
-    const have = new Set(b.notifications.map((n) => n.threshold));
+    const have = new Set(b.notifications.filter((n) => BUDGET_TYPES.includes(n.type.toLowerCase())).map((n) => n.threshold));
     const missing = REQUIRED_THRESHOLDS.filter((t) => !have.has(t));
     if (missing.length > 0) b5.push(`${b.name || '(no name)'} has no alert at ${missing.join(', ')} percent`);
     if (b.amount === null || b.amount <= 0) b5.push(`${b.name || '(no name)'} has no amount above zero`);
     for (const n of b.notifications) {
+      if (!BUDGET_TYPES.includes(n.type.toLowerCase())) b5.push(`${b.name || '(no name)'} at ${n.threshold ?? '?'} percent has the type "${n.type}", which must be Actual or Forecasted`);
       if (n.actionGroup === '' || !groups.has(n.actionGroup.toLowerCase())) b5.push(`${b.name || '(no name)'} at ${n.threshold ?? '?'} percent names ${n.actionGroup === '' ? 'no action group' : `${n.actionGroup}, which does not exist`}`);
     }
   }

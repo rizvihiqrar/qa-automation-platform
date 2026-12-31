@@ -218,6 +218,10 @@ describe('AR-7 blast radius', () => {
     assert.match(byId(check(changed((r) => { two(r); })), 'AR-7').detail, /sg-platform-engineers can change 2 of 4 resource groups \(limit 1\)/);
     assert.equal(byId(check(changed((r) => { two(r); r.maxBlastRadius = 2; })), 'AR-7').pass, true);
   });
+  test('an eligible Contributor on the whole subscription is not counted until it is activated (a stated limit of AR-7)', () => {
+    const m = changed((r) => { r.assignments.push({ id: 'ra-030', principal: { type: 'Group', name: 'sg-oncall' }, role: 'Contributor', scope: '/subscriptions/mock-sub', mode: 'eligible', needs: 'write' }); });
+    assert.equal(byId(check(m), 'AR-7').pass, true);
+  });
   test('the file may set a stricter limit but never one looser than 2', () => {
     const wide = (r: any) => { r.assignments[4].scope = '/subscriptions/mock-sub'; r.maxBlastRadius = 9; }; // eslint-disable-line @typescript-eslint/no-explicit-any
     assert.match(byId(check(changed(wide)), 'AR-7').detail, /4 of 4 resource groups \(limit 2\)/);

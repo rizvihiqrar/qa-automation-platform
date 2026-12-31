@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1500" height="276" viewBox="0 0 1500 276" role="img" aria-labelledby="t">
-  <title id="t">Console output of the access checker: the real file passes 8 of 8 rules and a built-in flawed file fails all 8.</title>
+  <title id="t">Console output of the fallback gateway across six situations: healthy, client mistake, broken, slow, cut and both cut.</title>
   <rect width="1500" height="276" rx="10" fill="#0f172a"/>
   <rect width="1500" height="26" rx="10" fill="#1e293b"/>
   <g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14">

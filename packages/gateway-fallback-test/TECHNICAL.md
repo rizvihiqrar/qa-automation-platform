@@ -33,8 +33,11 @@ caller --> gateway --> Toxiproxy (Docker) --> primary upstream
 | Connection refused, reset, closed part way | Asks the fallback with the error text | fallback |
 | No complete answer within `timeoutMs` | Destroys the request and asks the fallback | fallback |
 | Fallback fails too | 503 with `{ error, primary, fallback }` | bothDown |
+| POST or PATCH, and the primary timed out, reset or dropped the connection | 502 with `x-served-by: none`, and the fallback is not asked | notRepeated |
+| POST or PATCH, and the primary answered 5xx | Returns that 5xx as it is, because the primary answered | primary |
+| POST or PATCH, and the connection was refused | Asks the fallback, because nothing reached the primary | fallback |
 
-The time limit is `timeoutMs`: 800 ms by default, a whole number from 50 to 10000. It applies to the primary and again to the fallback, so the worst case for a caller is two limits. A fallback that answers 5xx is returned as it is, with `x-served-by: fallback`. The gateway has two routes of its own that never reach an upstream: `/gateway/health` and `/gateway/stats`.
+The time limit is `timeoutMs`: 800 ms by default, a whole number from 50 to 10000. It applies to the primary and again to the fallback, so the worst case for a caller is two limits. Only GET, HEAD, OPTIONS, PUT and DELETE are repeated on the fallback after a failure; a request that may already have been applied is not (the `REPLAYABLE` set). A fallback that answers 5xx is returned as it is, with `x-served-by: fallback`. The gateway has two routes of its own that never reach an upstream: `/gateway/health` and `/gateway/stats`.
 
 Reply headers: `x-served-by` is `primary`, `fallback` or `none`; `x-fallback-reason` is set whenever the primary was not used.
 
@@ -70,7 +73,7 @@ test/                    gateway, Toxiproxy, command line and docs tests
 ## Tests
 
 ```bash
-npm test            # 41 tests
+npm test            # 47 tests
 ```
 
 The gateway tests run everything in process, so they run anywhere. The Toxiproxy tests are skipped, with a message, when no Docker engine answers; in CI Docker is on the runner and the job pulls the image first. The docs tests rewrite the pictures from the real output and compare, so a stale picture fails the run.

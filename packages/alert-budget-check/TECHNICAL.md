@@ -38,7 +38,7 @@ All names use the reserved `.example` domain and mock values. Nothing is a real 
 | AB-2 | Every alert rule has an `actionGroup` that is the name of a group in `action-groups.json` (capitals do not matter). An empty name fails too. |
 | AB-3 | Every alert rule has a `runbook`. A web link (`http` or `https`) is taken as given. Anything else is a path relative to the data folder, and it must be an existing file inside that folder: a folder, a missing file, or a path that climbs out with `..` fails. |
 | AB-4 | Every action group has a name that is used once, and at least one receiver. An email must look like `name@host.tld`, an sms or voice number must be digits with an optional plus, spaces, brackets and dashes, a webhook must start with `https://`, and any other receiver type fails. |
-| AB-5 | There is at least one budget. Each budget has an amount above zero, a notification at 50, 80 and 100 percent (others are allowed, such as 90, but 75 does not stand in for 80), and every notification names an action group that exists. |
+| AB-5 | There is at least one budget. Each budget has an amount above zero, a notification at 50, 80 and 100 percent (others are allowed, such as 90, but 75 does not stand in for 80), every notification has the type Actual or Forecasted (a notification with no type does not count toward a threshold), and every notification names an action group that exists. |
 | AB-6 | Every resource has a non-blank value for the tag named by `requiredTag`. Tag names are matched without regard to capitals. |
 | AB-7 | Every virtual machine whose `environment` is `dev` (capitals do not matter) has an `autoShutdown` with a `time` from 00:00 to 23:59 and a `timeZone`. Production machines and other resource types are not asked for one. |
 
@@ -67,7 +67,7 @@ test/                          rule, file, command line and docs tests
 ## Tests
 
 ```bash
-npm test            # 61 tests
+npm test            # 65 tests
 ```
 
 Each rule has a test that breaks a copy of the real folder one way, so the rule is shown to fail, and a test that leaves it alone, so the rule is shown to pass. The docs tests rewrite the pictures from the real output and compare, so a stale picture fails the run.

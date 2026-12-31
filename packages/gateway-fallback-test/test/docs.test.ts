@@ -33,6 +33,12 @@ describe('the docs match the code', () => {
     assert.equal(read('docs/banner.svg'), bannerSvg());
     for (const l of text.split('\n').filter((x) => x !== '')) assert.ok(read('docs/console.svg').includes(`>${xml(l)}</text>`), l);
   });
+  test('the banner and the picture describe this package, not another one', async () => {
+    for (const svg of [bannerSvg(), consoleSvg(await demoText())]) {
+      assert.match(svg, /gateway/i);
+      assert.doesNotMatch(svg, /role-assignments|access checker|Owner/);
+    }
+  });
   test('the demo text is the same on every run, so the picture does not drift', async () => {
     assert.equal(await demoText(), await demoText());
   });

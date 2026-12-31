@@ -24,7 +24,7 @@ Node 24 or later. The Toxiproxy tests also need Docker, and are skipped with a m
 
 ```bash
 npm run demo                                   # the six situations on this computer
-npm test                                       # 41 tests, 12 of them through real Toxiproxy
+npm test                                       # 47 tests, 12 of them through real Toxiproxy
 npm start -- --primary http://127.0.0.1:9001 --fallback http://127.0.0.1:9002
 ```
 
@@ -32,12 +32,13 @@ npm start -- --primary http://127.0.0.1:9001 --fallback http://127.0.0.1:9002
 
 - One rule: ask the primary; on a connection error, a reset, no complete answer in time, or a 5xx reply, ask the fallback.
 - A 4xx reply is the caller's mistake: it goes back as it is and the fallback is not asked.
+- A POST or PATCH is not repeated on the fallback after a timeout or a reset, because the primary may already have done the work, so an order is never created twice.
 - Every reply says who served it (`x-served-by`) and, after a fallback, why (`x-fallback-reason`).
 - The wait is bounded: a primary that takes 3 seconds is cut off at the limit (800 ms by default), not waited for.
 - When both are down the caller gets a clear 503 with both reasons, not a hang.
 - Five real faults through Toxiproxy: cut, latency, timeout, reset and cut-off-part-way, plus recovery when the fault is removed.
 - Twenty requests at once while the primary is gone all get an answer.
-- 41 tests; every fault has a test, and a test that shows a harmless delay is not treated as a fault.
+- 47 tests; every fault has a test, and a test that shows a harmless delay is not treated as a fault.
 
 ## Features
 
@@ -62,7 +63,7 @@ both cut                           503  none     no upstream could answer  (prim
 
 ## Results
 
-- 41 tests: the gateway rules in process (19), the real Toxiproxy faults (12), the command (4) and the docs (6).
+- 47 tests: the gateway rules in process (24), the real Toxiproxy faults (12), the command (4) and the docs (7).
 - Each fault is made twice over: once in process, so it runs anywhere, and once through Toxiproxy, so the network is real.
 - A bounded wait is tested with a clock: the slow primary is cut off at about the limit and the caller never waits for the 3 seconds.
 
@@ -70,7 +71,7 @@ both cut                           503  none     no upstream could answer  (prim
 
 ```bash
 npm ci
-npm test            # 41 tests
+npm test            # 47 tests
 npm run docs        # rewrites docs/console.svg and docs/banner.svg from the real output
 ```
 

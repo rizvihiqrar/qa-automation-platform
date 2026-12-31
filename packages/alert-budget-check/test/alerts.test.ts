@@ -123,7 +123,7 @@ describe('AB-4 action groups', () => {
   });
   test('an https webhook passes, and an unknown receiver type fails', () => {
     assert.equal(byId(changed((x) => { x['action-groups.json'].actionGroups[1].receivers[0] = { type: 'webhook', target: 'https://x.example/hook' }; }), 'AB-4').pass, true);
-    assert.match(byId(changed((x) => { x['action-groups.json'].actionGroups[1].receivers[0] = { type: 'pigeon', target: 'roof' }; }), 'AB-4').detail, /a pigeon receiver/);
+    assert.match(byId(changed((x) => { x['action-groups.json'].actionGroups[1].receivers[0] = { type: 'pigeon', target: 'roof' }; }), 'AB-4').detail, /receiver of the type "pigeon", which is not supported/);
   });
   test('the same group listed twice is reported', () => {
     const f = changed((x) => { x['action-groups.json'].actionGroups.push({ name: 'AG-Oncall', receivers: [{ type: 'email', target: 'a@b.example' }] }); });
@@ -155,6 +155,25 @@ describe('AB-5 budget alerts', () => {
   test('no budget at all fails, and so does an amount of zero', () => {
     assert.match(byId(changed((x) => { x['budgets.json'].budgets = []; }), 'AB-5').detail, /no budget is defined/);
     assert.match(byId(changed((x) => { x['budgets.json'].budgets[0].amount = 0; }), 'AB-5').detail, /no amount above zero/);
+  });
+});
+
+describe('AB-5 notification types', () => {
+  test('a notification with no type, or an unknown type, does not count toward a threshold', () => {
+    const f = changed((x) => { x['budgets.json'].budgets[0].notifications[2].type = ''; });
+    assert.match(byId(f, 'AB-5').detail, /no alert at 100 percent/);
+    assert.match(byId(f, 'AB-5').detail, /at 100 percent has the type "", which must be Actual or Forecasted/);
+  });
+  test('Actual and Forecasted both count, in any capitals', () => {
+    assert.equal(byId(changed((x) => { x['budgets.json'].budgets[0].notifications[0].type = 'FORECASTED'; x['budgets.json'].budgets[0].notifications[1].type = 'actual'; }), 'AB-5').pass, true);
+  });
+});
+
+describe('AB-1 type names', () => {
+  test('two resources whose types differ only in capitals count as one type', () => {
+    const f = changed((x) => { x['resources.json'].resources.push({ name: 'vm-extra', type: 'microsoft.compute/virtualmachines', environment: 'prod', tags: { 'cost-center': 'cc-1' } }); });
+    assert.equal(byId(f, 'AB-1').pass, true);
+    assert.match(byId(f, 'AB-1').detail, /5 resource types in use/);
   });
 });
 

@@ -37,7 +37,7 @@ npm run check -- --today now                                       # measure the
 - Break-glass accounts get their own rules, not a free pass: a reason, an owner, an alert when used, a place outside conditional access, and a test in the last 180 days.
 - An account that looks like break-glass but is not on the list is a finding, so the exclusion cannot be borrowed.
 - Exit code 0 all pass, 1 a rule failed, 2 the input is bad.
-- 80 tests; every rule has a test that breaks the real file one way and a test that shows the fix passes.
+- 81 tests; every rule has a test that breaks the real file one way and a test that shows the fix passes.
 
 ## Features
 
@@ -63,7 +63,7 @@ FAIL AR-5 The last access review is under 90 days old: the last review was 212 d
 
 ## Results
 
-- 80 tests: reading the file and the rules on both sides (57), the real file and the flawed file (6), the command line (10) and the docs (7).
+- 81 tests: reading the file and the rules on both sides (58), the real file and the flawed file (6), the command line (10) and the docs (7).
 - The flawed file fails exactly AR-1 to AR-8, each for the reason it was built to show.
 - Time alone breaks the real file: it passes on its snapshot day, fails AR-5 once the review is 90 days old, and fails AR-3 as well once the last break-glass test is more than 180 days old.
 - A blast-radius break shows its number: one deploy account moved from a resource group to the whole subscription goes from 1 of 4 to 4 of 4 resource groups and AR-7 fails.
@@ -72,7 +72,7 @@ FAIL AR-5 The last access review is under 90 days old: the last review was 212 d
 
 ```bash
 npm ci
-npm test            # 80 tests
+npm test            # 81 tests
 npm run docs        # rewrites docs/console.svg and docs/banner.svg from the real output
 ```
 
