@@ -1,0 +1,22 @@
+flowchart LR
+  subgraph file["role-assignments.json (mock export)"]
+    groups["Groups hold roles"]
+    sp["Service principal: deploy pipeline"]
+    bg["Two break-glass accounts"]
+    review["Last access review date"]
+  end
+  sub["Subscription: mock-sub"]
+  rg1["rg-app"]
+  rg2["rg-data"]
+  checker["access-check: 8 rules"]
+  report["PASS or FAIL per rule"]
+  entra["Entra ID, PIM, Conditional Access"]:::drawn
+  groups --> sub
+  review --> checker
+  sp --> rg1
+  sub --> rg1
+  sub --> rg2
+  file --> checker
+  checker --> report
+  bg -.-> entra
+  classDef drawn stroke-dasharray: 5 3,fill:#f1f5f9,stroke:#64748b,color:#334155

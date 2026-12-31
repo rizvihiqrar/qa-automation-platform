@@ -63,4 +63,12 @@ describe('the docs match the code', () => {
     assert.match(readme, /docker run -d --name desk-queue -p 8080:8080 desk-queue/);
     assert.match(readme, /docker build -t desk-queue \./);
   });
+  test('the compose commands in the docs match the compose file', () => {
+    const compose = read('compose.yaml');
+    assert.match(compose, /DESK_QUEUE_PORT:-8080/);
+    assert.match(compose, /image: desk-queue-compose:1\.0\.0/);
+    for (const text of [readme, technical]) assert.match(text, /docker compose up -d --wait/);
+    assert.ok(technical.includes('DESK_QUEUE_PORT'));
+    assert.ok(technical.includes('desk-queue-compose:1.0.0'));
+  });
 });

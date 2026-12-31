@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240" role="img" aria-labelledby="t d">
+  <title id="t">azure-architecture</title>
+  <desc id="d">Six Azure drawings: what was tested and what was not deployed.</desc>
+  <rect width="1280" height="240" rx="12" fill="#0f172a"/>
+  <rect x="0" y="228" width="1280" height="12" fill="#2563eb"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M70 150l55-90 55 90zM100 150l25-40 25 40"/>
+    <path d="M195 70h30m-15-15v30" stroke="#f59e0b"/>
+  </g>
+  <text x="260" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#f8fafc">azure-architecture</text>
+  <text x="262" y="162" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#cbd5e1">Six Azure drawings: what was tested and what was not deployed.</text>
+</svg>

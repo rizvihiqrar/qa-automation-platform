@@ -1,0 +1,18 @@
+{
+  "description": "A saved scanner report in the shape of SonarCloud's measures answer (api/measures/component), reduced to the metrics the gate reads. Mock project, mock numbers.",
+  "component": {
+    "key": "mock-org_mock-platform",
+    "name": "mock-platform",
+    "measures": [
+      { "metric": "new_coverage", "period": { "index": 1, "value": "84.6" } },
+      { "metric": "new_duplicated_lines_density", "period": { "index": 1, "value": "1.2" } },
+      { "metric": "new_blocker_violations", "period": { "index": 1, "value": "0" } },
+      { "metric": "new_critical_violations", "period": { "index": 1, "value": "0" } },
+      { "metric": "new_violations", "period": { "index": 1, "value": "2" } },
+      { "metric": "new_security_hotspots_reviewed", "period": { "index": 1, "value": "100.0" } },
+      { "metric": "new_reliability_rating", "period": { "index": 1, "value": "1.0" } },
+      { "metric": "new_security_rating", "period": { "index": 1, "value": "1.0" } },
+      { "metric": "new_maintainability_rating", "period": { "index": 1, "value": "1.0" } }
+    ]
+  }
+}

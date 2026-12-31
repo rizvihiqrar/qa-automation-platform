@@ -1,0 +1,26 @@
+flowchart TB
+  internet["Internet"]
+  subgraph hub["Hub network"]
+    fw["Azure Firewall"]:::drawn
+    vpn["VPN Gateway"]:::drawn
+  end
+  subgraph spokeApp["Spoke: app"]
+    appSubnet["snet-app"]
+    appRoute["Route 0.0.0.0/0 to firewall"]
+  end
+  subgraph spokeData["Spoke: data"]
+    dataSubnet["snet-data"]
+    dataRoute["Route 0.0.0.0/0 to firewall"]
+  end
+  rules["Route and rule data (JSON)"]
+  tests["Tests: forced route, no public IP"]
+  appSubnet --> appRoute
+  dataSubnet --> dataRoute
+  appRoute --> fw
+  dataRoute --> fw
+  fw --> internet
+  vpn -.-> hub
+  rules --> tests
+  tests -.-> appSubnet
+  tests -.-> dataSubnet
+  classDef drawn stroke-dasharray: 5 3,fill:#f1f5f9,stroke:#64748b,color:#334155

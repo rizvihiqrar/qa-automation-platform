@@ -1,0 +1,84 @@
+name: SonarCloud quality gate
+
+# Ready but switched off until SonarCloud is connected: with no SONAR_TOKEN secret the job prints a notice and every
+# other step is skipped, so the run is green. Setup steps: packages/quality-gate-check/README.md.
+# With a token: scan the repository, fetch the measures for new code, and judge them with the nine rules in
+# packages/quality-gate-check (quality-gate.json). The result only fails the run when the repository variable
+# QUALITY_GATE_ENFORCE is "true"; until then it is advisory and the failures are printed in the log.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: sonarcloud-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sonarcloud:
+    name: sonarcloud
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}
+      SONAR_PROJECT_KEY: ${{ vars.SONAR_PROJECT_KEY }}
+      ENFORCE: ${{ vars.QUALITY_GATE_ENFORCE }}
+    steps:
+      - name: Is SonarCloud connected?
+        id: connected
+        run: |
+          if [ -n "$SONAR_TOKEN" ] && [ -n "$SONAR_ORGANIZATION" ] && [ -n "$SONAR_PROJECT_KEY" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::SonarCloud is not connected yet (needs the SONAR_TOKEN secret and the SONAR_ORGANIZATION and SONAR_PROJECT_KEY variables). Skipping."
+          fi
+      - uses: actions/checkout@v7
+        if: steps.connected.outputs.enabled == 'true'
+        with:
+          fetch-depth: 0 # the scanner needs the history to find which lines are new
+      - uses: actions/setup-node@v7
+        if: steps.connected.outputs.enabled == 'true'
+        with:
+          node-version: 24
+      - name: Scan with SonarCloud
+        if: steps.connected.outputs.enabled == 'true'
+        uses: SonarSource/sonarqube-scan-action@v9
+        with:
+          args: >
+            -Dproject.settings=packages/quality-gate-check/sonar-project.properties
+            -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}
+            -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY }}
+            -Dsonar.qualitygate.wait=true
+            -Dsonar.qualitygate.timeout=300
+        continue-on-error: ${{ vars.QUALITY_GATE_ENFORCE != 'true' }}
+      - name: Save the measures for new code
+        if: steps.connected.outputs.enabled == 'true'
+        continue-on-error: ${{ vars.QUALITY_GATE_ENFORCE != 'true' }}
+        env:
+          # Passed as environment values, never pasted into the script: a branch name is chosen by whoever opens the pull request.
+          EVENT: ${{ github.event_name }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          scope="branch=$BRANCH"
+          if [ "$EVENT" = "pull_request" ]; then scope="pullRequest=$PR_NUMBER"; fi
+          metrics=new_coverage,new_duplicated_lines_density,new_blocker_violations,new_critical_violations,new_violations,new_security_hotspots_reviewed,new_reliability_rating,new_security_rating,new_maintainability_rating
+          curl --fail --silent --show-error --get --user "$SONAR_TOKEN:" \
+            --data-urlencode "component=$SONAR_PROJECT_KEY" \
+            --data-urlencode "metricKeys=$metrics" \
+            --data-urlencode "$scope" \
+            "https://sonarcloud.io/api/measures/component" \
+            --output scanner-report.json
+      - name: Judge the report with the quality-gate rules
+        if: steps.connected.outputs.enabled == 'true' && hashFiles('scanner-report.json') != ''
+        run: |
+          flag="--advisory"
+          if [ "$ENFORCE" = "true" ]; then flag=""; fi
+          node packages/quality-gate-check/src/cli.ts --report scanner-report.json $flag

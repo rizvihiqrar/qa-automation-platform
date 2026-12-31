@@ -13,7 +13,7 @@ One repository of test automation work, run by one CI pipeline: browser tests, A
 
 ## Start here
 
-- **What it is:** One repository of 72 test projects run by one CI pipeline, with a live page of the results.
+- **What it is:** One repository of 74 test projects run by one CI pipeline, with a live page of the results.
 - **Open first:** [the live CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/)
 - **Run it:** `npm ci`, then `cd packages/qa-practice-api && npm ci && npm test`
 
@@ -42,7 +42,7 @@ Each folder under `packages/` is a small project that either tests something (a 
 
 ## At a glance
 
-- **Scale:** 72 packages, about 8,770 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
+- **Scale:** 74 packages, about 8,890 automated tests and checks, one CI pipeline with a job per package, so one failure never hides another
 - **Live:** a [CI dashboard](https://rizvihiqrar.github.io/qa-automation-platform/) of pass rate, run time and flaky jobs, rebuilt after every run on main
 - **Flaky tests:** tracked across the last 14 runs, one GitHub issue each, opened and closed automatically
 - **AI tests reviewed** before they count, and an AI grader checked against a person’s answers
@@ -142,7 +142,7 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [llm-run-report](packages/llm-run-report) | Reports one LLM run: right answers, mock claims, speed and cost per question; fails over budget (3 stub runs). | 75 |
 | [linux-drill](packages/linux-drill) | Thirteen pass or fail checks on a practice VM's disk, logs, services and permissions; finds 8 built-in faults. | 146 |
 | [git-habits](packages/git-habits) | Git templates and an audit of 14 habits, 6 from a repository and 8 from branch protection (186 tests). | 186 |
-| [docker-packaging](packages/docker-packaging) | A small service in a Docker image with 9 Dockerfile rules checked and tests that build and run it. | 84 |
+| [docker-packaging](packages/docker-packaging) | A service image and hardened compose file; 9 Dockerfile rules checked and tests that build and run both. | 101 |
 | [release-pipeline](packages/release-pipeline) | A release pipeline where the Release Gate must say go before deploy; 7 workflow rules checked (135 tests). | 135 |
 | [kubernetes-starter](packages/kubernetes-starter) | Desk Queue on a local kind cluster; 12 manifest rules checked and 9 cluster tests run it for real. | 110 |
 | [terraform-stack](packages/terraform-stack) | The Desk Queue stack as Terraform; 8 plan rules checked and real apply, drift and destroy run in 76 tests. | 76 |
@@ -153,6 +153,8 @@ Counts are automated checks. The [full descriptions](TECHNICAL.md#package-refere
 | [access-review-check](packages/access-review-check) | A mock role-assignments file checked by 8 rules: no standing Owner, small blast radius, least privilege. | 81 |
 | [alert-budget-check](packages/alert-budget-check) | Alert and budget files checked by 7 rules: every resource type alerted, budgets warn at 50, 80 and 100 percent. | 65 |
 | [gateway-fallback-test](packages/gateway-fallback-test) | A gateway that falls back when the primary is cut, slow or reset, proved with 12 real Toxiproxy faults. | 47 |
+| [azure-architecture](packages/azure-architecture) | Six Azure projects drawn in Mermaid, each saying what was tested and not deployed; 8 rules check the claims. | 54 |
+| [quality-gate-check](packages/quality-gate-check) | A new-code quality gate of 9 conditions, 9 checks against loosening it, and a workflow that skips until connected. | 57 |
 | [spec-to-tests](packages/spec-to-tests) | Drafts 13 test cases from a spec and blocks release until a named person decides each one (37 tests). | 37 |
 | [qa-agent-skill](packages/qa-agent-skill) | Tests an AI skill file with a lint, a trigger check and a benchmark: 7 of 8 right (42 tests). | 42 |
 | [multi-agent-handoff](packages/multi-agent-handoff) | Four assistant roles share one context and every hand-off is checked: 4 of 4 built-in mistakes caught. | 34 |

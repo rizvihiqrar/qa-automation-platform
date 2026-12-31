@@ -1,0 +1,19 @@
+flowchart LR
+  subgraph files["Config files (mock)"]
+    resources["resources.json"]
+    alerts["alert-rules.json"]
+    groups["action-groups.json"]
+    budgets["budgets.json"]
+    runbooks["runbooks folder"]
+  end
+  checker["alert-check: 7 rules"]
+  report["PASS or FAIL per rule"]
+  monitor["Azure Monitor and Cost Management"]:::drawn
+  resources --> checker
+  alerts --> checker
+  groups --> checker
+  budgets --> checker
+  runbooks --> checker
+  checker --> report
+  files -.-> monitor
+  classDef drawn stroke-dasharray: 5 3,fill:#f1f5f9,stroke:#64748b,color:#334155

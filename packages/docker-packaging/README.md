@@ -32,18 +32,26 @@ curl -X POST localhost:8080/tickets -d '{"title":"Printer on 3 is jammed"}'   # 
 docker ps                                                # the STATUS column says (healthy) after a few seconds
 ```
 
-Then tidy up with `docker stop desk-queue && docker rm desk-queue`. To check the packing list without Docker, run `npm run check`, or `npm run check -- --dockerfile path/to/Dockerfile` on your own file.
+Then tidy up with `docker stop desk-queue && docker rm desk-queue`. Or use the compose file, one command with the run-time limits switched on:
+
+```bash
+docker compose up -d --wait   # builds, starts and waits until the health check says healthy
+docker compose down
+```
+
+To check the packing list without Docker, run `npm run check`, or `npm run check -- --dockerfile path/to/Dockerfile` on your own file.
 
 ## At A Glance
 
 - Nine Dockerfile rules, each with an id (DK-1 to DK-9), so a failure can be discussed by number.
 - A real, tiny service with no libraries: `GET /health`, `GET /tickets`, `POST /tickets`, `GET /tickets/T-1`.
 - The image is checked when built, not only the text: size, user, health check, the one file inside, a clean stop.
+- A compose file adds the run-time limits: read-only, no Linux powers, local port only, memory capped; `docker compose up -d --wait` returns when the service is healthy.
 - The health check is proven to work both ways: healthy when the service answers, unhealthy when it does not.
 - `docker stop` ends the service with exit code 0 in well under the 10 second limit.
 - The checker reads text only, so it runs anywhere, in CI, with no Docker engine.
 - Exit code 0 all pass, 1 a rule failed, 2 the input is bad.
-- 84 tests; the 9 image tests are skipped, with a message, when no Docker engine is running.
+- 101 tests; the image and compose tests are skipped, with a message, when no Docker engine is running.
 
 ## Features
 
@@ -72,15 +80,16 @@ FAIL DK-8  The start command is in exec form: line 7 is in shell form, so SIGTER
 
 ## Results
 
-- 84 tests: the service (20), every Dockerfile rule on both sides (38), the checker's command line (5), the real files (6), the docs (6), and 9 that build and run the real image.
+- 101 tests: the service (20), every Dockerfile rule on both sides (38), the checker's command line (5), the real files (6), the docs (7), 9 that build and run the real image, and 16 for the compose file (3 as text, 5 as Docker resolves it, 8 running).
 - The built-in Dockerfile fails exactly DK-1 to DK-8 and keeps DK-9, so a fix that breaks a good habit shows up.
+- With compose, the running container is healthy, not root, cannot write to disk and has no Linux powers left.
 - The real image is well under the 250 MB limit the tests set, holds one file, runs as `node`, turns healthy, and stops with exit code 0.
 
 ## Development
 
 ```bash
 npm ci
-npm test            # 84 tests
+npm test            # 101 tests
 npm run docs        # rewrites docs/console.svg and docs/banner.svg from the real output
 ```
 

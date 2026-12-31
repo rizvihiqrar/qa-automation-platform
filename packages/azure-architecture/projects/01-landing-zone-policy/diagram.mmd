@@ -1,0 +1,32 @@
+flowchart LR
+  subgraph tree["Management group tree (mock names)"]
+    root["mg-root"]
+    platform["mg-platform"]
+    landing["mg-landingzones"]
+    prod["sub-prod"]
+    dev["sub-dev"]
+  end
+  subgraph policies["Policies on mg-root"]
+    regions["Allowed regions only"]
+    tags["Required tags"]
+    nopip["Deny public IP"]
+  end
+  plan["terraform plan file (never applied)"]
+  checks["validate, TFLint, Checkov, Conftest"]
+  verdict["Plan accepted or rejected"]
+  fw["Azure Firewall"]:::drawn
+  vpn["VPN Gateway"]:::drawn
+  bastion["Azure Bastion"]:::drawn
+  root --> platform
+  root --> landing
+  landing --> prod
+  landing --> dev
+  regions --> root
+  tags --> root
+  nopip --> root
+  plan --> checks
+  checks --> verdict
+  platform -.-> fw
+  platform -.-> vpn
+  platform -.-> bastion
+  classDef drawn stroke-dasharray: 5 3,fill:#f1f5f9,stroke:#64748b,color:#334155

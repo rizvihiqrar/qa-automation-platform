@@ -1,0 +1,25 @@
+{
+  "name": "quality-gate-check",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A SonarCloud-style quality gate written as nine rules (coverage, duplication, new issues, no critical issues, ratings), a runner that checks a saved scanner report against them, and a workflow that skips cleanly until a token is added",
+  "bin": {
+    "quality-gate": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=600000 \"test/*.test.ts\"",
+    "check": "node src/cli.ts",
+    "demo": "node src/demo.ts",
+    "docs": "node src/render-docs.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  },
+  "dependencies": {
+    "yaml": "2.8.3"
+  }
+}
