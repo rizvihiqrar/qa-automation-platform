@@ -102,14 +102,15 @@ test('the Newman packages override node-forge with a release that has the known 
 // the first patched release, and every copy in its lockfile must be at or above that floor. A range,
 // not an exact pin, so the next advisory resolves on its own. The break: delete an override and run npm install.
 test('the Jest, Stryker and promptfoo packages keep glob, minimatch, fast-uri and mongodb at the patched releases', () => {
-  const floors = { glob: [14, 0, 6], minimatch: [11, 0, 8], 'fast-uri': [3, 1, 9], mongodb: [7, 9, 0] };
+  // ws: two high advisories on 2026-12-31 needed 8.23.4, and the exact 8.23.2 pin turned the audit job red and made Dependabot's ws update fail (dependency_still_vulnerable).
+  const floors = { glob: [14, 0, 6], minimatch: [11, 0, 8], 'fast-uri': [3, 1, 9], mongodb: [7, 9, 0], ws: [8, 23, 4] };
   const packages = {
     'matrix-build-demo': ['glob', 'minimatch'],
     'pipeline-templates-demo': ['glob', 'minimatch'],
     'contract-testing-demo': ['glob', 'minimatch'],
     'mutation-testing-demo': ['glob', 'minimatch', 'fast-uri'],
     'qa-practice-api': ['glob', 'minimatch', 'fast-uri'],
-    'llm-judge-check': ['mongodb'],
+    'llm-judge-check': ['mongodb', 'ws'],
   };
   const atLeast = (version, min) => { const v = version.split('.').map(Number); for (let i = 0; i < 3; i += 1) if (v[i] !== min[i]) return v[i] > min[i]; return true; };
   for (const [name, deps] of Object.entries(packages)) {
