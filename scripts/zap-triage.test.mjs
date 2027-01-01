@@ -78,6 +78,17 @@ test('the CI job scans with this rule file and fails on anything not clean', () 
   assert.doesNotMatch(job, /continue-on-error/);
 });
 
+// 2026-12-31 (run 52874173930): ZAP could not start its proxy on the runner's default port (exit 3, BindException Address already in use).
+// The job now uses its own port and retries only that one start-up failure: not other exit 3 causes, and never a finding (exit 1 or 2).
+test('the CI job gives ZAP its own port and retries only the port-in-use failure', () => {
+  const job = ci.split('\n  zap-baseline:\n')[1]?.split(/\n  [a-z-]+:\n/)[0];
+  assert.ok(job, 'no zap-baseline job in ci.yml');
+  assert.match(job, /zap-api-scan\.py[^\n]*\\\n[^\n]*-S -P 18089 /, 'ZAP must not use the default port 8080, and -P belongs on the zap-api-scan.py command');
+  assert.match(job, /for attempt in 1 2 3; do/);
+  assert.match(job, /\[ "\$status" -eq 3 \] && grep -q "Address already in use" zap-run\.log \|\| break/, 'retry only exit 3 with the bind message; everything else breaks out at once');
+  assert.match(job, /exit \$\{status:-0\}/, 'the last exit code must still reach the job');
+});
+
 test('the ZAP version in the README is the one CI pins', () => {
   const pinned = ci.match(/ghcr\.io\/zaproxy\/zaproxy:(\d+\.\d+\.\d+)/)?.[1];
   assert.ok(pinned, 'the ZAP image must be pinned to a version');

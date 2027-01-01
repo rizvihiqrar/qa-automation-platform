@@ -746,10 +746,22 @@ jobs:
           bash "$GITHUB_WORKSPACE/scripts/retry.sh" docker pull --quiet ghcr.io/zaproxy/zaproxy:2.17.0
           mkdir -p zap-report && chmod 777 zap-report
           cp ../api-drift-checker/spec/qa-practice-api.openapi.json zap/rules.tsv zap-report/
-          docker run --rm --network host -v "$PWD/zap-report:/zap/wrk:rw" -e ZAP_AUTH_HEADER_VALUE \
-            ghcr.io/zaproxy/zaproxy:2.17.0 zap-api-scan.py \
-            -t /zap/wrk/qa-practice-api.openapi.json -f openapi -O http://localhost:4000 -S \
-            -c rules.tsv -r index.html -J report.json -w report.md || status=$?
+          # ZAP listens on its own port, not the default 8080: on 2026-12-31 (run 52874173930) the job failed
+          # with "Failed to start the main proxy: BindException Address already in use" because the runner
+          # had something on 8080. The host network is shared, so a busy port can still happen; that one
+          # start-up failure (no scan ran) is tried up to 3 times. Every other failure, including other
+          # exit 3 causes such as a bad spec import, and every finding (exit 1 and 2), fails on the first try.
+          for attempt in 1 2 3; do
+            status=0
+            docker run --rm --network host -v "$PWD/zap-report:/zap/wrk:rw" -e ZAP_AUTH_HEADER_VALUE \
+              ghcr.io/zaproxy/zaproxy:2.17.0 zap-api-scan.py \
+              -t /zap/wrk/qa-practice-api.openapi.json -f openapi -O http://localhost:4000 -S -P 18089 \
+              -c rules.tsv -r index.html -J report.json -w report.md 2>&1 | tee zap-run.log || status=$?
+            [ "$status" -eq 3 ] && grep -q "Address already in use" zap-run.log || break
+            echo "ZAP could not bind its port, attempt $attempt of 3" >&2
+            [ "$attempt" -lt 3 ] && sleep 10
+          done
+          rm -f zap-run.log
           rm zap-report/qa-practice-api.openapi.json zap-report/rules.tsv
           cat zap-report/report.md >> "$GITHUB_STEP_SUMMARY" || true
           # 0: clean, 1: a FAIL rule fired, 2: an untriaged WARN, 3: ZAP itself failed.
