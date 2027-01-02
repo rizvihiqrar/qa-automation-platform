@@ -7,6 +7,27 @@ import { run } from '../src/cli.ts';
 import { PKG } from '../src/paths.ts';
 
 describe('the command line', () => {
+  test('the default files are found inside the package, so the command works from any folder (the workflow runs it from the repository root)', () => {
+    const elsewhere = fs.mkdtempSync(path.join(os.tmpdir(), 'qg-cwd-'));
+    try {
+      assert.deepEqual(run([], elsewhere), run([], PKG));
+      assert.equal(run([], elsewhere).code, 0);
+    } finally {
+      fs.rmSync(elsewhere, { recursive: true, force: true });
+    }
+  });
+  test('a file named with --report is read from the current folder, not the package', () => {
+    const d = fs.mkdtempSync(path.join(os.tmpdir(), 'qg-rep-'));
+    try {
+      fs.copyFileSync(path.join(PKG, 'examples/scanner-report.flawed.json'), path.join(d, 'mine.json'));
+      const r = run(['--report', 'mine.json'], d);
+      assert.equal(r.code, 1);
+      assert.match(r.out, /FAIL QG-1\b/, 'the default gate in the package judged the report in the current folder');
+      assert.equal(run(['--report', 'mine.json'], PKG).code, 2);
+    } finally {
+      fs.rmSync(d, { recursive: true, force: true });
+    }
+  });
   test('with no options it checks the real gate and report and exits 0', () => {
     const r = run([], PKG);
     assert.equal(r.code, 0);

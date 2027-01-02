@@ -90,7 +90,7 @@ test/                                                gate, command line, workflo
 ## Tests
 
 ```bash
-npm test            # 59 tests
+npm test            # 61 tests
 ```
 
 ## CI integration

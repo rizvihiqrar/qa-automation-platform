@@ -29,6 +29,8 @@ npm run check -- --gate examples/quality-gate.loosened.json            # 7 polic
 npm run check -- --report my-report.json --advisory                    # print failures, exit 0
 ```
 
+The default gate and report are found inside this package, wherever the command runs from. A file named with `--gate` or `--report` is read from the current folder.
+
 ## At A Glance
 
 - Nine conditions on new code, QG-1 to QG-9, using SonarCloud's own metric names.
@@ -38,7 +40,7 @@ npm run check -- --report my-report.json --advisory                    # print f
 - `--advisory` prints every failure but exits 0, for the first weeks before the gate is enforced.
 - The workflow skips cleanly without a token: one green step with a notice, every other step skipped, nothing scanned.
 - The token is only ever read as a secret in the job environment; no script pastes a branch name or title into the shell.
-- 59 tests, including the workflow's own check script run with six combinations of token and variables.
+- 61 tests, including the workflow's own check script run with six combinations of token and variables.
 
 ## Features
 
@@ -83,7 +85,7 @@ Coverage will read as missing, and fail QG-1, until packages write coverage file
 
 ## Results
 
-- 59 tests: the conditions and the policy on both sides (25), the command line (8), the workflow (14), the real and flawed files (5) and the docs (7).
+- 61 tests: the conditions and the policy on both sides (25), the command line (10), the workflow (14), the real and flawed files (5) and the docs (7).
 - The flawed report fails exactly QG-1 to QG-9, each for its own number. The loosened gate fails seven of the nine policy checks and keeps the two it still honours.
 - A loosened gate lets a bad report through, and a test shows it: that is why the policy checks exist.
 - The check script that decides whether the workflow runs is executed for real in the tests, with six combinations of token and variables.
@@ -92,7 +94,7 @@ Coverage will read as missing, and fail QG-1, until packages write coverage file
 
 ```bash
 npm ci
-npm test            # 59 tests
+npm test            # 61 tests
 npm run docs        # rewrites docs/console.svg and docs/banner.svg from the real output
 ```
 
