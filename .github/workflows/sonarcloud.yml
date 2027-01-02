@@ -29,6 +29,9 @@ jobs:
       SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}
       SONAR_PROJECT_KEY: ${{ vars.SONAR_PROJECT_KEY }}
       ENFORCE: ${{ vars.QUALITY_GATE_ENFORCE }}
+      # The server the project lives on. The default is the EU address; a project in the US region (its address bar says sonarqube.us)
+      # sets the repository variable SONAR_HOST_URL to https://sonarqube.us. The scan action reads this value too.
+      SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL || 'https://sonarcloud.io' }}
     steps:
       - name: Is SonarCloud connected?
         id: connected
@@ -48,6 +51,7 @@ jobs:
         with:
           node-version: 24
       - name: Scan with SonarCloud
+        id: scan
         if: steps.connected.outputs.enabled == 'true'
         uses: SonarSource/sonarqube-scan-action@v9
         with:
@@ -59,6 +63,7 @@ jobs:
             -Dsonar.qualitygate.timeout=300
         continue-on-error: ${{ vars.QUALITY_GATE_ENFORCE != 'true' }}
       - name: Save the measures for new code
+        id: measures
         if: steps.connected.outputs.enabled == 'true'
         continue-on-error: ${{ vars.QUALITY_GATE_ENFORCE != 'true' }}
         env:
@@ -74,8 +79,11 @@ jobs:
             --data-urlencode "component=$SONAR_PROJECT_KEY" \
             --data-urlencode "metricKeys=$metrics" \
             --data-urlencode "$scope" \
-            "https://sonarcloud.io/api/measures/component" \
+            "$SONAR_HOST_URL/api/measures/component" \
             --output scanner-report.json
+      - name: Say so when a step was allowed to fail
+        if: always() && steps.connected.outputs.enabled == 'true' && (steps.scan.outcome == 'failure' || steps.measures.outcome == 'failure')
+        run: echo "::warning::A SonarCloud step failed, but the run stays green while the gate is advisory. Read the log above. If the project is on sonarqube.us, set the repository variable SONAR_HOST_URL to https://sonarqube.us."
       - name: Judge the report with the quality-gate rules
         if: steps.connected.outputs.enabled == 'true' && hashFiles('scanner-report.json') != ''
         run: |
