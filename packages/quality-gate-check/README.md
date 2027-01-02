@@ -38,7 +38,7 @@ npm run check -- --report my-report.json --advisory                    # print f
 - `--advisory` prints every failure but exits 0, for the first weeks before the gate is enforced.
 - The workflow skips cleanly without a token: one green step with a notice, every other step skipped, nothing scanned.
 - The token is only ever read as a secret in the job environment; no script pastes a branch name or title into the shell.
-- 57 tests, including the workflow's own check script run with six combinations of token and variables.
+- 59 tests, including the workflow's own check script run with six combinations of token and variables.
 
 ## Features
 
@@ -74,7 +74,7 @@ The workflow does nothing until you finish these steps. Only you can do them, be
 5. Write down two things from SonarCloud: the organization key (organization page, **Information**) and the project key (project page, **Information**).
 6. Make a token: your avatar, **My Account**, **Security**, **Generate Tokens**. Name it `qa-automation-platform`, copy it once.
 7. In GitHub, open the repository, then **Settings**, **Secrets and variables**, **Actions**. On **Secrets**, choose **New repository secret**: name `SONAR_TOKEN`, value the token.
-8. On **Variables**, choose **New repository variable** twice: `SONAR_ORGANIZATION` (the organization key) and `SONAR_PROJECT_KEY` (the project key).
+8. On **Variables**, choose **New repository variable** twice: `SONAR_ORGANIZATION` (the organization key) and `SONAR_PROJECT_KEY` (the project key). If your SonarQube Cloud address bar says `sonarqube.us` (the US region), add a third variable, `SONAR_HOST_URL`, with the value `https://sonarqube.us`; the default is the EU address.
 9. In SonarCloud, open your organization, **Quality Gates**, **Create**, name it `Portfolio gate`, and add the nine conditions of the table above, each on **New Code**. Make it the default. If your plan does not let you edit gates, skip this step: the runner in this package judges the same numbers on its own.
 10. In GitHub, open **Actions**, choose **SonarCloud quality gate**, then **Run workflow**. The first run scans the whole repository and takes a few minutes. In the log, look for the line `18 of 18 checks passed` or the failures that name each condition.
 11. Leave it advisory for about two weeks. SonarCloud leaves out the new-code coverage figure until coverage files are imported, and this gate counts a missing figure as a failure, so enforcing it before coverage exists would block every pull request. Then add the repository variable `QUALITY_GATE_ENFORCE` with the value `true`, and in **Settings**, **Rules** (or **Branches**), add the check named `sonarcloud` as required on `main`.
@@ -83,7 +83,7 @@ Coverage will read as missing, and fail QG-1, until packages write coverage file
 
 ## Results
 
-- 57 tests: the conditions and the policy on both sides (25), the command line (8), the workflow (12), the real and flawed files (5) and the docs (7).
+- 59 tests: the conditions and the policy on both sides (25), the command line (8), the workflow (14), the real and flawed files (5) and the docs (7).
 - The flawed report fails exactly QG-1 to QG-9, each for its own number. The loosened gate fails seven of the nine policy checks and keeps the two it still honours.
 - A loosened gate lets a bad report through, and a test shows it: that is why the policy checks exist.
 - The check script that decides whether the workflow runs is executed for real in the tests, with six combinations of token and variables.
@@ -92,7 +92,7 @@ Coverage will read as missing, and fail QG-1, until packages write coverage file
 
 ```bash
 npm ci
-npm test            # 57 tests
+npm test            # 59 tests
 npm run docs        # rewrites docs/console.svg and docs/banner.svg from the real output
 ```
 
