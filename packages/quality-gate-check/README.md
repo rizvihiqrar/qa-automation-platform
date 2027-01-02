@@ -38,9 +38,10 @@ The default gate and report are found inside this package, wherever the command 
 - A metric the report does not hold is a failure, never a pass, so a missing coverage upload cannot go green.
 - Reads the shape SonarCloud answers with (`api/measures/component`) and a plain map of numbers.
 - `--advisory` prints every failure but exits 0, for the first weeks before the gate is enforced.
+- The workflow judges pull requests only: main is the reference for new code, so a scan of it has no new-code numbers to judge.
 - The workflow skips cleanly without a token: one green step with a notice, every other step skipped, nothing scanned.
 - The token is only ever read as a secret in the job environment; no script pastes a branch name or title into the shell.
-- 61 tests, including the workflow's own check script run with six combinations of token and variables.
+- 62 tests, including the workflow's own check script run with six combinations of token and variables.
 
 ## Features
 
@@ -85,7 +86,7 @@ Coverage will read as missing, and fail QG-1, until packages write coverage file
 
 ## Results
 
-- 61 tests: the conditions and the policy on both sides (25), the command line (10), the workflow (14), the real and flawed files (5) and the docs (7).
+- 62 tests: the conditions and the policy on both sides (25), the command line (10), the workflow (15), the real and flawed files (5) and the docs (7).
 - The flawed report fails exactly QG-1 to QG-9, each for its own number. The loosened gate fails seven of the nine policy checks and keeps the two it still honours.
 - A loosened gate lets a bad report through, and a test shows it: that is why the policy checks exist.
 - The check script that decides whether the workflow runs is executed for real in the tests, with six combinations of token and variables.
@@ -94,7 +95,7 @@ Coverage will read as missing, and fail QG-1, until packages write coverage file
 
 ```bash
 npm ci
-npm test            # 61 tests
+npm test            # 62 tests
 npm run docs        # rewrites docs/console.svg and docs/banner.svg from the real output
 ```
 

@@ -27,7 +27,7 @@ describe('the workflow is ready but switched off', () => {
   test('every other step runs only when SonarCloud is connected', () => {
     // The judge also waits for the saved file, so a failed download in advisory mode does not turn the run red.
     // The warning step also waits for a failed step (and always() so it still runs after one), but never without the connection.
-    for (const s of steps.slice(1)) assert.ok(s.if === gateOn || s.if === `${gateOn} && hashFiles('scanner-report.json') != ''` || s.if?.startsWith(`always() && ${gateOn} && (`), s.name ?? s.uses);
+    for (const s of steps.slice(1)) assert.ok(s.if === gateOn || s.if === `${gateOn} && github.event_name == 'pull_request' && hashFiles('scanner-report.json') != ''` || s.if === `${gateOn} && github.event_name != 'pull_request'` || s.if?.startsWith(`always() && ${gateOn} && (`), s.name ?? s.uses);
   });
   test('the check asks for the token, the organization and the project key, and says which are missing', () => {
     const run = steps[0]!.run!;
@@ -97,6 +97,17 @@ describe('the workflow works for a project in either region, and says so when a 
     assert.match(warn.if!, /steps\.measures\.outcome == 'failure'/);
     assert.match(warn.run!, /SONAR_HOST_URL/);
     assert.doesNotMatch(warn.run!, /\$\{?SONAR_TOKEN/);
+  });
+});
+
+describe('only pull requests are judged', () => {
+  test('the judge runs on pull requests only, and every other event gets a notice saying why', () => {
+    const judge = steps.find((s) => s.run?.includes('quality-gate-check/src/cli.ts'))!;
+    assert.match(judge.if!, /github\.event_name == 'pull_request'/);
+    const note = steps.find((s) => s.run?.includes('Only pull requests are judged'))!;
+    assert.match(note.if!, /github\.event_name != 'pull_request'/);
+    assert.match(note.run!, /::notice::/);
+    assert.ok(steps.indexOf(note) < steps.indexOf(judge));
   });
 });
 
