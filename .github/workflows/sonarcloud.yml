@@ -84,8 +84,11 @@ jobs:
       - name: Say so when a step was allowed to fail
         if: always() && steps.connected.outputs.enabled == 'true' && (steps.scan.outcome == 'failure' || steps.measures.outcome == 'failure')
         run: echo "::warning::A SonarCloud step failed, but the run stays green while the gate is advisory. Read the log above. If the project is on sonarqube.us, set the repository variable SONAR_HOST_URL to https://sonarqube.us."
+      - name: Say why there is nothing to judge outside a pull request
+        if: steps.connected.outputs.enabled == 'true' && github.event_name != 'pull_request'
+        run: echo "::notice::Only pull requests are judged. The main branch is the reference for new code, so a scan of it has no new code and SonarCloud leaves the new-code numbers out."
       - name: Judge the report with the quality-gate rules
-        if: steps.connected.outputs.enabled == 'true' && hashFiles('scanner-report.json') != ''
+        if: steps.connected.outputs.enabled == 'true' && github.event_name == 'pull_request' && hashFiles('scanner-report.json') != ''
         run: |
           flag="--advisory"
           if [ "$ENFORCE" = "true" ]; then flag=""; fi
